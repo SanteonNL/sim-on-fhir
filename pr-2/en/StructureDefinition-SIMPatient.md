@@ -29,7 +29,7 @@ Other representations of profile: [CSV](../StructureDefinition-SIMPatient.csv), 
   "name" : "SIMPatient",
   "title" : "Patiënt (model)",
   "status" : "draft",
-  "date" : "2026-12-01T15:17:05+00:00",
+  "date" : "2026-12-01T15:20:54+00:00",
   "publisher" : "Santeon",
   "contact" : [{
     "name" : "Santeon",
@@ -112,10 +112,6 @@ Other representations of profile: [CSV](../StructureDefinition-SIMPatient.csv), 
       "type" : [{
         "code" : "CodeableConcept"
       }],
-      "binding" : {
-        "strength" : "required",
-        "valueSet" : "http://decor.nictiz.nl/fhir/ValueSet/2.16.840.1.113883.2.4.3.11.60.40.2.17.1.8--20200901000000"
-      },
       "mapping" : [{
         "identity" : "SIMPatientToGBB",
         "map" : "Patient.gender",
@@ -124,7 +120,7 @@ Other representations of profile: [CSV](../StructureDefinition-SIMPatient.csv), 
       {
         "identity" : "SIMPatientToFHIR",
         "map" : "Patient.gender",
-        "comment" : "Terminologieconversie: SIM GeslachtCodelijst ZIB 2020 naar FHIR AdministrativeGender volgens de Nictiz-ConceptMap GeslachtCodelijst-to-AdministrativeGender (http://nictiz.nl/fhir/ConceptMap/GeslachtCodelijst-to-AdministrativeGender, zib2020, draft): M naar male, F naar female, UN naar other (narrower), UNK naar unknown; toepassing van deze ConceptMap in de ETL nog te bevestigen."
+        "comment" : "Terminologieconversie: SIM gebruikt nog GeslachtCodelijst ZIB 2020, FHIR gebruikt AdministrativeGender. Er bestaat een Nictiz-ConceptMap GeslachtCodelijst-to-AdministrativeGender (http://nictiz.nl/fhir/ConceptMap/GeslachtCodelijst-to-AdministrativeGender, zib2020, draft) indien nodig: M naar male, F naar female, UN naar other (narrower), UNK naar unknown; toepassing van deze ConceptMap in de ETL nog te bevestigen."
       }]
     },
     {
@@ -140,7 +136,8 @@ Other representations of profile: [CSV](../StructureDefinition-SIMPatient.csv), 
       "path" : "SIMPatient.Geslacht.coding.code",
       "mapping" : [{
         "identity" : "SIMPatientFromSIMCSV",
-        "map" : "Patient;GeslachtCode"
+        "map" : "Patient;GeslachtCode",
+        "comment" : "SIM gebruikt nog GeslachtCodelijst ZIB 2020."
       }]
     },
     {

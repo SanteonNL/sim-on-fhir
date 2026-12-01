@@ -14,7 +14,7 @@
   "name" : "SanteonSimOnFhir",
   "title" : "SIM on FHIR",
   "status" : "draft",
-  "date" : "2026-12-01T15:17:05+00:00",
+  "date" : "2026-12-01T15:20:54+00:00",
   "publisher" : "Santeon",
   "contact" : [{
     "name" : "Santeon",

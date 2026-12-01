@@ -25,7 +25,7 @@
   fhir:StructureDefinition.name [ fhir:value "PatientSan"] ;
   fhir:StructureDefinition.title [ fhir:value "Patient (SAN)"] ;
   fhir:StructureDefinition.status [ fhir:value "draft"] ;
-  fhir:StructureDefinition.date [ fhir:value "2026-12-01T15:17:05+00:00"^^xsd:dateTime] ;
+  fhir:StructureDefinition.date [ fhir:value "2026-12-01T15:20:54+00:00"^^xsd:dateTime] ;
   fhir:StructureDefinition.publisher [ fhir:value "Santeon"] ;
   fhir:StructureDefinition.contact [
      fhir:index 0 ;
@@ -4977,7 +4977,7 @@
          fhir:index 0 ;
          fhir:ElementDefinition.mapping.identity [ fhir:value "PatientSanFromSIMPatient" ] ;
          fhir:ElementDefinition.mapping.map [ fhir:value "SIMPatient.Geslacht" ] ;
-         fhir:ElementDefinition.mapping.comment [ fhir:value "Terminologieconversie: SIM GeslachtCodelijst ZIB 2020 naar FHIR AdministrativeGender volgens de Nictiz-ConceptMap GeslachtCodelijst-to-AdministrativeGender (http://nictiz.nl/fhir/ConceptMap/GeslachtCodelijst-to-AdministrativeGender, zib2020, draft): M naar male, F naar female, UN naar other (narrower), UNK naar unknown; toepassing van deze ConceptMap in de ETL nog te bevestigen." ]
+         fhir:ElementDefinition.mapping.comment [ fhir:value "Terminologieconversie: SIM gebruikt nog GeslachtCodelijst ZIB 2020, FHIR gebruikt AdministrativeGender. Er bestaat een Nictiz-ConceptMap GeslachtCodelijst-to-AdministrativeGender (http://nictiz.nl/fhir/ConceptMap/GeslachtCodelijst-to-AdministrativeGender, zib2020, draft) indien nodig: M naar male, F naar female, UN naar other (narrower), UNK naar unknown; toepassing van deze ConceptMap in de ETL nog te bevestigen." ]
        ], [
          fhir:index 1 ;
          fhir:ElementDefinition.mapping.identity [ fhir:value "PatientSanToNlCore" ] ;
@@ -7794,7 +7794,7 @@
          fhir:index 0 ;
          fhir:ElementDefinition.mapping.identity [ fhir:value "PatientSanFromSIMPatient" ] ;
          fhir:ElementDefinition.mapping.map [ fhir:value "SIMPatient.Geslacht" ] ;
-         fhir:ElementDefinition.mapping.comment [ fhir:value "Terminologieconversie: SIM GeslachtCodelijst ZIB 2020 naar FHIR AdministrativeGender volgens de Nictiz-ConceptMap GeslachtCodelijst-to-AdministrativeGender (http://nictiz.nl/fhir/ConceptMap/GeslachtCodelijst-to-AdministrativeGender, zib2020, draft): M naar male, F naar female, UN naar other (narrower), UNK naar unknown; toepassing van deze ConceptMap in de ETL nog te bevestigen." ]
+         fhir:ElementDefinition.mapping.comment [ fhir:value "Terminologieconversie: SIM gebruikt nog GeslachtCodelijst ZIB 2020, FHIR gebruikt AdministrativeGender. Er bestaat een Nictiz-ConceptMap GeslachtCodelijst-to-AdministrativeGender (http://nictiz.nl/fhir/ConceptMap/GeslachtCodelijst-to-AdministrativeGender, zib2020, draft) indien nodig: M naar male, F naar female, UN naar other (narrower), UNK naar unknown; toepassing van deze ConceptMap in de ETL nog te bevestigen." ]
        ], [
          fhir:index 1 ;
          fhir:ElementDefinition.mapping.identity [ fhir:value "PatientSanToNlCore" ] ;

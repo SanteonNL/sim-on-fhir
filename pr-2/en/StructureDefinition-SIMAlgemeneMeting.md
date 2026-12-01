@@ -29,7 +29,7 @@ Other representations of profile: [CSV](../StructureDefinition-SIMAlgemeneMeting
   "name" : "SIMAlgemeneMeting",
   "title" : "Algemene meting (model)",
   "status" : "draft",
-  "date" : "2026-12-01T15:17:05+00:00",
+  "date" : "2026-12-01T15:20:54+00:00",
   "publisher" : "Santeon",
   "contact" : [{
     "name" : "Santeon",
@@ -122,7 +122,7 @@ Other representations of profile: [CSV](../StructureDefinition-SIMAlgemeneMeting
         "code" : "CodeableConcept"
       }],
       "binding" : {
-        "strength" : "required",
+        "strength" : "example",
         "valueSet" : "https://ig.santeon.nl/sim-on-fhir/ValueSet/Santeon-MetingNaamCodelijst"
       },
       "mapping" : [{

@@ -29,7 +29,7 @@ Other representations of profile: [CSV](../StructureDefinition-patient-san-kpi.c
   "name" : "PatientSanKpi",
   "title" : "Patient (SAN KPI)",
   "status" : "draft",
-  "date" : "2026-12-01T15:17:05+00:00",
+  "date" : "2026-12-01T15:20:54+00:00",
   "publisher" : "Santeon",
   "contact" : [{
     "name" : "Santeon",

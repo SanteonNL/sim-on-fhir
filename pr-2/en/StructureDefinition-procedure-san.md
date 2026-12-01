@@ -33,7 +33,7 @@ Other representations of profile: [CSV](../StructureDefinition-procedure-san.csv
   "name" : "ProcedureSan",
   "title" : "Procedure (SAN)",
   "status" : "draft",
-  "date" : "2026-12-01T15:17:05+00:00",
+  "date" : "2026-12-01T15:20:54+00:00",
   "publisher" : "Santeon",
   "contact" : [{
     "name" : "Santeon",
@@ -118,6 +118,20 @@ Other representations of profile: [CSV](../StructureDefinition-procedure-san.csv
       }]
     },
     {
+      "id" : "Procedure.basedOn",
+      "path" : "Procedure.basedOn",
+      "mapping" : [{
+        "identity" : "ProcedureSanFromSIMVerrichting",
+        "map" : "SIMVerrichting.AanvragerSpecialisme",
+        "comment" : "Structuurconversie: een contained ServiceRequest (status, intent = order, subject = dezelfde patiënt) met requester naar een contained PractitionerRole met specialty = AanvragerSpecialisme (AGB-specialismecode, systeem urn:oid:2.16.840.1.113883.2.4.6.7); basedOn verwijst naar die ServiceRequest; er wordt geen zorgverlener geïdentificeerd."
+      },
+      {
+        "identity" : "ProcedureSanToNlCore",
+        "map" : "Procedure.basedOn",
+        "comment" : "🟡 nader te beoordelen: SIM levert alleen het specialisme van de aanvrager."
+      }]
+    },
+    {
       "id" : "Procedure.category",
       "path" : "Procedure.category",
       "mapping" : [{
@@ -137,7 +151,7 @@ Other representations of profile: [CSV](../StructureDefinition-procedure-san.csv
       "mapping" : [{
         "identity" : "ProcedureSanFromSIMVerrichting",
         "map" : "SIMVerrichting.VerrichtingType",
-        "comment" : "Direct: NZa-, SNOMED CT- en DHD-coderingen worden alleen gecombineerd wanneer zij hetzelfde concept vertegenwoordigen. Verschil in cardinaliteit: VerrichtingType is in het SIM 0..1, maar ProcedureSan erft Procedure.code 1..1 van nl-core-Procedure; een verrichting zonder VerrichtingType kan niet als ProcedureSan worden aangeleverd. De IBD-aanlevering selecteert al op code, zodat daar geen verrichtingen wegvallen."
+        "comment" : "Direct: NZa-, SNOMED CT- en DHD-coderingen worden alleen gecombineerd wanneer zij hetzelfde concept vertegenwoordigen. Het SIM-systeem NZa wordt in de NZa-coding https://declaratie.nza.nl/zorgactiviteit, het systeem van de lokale ValueSet local-verrichting-codes-nza."
       },
       {
         "identity" : "ProcedureSanToNlCore",
@@ -193,6 +207,29 @@ Other representations of profile: [CSV](../StructureDefinition-procedure-san.csv
         "identity" : "ProcedureSanToNlCore",
         "map" : "Procedure.performed[x]:performedPeriod.start",
         "comment" : "🟡 nader te beoordelen"
+      }]
+    },
+    {
+      "id" : "Procedure.performed[x]:performedPeriod.end",
+      "path" : "Procedure.performed[x].end",
+      "mapping" : [{
+        "identity" : "ProcedureSanFromSIMVerrichting",
+        "map" : "SIMVerrichting.VerrichtingEindDatum",
+        "comment" : "Structuurconversie: bij een verrichting met tijdsduur performedPeriod.end, anders performedDateTime; dateshift volgens afzonderlijke transformatiespecificatie."
+      }]
+    },
+    {
+      "id" : "Procedure.performer.actor",
+      "path" : "Procedure.performer.actor",
+      "mapping" : [{
+        "identity" : "ProcedureSanFromSIMVerrichting",
+        "map" : "SIMVerrichting.UitvoerderSpecialisme",
+        "comment" : "Structuurconversie: een contained PractitionerRole met specialty = UitvoerderSpecialisme (AGB-specialismecode, systeem urn:oid:2.16.840.1.113883.2.4.6.7); performer.actor verwijst naar die PractitionerRole; er wordt geen zorgverlener geïdentificeerd."
+      },
+      {
+        "identity" : "ProcedureSanToNlCore",
+        "map" : "Procedure.performer.actor",
+        "comment" : "🟡 nader te beoordelen: SIM levert alleen het specialisme."
       }]
     }]
   }

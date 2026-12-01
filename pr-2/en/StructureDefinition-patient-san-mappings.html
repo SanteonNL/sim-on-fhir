@@ -520,7 +520,7 @@ Deceased patients may also be marked as inactive for the same reasons, but may b
 <div></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-bm" class="xhtRowBorder0 xhtRowEven" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck10.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_primitive.png" alt="" style="background-color: white; background-color: inherit" title="Primitive Data Type" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">Patient / </span><a href="StructureDefinition-patient-san-definitions.html#Patient.gender" title="Patient’s administrative gender.">gender</a><a name="i-Patient.gender"> </a></td>
 <td style="" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
-<div><a href="StructureDefinition-SIMPatient.html#SIMPatient.Geslacht" title="SIMPatient.Geslacht">SIMPatient.Geslacht</a><br/><span style="background-color: #fffde7"><i>Terminologieconversie: SIM GeslachtCodelijst ZIB 2020 naar FHIR AdministrativeGender volgens de Nictiz-ConceptMap GeslachtCodelijst-to-AdministrativeGender (http://nictiz.nl/fhir/ConceptMap/GeslachtCodelijst-to-AdministrativeGender, zib2020, draft): M naar male, F naar female, UN naar other (narrower), UNK naar unknown; toepassing van deze ConceptMap in de ETL nog te bevestigen.</i></span></div></td></tr>
+<div><a href="StructureDefinition-SIMPatient.html#SIMPatient.Geslacht" title="SIMPatient.Geslacht">SIMPatient.Geslacht</a><br/><span style="background-color: #fffde7"><i>Terminologieconversie: SIM gebruikt nog GeslachtCodelijst ZIB 2020, FHIR gebruikt AdministrativeGender. Er bestaat een Nictiz-ConceptMap GeslachtCodelijst-to-AdministrativeGender (http://nictiz.nl/fhir/ConceptMap/GeslachtCodelijst-to-AdministrativeGender, zib2020, draft) indien nodig: M naar male, F naar female, UN naar other (narrower), UNK naar unknown; toepassing van deze ConceptMap in de ETL nog te bevestigen.</i></span></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-bn" class="xhtRowBorder0 xhtRowOdd" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck10.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_primitive.png" alt="" style="background-color: #F7F7F7; background-color: inherit" title="Primitive Data Type" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">Patient / </span><a href="StructureDefinition-patient-san-definitions.html#Patient.birthDate" title="Patient’s date of birth. The date of birth is mandatory for a patient. A vague date (such as only the year) is permitted.">birthDate</a><a name="i-Patient.birthDate"> </a></td>
 <td style="" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
 <div><a href="StructureDefinition-SIMPatient.html#SIMPatient.Geboortedatum" title="SIMPatient.Geboortedatum">SIMPatient.Geboortedatum</a><br/><span style="background-color: #fffde7"><i>Direct: SIM date wordt overgenomen als FHIR date.</i></span></div></td></tr>
@@ -1260,7 +1260,7 @@ Modifier extensions SHALL NOT change the meaning of any elements on Resource or 
 <div></div></td>
 <td style="" data-col="map-lm-Patient" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
 <div></div></td></tr>
-<tr fhir="generated-heirarchy" data-fhir="generated-heirarchy"><td colspan="3" class="hierarchy"><br/><a href="https://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#table-views" title="Legend for this format"><img src="http://hl7.org/fhir/R4/help16.png" alt="doco" style="background-color: inherit"/> Documentation for this format</a></td></tr></table><script type="text/javascript">  // 92fd019d-a7d0-45ec-a28f-3fc138ec933c
+<tr fhir="generated-heirarchy" data-fhir="generated-heirarchy"><td colspan="3" class="hierarchy"><br/><a href="https://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#table-views" title="Legend for this format"><img src="http://hl7.org/fhir/R4/help16.png" alt="doco" style="background-color: inherit"/> Documentation for this format</a></td></tr></table><script type="text/javascript">  // 46af3a74-be89-4b0f-b925-40494ed13789
 if (typeof htColToggle === 'undefined') {
   window.htColApply = function(k, show) {
     document.querySelectorAll('[data-col="'+k+'"]').forEach(function(c) { c.style.display = show ? '' : 'none'; });
@@ -2875,7 +2875,7 @@ Modifier extensions SHALL NOT change the meaning of any elements on Resource or 
 <div></div></td>
 <td style="" data-col="map-loinc" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
 <div></div></td></tr>
-<tr fhir="generated-heirarchy" data-fhir="generated-heirarchy"><td colspan="7" class="hierarchy"><br/><a href="https://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#table-views" title="Legend for this format"><img src="http://hl7.org/fhir/R4/help16.png" alt="doco" style="background-color: inherit"/> Documentation for this format</a></td></tr></table><script type="text/javascript">  // 92fd019d-a7d0-45ec-a28f-3fc138ec933c
+<tr fhir="generated-heirarchy" data-fhir="generated-heirarchy"><td colspan="7" class="hierarchy"><br/><a href="https://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#table-views" title="Legend for this format"><img src="http://hl7.org/fhir/R4/help16.png" alt="doco" style="background-color: inherit"/> Documentation for this format</a></td></tr></table><script type="text/javascript">  // 46af3a74-be89-4b0f-b925-40494ed13789
 if (typeof htColToggle === 'undefined') {
   window.htColApply = function(k, show) {
     document.querySelectorAll('[data-col="'+k+'"]').forEach(function(c) { c.style.display = show ? '' : 'none'; });
@@ -2928,7 +2928,7 @@ document.querySelectorAll('#ctpatient-sanMo input[data-col-toggle]').forEach(fun
           IG © 2025+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.santeon.nl">Santeon</a>.  
           Package santeon.sim-on-fhir#0.1.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
           Generated 
-  <span title="2026-12-01 15:17:00 +0000">
+  <span title="2026-12-01 15:20:00 +0000">
     2026-12-01
   </span>
 
