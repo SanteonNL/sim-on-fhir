@@ -7,7 +7,7 @@ Description: "Generiek logisch model voor een algemene meting binnen het Santeon
 // IBD-scope
 * MetingID 1..1 Identifier "Uniek ID (key) binnen patiënt per meting"
 * PatientIdentificatienummer 1..1 Identifier "Identificatienummer van de patiënt"
-* MetingNaam 1..1 CodeableConcept "Type of naam van de meting"
+* MetingNaam 1..1 CodeableConcept "Type of naam van de meting"* MetingNaam from ObservationCodesSan (required)
 * MetingDatumTijd 0..1 dateTime "Datum en eventueel tijd die het dichtst ligt bij het daadwerkelijke meetmoment of de observatie"
 * UitslagWaarde 0..1 Quantity "Numerieke uitslag van de meting, met eenheid (UCUM) en eventueel een vergelijkingsoperator"
 * UitslagBereik 0..1 Range "Uitslag als bereik: een ondergrens en/of een bovengrens, beide inclusief"
@@ -15,12 +15,9 @@ Description: "Generiek logisch model voor een algemene meting binnen het Santeon
 * UitslagCode ^definition = "Welke ValueSet van toepassing is op UitslagCode wordt bepaald door MetingNaam. De bijbehorende terminologierelaties worden afzonderlijk beheerd."
 * UitslagDatumTijd 0..1 dateTime "Datum en eventueel tijd als antwoord op een vraag, bijvoorbeeld: sinds wanneer rookt u? Een vage datumtijd (alleen jaar of datum) is niet wenselijk maar wel toegestaan."
 * Meetmethode 0..1 CodeableConcept "Methode waarmee de meting is uitgevoerd"
-// Een meting heeft maximaal één uitslagtype (UitslagWaarde, UitslagBereik, UitslagCode of UitslagDatumTijd).
+// Een meting heeft maximaal één uitslagtype. FHIR: Observation.value[x] met Quantity, Range, CodeableConcept of dateTime.
 
-// Terminologie
-* MetingNaam from Santeon_MetingNaamCodelijst (example)
-// UitslagCode: ValueSet afhankelijk van MetingNaam (zie de definitie van UitslagCode); ObservationDefinition kan gebruikt worden om de relatie tussen MetingNaam en UitslagCode vast te leggen.
-// Meetmethode: codeersysteem en ValueSet nog te beoordelen.
+// Validatie van toegestane uitslagtypen en ValueSets per MetingNaam wordt later uitgewerkt met ObservationDefinition en de SIM-terminologierelaties.
 
 
 

@@ -1,5 +1,6 @@
 Profile: ProcedureSan
 Parent: http://ig.nictiz.nl/gbb/StructureDefinition/nl-core-Procedure
+Parent: http://ig.nictiz.nl/gbb/StructureDefinition/nl-core-Procedure
 Id: procedure-san
 Title: "Procedure (SAN)"
 Description: "Santeon FHIR R4-profiel voor verrichtingen, gebaseerd op het Santeon Informatiemodel (SIMVerrichting) en afgeleid van Nictiz nl-core-Procedure."
