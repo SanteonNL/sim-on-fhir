@@ -27,7 +27,7 @@ Source: PatientSan
 Target: "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/SIMPatient"
 
 * identifier -> "SIMPatient.Identificatienummer" "Direct: system en value worden behouden conform de afgesproken identificatiesystematiek."
-* gender -> "SIMPatient.Geslacht" "Terminologieconversie: SIM GeslachtCodelijst ZIB 2020 naar FHIR AdministrativeGender volgens de Nictiz-ConceptMap GeslachtCodelijst-to-AdministrativeGender (http://nictiz.nl/fhir/ConceptMap/GeslachtCodelijst-to-AdministrativeGender, zib2020, draft): M naar male, F naar female, UN naar other (narrower), UNK naar unknown; toepassing van deze ConceptMap in de ETL nog te bevestigen."
+* gender -> "SIMPatient.Geslacht" "Terminologieconversie: SIM gebruikt nog GeslachtCodelijst ZIB 2020, FHIR gebruikt AdministrativeGender. Er bestaat een Nictiz-ConceptMap GeslachtCodelijst-to-AdministrativeGender (http://nictiz.nl/fhir/ConceptMap/GeslachtCodelijst-to-AdministrativeGender, zib2020, draft) indien nodig: M naar male, F naar female, UN naar other (narrower), UNK naar unknown; toepassing van deze ConceptMap in de ETL nog te bevestigen."
 * birthDate -> "SIMPatient.Geboortedatum" "Direct: SIM date wordt overgenomen als FHIR date."
 * deceasedDateTime -> "SIMPatient.DatumOverlijden" "Datatypeconversie: SIM date naar FHIR dateTime met dagprecisie; deceasedBoolean wordt vanuit dit SIM-element niet gevuld."
 

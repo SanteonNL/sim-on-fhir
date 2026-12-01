@@ -21,7 +21,6 @@ Description: "Generiek logisch model voor patiëntgegevens binnen het Santeon In
 // * Naam.Achternaam 0..1 string "Achternaam van de patiënt"
 
 // Terminologie
-* Geslacht from http://decor.nictiz.nl/fhir/ValueSet/2.16.840.1.113883.2.4.3.11.60.40.2.17.1.8--20200901000000 (required)
 // * Land from http://decor.nictiz.nl/fhir/ValueSet/2.16.840.1.113883.2.4.3.11.60.40.2.20.5.2--20200901000000 (extensible)
 // * GerelateerdePersoon.Relatie from http://decor.nictiz.nl/fhir/ValueSet/2.16.840.1.113883.2.4.3.11.60.40.2.3.1.1--20200901000000 (extensible)
 
@@ -41,7 +40,7 @@ Target: "urn:santeon:sim:csv"
 // IBD-scope
 * Identificatienummer -> "Patient;Identificatienummer"
 * Geslacht.coding.system -> "Patient;GeslachtCodeSysteem"
-* Geslacht.coding.code -> "Patient;GeslachtCode"
+* Geslacht.coding.code -> "Patient;GeslachtCode" "SIM gebruikt nog GeslachtCodelijst ZIB 2020."
 * Geslacht.coding.display -> "Patient;GeslachtOmschrijving"
 * Geboortedatum -> "Patient;Geboortedatum"
 * DatumOverlijden -> "Patient;DatumOverlijden"
@@ -95,7 +94,7 @@ Target: "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/patient-san"
 
 // IBD-scope
 * Identificatienummer -> "Patient.identifier" "Direct: system en value worden behouden conform de afgesproken identificatiesystematiek."
-* Geslacht -> "Patient.gender" "Terminologieconversie: SIM GeslachtCodelijst ZIB 2020 naar FHIR AdministrativeGender volgens de Nictiz-ConceptMap GeslachtCodelijst-to-AdministrativeGender (http://nictiz.nl/fhir/ConceptMap/GeslachtCodelijst-to-AdministrativeGender, zib2020, draft): M naar male, F naar female, UN naar other (narrower), UNK naar unknown; toepassing van deze ConceptMap in de ETL nog te bevestigen."
+* Geslacht -> "Patient.gender" "Terminologieconversie: SIM gebruikt nog GeslachtCodelijst ZIB 2020, FHIR gebruikt AdministrativeGender. Er bestaat een Nictiz-ConceptMap GeslachtCodelijst-to-AdministrativeGender (http://nictiz.nl/fhir/ConceptMap/GeslachtCodelijst-to-AdministrativeGender, zib2020, draft) indien nodig: M naar male, F naar female, UN naar other (narrower), UNK naar unknown; toepassing van deze ConceptMap in de ETL nog te bevestigen."
 * Geboortedatum -> "Patient.birthDate" "Direct: SIM date wordt overgenomen als FHIR date."
 * DatumOverlijden -> "Patient.deceasedDateTime" "Datatypeconversie: SIM date naar FHIR dateTime met dagprecisie; deceasedBoolean wordt vanuit dit SIM-element niet gevuld."
 

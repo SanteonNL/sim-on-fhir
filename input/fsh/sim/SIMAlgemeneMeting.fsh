@@ -15,12 +15,11 @@ Description: "Generiek logisch model voor een algemene meting binnen het Santeon
 * UitslagCode ^definition = "Welke ValueSet van toepassing is op UitslagCode wordt bepaald door MetingNaam. De bijbehorende terminologierelaties worden afzonderlijk beheerd."
 * UitslagDatumTijd 0..1 dateTime "Datum en eventueel tijd als antwoord op een vraag, bijvoorbeeld: sinds wanneer rookt u? Een vage datumtijd (alleen jaar of datum) is niet wenselijk maar wel toegestaan."
 * Meetmethode 0..1 CodeableConcept "Methode waarmee de meting is uitgevoerd"
-// Een meting heeft maximaal één uitslagtype (UitslagWaarde, UitslagBereik,
-// UitslagCode of UitslagDatumTijd).
+// Een meting heeft maximaal één uitslagtype (UitslagWaarde, UitslagBereik, UitslagCode of UitslagDatumTijd).
 
 // Terminologie
-* MetingNaam from Santeon_MetingNaamCodelijst (required)
-// UitslagCode: ValueSet afhankelijk van MetingNaam (zie de definitie van UitslagCode).
+* MetingNaam from Santeon_MetingNaamCodelijst (example)
+// UitslagCode: ValueSet afhankelijk van MetingNaam (zie de definitie van UitslagCode); ObservationDefinition kan gebruikt worden om de relatie tussen MetingNaam en UitslagCode vast te leggen.
 // Meetmethode: codeersysteem en ValueSet nog te beoordelen.
 
 
@@ -106,4 +105,7 @@ Target: "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/observation-san"
 // TODO: Selectie van maximaal één Observation.value[x] per meting uitwerken.
 // TODO: Toegestane uitslagtypen en ValueSets per MetingNaam uitwerken met ObservationDefinition en de SIM-terminologierelaties.
 // TODO: Meetmethode: codeersysteem en ValueSet controleren.
+// TODO: Vaststellen welk systeem MetingNaamCodeSysteem bevat voor LOINC-codes zoals 38445-3. De system_default
+//   van Santeon_MetingNaamCodelijst is https://santeon.nl/sct; K3.6.3 zoekt op http://loinc.org|38445-3.
+//   Is het bronsysteem niet http://loinc.org, dan moet Mapping 3 het omzetten, anders vindt de export geen metingen.
 // TODO: GBB-delta-analyse uitvoeren zodra Nictiz een passend generiek Observation/Measurement-afsprakenmodel publiceert.

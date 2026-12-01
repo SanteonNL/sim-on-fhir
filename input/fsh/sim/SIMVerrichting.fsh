@@ -10,16 +10,16 @@ Description: "Generiek logisch model voor een verrichting binnen het Santeon Inf
 * OperatieID 0..1 Identifier "Uniek ID (key) binnen patiënt per OK"
 * SubtrajectNummer 0..1 Identifier "Identificatienummer van het DBC-subtraject"
 * PatientIdentificatienummer 1..1 Identifier "Identificatienummer van de patiënt"
-* VerrichtingType 0..1 CodeableConcept "Type verrichting"
+* VerrichtingType 1..1 CodeableConcept "Type verrichting"
 * VerrichtingType ^definition = "Type verrichting, gecodeerd met NZa, SNOMED CT en/of DHD. Meerdere coderingen worden alleen gecombineerd wanneer zij hetzelfde verrichtingsconcept vertegenwoordigen."
 * VerrichtingAantal 0..1 integer "Aantal verrichtingen"
 * VerrichtingStartDatum 0..1 dateTime "Datum en eventueel tijd waarop de verrichting is gestart"
+* VerrichtingEindDatum 0..1 dateTime "Datum en eventueel tijd waarop de verrichting is beëindigd"
 * AanvragerSpecialisme 0..1 CodeableConcept "Medisch specialisme dat de verrichting heeft aangevraagd"
 * UitvoerderSpecialisme 0..1 CodeableConcept "Medisch specialisme dat de verrichting heeft uitgevoerd"
 * VerrichtingCategorie 0..1 CodeableConcept "Duiding tot welke zorgprofielklasse een verrichting behoort"
 
 // Buiten IBD-scope - nog niet meegenomen
-// * VerrichtingEindDatum 0..1 dateTime "Datum en eventueel tijd waarop de verrichting is beëindigd"
 
 // Terminologie
 // Nog geen actieve bindingen. Te beoordelen:
@@ -54,6 +54,7 @@ Target: "urn:santeon:sim:csv"
 * VerrichtingType.coding.display -> "Verrichting;VerrichtingTypeOmschrijvingNZa, Verrichting;VerrichtingTypeOmschrijvingSnomedCT, Verrichting;VerrichtingTypeOmschrijvingDHD"
 * VerrichtingAantal -> "Verrichting;VerrichtingAantal"
 * VerrichtingStartDatum -> "Verrichting;VerrichtingStartDatum"
+* VerrichtingEindDatum -> "Verrichting;VerrichtingEindDatum"
 * AanvragerSpecialisme.coding.system -> "Verrichting;Aanvrager_SpecialismeSysteem"
 * AanvragerSpecialisme.coding.code -> "Verrichting;Aanvrager_Specialisme"
 * UitvoerderSpecialisme.coding.system -> "Verrichting;Uitvoerder_SpecialismeSysteem"
@@ -62,8 +63,6 @@ Target: "urn:santeon:sim:csv"
 * VerrichtingCategorie.coding.code -> "Verrichting;VerrichtingCategorieCode"
 * VerrichtingCategorie.coding.display -> "Verrichting;VerrichtingCategorieOmschrijving"
 
-// Buiten IBD-scope - nog niet meegenomen
-// * VerrichtingEindDatum -> "Verrichting;VerrichtingEindDatum"
 
 
 // ============================================
@@ -106,15 +105,14 @@ Target: "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/procedure-san"
 * VerrichtingID -> "Procedure.identifier" "Direct: samengestelde identifier (system|value); het waardedeel wordt gehasht volgens de ETL-specificatie."
 * PatientIdentificatienummer -> "Procedure.subject" "Structuurconversie: Patient-reference op basis van identificatienummer."
 * ContactID -> "Procedure.encounter" "Structuurconversie: Encounter-reference op basis van ContactID."
-* VerrichtingType -> "Procedure.code" "Direct: NZa-, SNOMED CT- en DHD-coderingen worden alleen gecombineerd wanneer zij hetzelfde concept vertegenwoordigen. Verschil in cardinaliteit: VerrichtingType is in het SIM 0..1, maar ProcedureSan erft Procedure.code 1..1 van nl-core-Procedure; een verrichting zonder VerrichtingType kan niet als ProcedureSan worden aangeleverd. De IBD-aanlevering selecteert al op code, zodat daar geen verrichtingen wegvallen."
-// TODO: Verifieer in de HIPS-transformatie of procedureperformedstart
-// voor de IBD-aanlevering altijd Procedure.performedPeriod.start vult,
-// zoals K3.6.3 verwacht. Bevestig ook het brondatatype en de dateshift.
+* VerrichtingType -> "Procedure.code" "Direct: NZa-, SNOMED CT- en DHD-coderingen worden alleen gecombineerd wanneer zij hetzelfde concept vertegenwoordigen. Het SIM-systeem NZa wordt in de NZa-coding https://declaratie.nza.nl/zorgactiviteit, het systeem van de lokale ValueSet local-verrichting-codes-nza."
 * VerrichtingStartDatum -> "Procedure.performedPeriod.start" "Structuurconversie: bij een verrichting met tijdsduur performedPeriod.start, anders performedDateTime; dateshift volgens afzonderlijke transformatiespecificatie."
+* VerrichtingEindDatum -> "Procedure.performedPeriod.end" "Structuurconversie: bij een verrichting met tijdsduur performedPeriod.end, anders performedDateTime; dateshift volgens afzonderlijke transformatiespecificatie."
 * VerrichtingCategorie -> "Procedure.category" "Direct: SIM CodeableConcept wordt overgenomen als FHIR CodeableConcept."
+// ? * VerrichtingAantal -> 
+* UitvoerderSpecialisme -> "Procedure.performer.actor" "Structuurconversie: een contained PractitionerRole met specialty = UitvoerderSpecialisme (AGB-specialismecode, systeem urn:oid:2.16.840.1.113883.2.4.6.7); performer.actor verwijst naar die PractitionerRole; er wordt geen zorgverlener geïdentificeerd."
+* AanvragerSpecialisme -> "Procedure.basedOn" "Structuurconversie: een contained ServiceRequest (status, intent = order, subject = dezelfde patiënt) met requester naar een contained PractitionerRole met specialty = AanvragerSpecialisme (AGB-specialismecode, systeem urn:oid:2.16.840.1.113883.2.4.6.7); basedOn verwijst naar die ServiceRequest; er wordt geen zorgverlener geïdentificeerd."
 
-// Buiten IBD-scope - nog niet meegenomen
-// * VerrichtingEindDatum -> "Procedure.performedPeriod.end"
 
 
 // ============================================
@@ -123,8 +121,7 @@ Target: "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/procedure-san"
 
 // Status: In progress
 // TODO: Procedure.status is verplicht in FHIR R4 en ontbreekt in de SIM-bron.
-// TODO: Besluit nodig over verrichtingen zonder VerrichtingType buiten de IBD-aanlevering
-//   (niet aanleveren, of code vullen met bijvoorbeeld een data-absent-reason); ProcedureSan vereist code 1..1.
-// TODO: FHIR-mapping uitwerken voor VerrichtingAantal, OperatieID, SubtrajectNummer, AanvragerSpecialisme en UitvoerderSpecialisme.
+// TODO: verrichtingaantal -> wat houdt dat in in het SIM?
+// TODO: FHIR-mapping uitwerken voor OperatieID en SubtrajectNummer.
 // TODO: GBB-delta beoordelen voor PatientIdentificatienummer (koppeling via GBB Patient).
 // TODO: Terminologie voor VerrichtingType, AanvragerSpecialisme, UitvoerderSpecialisme en VerrichtingCategorie beoordelen (zie Terminologie).
