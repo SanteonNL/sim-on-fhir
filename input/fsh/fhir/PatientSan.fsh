@@ -1,5 +1,6 @@
 Profile: PatientSan
 Parent: http://ig.nictiz.nl/gbb/StructureDefinition/nl-core-Patient
+Parent: http://ig.nictiz.nl/gbb/StructureDefinition/nl-core-Patient
 Id: patient-san
 Title: "Patient (SAN)"
 Description: "Santeon FHIR R4-profiel voor patiëntgegevens, gebaseerd op het Santeon Informatiemodel (SIMPatient) en afgeleid van Nictiz nl-core-Patient."
@@ -44,7 +45,7 @@ Id: PatientSanToNlCore
 Title: "Nictiz nl-core-Patient"
 Description: "Technische delta-analyse tussen PatientSan en Nictiz nl-core-Patient (referentieversie 1.0.0-alpha.2). Legt per FHIR-element binnen de IBD-scope de uitkomst van de vergelijking vast. Equivalent betekent dat het element is beoordeeld en er geen relevant technisch verschil is vastgesteld. 🟡 Verschil vastgesteld of nader te beoordelen."
 Source: PatientSan
-Target: "http://ig.nictiz.nl/gbb/StructureDefinition/nl-core-Patient"
+Target: "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/SIMPatient"
 
 * identifier -> "Patient.identifier" "Equivalent"
 * gender -> "Patient.gender" "Equivalent"

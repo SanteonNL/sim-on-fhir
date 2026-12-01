@@ -12,7 +12,8 @@ Description: "Generiek logisch model voor een DBC binnen het Santeon Informatiem
 * ZorgType 0..1 CodeableConcept "Zorgtype van de DBC"
 * ZorgProduct 0..1 CodeableConcept "Zorgproduct van de DBC"
 * Gevuld 0..1 boolean "Geeft aan of de DBC verrichtingen bevat"
-* Geldig 0..1 boolean "Geeft aan of de DBC administratief geldig is"
+* Geldig 0..1 boolean "Geeft aan of de DBC administratief geldig is (niet vervallen; HIX: VERVALLEN = 0)"
+
 * OpeningsDatum 0..1 date "Openingsdatum van de DBC"
 * SluitingsDatum 0..1 date "Sluitingsdatum van de DBC"
 * UitvoerderSpecialisme 0..1 Coding "Specialisme van de uitvoerder"
@@ -100,6 +101,9 @@ Target: "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/episodeOfCare-san
 * ZorgType -> "EpisodeOfCare.type" "Direct: mits het zorgtype de zorgepisode correct classificeert."
 * OpeningsDatum -> "EpisodeOfCare.period.start" "Structuurconversie: SIM OpeningsDatum en SluitingsDatum vormen samen de FHIR Period; OpeningsDatum vult period.start; SIM date naar FHIR dateTime met behoud van datumprecisie (geen tijdstip toevoegen); alleen indien de DBC-openingsdatum overeenkomt met de start van de zorgepisode."
 * SluitingsDatum -> "EpisodeOfCare.period.end" "Structuurconversie: SIM OpeningsDatum en SluitingsDatum vormen samen de FHIR Period; SluitingsDatum vult period.end; SIM date naar FHIR dateTime met behoud van datumprecisie (geen tijdstip toevoegen); alleen indien de DBC-sluitingsdatum overeenkomt met het einde van de zorgepisode."
+// Status: afgeleid uit Geldig en SluitingsDatum (verplicht in FHIR R4).
+// Nodig voor cohorten die alleen geldige DOT's selecteren (bijv. sb-ibd: VERVALLEN = 0).
+* Geldig -> "EpisodeOfCare.status" "Afleiding: Geldig = false -> entered-in-error; Geldig = true zonder SluitingsDatum -> active; Geldig = true met SluitingsDatum -> finished."
 
 
 // ============================================
