@@ -31,7 +31,7 @@ No Expansion for this valueset (Unknown Code System)
   "name" : "LocalVerrichtingCodesNZa",
   "title" : "Verrichting Type Codes NZa (Scopie)",
   "status" : "active",
-  "date" : "2026-12-01T15:20:54+00:00",
+  "date" : "2026-12-01T16:25:33+00:00",
   "publisher" : "Santeon",
   "contact" : [{
     "name" : "Santeon",
