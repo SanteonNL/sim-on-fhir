@@ -1,6 +1,5 @@
 Profile: PatientSan
 Parent: http://ig.nictiz.nl/gbb/StructureDefinition/nl-core-Patient
-Parent: http://ig.nictiz.nl/gbb/StructureDefinition/nl-core-Patient
 Id: patient-san
 Title: "Patient (SAN)"
 Description: "Santeon FHIR R4-profiel voor patiëntgegevens, gebaseerd op het Santeon Informatiemodel (SIMPatient) en afgeleid van Nictiz nl-core-Patient."

@@ -7,7 +7,8 @@ Description: "Generiek logisch model voor een algemene meting binnen het Santeon
 // IBD-scope
 * MetingID 1..1 Identifier "Uniek ID (key) binnen patiënt per meting"
 * PatientIdentificatienummer 1..1 Identifier "Identificatienummer van de patiënt"
-* MetingNaam 1..1 CodeableConcept "Type of naam van de meting"* MetingNaam from ObservationCodesSan (required)
+* MetingNaam 1..1 CodeableConcept "Type of naam van de meting"
+* MetingNaam from ObservationCodesSan (required)
 * MetingDatumTijd 0..1 dateTime "Datum en eventueel tijd die het dichtst ligt bij het daadwerkelijke meetmoment of de observatie"
 * UitslagWaarde 0..1 Quantity "Numerieke uitslag van de meting, met eenheid (UCUM) en eventueel een vergelijkingsoperator"
 * UitslagBereik 0..1 Range "Uitslag als bereik: een ondergrens en/of een bovengrens, beide inclusief"
