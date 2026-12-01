@@ -1,10 +1,10 @@
 SanteonSimOnFhir : Validation Results
 =========================================
 
-err = 279, warn = 658, info = 209, broken links = 0
+err = 283, warn = 659, info = 209, broken links = 0
 $--
 Generated $--. FHIR version $-- for santeon.sim-on-fhir#$-- (canonical = https://ig.santeon.nl/sim-on-fhir)
- Build Errors : 3 / 4 / 0
+ Build Errors : 3 / 5 / 0
  /home/runner/work/sim-on-fhir/sim-on-fhir/fsh-generated/resources/Binary-alcohol-status-recorded : 0 / 0 / 1
  /home/runner/work/sim-on-fhir/sim-on-fhir/fsh-generated/resources/Binary-ibd-dataset : 0 / 0 / 1
  /home/runner/work/sim-on-fhir/sim-on-fhir/fsh-generated/resources/Binary-k312-scopie : 0 / 0 / 1
@@ -12,7 +12,7 @@ Generated $--. FHIR version $-- for santeon.sim-on-fhir#$-- (canonical = https:/
  /home/runner/work/sim-on-fhir/sim-on-fhir/fsh-generated/resources/Binary-santeon-default : 0 / 0 / 1
  /home/runner/work/sim-on-fhir/sim-on-fhir/fsh-generated/resources/CodeSystem-deidentification-action-cs : 0 / 1 / 1
  /home/runner/work/sim-on-fhir/sim-on-fhir/fsh-generated/resources/Group-ibd-dataset-cohort : 4 / 0 / 1
- /home/runner/work/sim-on-fhir/sim-on-fhir/fsh-generated/resources/ImplementationGuide-santeon.sim-on-fhir : 4 / 2 / 3
+ /home/runner/work/sim-on-fhir/sim-on-fhir/fsh-generated/resources/ImplementationGuide-santeon.sim-on-fhir : 8 / 2 / 3
  /home/runner/work/sim-on-fhir/sim-on-fhir/fsh-generated/resources/ObservationDefinition-od-alcohol-use : 1 / 0 / 1
  /home/runner/work/sim-on-fhir/sim-on-fhir/fsh-generated/resources/ObservationDefinition-od-calprotectin : 1 / 0 / 1
  /home/runner/work/sim-on-fhir/sim-on-fhir/fsh-generated/resources/ObservationDefinition-od-smoking-status : 1 / 0 / 1
@@ -58,11 +58,12 @@ Generated $--. FHIR version $-- for santeon.sim-on-fhir#$-- (canonical = https:/
 == n/a ==
 WARNING: ImplementationGuide: The IG's repository has a script or program in sub-folders: input/static/generate_fhir_sql_mappings.py. The IG Publisher doesn't run them, but they arrive with every pull: don't run them unless you know what they do. Scripts and programs don't belong in an IG's repository
 ERROR: ImplementationGuide: The IG's repository has 6 scripts or programs in its root folder (/home/runner/work/sim-on-fhir/sim-on-fhir): _buildIG.py, _fetchValueSets.ps1, _generateFromDefinitions.py, _prepare_publish_output.ps1, _publish.ps1, _syncValueSets.py. Scripts and programs don't belong in an IG's repository: they arrive with every pull, and people run them out of habit, so anyone who can change the repository can run code on the computer of everyone who builds the IG. Remove them from the repository (people who want them can get them from their source, and keep them out of the IG's repository). IMPORTANT: in a future version of the IG Publisher, the build will stop here, and the ci-build will refuse to build the IG. If you accept these as they are, you can say so now by running the IG Publisher with '-allow-committed-scripts' (recorded in /home/runner/.fhir/fhir-settings.json, for this IG), and local builds will go on then (but not the ci-build). The IG Publisher doesn't check what they do: accepting them is your decision
-ERROR: ImplementationGuide.definition.parameter[28].value: Supressed messages file not found
+ERROR: ImplementationGuide.definition.parameter[30].value: Supressed messages file not found
 ERROR: In your menu.xml file, it's no longer allowed to have href='#' on dropdown items.  Change them to be href='menu.html' instead.  (It won't link, but it needs to be something valid.)
 WARNING: 1: The HTML fragment 'ip-statements.xhtml' is not included anywhere in the produced implementation guide
 WARNING: 2: An HTML fragment from the set [cross-version-analysis.xhtml, cross-version-analysis-inline.xhtml] is not included anywhere in the produced implementation guide
 WARNING: 3: An HTML fragment from the set [dependency-table.xhtml, dependency-table-short.xhtml, dependency-table-nontech.xhtml] is not included anywhere in the produced implementation guide
+WARNING: 4: The HTML fragment 'globals-table.xhtml' is not included anywhere in the produced implementation guide
 
 
 == fsh-generated/resources/Binary-alcohol-status-recorded.json ==
@@ -97,8 +98,12 @@ ERROR: ImplementationGuide/santeon.sim-on-fhir: ImplementationGuide.definition.e
 ERROR: ImplementationGuide/santeon.sim-on-fhir: ImplementationGuide.definition.extension[4].extension[0].value.ofType(code): The value provided ('tx') was not found in the value set 'ig-parameters Codes ValueSet' (http://hl7.org/fhir/tools/ValueSet/ig-parameters|1.3.0), and a code is required from this value set  (error message = The System URI could not be determined for the code 'tx' in the ValueSet 'http://hl7.org/fhir/tools/ValueSet/ig-parameters|1.3.0'; The provided code '#tx' was not found in the value set 'http://hl7.org/fhir/tools/ValueSet/ig-parameters|1.3.0')
 ERROR: ImplementationGuide/santeon.sim-on-fhir: ImplementationGuide.definition.extension[5].extension[0].value.ofType(code): The System URI could not be determined for the code 'generate-expansion' in the ValueSet 'http://hl7.org/fhir/tools/ValueSet/ig-parameters|1.3.0'
 ERROR: ImplementationGuide/santeon.sim-on-fhir: ImplementationGuide.definition.extension[5].extension[0].value.ofType(code): The value provided ('generate-expansion') was not found in the value set 'ig-parameters Codes ValueSet' (http://hl7.org/fhir/tools/ValueSet/ig-parameters|1.3.0), and a code is required from this value set  (error message = The System URI could not be determined for the code 'generate-expansion' in the ValueSet 'http://hl7.org/fhir/tools/ValueSet/ig-parameters|1.3.0'; The provided code '#generate-expansion' was not found in the value set 'http://hl7.org/fhir/tools/ValueSet/ig-parameters|1.3.0')
+ERROR: ImplementationGuide/santeon.sim-on-fhir: ImplementationGuide.definition.extension[9].extension[0].value.ofType(code): The System URI could not be determined for the code 'path-image-source' in the ValueSet 'http://hl7.org/fhir/tools/ValueSet/ig-parameters|1.3.0'
+ERROR: ImplementationGuide/santeon.sim-on-fhir: ImplementationGuide.definition.extension[9].extension[0].value.ofType(code): The value provided ('path-image-source') was not found in the value set 'ig-parameters Codes ValueSet' (http://hl7.org/fhir/tools/ValueSet/ig-parameters|1.3.0), and a code is required from this value set  (error message = The System URI could not be determined for the code 'path-image-source' in the ValueSet 'http://hl7.org/fhir/tools/ValueSet/ig-parameters|1.3.0'; The provided code '#path-image-source' was not found in the value set 'http://hl7.org/fhir/tools/ValueSet/ig-parameters|1.3.0')
+ERROR: ImplementationGuide/santeon.sim-on-fhir: ImplementationGuide.definition.extension[10].extension[0].value.ofType(code): The System URI could not be determined for the code 'path-image-source' in the ValueSet 'http://hl7.org/fhir/tools/ValueSet/ig-parameters|1.3.0'
+ERROR: ImplementationGuide/santeon.sim-on-fhir: ImplementationGuide.definition.extension[10].extension[0].value.ofType(code): The value provided ('path-image-source') was not found in the value set 'ig-parameters Codes ValueSet' (http://hl7.org/fhir/tools/ValueSet/ig-parameters|1.3.0), and a code is required from this value set  (error message = The System URI could not be determined for the code 'path-image-source' in the ValueSet 'http://hl7.org/fhir/tools/ValueSet/ig-parameters|1.3.0'; The provided code '#path-image-source' was not found in the value set 'http://hl7.org/fhir/tools/ValueSet/ig-parameters|1.3.0')
 INFORMATION: ImplementationGuide/santeon.sim-on-fhir: ImplementationGuide.definition.resource[23].description: The string value contains text that looks like embedded HTML tags. If this content is rendered to HTML without appropriate post-processing, it may be a security risk
-WARNING: ImplementationGuide/santeon.sim-on-fhir: ImplementationGuide.dependsOn[3]: The ImplementationGuide uses package hl7.fhir.uv.extensions.r4#5.3.0 released on 2026-05-16, but the most recent appropriate version is 5.4.0. This reference is getting old and the more recent version should be considered
+WARNING: ImplementationGuide/santeon.sim-on-fhir: ImplementationGuide.dependsOn[3]: The ImplementationGuide uses package hl7.fhir.uv.extensions.r4#5.3.0 released on 2026-05-16, but the most recent appropriate version is 5.4.1. This reference is getting old and the more recent version should be considered
 INFORMATION: Resource: The resource ImplementationGuide/santeon.sim-on-fhir could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
 
 

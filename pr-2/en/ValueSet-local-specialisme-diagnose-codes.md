@@ -31,7 +31,7 @@ No Expansion for this valueset (Unknown Code System)
   "name" : "LocalSpecialismeDiagnoseCodes",
   "title" : "IBD Specialisme-Diagnose Combinaties",
   "status" : "active",
-  "date" : "2026-11-26T10:19:07+00:00",
+  "date" : "2026-12-01T15:17:05+00:00",
   "publisher" : "Santeon",
   "contact" : [{
     "name" : "Santeon",
