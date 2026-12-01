@@ -23,7 +23,7 @@ Procedure[moodCode=EVN]","",""
 "Procedure.identifier","SIMVerrichting.VerrichtingID","Direct: samengestelde identifier (system|value); het waardedeel wordt gehasht volgens de ETL-specificatie.","Procedure.identifier","🟡 nader te beoordelen","0","Identificatienummer","Procedure.FeederAuditOriginatingSystemItemIds","identifier","Event.identifier",".id","FiveWs.identifier","Some combination of ORC-2 / ORC-3 / OBR-2 / OBR-3 / IPC-1 / IPC-2 / IPC-3 / IPC-4"
 "Procedure.instantiatesCanonical","","","","","","","","","Event.instantiatesCanonical",".outboundRelationship[typeCode=DEFN].target","",""
 "Procedure.instantiatesUri","","","","","","","","","Event.instantiatesUri",".outboundRelationship[typeCode=DEFN].target","",""
-"Procedure.basedOn","","","","","","","","","Event.basedOn",".outboundRelationship[typeCode=FLFS].target[classCode=(various e.g. PROC, OBS, PCPR, ACT,  moodCode=RQO].code","",""
+"Procedure.basedOn","SIMVerrichting.AanvragerSpecialisme","Structuurconversie: een contained ServiceRequest (status, intent = order, subject = dezelfde patiënt) met requester naar een contained PractitionerRole met specialty = AanvragerSpecialisme (AGB-specialismecode, systeem urn:oid:2.16.840.1.113883.2.4.6.7); basedOn verwijst naar die ServiceRequest; er wordt geen zorgverlener geïdentificeerd.","Procedure.basedOn","🟡 nader te beoordelen: SIM levert alleen het specialisme van de aanvrager.","","","","","Event.basedOn",".outboundRelationship[typeCode=FLFS].target[classCode=(various e.g. PROC, OBS, PCPR, ACT,  moodCode=RQO].code","",""
 "Procedure.partOf","","","","","","","","","Event.partOf",".inboundRelationship[typeCode=COMP].source[classCode=SBADM or PROC or OBS, moodCode=EVN]","",""
 "Procedure.status","","","","","9.1
 9.2
@@ -32,7 +32,7 @@ VerrichtingStatusEHDS
 VerrichtingStatusOpenEHR","Procedure.CurrentActionState","CurrentActionState","Event.status","statusCode","FiveWs.status",""
 "Procedure.statusReason","","","","","","","","","Event.statusReason",".reason.Observation.value","",""
 "Procedure.category","SIMVerrichting.VerrichtingCategorie","Direct: SIM CodeableConcept wordt overgenomen als FHIR CodeableConcept.","Procedure.category","🟡 nader te beoordelen","8","Categorie","Procedure.ProcedureType","ProcedureType","",".outboundRelationship[typeCode=""COMP].target[classCode=""LIST"", moodCode=""EVN""].code","FiveWs.class",""
-"Procedure.code","SIMVerrichting.VerrichtingType","Direct: NZa-, SNOMED CT- en DHD-coderingen worden alleen gecombineerd wanneer zij hetzelfde concept vertegenwoordigen. Verschil in cardinaliteit: VerrichtingType is in het SIM 0..1, maar ProcedureSan erft Procedure.code 1..1 van nl-core-Procedure; een verrichting zonder VerrichtingType kan niet als ProcedureSan worden aangeleverd. De IBD-aanlevering selecteert al op code, zodat daar geen verrichtingen wegvallen.","Procedure.code","🟡 nader te beoordelen","4.1
+"Procedure.code","SIMVerrichting.VerrichtingType","Direct: NZa-, SNOMED CT- en DHD-coderingen worden alleen gecombineerd wanneer zij hetzelfde concept vertegenwoordigen. Het SIM-systeem NZa wordt in de NZa-coding https://declaratie.nza.nl/zorgactiviteit, het systeem van de lokale ValueSet local-verrichting-codes-nza.","Procedure.code","🟡 nader te beoordelen","4.1
 4.2","VerrichtingNaam
 VerrichtingNaamAnders","Procedure.ProcedureName","ProcedureName","Event.code",".code","FiveWs.what[x]","OBR-44/OBR-45"
 "Procedure.subject","SIMVerrichting.PatientIdentificatienummer","Structuurconversie: Patient-reference op basis van identificatienummer.","Procedure.subject","🟡 nader te beoordelen","10.1
@@ -51,7 +51,7 @@ FiveWs.subject","PID-3"
 GeplandeStartdatumTijd","Procedure.StartDateTime
 Procedure.ScheduledStartDateTime","StartDateTime
 ScheduledStartDateTime","","./low","","DR.1"
-"Procedure.performed[x]:performedPeriod.end","","","","","1.1.3","Einddatum","Procedure.EndDateTime","EndDateTime","","./high","","DR.2"
+"Procedure.performed[x]:performedPeriod.end","SIMVerrichting.VerrichtingEindDatum","Structuurconversie: bij een verrichting met tijdsduur performedPeriod.end, anders performedDateTime; dateshift volgens afzonderlijke transformatiespecificatie.","","","1.1.3","Einddatum","Procedure.EndDateTime","EndDateTime","","./high","","DR.2"
 "Procedure.performed[x]:performedDateTime","","","","","1.1.1","DatumTijdUitvoering","Procedure.DateAndTimeActionstepPerformed","DateAndTimeActionstepPerformed","Event.occurrence[x]",".effectiveTime","FiveWs.done[x]","OBR-7"
 "Procedure.performed[x]:performedString","","","","","","","","","Event.occurrence[x]",".effectiveTime","FiveWs.done[x]","OBR-7"
 "Procedure.performed[x]:performedAge","","","","","","","","","Event.occurrence[x]",".effectiveTime","FiveWs.done[x]","OBR-7"
@@ -63,7 +63,7 @@ ScheduledStartDateTime","","./low","","DR.1"
 "Procedure.performer.extension","","","","","","","","","","n/a","",""
 "Procedure.performer.modifierExtension","","","","","","","","","","N/A","",""
 "Procedure.performer.function","","","","","","","","","Event.performer.function",".functionCode","","Some combination of STF-18 / PRA-3 / PRT-4 / ROL-3 / ORC-12 / OBR-16 / PV1-7 / PV1-8 / PV1-9 / PV1-17 / OBX-25"
-"Procedure.performer.actor","","","","","3.1
+"Procedure.performer.actor","SIMVerrichting.UitvoerderSpecialisme","Structuurconversie: een contained PractitionerRole met specialty = UitvoerderSpecialisme (AGB-specialismecode, systeem urn:oid:2.16.840.1.113883.2.4.6.7); performer.actor verwijst naar die PractitionerRole; er wordt geen zorgverlener geïdentificeerd.","Procedure.performer.actor","🟡 nader te beoordelen: SIM levert alleen het specialisme.","3.1
 3.3
 3.4","ZorgverlenerAlsUitvoerder
 PatientAlsUitvoerder

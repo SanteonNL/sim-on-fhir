@@ -29,7 +29,7 @@ This value set is not used here; it may be used elsewhere (e.g. specifications a
   "name" : "AlcoholGebruikStatusCodelijst",
   "title" : "AlcoholGebruikStatusCodelijst",
   "status" : "draft",
-  "date" : "2026-11-26T10:18:33+00:00",
+  "date" : "2026-12-01T15:21:04+00:00",
   "publisher" : "Santeon",
   "contact" : [{
     "name" : "Santeon",
