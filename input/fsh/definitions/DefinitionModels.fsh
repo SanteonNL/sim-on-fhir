@@ -1,13 +1,12 @@
 // =====================================================================
 // DefinitionModels.fsh
-// Logical Models for data requirements and dataset definitions, plus the
+// Logical Models for KPI definitions and dataset definitions, plus the
 // extension that lets an ObservationDefinition describe a panel.
 //
-// The definitions in this folder (ObservationDefinitions, ValueSets, data
-// requirements, dataset definitions) are the SOURCE from which
-// _generateFromDefinitions.py derives the per-dataset profiles, the export
-// Groups and the export Parameters. Nothing under input/fsh/generated/ is
-// edited by hand.
+// The definitions in this folder (ObservationDefinitions, ValueSets, KPI
+// definitions, dataset definitions) are the SOURCE from which
+// _generateFromDefinitions.py derives the profiles, the export Groups and
+// the export Parameters. Nothing under input/fsh/generated/ is edited by hand.
 // =====================================================================
 
 
@@ -26,23 +25,20 @@ Description: "Points from a panel ObservationDefinition (e.g. blood pressure) to
 
 
 // ---------------------------------------------------------------------
-// Logical Model — data requirement
-// A data requirement is role-neutral: it only says which data (resource +
-// FHIR search parameters + elements) is needed, for a KPI, a PREM or any
-// other use. Whether a criterion acts as numerator, denominator or
-// exclusion is decided downstream, not here.
+// Logical Model — KPI definition
+// A KPI definition is role-neutral: it only says which data (resource +
+// FHIR search parameters) is needed. Whether a criterion acts as numerator,
+// denominator or exclusion is decided downstream, not here.
 // ---------------------------------------------------------------------
-Logical: DataRequirementDefinition
+Logical: KpiDefinition
 Parent: Base
-Id: data-requirement-definition
-Title: "Data requirement (model)"
+Id: kpi-definition
+Title: "KPI definition (model)"
 Description: """
-The data a use (a KPI, a questionnaire, an analysis) needs, expressed as a list of
-FHIR search criteria and the elements to release. The data requirements of a dataset
-determine its profiles: the generated profiles accept exactly the codes and elements
-they ask for, and the generated export request selects exactly the records they
-filter on. Every element asked for must be allowed by the hand-written SAN profile
-the generated profile derives from; the generator warns when it is not.
+The data a KPI needs, expressed as a list of FHIR search criteria. The union of
+all KPI definitions determines the model: the generated profiles accept exactly
+the codes and elements the KPIs ask for, and the generated export request
+selects exactly the records they filter on.
 
 **Parameter values** are FHIR search values and may contain references that the
 generator resolves:
@@ -57,26 +53,23 @@ generator resolves:
 
 A value may also be a literal: `code:in=<canonical URL>` names an external value set, and
 `type=system|code,system|code` lists codes inline. Literal codes on a `code` parameter of a
-requirement criterion are added to the generated code value set.
+KPI criterion are added to the generated code value set.
 
 Anything else in curly braces, such as `{period.start}`, is a placeholder that
 the exporter fills in at run time.
 """
 * ^status = #draft
 
-* id 1..1 string "Data requirement identifier, e.g. 'k363-calprotectin-before-scopie'."
-* version 1..1 string "Semantic version of this data requirement."
+* id 1..1 string "KPI identifier, e.g. 'k363-calprotectin-before-scopie'."
+* version 1..1 string "Semantic version of this KPI definition."
 * title 1..1 string "Human-readable name."
-* description 0..1 markdown "What the data is needed for."
+* description 0..1 markdown "What the KPI measures."
 
-* requirement 0..* string "Id of another DataRequirementDefinition this one builds on. Its criteria and postFilters (and those of the requirements it builds on) are part of this one, so a KPI that needs the data of another KPI plus more lists that KPI here and adds only its own criteria. Cycles are not allowed."
-
-* criteria 0..* BackboneElement "The data needed, in addition to that of the requirements it builds on. A data requirement has at least one criterion or builds on at least one other requirement."
+* criteria 1..* BackboneElement "The data the KPI needs."
 * criteria.resource 1..1 code "FHIR resource type, e.g. Observation."
 * criteria.param 0..* BackboneElement "A FHIR search parameter."
 * criteria.param.name 1..1 string "Search parameter name including modifier, e.g. 'code:in'."
-* criteria.param.value 0..1 string "Search value; may contain {vs:...} / {od:...} references and {placeholders}. Either value or coding."
-* criteria.param.coding 0..* Coding "Codes for a token parameter, one per line with their display, instead of a value. The generator joins them into the search value system|code,system|code and shows the displays on the dataset page and in the generated code value set."
+* criteria.param.value 1..1 string "Search value; may contain {vs:...} / {od:...} references and {placeholders}."
 * criteria.element 0..* string "Elements of the resource that must be released, as ElementName (e.g. 'value[x]'). Drives _elements and bounds the generated profile."
 
 * postFilter 0..* BackboneElement "Logic that cannot be expressed as a FHIR search and is applied after the query."
@@ -93,28 +86,35 @@ Parent: Base
 Id: dataset-definition
 Title: "Dataset definition (model)"
 Description: """
-One dataset (for example sb-ibd or sb-copd): the data requirement that selects the
-patients of the Group, and the data requirements whose data the export releases. The
-generator resolves a dataset into a `Group` (the criteria of the group requirement as
-bulk-data `member-filter`s), a `Parameters`
-(`_type`, `_typeFilter`, `_elements`) and one profile per resource type (derived from
-the SAN profile), and renders the whole definition as a readable page.
+One dataset (for example IBD or COPD): the cohort that forms the Group, and the
+KPI definitions whose data the export releases. The generator resolves a dataset
+into a `Group` (cohort as bulk-data `member-filter`s) and a `Parameters`
+(`_type`, `_typeFilter`, `_elements`), and renders the whole definition as a
+readable page.
 """
 * ^status = #draft
 
-* id 1..1 string "Dataset identifier, e.g. 'sb-ibd'. Prefixes the generated Group, Parameters and profiles."
+* id 1..1 string "Dataset identifier, e.g. 'ibd'."
 * version 1..1 string "Semantic version of this dataset definition."
 * title 1..1 string "Human-readable name."
 * description 0..1 markdown "What the dataset is for."
 
-* group 1..1 string "Id of the DataRequirementDefinition that selects who is in the Group. Each of its criteria becomes a member-filter (a patient must satisfy every criterion); its description and postFilters describe the Group. Its elements are not used."
+* cohort 1..1 BackboneElement "Who is in the Group."
+* cohort.description 0..1 markdown "The cohort in words, including anything the criteria cannot express."
+* cohort.criteria 1..* BackboneElement "A member filter. A patient must satisfy every criterion."
+* cohort.criteria.resource 1..1 code "FHIR resource type the criterion searches."
+* cohort.criteria.param 0..* BackboneElement "A FHIR search parameter."
+* cohort.criteria.param.name 1..1 string "Search parameter name including modifier."
+* cohort.criteria.param.value 1..1 string "Search value; same reference syntax as in a KPI definition."
+* cohort.postFilter 0..* BackboneElement "Cohort logic that cannot be expressed as a FHIR search."
+* cohort.postFilter.description 1..1 markdown "What is filtered, in words."
+* cohort.postFilter.expression 0..1 string "Optional formalisation."
 
-* requirement 1..* string "Id of a DataRequirementDefinition whose data the export releases."
+* kpi 1..* string "Id of a KpiDefinition whose data the export releases."
 
-* include 0..* BackboneElement "Data the dataset releases that does not belong to any data requirement, for example the Patient model with a filter on gender. Same shape as a requirement criterion."
+* include 0..* BackboneElement "Data the dataset releases that does not belong to any KPI, for example the Patient model with a filter on gender. Same shape as a KPI criterion."
 * include.resource 1..1 code "FHIR resource type."
 * include.param 0..* BackboneElement "A FHIR search parameter."
 * include.param.name 1..1 string "Search parameter name including modifier."
-* include.param.value 0..1 string "Search value; same reference syntax as in a data requirement. Either value or coding."
-* include.param.coding 0..* Coding "Codes with their display instead of a value, as in a data requirement."
+* include.param.value 1..1 string "Search value; same reference syntax as in a KPI definition."
 * include.element 0..* string "Elements of the resource that must be released, as ElementName. Drives _elements and bounds the generated profile."

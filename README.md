@@ -117,15 +117,15 @@ Run `sushi .` first and build straight after a merge, before making other change
 
 ## Folder layout and naming
 
-Naming follows the HL7 Europe / EHDS conventions: logical models are `<Family><Name>` with the title "Name (model)"; FHIR profiles have the id `<resource>-san` (camelCase resource, family suffix) and the title "Resource (SAN)"; profiles generated per dataset are named `<Dataset><Resource>` with the id `<dataset>-<resource>` and the title "Resource (dataset)", for example `SbIbdObservation` / `sb-ibd-observation` / "Observation (sb-ibd)", and derive from the SAN profile.
+Naming follows the HL7 Europe / EHDS conventions: logical models are `<Family><Name>` with the title "Name (model)"; FHIR profiles have the id `<resource>-san` (camelCase resource, family suffix) and the title "Resource (SAN)"; a use-case suffix is added after the family (`-san-kpi` for profiles generated from the KPI definitions).
 
 ```
 input/fsh/
 ├── sim/               SIM logical models (SIMPatient, SIMVerrichting, ...) and the IBD dataset/cohort models
 ├── fhir/              FHIR profiles (ObservationSan, ProcedureSan, ...), extensions, concept maps
 ├── valuesets/         value sets
-├── datasets/          one file per dataset (sb-ibd.fsh): cohort + the data requirements it releases
-├── definitions/       ObservationDefinitions, data requirements, the definition models, external-definitions.yaml
+├── datasets/          one file per dataset (IBD.fsh): cohort + the KPIs it releases
+├── definitions/       ObservationDefinitions, KPI definitions, the definition models, external-valuesets.yaml
 ├── deidentification/  de-identification ruleset model and standard ruleset
 └── generated/         written by _generateFromDefinitions.py, never edited
 ```
@@ -146,37 +146,28 @@ sushi .
 py -3 _buildIG.py --no-tx    # Fast build without terminology server
 py -3 -m http.server 8080 -d output    # Preview at http://localhost:8080 (stop with Ctrl+C before the next build)
 ```
-### Rules
-
-- **Logical Model:** The SIM is the source of truth for definitions, datatypes, and cardinalities. Elements outside the current scope remain commented under `// Buiten IBD-scope - nog niet meegenomen`.
-- **FHIR profile:** Constraints follow the SIM scope and FHIR R4 requirements. Additional restrictions must be explicitly justified.
-- **Terminology:** Reuse existing SIM and Santeon terminology where applicable; harmonize with FHIR and Nictiz where necessary.
-- **Open checks:** Document unresolved checks as `// TODO:` in the relevant FSH file.
-- **Sources:** The SIM defines the information model; indicator definitions, `sb-ibd`, and HIPS ETL inform the dataset scope. FHIR R4 defines the technical representation.
 
 If the field must also be exported, it requires a KPI definition; see the next section.
 
-## When you change a data requirement, dataset or measurement definition
+## When you change a KPI, dataset or measurement definition
 
-The profiles per dataset (sb-ibd, sb-copd, ...) are derived from definitions, not written per measurement. Edit the definitions in [input/fsh/definitions/](input/fsh/definitions/):
+The model for datasets (IBD, COPD, ...) is derived from definitions, not written per measurement. Edit the definitions in [input/fsh/definitions/](input/fsh/definitions/):
 
 | File | Contains |
 |------|----------|
 | `ObservationDefinitions.fsh` | one ObservationDefinition per measurement (code, value type, unit, answers) |
 | `ValueSets.fsh` | terminology for cohorts and coded answers |
-| `DataRequirements.fsh` | data requirements (for a KPI, a questionnaire, ...): resource + FHIR search parameters + elements, post-query filters |
-| `../datasets/<id>.fsh` | one file per dataset (in `input/fsh/datasets/`): cohort + the data requirements it releases |
-| `DefinitionModels.fsh` | the `DataRequirementDefinition` / `DatasetDefinition` logical models |
+| `Kpis.fsh` | KPI definitions: resource + FHIR search parameters, post-query filters |
+| `../datasets/<Name>.fsh` | one file per dataset (in `input/fsh/datasets/`): cohort + the KPIs it releases |
+| `DefinitionModels.fsh` | the `KpiDefinition` / `DatasetDefinition` logical models |
 
-ValueSets and Questionnaires maintained in ART-DECOR, on the NTS or on another FHIR server are not copied into the repository. They are registered in `external-definitions.yaml` with their `type`, `source` (`decor`, `nts` or `fhir`) and a pinned version, and referenced as `{vs:<key>}` or `{q:<key>}`:
+ValueSets maintained in ART-DECOR or on a terminology server are not copied into the repository. They are registered in `external-valuesets.json` with a pinned version and referenced as `{vs:<key>}`:
 
 ```powershell
-py -3 _syncDefinitions.py add <canonical-url> --key ibd-diagnosis     # register a ValueSet (ART-DECOR by default)
-py -3 _syncDefinitions.py add <canonical-url> --type Questionnaire --key luscii-prems   # register a Questionnaire
-py -3 _syncDefinitions.py add <canonical-url> --source nts --key ...   # from the NTS (NTS_USERNAME / NTS_PASSWORD)
-py -3 _syncDefinitions.py fetch                                        # download the pinned versions (the build does this)
-py -3 _syncDefinitions.py check                                        # is every pin still the latest? exit 1 when not
-py -3 _syncDefinitions.py update                                       # move outdated pins, then regenerate
+py -3 _syncValueSets.py add <canonical-url> --key ibd-diagnosis     # register (ART-DECOR by default)
+py -3 _syncValueSets.py fetch                                        # download the pinned versions (the build does this)
+py -3 _syncValueSets.py check                                        # is every pin still the latest? exit 1 when not
+py -3 _syncValueSets.py update                                       # move outdated pins, then regenerate
 ```
 
 Content that cannot be downloaded (for example a SNOMED ECL query on the terminology server) is registered as `reference` and only resolved by the terminology server at validation time.
@@ -187,7 +178,17 @@ Then regenerate (needs SUSHI on the PATH):
 py -3 _generateFromDefinitions.py
 ```
 
-This rewrites `input/fsh/generated/` (per dataset: profiles, code value sets, Groups, Parameters), `input/fsh/fhir/` (generated Mapping 1 blocks in the profile files) and the dataset pages in `input/pagecontent/` (`datasets.md`, `<dataset-id>.md`). Commit the generated files; CI regenerates and fails when they are out of date. A new dataset also needs its page added under `datasets.md` in `sushi-config.yaml`. See the [Data requirements](input/pagecontent/data-requirements.md) page for how it works.
+The generator updates:
+
+- `input/fsh/generated/` — profiles, code ValueSets, Groups and Parameters.
+- `input/fsh/fhir/` — generated Mapping 1 blocks in the profile files.
+- `input/pagecontent/` — `CLMs.md`, `profiles.md`, `datasets.md` and individual dataset pages such as `ibd-dataset.md`.
+
+Commit the regenerated changes. CI reruns the generator and checks that the
+tracked output is up to date.
+
+For a new dataset, also register its page under `datasets.md` in
+`sushi-config.yaml`. See [KPI definitions](input/pagecontent/kpi-definitions.md).
 
 ---
 
@@ -258,9 +259,7 @@ Progress and logs for any run are visible under the repo's [Actions tab](https:/
 
 ## Release process
 
-> Step-by-step guide in Dutch, including the quick local package: [docs/release.md](docs/release.md).
-
-Releases follow the same release-branch + release-candidate flow as our GoReleaser repos (e.g. `fenix`), adapted to a FHIR IG instead of Go binaries. As with GoReleaser, **the git tag is the version**: [_release.py](_release.py) stamps it into `sushi-config.yaml` at build time (the IG equivalent of `-X main.version={{.Version}}`), so the FHIR package carries the exact tag version, and the release files get versioned names. Every tag push is picked up automatically by [.github/workflows/publish-ig.yml](.github/workflows/publish-ig.yml) — nothing else needs to be triggered manually.
+Releases follow the same release-branch + release-candidate flow used across our repos, adapted here to publish a versioned IG build instead of compiled binaries. Every tag push is picked up automatically by [.github/workflows/publish-ig.yml](.github/workflows/publish-ig.yml) — nothing else needs to be triggered manually.
 
 ```text
 main
@@ -291,7 +290,7 @@ git checkout -b release/0.2.0
 git push origin release/0.2.0
 ```
 
-**2. (Optional) Set the next base version** in `sushi-config.yaml` (`version:`), e.g. `0.3.0` on `main` after branching. It is only used for snapshot builds (`0.3.0-snapshot-<sha>`); tagged builds take their version from the tag, so there is no version bump to forget.
+**2. Bump the version** in `sushi-config.yaml` (`version:`) to the target release version — e.g. `0.2.0` — and commit it on the release branch. The workflow's "Verify tag matches IG version" step fails the build if the tag and this value ever drift apart.
 
 **3. Tag a release candidate** and push the tag:
 
@@ -331,33 +330,11 @@ git push origin main
 
 | Step | What happens |
 | --- | --- |
-| **Stamp version** | `_release.py stamp` writes the tag's version (`v0.2.0-rc.1` → `0.2.0-rc.1`) and a matching `releaseLabel` into `sushi-config.yaml`; fails on a tag that is not `vX.Y.Z` or `vX.Y.Z-rc.N` |
+| **Verify version** | Fails fast if the tag's version doesn't match `sushi-config.yaml` |
 | **Build** | Runs SUSHI + the HL7 IG Publisher, same as any other build |
-| **Package** | `_release.py dist` writes `dist/` (see below) and checks the package version equals the tag |
+| **Archive** | Zips the built `output/` site into `sim-on-fhir-ig-<tag>.zip` |
 | **Changelog** | Generated by GitHub's native release notes (one line per merged PR, contributors, compare link) |
-| **GitHub Release** | Named `sim-on-fhir <tag>`, with the `dist/` files attached and the correct pre-release flag |
-
-### Release files (`dist/`)
-
-Like GoReleaser's `dist/`, every build (CI and local `_buildIG.py`) ends with:
-
-| File | Contents |
-| --- | --- |
-| `santeon.sim-on-fhir-<version>.tgz` | The FHIR NPM package (`output/package.tgz`), with `<version>` in its `package.json` |
-| `sim-on-fhir_<version>_site.zip` | The rendered IG website: the publisher's own `output/full-ig.zip`, renamed (zipped from `output/` only when that file is missing) |
-| `checksums.txt` | SHA-256 of both files |
-
-The version in the file name is read from the package itself, so the name always matches what is inside:
-
-| Build | Version |
-| --- | --- |
-| tag `v0.2.0` | `0.2.0` (`releaseLabel: release`) |
-| tag `v0.2.0-rc.1` | `0.2.0-rc.1` (`releaseLabel: release candidate`) |
-| anything else (branch, PR, local) | `<base>-snapshot-<shortsha>` (`releaseLabel: ci-build`) — never mistaken for a release |
-
-**Quick package without the site:** `py -3 _release.py pack` runs only SUSHI (about 30 s) and writes `dist/santeon.sim-on-fhir-<version>.tgz` + `checksums.txt` from `fsh-generated/resources`. It holds the differentials only (no snapshots, narratives or expansions, which the IG Publisher adds), add `--snapshot` to let SUSHI write the snapshots; use the full build for an official release.
-
-Non-tag CI runs upload `dist/` as a workflow artifact (kept 14 days). Locally, `py -3 _release.py version` prints the version the current commit builds as; `_buildIG.py` stamps it for the build and restores `sushi-config.yaml` afterwards.
+| **GitHub Release** | Created with the zip attached and the correct pre-release flag |
 
 Write clear PR titles — they go straight into the release notes.
 

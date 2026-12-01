@@ -14,7 +14,7 @@ Je beschrijft **wat je wilt weten** (een indicator, een dataset, een meting) in 
 | **Indicator** (KPI-definitie) | Welke gegevens een indicator nodig heeft, als FHIR-zoekvragen | `input/fsh/definitions/Kpis.fsh` |
 | **Dataset** | Eén export per ziektebeeld: wie in het cohort zit, welke indicatoren erbij horen, welke extra gegevens | `input/fsh/datasets/IBD.fsh` (één bestand per dataset) |
 | **ValueSet** (lijst van codes) | Welke codes bij een cohort, meting of antwoord horen | lokaal in `input/fsh/valuesets/`, of extern in ART-DECOR of op de NTS (zie hieronder) |
-| **Configuratie externe definities** | Welke externe ValueSets en vragenlijsten we gebruiken, uit welke bron (ART-DECOR, NTS) en op welke versie ze vastgepind zijn | `input/fsh/definitions/external-definitions.yaml` |
+| **Configuratie externe ValueSets** | Welke externe lijsten we gebruiken en op welke versie ze vastgepind zijn | `input/fsh/definitions/external-valuesets.yaml` |
 
 De structuur van een indicator en een dataset (welke velden ze mogen hebben) staat in `input/fsh/definitions/DefinitionModels.fsh`. Daar hoef je normaal niets aan te veranderen.
 
@@ -85,39 +85,9 @@ Waar een lijst woont, hangt af van wie hem beheert.
 | Twee of drie codes voor één doel | vast in de definitie | `code=systeem\|code,systeem\|code` |
 | Eigen lijsten van dit project | `input/fsh/valuesets/` | `{vs:<naam>}` |
 
-Een externe lijst wordt **niet** gekopieerd. In `external-definitions.yaml` staat per lijst de bron en de versie. Zo kun je later controleren of er een nieuwere versie is.
+Een externe lijst wordt **niet** gekopieerd. In `external-valuesets.yaml` staat per lijst de bron en de versie. Zo kun je later controleren of er een nieuwere versie is.
 
 **Antwoorden bij een meting** kunnen op twee manieren: als lijst bij de meting zelf (bijvoorbeeld uit ART-DECOR) of als `value-concept` in een indicator. Het script voegt beide samen tot één antwoordenlijst per meting.
-
-## Codes controleren
-
-Het script controleert elke code die je in een definitie gebruikt. Het gaat om de codes in zoekvragen, in metingen en in eigen ValueSets. Per code controleert het:
-
-- of de code bestaat in het codestelsel;
-- of de omschrijving (display) klopt;
-- of de code geldig was in de periode van de zoekvraag (bijvoorbeeld `date=ge2018-01-01`).
-
-Een fout stopt het script. Laat je de display weg, dan vult het script de officiële omschrijving in.
-
-Alles wordt eerst omgezet naar een **FHIR CodeSystem**. Daarna wordt alleen daartegen gecontroleerd. Per codestelsel staat in `external-definitions.yaml` (`type: CodeSystem`) waar dat CodeSystem vandaan komt:
-
-| Bron | Hoe het een FHIR CodeSystem wordt | Voorbeeld |
-|---|---|---|
-| NZa dbc-pakket (`source: nza`) | `fetch` haalt de tabel op en zet hem om naar een volledig CodeSystem, met ingangs- en afloopdatum per code | DBC-diagnosen, zorgactiviteiten |
-| ART-DECOR (`source: decor`) | `fetch` importeert het vastgepinde CodeSystem, net als een ValueSet. ART-DECOR kan geen losse codes opzoeken | eigen Santeon-codelijsten |
-| NTS of een andere FHIR-server (`mode: lookup`) | het script zoekt elke nieuwe code één keer op en bewaart het antwoord als CodeSystem-fragment in `terminology-cache/` | SNOMED, LOINC, UCUM |
-| Deze repository | een CodeSystem in de FSH telt automatisch mee | |
-| FHIR-packages uit `sushi-config.yaml` | het script leest ze uit de lokale package-cache van SUSHI, in precies de versie die SUSHI gebruikt. Geen entry nodig | `episode-of-care-status`, `v3-NullFlavor`, `observation-category` |
-
-Een codestelsel zonder bron meldt het script als "not validated". Voor de NZa-codestelsels zet het script een CodeSystem met alleen de gebruikte codes in de IG (`input/fsh/generated/terminology/`). De OID's van de NZa-codestelsels zijn een aanname.
-
-```
-py -3 _syncDefinitions.py fetch               # NZa-tabellen en ART-DECOR-CodeSystems ophalen en omzetten
-py -3 _generateFromDefinitions.py             # controleert de codes en genereert
-py -3 _generateFromDefinitions.py --offline   # geen server vragen; alleen wat al in terminology-cache/ staat
-```
-
-De NZa heeft geen API voor nieuwe releases. Bij een nieuw dbc-pakket pas je `puc` en `version` in `external-definitions.yaml` met de hand aan.
 
 ## Wat je doet bij...
 
@@ -130,17 +100,17 @@ De NZa heeft geen API voor nieuwe releases. Bij een nieuw dbc-pakket pas je `puc
 **Een externe ValueSet.** Registreer hem eenmalig:
 
 ```
-py -3 _syncDefinitions.py add <url> --key <naam>
+py -3 _syncValueSets.py add <url> --key <naam>
 ```
 
 Controleer later of de versie nog klopt:
 
 ```
-py -3 _syncDefinitions.py check      # meldt wat verouderd is
-py -3 _syncDefinitions.py update     # zet verouderde lijsten op de nieuwste versie
+py -3 _syncValueSets.py check      # meldt wat verouderd is
+py -3 _syncValueSets.py update     # zet verouderde lijsten op de nieuwste versie
 ```
 
-Voor de NTS zijn `NTS_USERNAME` en `NTS_PASSWORD` nodig, als omgevingsvariabele of in een lokaal `.env`-bestand in de hoofdmap. Dat bestand staat in `.gitignore` en komt dus niet in de repository.
+Voor de NTS zijn `NTS_USERNAME` en `NTS_PASSWORD` nodig als omgevingsvariabelen. Ze staan nergens in de repository.
 
 **Alles opnieuw genereren en bouwen:**
 
@@ -156,9 +126,9 @@ Wat het script schrijft (`input/fsh/generated/`, `datasets.md`, `<dataset>.md`) 
 
 De export is een reeks gewone FHIR-aanroepen, na elkaar:
 
-1. Het cohort als Group aanmaken (`PUT [base]/Group/sb-ibd-cohort`).
+1. Het cohort als Group aanmaken (`PUT [base]/Group/ibd-dataset-cohort`).
 2. Wachten tot de Group bestaat.
-3. De export starten op die Group (`POST [base]/Group/sb-ibd-cohort/$export`), met de gegenereerde Parameters als body.
+3. De export starten op die Group (`POST [base]/Group/ibd-dataset-cohort/$export`), met de gegenereerde Parameters als body.
 4. Wachten tot de export klaar is.
 5. De bestanden ophalen.
 

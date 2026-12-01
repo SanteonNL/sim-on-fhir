@@ -1,5 +1,5 @@
 Profile: MedicationRequestSan
-Parent: http://hl7.eu/fhir/base/StructureDefinition/medicationRequest-eu-core
+Parent: MedicationRequest
 Id: medicationRequest-san
 Title: "MedicationRequest (SAN)"
 Description: "Santeon FHIR R4-profiel voor medicatieafspraken, gebaseerd op het Santeon Informatiemodel (SIMMedicatieAfspraak) en afgeleid van FHIR R4 MedicationRequest."
