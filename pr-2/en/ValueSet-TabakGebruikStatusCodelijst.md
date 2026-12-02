@@ -1,11 +1,10 @@
-# TabakGebruikStatusCodelijst - SIM on FHIR v0.1.0
+# TabakGebruikStatusCodelijst - SIM on FHIR v0.1.0-snapshot-99c2b9f
 
 ## ValueSet: TabakGebruikStatusCodelijst 
 
  **References** 
 
-* [Tabakgebruik (model)](StructureDefinition-SIMTabakGebruik.md)
-* [Observation TabakGebruik (SAN)](StructureDefinition-observation-san-tabakgebruik.md)
+This value set is not used here; it may be used elsewhere (e.g. specifications and/or implementations that use this content)
 
 ### Logical Definition (CLD)
 
@@ -26,11 +25,11 @@
   "resourceType" : "ValueSet",
   "id" : "TabakGebruikStatusCodelijst",
   "url" : "https://ig.santeon.nl/sim-on-fhir/ValueSet/TabakGebruikStatusCodelijst",
-  "version" : "0.1.0",
+  "version" : "0.1.0-snapshot-99c2b9f",
   "name" : "TabakGebruikStatusCodelijst",
   "title" : "TabakGebruikStatusCodelijst",
   "status" : "draft",
-  "date" : "2026-12-01T16:25:33+00:00",
+  "date" : "2026-12-02T10:08:30+00:00",
   "publisher" : "Santeon",
   "contact" : [{
     "name" : "Santeon",
@@ -53,7 +52,7 @@
       "version" : "4.0.0",
       "concept" : [{
         "code" : "OTH",
-        "display" : "Other"
+        "display" : "other"
       }]
     },
     {

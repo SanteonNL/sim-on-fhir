@@ -10,11 +10,11 @@
   "id" : "santeon.sim-on-fhir",
   "language" : "en",
   "url" : "https://ig.santeon.nl/sim-on-fhir/ImplementationGuide/santeon.sim-on-fhir",
-  "version" : "0.1.0",
+  "version" : "0.1.0-snapshot-99c2b9f",
   "name" : "SanteonSimOnFhir",
   "title" : "SIM on FHIR",
   "status" : "draft",
-  "date" : "2026-12-01T16:25:33+00:00",
+  "date" : "2026-12-02T10:08:30+00:00",
   "publisher" : "Santeon",
   "contact" : [{
     "name" : "Santeon",
@@ -23,7 +23,7 @@
       "value" : "https://www.santeon.nl"
     }]
   }],
-  "description" : "How the Santeon Informatie Model (SIM) maps to FHIR: SIM logical models, FHIR profiles, datasets with their KPI definitions, and de-identification of exports.",
+  "description" : "How the Santeon Informatie Model (SIM) maps to FHIR: SIM logical models, FHIR profiles, datasets with their data requirements and profiles, and de-identification of exports.",
   "jurisdiction" : [{
     "coding" : [{
       "system" : "urn:iso:std:iso:3166",
@@ -39,6 +39,12 @@
     "uri" : "http://ig.nictiz.nl/gbb/ImplementationGuide/nictiz.nl.gbb",
     "packageId" : "nictiz.nl.gbb",
     "version" : "1.0.0-alpha.2"
+  },
+  {
+    "id" : "hl7_fhir_eu_base",
+    "uri" : "http://hl7.eu/fhir/base/ImplementationGuide/hl7.fhir.eu.base",
+    "packageId" : "hl7.fhir.eu.base",
+    "version" : "2.0.1"
   },
   {
     "id" : "hl7_fhir_uv_tools_r4",
@@ -413,6 +419,26 @@
     }],
     "resource" : [{
       "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/implementationguide-resource-format",
+        "valueCode" : "application/fhir+json"
+      },
+      {
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "Binary"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "Binary-cva-acute-procedures.html"
+      }],
+      "reference" : {
+        "reference" : "Binary/cva-acute-procedures"
+      },
+      "name" : "Acute CVA-verrichtingen",
+      "description" : "Stroke procedures coded in SNOMED CT: imaging, thrombolysis, thrombectomy, bladder catheter.",
+      "exampleBoolean" : false
+    },
+    {
+      "extension" : [{
         "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
         "valueString" : "ObservationDefinition"
       },
@@ -454,13 +480,13 @@
       },
       {
         "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
-        "valueUri" : "ValueSet-AlcoholGebruikStatusCodelijst.html"
+        "valueUri" : "ValueSet-2.16.840.1.113883.2.4.3.11.60.40.2.7.3.2--20200901000000.html"
       }],
       "reference" : {
-        "reference" : "ValueSet/AlcoholGebruikStatusCodelijst"
+        "reference" : "ValueSet/2.16.840.1.113883.2.4.3.11.60.40.2.7.3.2--20200901000000"
       },
       "name" : "AlcoholGebruikStatusCodelijst",
-      "description" : "Codelijst voor de gecodeerde uitslag van alcoholgebruik.",
+      "description" : "AlcoholGebruikStatusCodelijst",
       "exampleBoolean" : false
     },
     {
@@ -514,6 +540,22 @@
     {
       "extension" : [{
         "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "ValueSet"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "ValueSet-2.16.840.1.113883.2.4.3.11.60.124.11.140--20240925070229.html"
+      }],
+      "reference" : {
+        "reference" : "ValueSet/2.16.840.1.113883.2.4.3.11.60.124.11.140--20240925070229"
+      },
+      "name" : "CareplanCategoryCodelijst",
+      "description" : "CareplanCategoryCodelijst",
+      "exampleBoolean" : false
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
         "valueString" : "StructureDefinition:resource"
       },
       {
@@ -545,6 +587,42 @@
     },
     {
       "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/implementationguide-resource-format",
+        "valueCode" : "application/fhir+json"
+      },
+      {
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "Binary"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "Binary-sb-cva-group.html"
+      }],
+      "reference" : {
+        "reference" : "Binary/sb-cva-group"
+      },
+      "name" : "CVA bij volwassenen (Group sb-cva)",
+      "description" : "Patients in the sb-cva Group: adults with a stroke diagnosis since 2018.",
+      "exampleBoolean" : false
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "StructureDefinition:logical"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "StructureDefinition-data-requirement-definition.html"
+      }],
+      "reference" : {
+        "reference" : "StructureDefinition/data-requirement-definition"
+      },
+      "name" : "Data requirement (model)",
+      "description" : "The data a use (a KPI, a questionnaire, an analysis) needs, expressed as a list of\nFHIR search criteria and the elements to release. The data requirements of a dataset\ndetermine its profiles: the generated profiles accept exactly the codes and elements\nthey ask for, and the generated export request selects exactly the records they\nfilter on. Every element asked for must be allowed by the hand-written SAN profile\nthe generated profile derives from; the generator warns when it is not.\n\n**Parameter values** are FHIR search values and may contain references that the\ngenerator resolves:\n\n| Reference | Resolves to |\n|---|---|\n| `{vs:<id>}` | canonical URL of the ValueSet with that id |\n| `{od:<id>.code}` | `system|code` token(s) of the ObservationDefinition's code |\n| `{od:<id>.unit}` | `system|code` of the ObservationDefinition's quantitative unit |\n| `{od:<id>.valid}` | canonical URL of the ObservationDefinition's valid coded value set |\n| `{vs:<canonical URL>}` | a ValueSet maintained elsewhere (for example ART-DECOR), referenced by canonical |\n\nA value may also be a literal: `code:in=<canonical URL>` names an external value set, and\n`type=system|code,system|code` lists codes inline. Literal codes on a `code` parameter of a\nrequirement criterion are added to the generated code value set.\n\nAnything else in curly braces, such as `{period.start}`, is a placeholder that\nthe exporter fills in at run time.",
+      "exampleBoolean" : false
+    },
+    {
+      "extension" : [{
         "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
         "valueString" : "StructureDefinition:logical"
       },
@@ -556,7 +634,39 @@
         "reference" : "StructureDefinition/dataset-definition"
       },
       "name" : "Dataset definition (model)",
-      "description" : "One dataset (for example IBD or COPD): the cohort that forms the Group, and the\nKPI definitions whose data the export releases. The generator resolves a dataset\ninto a `Group` (cohort as bulk-data `member-filter`s) and a `Parameters`\n(`_type`, `_typeFilter`, `_elements`), and renders the whole definition as a\nreadable page.",
+      "description" : "One dataset (for example sb-ibd or sb-copd): the data requirement that selects the\npatients of the Group, and the data requirements whose data the export releases. The\ngenerator resolves a dataset into a `Group` (the criteria of the group requirement as\nbulk-data `member-filter`s), a `Parameters`\n(`_type`, `_typeFilter`, `_elements`) and one profile per resource type (derived from\nthe SAN profile), and renders the whole definition as a readable page.",
+      "exampleBoolean" : false
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "CodeSystem"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "CodeSystem-nza-dbc-diagnose-0313.html"
+      }],
+      "reference" : {
+        "reference" : "CodeSystem/nza-dbc-diagnose-0313"
+      },
+      "name" : "DBC-diagnosen specialisme 0313 (NZa), fragment",
+      "description" : "DBC-diagnosen specialisme 0313 uit het NZa dbc-pakket, bestand '20260101 Elektronische Typeringslijst v20250501.csv' (PUC_789350_22). Omgezet door _syncDefinitions.py. De OID is een aanname. Alleen de codes die de definities gebruiken.",
+      "exampleBoolean" : false
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "CodeSystem"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "CodeSystem-nza-dbc-diagnose-0318.html"
+      }],
+      "reference" : {
+        "reference" : "CodeSystem/nza-dbc-diagnose-0318"
+      },
+      "name" : "DBC-diagnosen specialisme 0318 (NZa), fragment",
+      "description" : "DBC-diagnosen specialisme 0318 uit het NZa dbc-pakket, bestand '20260101 Elektronische Typeringslijst v20250501.csv' (PUC_789350_22). Omgezet door _syncDefinitions.py. De OID is een aanname. Alleen de codes die de definities gebruiken.",
       "exampleBoolean" : false
     },
     {
@@ -673,22 +783,6 @@
     },
     {
       "extension" : [{
-        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
-        "valueString" : "Group"
-      },
-      {
-        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
-        "valueUri" : "Group-ibd-dataset-cohort.html"
-      }],
-      "reference" : {
-        "reference" : "Group/ibd-dataset-cohort"
-      },
-      "name" : "IBD cohort (generated)",
-      "description" : "Cohort of the IBD dataset as bulk-data member-filters.",
-      "exampleBoolean" : false
-    },
-    {
-      "extension" : [{
         "url" : "http://hl7.org/fhir/tools/StructureDefinition/implementationguide-resource-format",
         "valueCode" : "application/fhir+json"
       },
@@ -698,61 +792,13 @@
       },
       {
         "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
-        "valueUri" : "Binary-ibd-dataset.html"
+        "valueUri" : "Binary-sb-ibd-group.html"
       }],
       "reference" : {
-        "reference" : "Binary/ibd-dataset"
+        "reference" : "Binary/sb-ibd-group"
       },
-      "name" : "IBD dataset",
-      "description" : "Dataset for adult IBD patients.",
-      "exampleBoolean" : false
-    },
-    {
-      "extension" : [{
-        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
-        "valueString" : "Parameters"
-      },
-      {
-        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
-        "valueUri" : "Parameters-ibd-dataset-export.html"
-      }],
-      "reference" : {
-        "reference" : "Parameters/ibd-dataset-export"
-      },
-      "name" : "IBD export parameters (generated)",
-      "description" : "_type, _typeFilter and _elements of the IBD export.",
-      "exampleBoolean" : false
-    },
-    {
-      "extension" : [{
-        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
-        "valueString" : "ValueSet"
-      },
-      {
-        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
-        "valueUri" : "ValueSet-local-specialisme-diagnose-codes.html"
-      }],
-      "reference" : {
-        "reference" : "ValueSet/local-specialisme-diagnose-codes"
-      },
-      "name" : "IBD Specialisme-Diagnose Combinaties",
-      "description" : "Specialisme-diagnose combinaties die behoren tot het IBD-cohort.",
-      "exampleBoolean" : false
-    },
-    {
-      "extension" : [{
-        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
-        "valueString" : "ValueSet"
-      },
-      {
-        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
-        "valueUri" : "ValueSet-local-zorgtype-codes.html"
-      }],
-      "reference" : {
-        "reference" : "ValueSet/local-zorgtype-codes"
-      },
-      "name" : "IBD Zorgtype Codes (11 en 21)",
-      "description" : "Bevat de toegestane landelijke zorgtypes 11 en 21.",
+      "name" : "IBD bij volwassenen (Group sb-ibd)",
+      "description" : "Patients in the sb-ibd Group: adults with an IBD DBC since 2018.",
       "exampleBoolean" : false
     },
     {
@@ -791,24 +837,101 @@
       "reference" : {
         "reference" : "Binary/k363-calprotectin-before-scopie"
       },
-      "name" : "K3.6.3 Calprotectine voor scopie",
+      "name" : "K3.6.3 Calprotectine voor scopie per bmi",
       "description" : "Share of scopies preceded by a faecal calprotectin measurement.",
       "exampleBoolean" : false
     },
     {
       "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/implementationguide-resource-format",
+        "valueCode" : "application/fhir+json"
+      },
+      {
         "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
-        "valueString" : "StructureDefinition:logical"
+        "valueString" : "Binary"
       },
       {
         "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
-        "valueUri" : "StructureDefinition-kpi-definition.html"
+        "valueUri" : "Binary-luscii-prems.html"
       }],
       "reference" : {
-        "reference" : "StructureDefinition/kpi-definition"
+        "reference" : "Binary/luscii-prems"
       },
-      "name" : "KPI definition (model)",
-      "description" : "The data a KPI needs, expressed as a list of FHIR search criteria. The union of\nall KPI definitions determines the model: the generated profiles accept exactly\nthe codes and elements the KPIs ask for, and the generated export request\nselects exactly the records they filter on.\n\n**Parameter values** are FHIR search values and may contain references that the\ngenerator resolves:\n\n| Reference | Resolves to |\n|---|---|\n| `{vs:<id>}` | canonical URL of the ValueSet with that id |\n| `{od:<id>.code}` | `system|code` token(s) of the ObservationDefinition's code |\n| `{od:<id>.unit}` | `system|code` of the ObservationDefinition's quantitative unit |\n| `{od:<id>.valid}` | canonical URL of the ObservationDefinition's valid coded value set |\n| `{vs:<canonical URL>}` | a ValueSet maintained elsewhere (for example ART-DECOR), referenced by canonical |\n\nA value may also be a literal: `code:in=<canonical URL>` names an external value set, and\n`type=system|code,system|code` lists codes inline. Literal codes on a `code` parameter of a\nKPI criterion are added to the generated code value set.\n\nAnything else in curly braces, such as `{period.start}`, is a placeholder that\nthe exporter fills in at run time.",
+      "name" : "Luscii PREMs",
+      "description" : "Completed Luscii PREM questionnaires (remote care experience).",
+      "exampleBoolean" : false
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "Questionnaire"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "Questionnaire-2.16.840.1.113883.2.4.3.11.60.124.27.62--20250714064425.html"
+      },
+      {
+        "extension" : [{
+          "url" : "type",
+          "valueCode" : "ValueSet"
+        },
+        {
+          "url" : "id",
+          "valueId" : "vs-2bcaf202-4482-423a-8af2-024482423a77"
+        },
+        {
+          "url" : "title",
+          "valueString" : "ValueSet"
+        },
+        {
+          "url" : "description",
+          "valueString" : "Luscii\\_PREMs\\_AL\\_01"
+        }],
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/contained-resource-information"
+      },
+      {
+        "extension" : [{
+          "url" : "type",
+          "valueCode" : "ValueSet"
+        },
+        {
+          "url" : "id",
+          "valueId" : "vs-b40c81d2-7947-48c2-8c81-d2794748c21f"
+        },
+        {
+          "url" : "title",
+          "valueString" : "ValueSet"
+        },
+        {
+          "url" : "description",
+          "valueString" : "Luscii\\_PREMs\\_AL\\_02"
+        }],
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/contained-resource-information"
+      },
+      {
+        "extension" : [{
+          "url" : "type",
+          "valueCode" : "ValueSet"
+        },
+        {
+          "url" : "id",
+          "valueId" : "vs-4a411563-2520-4343-8115-6325207343ce"
+        },
+        {
+          "url" : "title",
+          "valueString" : "ValueSet"
+        },
+        {
+          "url" : "description",
+          "valueString" : "Luscii\\_PREMs\\_AL\\_03"
+        }],
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/contained-resource-information"
+      }],
+      "reference" : {
+        "reference" : "Questionnaire/2.16.840.1.113883.2.4.3.11.60.124.27.62--20250714064425"
+      },
+      "name" : "Luscii_PREMs",
+      "description" : "Luscii\\_PREMs",
       "exampleBoolean" : false
     },
     {
@@ -845,18 +968,38 @@
     },
     {
       "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/implementationguide-resource-format",
+        "valueCode" : "application/fhir+json"
+      },
+      {
         "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
-        "valueString" : "StructureDefinition:resource"
+        "valueString" : "Binary"
       },
       {
         "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
-        "valueUri" : "StructureDefinition-observation-san-kpi.html"
+        "valueUri" : "Binary-cva-nihss.html"
       }],
       "reference" : {
-        "reference" : "StructureDefinition/observation-san-kpi"
+        "reference" : "Binary/cva-nihss"
       },
-      "name" : "Observation (SAN KPI)",
-      "description" : "The one Observation profile of the model, generated from the KPI and dataset definitions. Allowed codes: ObservationCodeSanKpi. Elements nothing asks for are closed.",
+      "name" : "NIHSS bij CVA",
+      "description" : "NIH Stroke Scale total score, for the severity of a stroke.",
+      "exampleBoolean" : false
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "ObservationDefinition"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "ObservationDefinition-od-nihss-total.html"
+      }],
+      "reference" : {
+        "reference" : "ObservationDefinition/od-nihss-total"
+      },
+      "name" : "NIHSS totaalscore",
+      "description" : "Total score of the NIH Stroke Scale (0-42), a score without unit.",
       "exampleBoolean" : false
     },
     {
@@ -878,17 +1021,17 @@
     {
       "extension" : [{
         "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
-        "valueString" : "ValueSet"
+        "valueString" : "StructureDefinition:resource"
       },
       {
         "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
-        "valueUri" : "ValueSet-observationCode-san-kpi.html"
+        "valueUri" : "StructureDefinition-sb-cva-observation.html"
       }],
       "reference" : {
-        "reference" : "ValueSet/observationCode-san-kpi"
+        "reference" : "StructureDefinition/sb-cva-observation"
       },
-      "name" : "Observation code (SAN KPI)",
-      "description" : "Every code a KPI definition asks for on Observation. The union of the ObservationDefinition codes and the value sets referenced by the Observation criteria of all KPI definitions.",
+      "name" : "Observation (sb-cva)",
+      "description" : "Observation as exported in dataset sb-cva: derived from ObservationSan, generated from the data requirements of the dataset. Allowed codes: SbCvaObservationCode. Elements the dataset does not ask for are closed.",
       "exampleBoolean" : false
     },
     {
@@ -898,13 +1041,61 @@
       },
       {
         "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
-        "valueUri" : "StructureDefinition-observation-san-tabakgebruik.html"
+        "valueUri" : "StructureDefinition-sb-ibd-observation.html"
       }],
       "reference" : {
-        "reference" : "StructureDefinition/observation-san-tabakgebruik"
+        "reference" : "StructureDefinition/sb-ibd-observation"
       },
-      "name" : "Observation TabakGebruik (SAN)",
-      "description" : "Santeon FHIR R4-profiel voor de vastgelegde rookstatus van een patiënt, gebaseerd op het Santeon Informatiemodel (SIMTabakGebruik) en afgeleid van FHIR R4 Observation.",
+      "name" : "Observation (sb-ibd)",
+      "description" : "Observation as exported in dataset sb-ibd: derived from ObservationSan, generated from the data requirements of the dataset. Allowed codes: SbIbdObservationCode. Elements the dataset does not ask for are closed.",
+      "exampleBoolean" : false
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "ValueSet"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "ValueSet-sb-cva-observation-code.html"
+      }],
+      "reference" : {
+        "reference" : "ValueSet/sb-cva-observation-code"
+      },
+      "name" : "Observation code (sb-cva)",
+      "description" : "Every code the data requirements of dataset sb-cva ask for on Observation: the ObservationDefinition codes and the value sets referenced by its Observation criteria.",
+      "exampleBoolean" : false
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "ValueSet"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "ValueSet-sb-ibd-observation-code.html"
+      }],
+      "reference" : {
+        "reference" : "ValueSet/sb-ibd-observation-code"
+      },
+      "name" : "Observation code (sb-ibd)",
+      "description" : "Every code the data requirements of dataset sb-ibd ask for on Observation: the ObservationDefinition codes and the value sets referenced by its Observation criteria.",
+      "exampleBoolean" : false
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "ValueSet"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "ValueSet-observation-codes-san.html"
+      }],
+      "reference" : {
+        "reference" : "ValueSet/observation-codes-san"
+      },
+      "name" : "Observation codes (SAN)",
+      "description" : "Alle codes van de ObservationDefinitions (input/fsh/definitions/ObservationDefinitions.fsh): de toegestane Observation.code-waarden van ObservationSan.",
       "exampleBoolean" : false
     },
     {
@@ -930,13 +1121,13 @@
       },
       {
         "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
-        "valueUri" : "StructureDefinition-patient-san-kpi.html"
+        "valueUri" : "StructureDefinition-patient-san.html"
       }],
       "reference" : {
-        "reference" : "StructureDefinition/patient-san-kpi"
+        "reference" : "StructureDefinition/patient-san"
       },
-      "name" : "Patient (SAN KPI)",
-      "description" : "The one Patient profile of the model, generated from the KPI and dataset definitions. Elements nothing asks for are closed.",
+      "name" : "Patient (SAN)",
+      "description" : "Santeon FHIR R4-profiel voor patiëntgegevens, gebaseerd op het Santeon Informatiemodel (SIMPatient) en afgeleid van Nictiz nl-core-Patient.",
       "exampleBoolean" : false
     },
     {
@@ -946,13 +1137,13 @@
       },
       {
         "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
-        "valueUri" : "StructureDefinition-patient-san.html"
+        "valueUri" : "StructureDefinition-sb-cva-patient.html"
       }],
       "reference" : {
-        "reference" : "StructureDefinition/patient-san"
+        "reference" : "StructureDefinition/sb-cva-patient"
       },
-      "name" : "Patient (SAN)",
-      "description" : "Santeon FHIR R4-profiel voor patiëntgegevens, gebaseerd op het Santeon Informatiemodel (SIMPatient) en afgeleid van Nictiz nl-core-Patient.",
+      "name" : "Patient (sb-cva)",
+      "description" : "Patient as exported in dataset sb-cva: derived from PatientSan, generated from the data requirements of the dataset. Elements the dataset does not ask for are closed.",
       "exampleBoolean" : false
     },
     {
@@ -978,22 +1169,6 @@
       },
       {
         "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
-        "valueUri" : "StructureDefinition-procedure-san-kpi.html"
-      }],
-      "reference" : {
-        "reference" : "StructureDefinition/procedure-san-kpi"
-      },
-      "name" : "Procedure (SAN KPI)",
-      "description" : "The one Procedure profile of the model, generated from the KPI and dataset definitions. Allowed codes: ProcedureCodeSanKpi. Elements nothing asks for are closed.",
-      "exampleBoolean" : false
-    },
-    {
-      "extension" : [{
-        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
-        "valueString" : "StructureDefinition:resource"
-      },
-      {
-        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
         "valueUri" : "StructureDefinition-procedure-san.html"
       }],
       "reference" : {
@@ -1006,17 +1181,65 @@
     {
       "extension" : [{
         "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "StructureDefinition:resource"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "StructureDefinition-sb-cva-procedure.html"
+      }],
+      "reference" : {
+        "reference" : "StructureDefinition/sb-cva-procedure"
+      },
+      "name" : "Procedure (sb-cva)",
+      "description" : "Procedure as exported in dataset sb-cva: derived from ProcedureSan, generated from the data requirements of the dataset. Allowed codes: SbCvaProcedureCode. Elements the dataset does not ask for are closed.",
+      "exampleBoolean" : false
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "StructureDefinition:resource"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "StructureDefinition-sb-ibd-procedure.html"
+      }],
+      "reference" : {
+        "reference" : "StructureDefinition/sb-ibd-procedure"
+      },
+      "name" : "Procedure (sb-ibd)",
+      "description" : "Procedure as exported in dataset sb-ibd: derived from ProcedureSan, generated from the data requirements of the dataset. Allowed codes: SbIbdProcedureCode. Elements the dataset does not ask for are closed.",
+      "exampleBoolean" : false
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
         "valueString" : "ValueSet"
       },
       {
         "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
-        "valueUri" : "ValueSet-procedureCode-san-kpi.html"
+        "valueUri" : "ValueSet-sb-cva-procedure-code.html"
       }],
       "reference" : {
-        "reference" : "ValueSet/procedureCode-san-kpi"
+        "reference" : "ValueSet/sb-cva-procedure-code"
       },
-      "name" : "Procedure code (SAN KPI)",
-      "description" : "Every code a KPI definition asks for on Procedure. The union of the ObservationDefinition codes and the value sets referenced by the Procedure criteria of all KPI definitions.",
+      "name" : "Procedure code (sb-cva)",
+      "description" : "Every code the data requirements of dataset sb-cva ask for on Procedure: the ObservationDefinition codes and the value sets referenced by its Procedure criteria.",
+      "exampleBoolean" : false
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "ValueSet"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "ValueSet-sb-ibd-procedure-code.html"
+      }],
+      "reference" : {
+        "reference" : "ValueSet/sb-ibd-procedure-code"
+      },
+      "name" : "Procedure code (sb-ibd)",
+      "description" : "Every code the data requirements of dataset sb-ibd ask for on Procedure: the ObservationDefinition codes and the value sets referenced by its Procedure criteria.",
       "exampleBoolean" : false
     },
     {
@@ -1033,6 +1256,38 @@
       },
       "name" : "QuestionnaireResponse (SAN)",
       "description" : "Santeon FHIR R4-profiel voor ingevulde vragenlijsten, gebaseerd op het Santeon Informatiemodel (SIMVragenlijstAntwoord) en afgeleid van FHIR R4 QuestionnaireResponse.",
+      "exampleBoolean" : false
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "StructureDefinition:resource"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "StructureDefinition-sb-cva-questionnaireresponse.html"
+      }],
+      "reference" : {
+        "reference" : "StructureDefinition/sb-cva-questionnaireresponse"
+      },
+      "name" : "QuestionnaireResponse (sb-cva)",
+      "description" : "QuestionnaireResponse as exported in dataset sb-cva: derived from QuestionnaireResponseSan, generated from the data requirements of the dataset. Elements the dataset does not ask for are closed.",
+      "exampleBoolean" : false
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "StructureDefinition:resource"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "StructureDefinition-sb-ibd-questionnaireresponse.html"
+      }],
+      "reference" : {
+        "reference" : "StructureDefinition/sb-ibd-questionnaireresponse"
+      },
+      "name" : "QuestionnaireResponse (sb-ibd)",
+      "description" : "QuestionnaireResponse as exported in dataset sb-ibd: derived from QuestionnaireResponseSan, generated from the data requirements of the dataset. Elements the dataset does not ask for are closed.",
       "exampleBoolean" : false
     },
     {
@@ -1073,34 +1328,106 @@
     },
     {
       "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/implementationguide-resource-format",
+        "valueCode" : "application/fhir+json"
+      },
+      {
         "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
-        "valueString" : "ValueSet"
+        "valueString" : "Binary"
       },
       {
         "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
-        "valueUri" : "ValueSet-Santeon-MetingNaamCodelijst.html"
+        "valueUri" : "Binary-sb-cva.html"
       }],
       "reference" : {
-        "reference" : "ValueSet/Santeon-MetingNaamCodelijst"
+        "reference" : "Binary/sb-cva"
       },
-      "name" : "Santeon_MetingNaamCodelijst",
-      "description" : "ValueSet met metingnamen die binnen het Santeon Informatiemodel worden gebruikt.",
+      "name" : "sb-cva",
+      "description" : "Dataset for adult stroke (CVA) patients.",
       "exampleBoolean" : false
     },
     {
       "extension" : [{
         "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
-        "valueString" : "StructureDefinition:logical"
+        "valueString" : "Parameters"
       },
       {
         "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
-        "valueUri" : "StructureDefinition-SIMTabakGebruik.html"
+        "valueUri" : "Parameters-sb-cva-export.html"
       }],
       "reference" : {
-        "reference" : "StructureDefinition/SIMTabakGebruik"
+        "reference" : "Parameters/sb-cva-export"
       },
-      "name" : "Tabakgebruik (model)",
-      "description" : "Generiek logisch model voor de vastgelegde rookstatus van een patiënt binnen het Santeon Informatiemodel.",
+      "name" : "sb-cva export parameters (generated)",
+      "description" : "_type, _typeFilter and _elements of the sb-cva export.",
+      "exampleBoolean" : false
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "Group"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "Group-sb-cva-cohort.html"
+      }],
+      "reference" : {
+        "reference" : "Group/sb-cva-cohort"
+      },
+      "name" : "sb-cva Group (generated)",
+      "description" : "Group of the sb-cva dataset as bulk-data member-filters.",
+      "exampleBoolean" : false
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/implementationguide-resource-format",
+        "valueCode" : "application/fhir+json"
+      },
+      {
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "Binary"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "Binary-sb-ibd.html"
+      }],
+      "reference" : {
+        "reference" : "Binary/sb-ibd"
+      },
+      "name" : "sb-ibd",
+      "description" : "Dataset for adult IBD patients.",
+      "exampleBoolean" : false
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "Parameters"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "Parameters-sb-ibd-export.html"
+      }],
+      "reference" : {
+        "reference" : "Parameters/sb-ibd-export"
+      },
+      "name" : "sb-ibd export parameters (generated)",
+      "description" : "_type, _typeFilter and _elements of the sb-ibd export.",
+      "exampleBoolean" : false
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "Group"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "Group-sb-ibd-cohort.html"
+      }],
+      "reference" : {
+        "reference" : "Group/sb-ibd-cohort"
+      },
+      "name" : "sb-ibd Group (generated)",
+      "description" : "Group of the sb-ibd dataset as bulk-data member-filters.",
       "exampleBoolean" : false
     },
     {
@@ -1138,22 +1465,6 @@
     {
       "extension" : [{
         "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
-        "valueString" : "ValueSet"
-      },
-      {
-        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
-        "valueUri" : "ValueSet-local-verrichting-codes-nza.html"
-      }],
-      "reference" : {
-        "reference" : "ValueSet/local-verrichting-codes-nza"
-      },
-      "name" : "Verrichting Type Codes NZa (Scopie)",
-      "description" : "De specifieke NZa-verrichtingencodes voor de scopie-indicator.",
-      "exampleBoolean" : false
-    },
-    {
-      "extension" : [{
-        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
         "valueString" : "StructureDefinition:logical"
       },
       {
@@ -1170,6 +1481,22 @@
     {
       "extension" : [{
         "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "CodeSystem"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "CodeSystem-nza-zorgactiviteit.html"
+      }],
+      "reference" : {
+        "reference" : "CodeSystem/nza-zorgactiviteit"
+      },
+      "name" : "Zorgactiviteiten (NZa), fragment",
+      "description" : "Zorgactiviteiten uit het NZa dbc-pakket, bestand '20260101 Zorgactiviteiten Tabel v20251001.csv' (PUC_801981_22). Omgezet door _syncDefinitions.py. De OID is een aanname. Alleen de codes die de definities gebruiken.",
+      "exampleBoolean" : false
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
         "valueString" : "StructureDefinition:logical"
       },
       {
@@ -1181,6 +1508,22 @@
       },
       "name" : "Zorgplan (model)",
       "description" : "Generiek logisch model voor een zorgplan (deelname aan een zorgpad of thuismonitoringprogramma) binnen het Santeon Informatiemodel.",
+      "exampleBoolean" : false
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "CodeSystem"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "CodeSystem-nza-zorgtype.html"
+      }],
+      "reference" : {
+        "reference" : "CodeSystem/nza-zorgtype"
+      },
+      "name" : "Zorgtypen (NZa), fragment",
+      "description" : "Zorgtypen uit het NZa dbc-pakket, bestand '20260101 Elektronische Typeringslijst v20250501.csv' (PUC_789350_22). Omgezet door _syncDefinitions.py. De OID is een aanname. Alleen de codes die de definities gebruiken.",
       "exampleBoolean" : false
     }],
     "page" : {
@@ -1207,14 +1550,19 @@
         "title" : "Datasets",
         "generation" : "markdown",
         "page" : [{
-          "nameUrl" : "ibd-dataset.html",
-          "title" : "IBD",
+          "nameUrl" : "sb-ibd.html",
+          "title" : "sb-ibd",
+          "generation" : "markdown"
+        },
+        {
+          "nameUrl" : "sb-cva.html",
+          "title" : "sb-cva",
           "generation" : "markdown"
         }]
       },
       {
-        "nameUrl" : "kpi-definitions.html",
-        "title" : "KPI definitions",
+        "nameUrl" : "data-requirements.html",
+        "title" : "Data requirements",
         "generation" : "markdown"
       },
       {

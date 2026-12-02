@@ -9,8 +9,9 @@
     "oids" : ["2.16.840.1.113883.6.1"],
     "uses" : {
     },
-    "ValueSet-observationCode-san-kpi.html" : "Observation code (SAN KPI)",
-    "ValueSet-Santeon-MetingNaamCodelijst.html" : "Santeon_MetingNaamCodelijst"
+    "ValueSet-sb-ibd-observation-code.html" : "Observation code (sb-ibd)",
+    "ValueSet-sb-cva-observation-code.html" : "Observation code (sb-cva)",
+    "ValueSet-observation-codes-san.html" : "Observation codes (SAN)"
   },
   {
     "url" : "http://snomed.info/sct",
@@ -22,10 +23,10 @@
     "oids" : ["2.16.840.1.113883.6.96"],
     "uses" : {
     },
-    "ValueSet-observationCode-san-kpi.html" : "Observation code (SAN KPI)",
+    "ValueSet-sb-cva-procedure-code.html" : "Procedure code (sb-cva)",
     "ValueSet-TabakGebruikStatusCodelijst.html" : "TabakGebruikStatusCodelijst",
-    "ValueSet-Santeon-MetingNaamCodelijst.html" : "Santeon_MetingNaamCodelijst",
-    "ValueSet-AlcoholGebruikStatusCodelijst.html" : "AlcoholGebruikStatusCodelijst"
+    "ValueSet-2.16.840.1.113883.2.4.3.11.60.40.2.7.3.2--20200901000000.html" : "AlcoholGebruikStatusCodelijst",
+    "ValueSet-observation-codes-san.html" : "Observation codes (SAN)"
   },
   {
     "url" : "http://terminology.hl7.org/CodeSystem/v3-ActPriority",
@@ -50,11 +51,11 @@
     "uses" : {
     },
     "ValueSet-TabakGebruikStatusCodelijst.html" : "TabakGebruikStatusCodelijst",
-    "ValueSet-AlcoholGebruikStatusCodelijst.html" : "AlcoholGebruikStatusCodelijst"
+    "ValueSet-2.16.840.1.113883.2.4.3.11.60.40.2.7.3.2--20200901000000.html" : "AlcoholGebruikStatusCodelijst"
   },
   {
     "url" : "https://ig.santeon.nl/sim-on-fhir/CodeSystem/deidentification-action-cs",
-    "version" : "0.1.0",
+    "version" : "0.1.0-snapshot-99c2b9f",
     "status" : "active",
     "name" : "DeidentificationActionCS",
     "title" : "De-identification Action Code System",
@@ -62,5 +63,17 @@
     "uses" : {
     },
     "ValueSet-deidentification-action-vs.html" : "De-identification Action Value Set"
+  },
+  {
+    "url" : "urn:oid:2.16.840.1.113883.2.4.3.27.15.5",
+    "version" : "0.1.0-snapshot-99c2b9f",
+    "status" : "active",
+    "name" : "NzaZorgactiviteit",
+    "title" : "Zorgactiviteiten (NZa), fragment",
+    "description" : "Zorgactiviteiten uit het NZa dbc-pakket, bestand '20260101 Zorgactiviteiten Tabel v20251001.csv' (PUC_801981_22). Omgezet door _syncDefinitions.py. De OID is een aanname. Alleen de codes die de definities gebruiken.",
+    "oids" : ["2.16.840.1.113883.2.4.3.27.15.5"],
+    "uses" : {
+    },
+    "ValueSet-sb-ibd-procedure-code.html" : "Procedure code (sb-ibd)"
   }]
 }

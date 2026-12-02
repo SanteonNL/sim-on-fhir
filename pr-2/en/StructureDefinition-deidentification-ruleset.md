@@ -1,4 +1,4 @@
-# De-identification ruleset (model) - SIM on FHIR v0.1.0
+# De-identification ruleset (model) - SIM on FHIR v0.1.0-snapshot-99c2b9f
 
 ## Logical Model: De-identification ruleset (model) 
 
@@ -25,11 +25,11 @@ Other representations of profile: [CSV](../StructureDefinition-deidentification-
   "resourceType" : "StructureDefinition",
   "id" : "deidentification-ruleset",
   "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/deidentification-ruleset",
-  "version" : "0.1.0",
+  "version" : "0.1.0-snapshot-99c2b9f",
   "name" : "DeidentificationRuleset",
   "title" : "De-identification ruleset (model)",
   "status" : "draft",
-  "date" : "2026-12-01T16:25:33+00:00",
+  "date" : "2026-12-02T10:08:30+00:00",
   "publisher" : "Santeon",
   "contact" : [{
     "name" : "Santeon",

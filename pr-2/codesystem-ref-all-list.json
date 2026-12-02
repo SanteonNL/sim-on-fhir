@@ -236,10 +236,11 @@
     "oids" : ["2.16.840.1.113883.6.1"],
     "uses" : {
     },
-    "ValueSet-observationCode-san-kpi.html" : "Observation code (SAN KPI)",
+    "http://terminology.hl7.org/7.4.0/ValueSet-pronouns.html" : "Personal Pronouns",
+    "ValueSet-sb-ibd-observation-code.html" : "Observation code (sb-ibd)",
+    "ValueSet-sb-cva-observation-code.html" : "Observation code (sb-cva)",
     "http://hl7.org/fhir/R4/valueset-observation-codes.html" : "LOINC Codes",
-    "ValueSet-Santeon-MetingNaamCodelijst.html" : "Santeon_MetingNaamCodelijst",
-    "http://terminology.hl7.org/7.4.0/ValueSet-pronouns.html" : "Personal Pronouns"
+    "ValueSet-observation-codes-san.html" : "Observation codes (SAN)"
   },
   {
     "url" : "http://snomed.info/sct",
@@ -251,45 +252,42 @@
     "oids" : ["2.16.840.1.113883.6.96"],
     "uses" : {
     },
-    "ValueSet-observationCode-san-kpi.html" : "Observation code (SAN KPI)",
-    "http://hl7.org/fhir/R4/valueset-procedure-code.html" : "Procedure Codes (SNOMED CT)",
-    "http://hl7.org/fhir/R4/valueset-observation-methods.html" : "Observation Methods",
-    "http://terminology.hl7.org/7.4.0/ValueSet-gender-identity.html" : "Gender Identity",
-    "http://hl7.org/fhir/R4/valueset-device-kind.html" : "FHIR Device Types",
-    "http://hl7.org/fhir/R4/valueset-device-action.html" : "Procedure Device Action Codes",
-    "http://hl7.org/fhir/R4/valueset-medication-codes.html" : "SNOMED CT Medication Codes",
-    "http://hl7.org/fhir/R4/valueset-approach-site-codes.html" : "SNOMED CT Anatomical Structure for Administration Site Codes",
-    "http://hl7.org/fhir/R4/valueset-encounter-reason.html" : "Encounter Reason Codes",
-    "http://hl7.org/fhir/R4/valueset-condition-code.html" : "Condition/Problem/Diagnosis Codes",
-    "http://hl7.org/fhir/R4/valueset-medication-as-needed-reason.html" : "SNOMED CT Medication As Needed Reason Codes",
-    "http://hl7.org/fhir/R4/valueset-procedure-not-performed-reason.html" : "Procedure Not Performed Reason (SNOMED-CT)",
-    "http://hl7.org/fhir/R4/valueset-route-codes.html" : "SNOMED CT Route Codes",
-    "http://hl7.org/fhir/R4/valueset-care-plan-category.html" : "Care Plan Category",
-    "http://decor.nictiz.nl/decor/services/RetrieveValueSet?prefix=gbb2026bbr-&version=&id=2.16.840.1.113883.2.4.3.11.60.153.11.25&effectiveDate=2026-06-19T10:36:37" : "VerrichtingCategorieCodelijst",
-    "http://hl7.org/fhir/R4/valueset-condition-stage-type.html" : "Condition Stage Type",
-    "ValueSet-Santeon-MetingNaamCodelijst.html" : "Santeon_MetingNaamCodelijst",
-    "http://hl7.org/fhir/R4/valueset-procedure-category.html" : "Procedure Category Codes (SNOMED CT)",
-    "http://hl7.org/fhir/R4/valueset-referencerange-appliesto.html" : "Observation Reference Range Applies To Codes",
-    "http://hl7.org/fhir/R4/valueset-clinical-findings.html" : "SNOMED CT Clinical Findings",
-    "http://hl7.org/fhir/R4/valueset-procedure-followup.html" : "Procedure Follow up Codes (SNOMED CT)",
-    "http://hl7.org/fhir/uv/ips/STU2/ValueSet-problems-uv-ips.html" : "Problems - IPS",
-    "http://hl7.org/fhir/R4/valueset-body-site.html" : "SNOMED CT Body Structures",
     "ValueSet-TabakGebruikStatusCodelijst.html" : "TabakGebruikStatusCodelijst",
     "http://decor.nictiz.nl/decor/services/RetrieveValueSet?prefix=gbb2026bbr-&version=&id=2.16.840.1.113883.2.4.3.11.60.153.11.21&effectiveDate=2026-06-19T10:32:21" : "VerrichtingMethodeCodelijst",
-    "http://hl7.org/fhir/R4/valueset-performer-role.html" : "Procedure Performer Role Codes",
-    "http://hl7.org/fhir/R4/valueset-administration-method-codes.html" : "SNOMED CT Administration Method Codes",
-    "http://hl7.org/fhir/R4/valueset-care-plan-activity-outcome.html" : "Care Plan Activity Outcome",
-    "http://decor.nictiz.nl/decor/services/RetrieveValueSet?prefix=gbb2026bbr-&version=&id=2.16.840.1.113883.2.4.3.11.60.153.11.7&effectiveDate=2026-06-19T09:25:03" : "VerrichtingNaamSNOMEDCodelijst",
-    "http://hl7.org/fhir/R4/valueset-manifestation-or-symptom.html" : "Manifestation and Symptom Codes",
-    "http://decor.nictiz.nl/decor/services/RetrieveValueSet?prefix=gbb2026bbr-&version=&id=2.16.840.1.113883.2.4.3.11.60.153.11.22&effectiveDate=2026-06-19T10:33:41" : "UitkomstSNOMEDCodelijst",
-    "ValueSet-AlcoholGebruikStatusCodelijst.html" : "AlcoholGebruikStatusCodelijst",
-    "http://hl7.org/fhir/R4/valueset-additional-instruction-codes.html" : "SNOMED CT Additional Dosage Instructions",
-    "http://hl7.org/fhir/R5/valueset-therapy.html" : "Therapy",
-    "http://hl7.org/fhir/R4/valueset-questionnaire-answers.html" : "Questionnaire Answer Codes",
-    "http://hl7.org/fhir/R4/valueset-condition-severity.html" : "Condition/Diagnosis Severity",
-    "http://hl7.org/fhir/R4/valueset-procedure-outcome.html" : "Procedure Outcome Codes (SNOMED CT)",
     "http://hl7.org/fhir/R4/valueset-condition-stage.html" : "Condition Stage",
-    "http://hl7.org/fhir/R4/valueset-procedure-reason.html" : "Procedure Reason Codes"
+    "http://hl7.org/fhir/R4/valueset-procedure-not-performed-reason.html" : "Procedure Not Performed Reason (SNOMED-CT)",
+    "http://hl7.org/fhir/R4/valueset-procedure-followup.html" : "Procedure Follow up Codes (SNOMED CT)",
+    "http://hl7.org/fhir/R4/valueset-encounter-reason.html" : "Encounter Reason Codes",
+    "http://hl7.org/fhir/R4/valueset-condition-code.html" : "Condition/Problem/Diagnosis Codes",
+    "http://decor.nictiz.nl/decor/services/RetrieveValueSet?prefix=gbb2026bbr-&version=&id=2.16.840.1.113883.2.4.3.11.60.153.11.7&effectiveDate=2026-06-19T09:25:03" : "VerrichtingNaamSNOMEDCodelijst",
+    "ValueSet-observation-codes-san.html" : "Observation codes (SAN)",
+    "http://terminology.hl7.org/7.4.0/ValueSet-gender-identity.html" : "Gender Identity",
+    "http://hl7.org/fhir/R4/valueset-medication-as-needed-reason.html" : "SNOMED CT Medication As Needed Reason Codes",
+    "http://hl7.org/fhir/R4/valueset-device-action.html" : "Procedure Device Action Codes",
+    "http://hl7.org/fhir/R4/valueset-manifestation-or-symptom.html" : "Manifestation and Symptom Codes",
+    "http://hl7.org/fhir/R4/valueset-device-kind.html" : "FHIR Device Types",
+    "http://hl7.org/fhir/R4/valueset-referencerange-appliesto.html" : "Observation Reference Range Applies To Codes",
+    "http://hl7.org/fhir/R4/valueset-additional-instruction-codes.html" : "SNOMED CT Additional Dosage Instructions",
+    "ValueSet-sb-cva-procedure-code.html" : "Procedure code (sb-cva)",
+    "http://hl7.org/fhir/R4/valueset-medication-codes.html" : "SNOMED CT Medication Codes",
+    "http://hl7.org/fhir/R4/valueset-clinical-findings.html" : "SNOMED CT Clinical Findings",
+    "http://hl7.org/fhir/uv/ips/STU2/ValueSet-problems-uv-ips.html" : "Problems - IPS",
+    "http://hl7.org/fhir/R4/valueset-condition-severity.html" : "Condition/Diagnosis Severity",
+    "http://hl7.org/fhir/R4/valueset-body-site.html" : "SNOMED CT Body Structures",
+    "http://decor.nictiz.nl/decor/services/RetrieveValueSet?prefix=gbb2026bbr-&version=&id=2.16.840.1.113883.2.4.3.11.60.153.11.22&effectiveDate=2026-06-19T10:33:41" : "UitkomstSNOMEDCodelijst",
+    "http://hl7.org/fhir/R5/valueset-therapy.html" : "Therapy",
+    "http://hl7.org/fhir/R4/valueset-route-codes.html" : "SNOMED CT Route Codes",
+    "http://decor.nictiz.nl/decor/services/RetrieveValueSet?prefix=gbb2026bbr-&version=&id=2.16.840.1.113883.2.4.3.11.60.153.11.25&effectiveDate=2026-06-19T10:36:37" : "VerrichtingCategorieCodelijst",
+    "http://hl7.org/fhir/R4/valueset-procedure-code.html" : "Procedure Codes (SNOMED CT)",
+    "http://hl7.org/fhir/R4/valueset-care-plan-category.html" : "Care Plan Category",
+    "ValueSet-2.16.840.1.113883.2.4.3.11.60.40.2.7.3.2--20200901000000.html" : "AlcoholGebruikStatusCodelijst",
+    "http://hl7.org/fhir/R4/valueset-condition-stage-type.html" : "Condition Stage Type",
+    "http://hl7.org/fhir/R4/valueset-approach-site-codes.html" : "SNOMED CT Anatomical Structure for Administration Site Codes",
+    "http://hl7.org/fhir/R4/valueset-administration-method-codes.html" : "SNOMED CT Administration Method Codes",
+    "http://hl7.org/fhir/R4/valueset-performer-role.html" : "Procedure Performer Role Codes",
+    "http://hl7.org/fhir/R4/valueset-care-plan-activity-outcome.html" : "Care Plan Activity Outcome",
+    "http://hl7.org/fhir/R4/valueset-observation-methods.html" : "Observation Methods",
+    "http://hl7.org/fhir/R4/valueset-questionnaire-answers.html" : "Questionnaire Answer Codes"
   },
   {
     "url" : "http://terminology.hl7.org/CodeSystem/admit-source",
@@ -350,8 +348,8 @@
     "uses" : {
     },
     "http://terminology.hl7.org/7.4.0/ValueSet-sex-parameter-for-clinical-use.html" : "Sex Parameter for Clinical Use",
-    "http://terminology.hl7.org/7.4.0/ValueSet-gender-identity.html" : "Gender Identity",
-    "http://hl7.org/fhir/R4/valueset-data-absent-reason.html" : "DataAbsentReason"
+    "http://hl7.org/fhir/R4/valueset-data-absent-reason.html" : "DataAbsentReason",
+    "http://terminology.hl7.org/7.4.0/ValueSet-gender-identity.html" : "Gender Identity"
   },
   {
     "url" : "http://terminology.hl7.org/CodeSystem/diagnosis-role",
@@ -652,10 +650,10 @@
     "uses" : {
     },
     "ValueSet-TabakGebruikStatusCodelijst.html" : "TabakGebruikStatusCodelijst",
+    "ValueSet-2.16.840.1.113883.2.4.3.11.60.40.2.7.3.2--20200901000000.html" : "AlcoholGebruikStatusCodelijst",
     "http://hl7.org/fhir/R4/valueset-encounter-special-courtesy.html" : "Special courtesy",
-    "http://terminology.hl7.org/7.4.0/ValueSet-gender-identity.html" : "Gender Identity",
     "http://hl7.org/fhir/R4/valueset-marital-status.html" : "MaritalStatus",
-    "ValueSet-AlcoholGebruikStatusCodelijst.html" : "AlcoholGebruikStatusCodelijst"
+    "http://terminology.hl7.org/7.4.0/ValueSet-gender-identity.html" : "Gender Identity"
   },
   {
     "url" : "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation",
@@ -718,7 +716,7 @@
   },
   {
     "url" : "https://ig.santeon.nl/sim-on-fhir/CodeSystem/deidentification-action-cs",
-    "version" : "0.1.0",
+    "version" : "0.1.0-snapshot-99c2b9f",
     "status" : "active",
     "name" : "DeidentificationActionCS",
     "title" : "De-identification Action Code System",
@@ -737,5 +735,17 @@
     "uses" : {
     },
     "http://hl7.org/fhir/R4/valueset-languages.html" : "Common Languages"
+  },
+  {
+    "url" : "urn:oid:2.16.840.1.113883.2.4.3.27.15.5",
+    "version" : "0.1.0-snapshot-99c2b9f",
+    "status" : "active",
+    "name" : "NzaZorgactiviteit",
+    "title" : "Zorgactiviteiten (NZa), fragment",
+    "description" : "Zorgactiviteiten uit het NZa dbc-pakket, bestand '20260101 Zorgactiviteiten Tabel v20251001.csv' (PUC_801981_22). Omgezet door _syncDefinitions.py. De OID is een aanname. Alleen de codes die de definities gebruiken.",
+    "oids" : ["2.16.840.1.113883.2.4.3.27.15.5"],
+    "uses" : {
+    },
+    "ValueSet-sb-ibd-procedure-code.html" : "Procedure code (sb-ibd)"
   }]
 }

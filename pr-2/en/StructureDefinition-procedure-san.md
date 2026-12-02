@@ -1,10 +1,10 @@
-# Procedure (SAN) - SIM on FHIR v0.1.0
+# Procedure (SAN) - SIM on FHIR v0.1.0-snapshot-99c2b9f
 
 ## Resource Profile: Procedure (SAN) 
 
 **Usages:**
 
-* This Profile is not used by any profiles in this Specification
+* Derived from this Profile: [Procedure (sb-cva)](StructureDefinition-sb-cva-procedure.md) and [Procedure (sb-ibd)](StructureDefinition-sb-ibd-procedure.md)
 
 You can also check for [usages in the FHIR IG Statistics](https://packages2.fhir.org/xig/resource/santeon.sim-on-fhir|current/StructureDefinition/StructureDefinition-procedure-san.json)
 
@@ -29,11 +29,11 @@ Other representations of profile: [CSV](../StructureDefinition-procedure-san.csv
     "valueCanonical" : "http://hl7.eu/fhir/base/StructureDefinition/procedure-eu-core"
   }],
   "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/procedure-san",
-  "version" : "0.1.0",
+  "version" : "0.1.0-snapshot-99c2b9f",
   "name" : "ProcedureSan",
   "title" : "Procedure (SAN)",
   "status" : "draft",
-  "date" : "2026-12-01T16:25:33+00:00",
+  "date" : "2026-12-02T10:08:30+00:00",
   "publisher" : "Santeon",
   "contact" : [{
     "name" : "Santeon",

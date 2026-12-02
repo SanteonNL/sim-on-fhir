@@ -1,4 +1,4 @@
-# DBC/Zorgtraject (model) - SIM on FHIR v0.1.0
+# DBC/Zorgtraject (model) - SIM on FHIR v0.1.0-snapshot-99c2b9f
 
 ## Logical Model: DBC/Zorgtraject (model) 
 
@@ -25,11 +25,11 @@ Other representations of profile: [CSV](../StructureDefinition-SIMDBC.csv), [Exc
   "resourceType" : "StructureDefinition",
   "id" : "SIMDBC",
   "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/SIMDBC",
-  "version" : "0.1.0",
+  "version" : "0.1.0-snapshot-99c2b9f",
   "name" : "SIMDBC",
   "title" : "DBC/Zorgtraject (model)",
   "status" : "draft",
-  "date" : "2026-12-01T16:25:33+00:00",
+  "date" : "2026-12-02T10:08:30+00:00",
   "publisher" : "Santeon",
   "contact" : [{
     "name" : "Santeon",
@@ -266,8 +266,8 @@ Other representations of profile: [CSV](../StructureDefinition-SIMDBC.csv), [Exc
     {
       "id" : "SIMDBC.Geldig",
       "path" : "SIMDBC.Geldig",
-      "short" : "Geeft aan of de DBC administratief geldig is",
-      "definition" : "Geeft aan of de DBC administratief geldig is",
+      "short" : "Geeft aan of de DBC administratief geldig is (niet vervallen; HIX: VERVALLEN = 0)",
+      "definition" : "Geeft aan of de DBC administratief geldig is (niet vervallen; HIX: VERVALLEN = 0)",
       "min" : 0,
       "max" : "1",
       "type" : [{
@@ -276,6 +276,11 @@ Other representations of profile: [CSV](../StructureDefinition-SIMDBC.csv), [Exc
       "mapping" : [{
         "identity" : "SIMDBCFromSIMCSV",
         "map" : "DBC;DBCgeldig"
+      },
+      {
+        "identity" : "SIMDBCToFHIR",
+        "map" : "EpisodeOfCare.status",
+        "comment" : "Afleiding: Geldig = false -> entered-in-error; Geldig = true zonder SluitingsDatum -> active; Geldig = true met SluitingsDatum -> finished."
       }]
     },
     {

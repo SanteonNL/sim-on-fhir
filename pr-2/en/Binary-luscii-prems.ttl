@@ -1,0 +1,21 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# - resource -------------------------------------------------------------------
+
+<https://ig.santeon.nl/sim-on-fhir/Binary/luscii-prems> a fhir:Binary ;
+  fhir:nodeRole fhir:treeRoot ;
+  fhir:Resource.id [ fhir:value "luscii-prems"] ;
+  fhir:Resource.language [ fhir:value "en"] ;
+  fhir:Binary.contentType [ fhir:value "application/fhir+json"] ;
+  fhir:Binary.data [ fhir:value "ewogICJyZXNvdXJjZVR5cGUiOiAiaHR0cHM6Ly9pZy5zYW50ZW9uLm5sL3NpbS1vbi1maGlyL1N0cnVjdHVyZURlZmluaXRpb24vZGF0YS1yZXF1aXJlbWVudC1kZWZpbml0aW9uIiwKICAiaWQiOiAibHVzY2lpLXByZW1zIiwKICAidGl0bGUiOiAiTHVzY2lpIFBSRU1zIiwKICAiZGVzY3JpcHRpb24iOiAiSW5nZXZ1bGRlIEx1c2NpaSBQUkVNLXZyYWdlbmxpanN0ZW4gKGVydmFyaW5nIG1ldCB6b3JnIG9wIGFmc3RhbmQpLCB2cmFnZW4gSUNfMDAwMjUzIHQvbSBJQ18wMDAyNTcuIERlIHZyYWdlbmxpanN0IGtvbXQgdWl0IEFSVC1ERUNPUjsgaGV0IGhlbGUgZm9ybXVsaWVyIHdvcmR0IG9wZ2V2cmFhZ2QuIiwKICAidmVyc2lvbiI6ICIwLjEuMCIsCiAgImNyaXRlcmlhIjogWwogICAgewogICAgICAicmVzb3VyY2UiOiAiUXVlc3Rpb25uYWlyZVJlc3BvbnNlIiwKICAgICAgInBhcmFtIjogWwogICAgICAgIHsKICAgICAgICAgICJuYW1lIjogInF1ZXN0aW9ubmFpcmUiLAogICAgICAgICAgInZhbHVlIjogIntxOmx1c2NpaS1wcmVtc30iCiAgICAgICAgfSwKICAgICAgICB7CiAgICAgICAgICAibmFtZSI6ICJhdXRob3JlZCIsCiAgICAgICAgICAidmFsdWUiOiAiZ2UyMDE4LTAxLTAxIgogICAgICAgIH0KICAgICAgXSwKICAgICAgImVsZW1lbnQiOiBbCiAgICAgICAgInF1ZXN0aW9ubmFpcmUiLAogICAgICAgICJhdXRob3JlZCIsCiAgICAgICAgIml0ZW0iLAogICAgICAgICJzdWJqZWN0IgogICAgICBdCiAgICB9CiAgXQp9Cg=="^^xsd:base64Binary] .
+
+# - ontology header ------------------------------------------------------------
+
+<https://ig.santeon.nl/sim-on-fhir/Binary/luscii-prems.ttl> a owl:Ontology ;
+  owl:imports fhir:fhir.ttl .
+
+# -------------------------------------------------------------------------------------
+

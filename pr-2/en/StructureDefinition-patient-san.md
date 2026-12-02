@@ -1,10 +1,10 @@
-# Patient (SAN) - SIM on FHIR v0.1.0
+# Patient (SAN) - SIM on FHIR v0.1.0-snapshot-99c2b9f
 
 ## Resource Profile: Patient (SAN) 
 
 **Usages:**
 
-* This Profile is not used by any profiles in this Specification
+* Derived from this Profile: [Patient (sb-cva)](StructureDefinition-sb-cva-patient.md)
 
 You can also check for [usages in the FHIR IG Statistics](https://packages2.fhir.org/xig/resource/santeon.sim-on-fhir|current/StructureDefinition/StructureDefinition-patient-san.json)
 
@@ -29,11 +29,11 @@ Other representations of profile: [CSV](../StructureDefinition-patient-san.csv),
     "valueCanonical" : "http://hl7.eu/fhir/base/StructureDefinition/patient-eu-core"
   }],
   "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/patient-san",
-  "version" : "0.1.0",
+  "version" : "0.1.0-snapshot-99c2b9f",
   "name" : "PatientSan",
   "title" : "Patient (SAN)",
   "status" : "draft",
-  "date" : "2026-12-01T16:25:33+00:00",
+  "date" : "2026-12-02T10:08:30+00:00",
   "publisher" : "Santeon",
   "contact" : [{
     "name" : "Santeon",
@@ -59,7 +59,7 @@ Other representations of profile: [CSV](../StructureDefinition-patient-san.csv),
   },
   {
     "identity" : "PatientSanToNlCore",
-    "uri" : "http://ig.nictiz.nl/gbb/StructureDefinition/nl-core-Patient",
+    "uri" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/SIMPatient",
     "name" : "Nictiz nl-core-Patient",
     "comment" : "Technische delta-analyse tussen PatientSan en Nictiz nl-core-Patient (referentieversie 1.0.0-alpha.2). Legt per FHIR-element binnen de IBD-scope de uitkomst van de vergelijking vast. Equivalent betekent dat het element is beoordeeld en er geen relevant technisch verschil is vastgesteld. 🟡 Verschil vastgesteld of nader te beoordelen."
   },

@@ -1,64 +1,81 @@
-Source File	Size	loadResources	load	generateSnapshots	load-configure	scan	loadDepInfo	loadInfo	checkR4R4B	generateNarratives	validate	loadLists	checkConformanceResources	checkConformanceResources2	checkConformanceResources3	generateLogicalMaps	validateExpressions	scanForUsageStats	checkURLsUnique	processProvenanceDetails	translate	generate1	generate2	generateLogicals	makeDependencies	generateExampleZip	generateValidationPack	scanProfilesForR5	scanExamplesForR5
-/fsh-generated/resources/ImplementationGuide-santeon.sim-on-fhir.json	21118	-	0	0	1	0	0	0	9	157	0	0	0	0	0	0	0	1	0	0	0	123	125	0	0	0	5	0	1
-fsh-generated/resources/CodeSystem-deidentification-action-cs.json	1144	3	0	0	2	0	1	0	1	7	0	0	0	0	0	0	0	0	0	0	0	26	118	0	0	0	0	0	0
-fsh-generated/resources/Group-ibd-dataset-cohort.json	809	2	0	0	0	0	0	0	0	20	0	0	0	0	0	0	0	0	0	0	0	10	29	0	0	0	1	0	0
-fsh-generated/resources/ObservationDefinition-od-alcohol-use.json	696	1	0	0	0	0	0	0	0	65	0	0	0	0	0	0	0	0	0	0	0	12	28	0	0	0	0	0	0
-fsh-generated/resources/ObservationDefinition-od-calprotectin.json	752	1	0	0	0	0	0	0	0	4	0	0	0	0	0	0	0	0	0	0	0	13	12	0	0	0	0	0	0
-fsh-generated/resources/ObservationDefinition-od-smoking-status.json	677	1	0	0	0	0	0	0	0	4	0	0	0	0	0	0	0	0	0	0	0	11	11	0	0	0	0	0	0
-fsh-generated/resources/Parameters-ibd-dataset-export.json	832	1	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	10	9	0	0	0	0	0	0
-fsh-generated/resources/StructureDefinition-SIMAlgemeneMeting.json	14791	6	0	35	0	0	0	0	0	464	0	0	0	0	0	0	0	1	0	0	0	92	1066	0	0	0	9	0	0
-fsh-generated/resources/StructureDefinition-SIMCarePlan.json	6843	3	0	16	0	0	0	0	0	40	0	0	0	0	0	0	0	1	0	0	0	29	238	0	0	0	3	0	1
-fsh-generated/resources/StructureDefinition-SIMContact.json	11265	5	0	28	0	0	0	0	0	34	0	0	1	0	0	0	0	0	0	0	0	55	312	0	0	0	7	0	0
-fsh-generated/resources/StructureDefinition-SIMDBC.json	10909	5	0	28	0	0	0	0	0	31	0	0	0	0	0	0	0	1	0	0	0	52	321	0	0	0	6	0	0
-fsh-generated/resources/StructureDefinition-SIMFasering.json	5409	3	0	14	0	0	0	0	0	15	0	0	0	0	0	0	0	0	0	0	0	25	177	0	0	0	4	0	0
-fsh-generated/resources/StructureDefinition-SIMMedicatieAfspraak.json	11080	5	0	25	0	0	0	0	0	29	0	0	0	0	0	0	0	1	0	0	0	51	323	0	0	0	6	0	1
-fsh-generated/resources/StructureDefinition-SIMPatient.json	6796	3	0	13	0	0	0	0	0	12	0	0	0	0	0	0	0	0	0	0	0	24	191	0	0	0	3	0	0
-fsh-generated/resources/StructureDefinition-SIMTabakGebruik.json	5651	3	0	12	1	0	0	0	0	12	0	0	0	0	0	0	0	0	0	0	0	19	180	0	0	0	2	0	0
-fsh-generated/resources/StructureDefinition-SIMVerrichting.json	15519	5	0	22	0	0	0	0	0	27	0	0	0	0	0	0	0	1	0	0	0	52	381	0	0	0	6	0	0
-fsh-generated/resources/StructureDefinition-SIMVragenlijstAntwoord.json	11460	5	0	26	0	0	0	0	0	28	0	0	0	0	0	0	0	0	0	0	0	49	364	0	0	0	6	0	0
-fsh-generated/resources/StructureDefinition-carePlan-san.json	3317	3	0	46	0	0	0	0	1	32	0	0	0	0	0	0	0	1	0	0	0	66	589	0	0	0	9	1	1
-fsh-generated/resources/StructureDefinition-condition-san.json	1001	2	0	49	0	0	0	0	0	34	0	0	0	0	0	0	0	1	0	0	0	79	906	0	0	0	9	0	1
-fsh-generated/resources/StructureDefinition-dataset-definition.json	9522	5	0	37	0	0	0	0	0	30	0	0	0	0	0	0	0	1	0	0	0	42	313	0	0	0	5	0	0
-fsh-generated/resources/StructureDefinition-deidentification-ruleset.json	8519	4	0	17	0	0	0	0	0	15	0	0	0	0	0	0	0	0	0	0	0	24	210	0	0	0	3	0	0
-fsh-generated/resources/StructureDefinition-encounter-san.json	4138	2	0	50	0	0	0	0	0	32	0	0	1	0	0	0	0	1	0	0	0	66	483	0	0	0	8	0	0
-fsh-generated/resources/StructureDefinition-episodeOfCare-san.json	3285	3	0	26	0	0	0	0	0	19	0	0	0	0	0	0	0	1	0	0	0	31	298	0	0	0	5	0	1
-fsh-generated/resources/StructureDefinition-kpi-definition.json	8205	3	0	24	0	0	0	0	0	17	0	0	0	0	0	0	0	0	0	0	0	25	230	0	0	0	3	0	0
-fsh-generated/resources/StructureDefinition-medicationRequest-san.json	5267	3	0	50	0	0	0	0	0	53	0	0	0	0	0	0	0	2	0	0	0	90	893	0	0	0	14	0	0
-fsh-generated/resources/StructureDefinition-observation-san-kpi.json	4915	4	0	30	0	0	0	0	0	32	0	0	0	0	0	0	0	0	0	0	0	50	551	0	0	0	9	0	1
-fsh-generated/resources/StructureDefinition-observation-san-tabakgebruik.json	3812	3	0	42	0	0	0	0	0	328	0	0	0	0	0	0	0	1	0	0	0	54	818	0	0	0	7	0	0
-fsh-generated/resources/StructureDefinition-observation-san.json	5850	3	0	35	1	0	0	0	0	32	0	0	0	0	0	0	0	1	0	0	0	69	457	0	0	0	10	0	1
-fsh-generated/resources/StructureDefinition-od-component.json	1816	2	0	9	0	0	0	0	0	6	0	0	0	0	0	0	0	1	0	0	0	14	158	0	0	0	1	0	0
-fsh-generated/resources/StructureDefinition-patient-san-kpi.json	2159	3	0	22	0	0	0	0	0	21	0	0	0	0	0	0	0	0	0	0	0	35	265	0	0	0	5	0	0
-fsh-generated/resources/StructureDefinition-patient-san.json	4237	2	0	53	0	0	0	0	0	23	0	0	1	0	0	0	0	2	0	0	0	62	1107	0	0	0	12	1	1
-fsh-generated/resources/StructureDefinition-procedure-san-kpi.json	3923	4	0	26	0	0	0	0	0	19	0	0	0	0	0	0	0	0	0	0	0	33	335	0	0	0	7	0	1
-fsh-generated/resources/StructureDefinition-procedure-san.json	7613	4	0	41	0	0	0	0	0	28	0	0	0	0	0	0	0	2	0	0	0	82	758	0	0	0	9	0	0
-fsh-generated/resources/StructureDefinition-questionnaireResponse-san.json	4822	2	0	24	0	0	0	0	0	13	0	0	0	0	0	0	0	0	0	0	0	26	333	0	0	0	6	0	1
-fsh-generated/resources/ValueSet-AlcoholGebruikStatusCodelijst.json	1113	1	0	0	0	0	0	0	1	310	0	0	0	0	0	0	0	0	0	0	0	6	166	0	0	0	0	0	0
-fsh-generated/resources/ValueSet-Santeon-MetingNaamCodelijst.json	2868	2	0	0	0	0	0	0	0	278	0	0	0	0	0	0	0	0	0	0	0	6	152	0	0	0	1	0	0
-fsh-generated/resources/ValueSet-TabakGebruikStatusCodelijst.json	1377	1	0	0	0	0	0	0	0	41	0	0	0	0	0	0	0	0	0	0	0	6	81	0	0	0	1	0	0
-fsh-generated/resources/ValueSet-deidentification-action-vs.json	512	1	0	0	0	0	0	0	1	2	0	0	0	0	0	0	0	0	0	0	0	4	63	0	0	0	0	0	0
-fsh-generated/resources/ValueSet-local-specialisme-diagnose-codes.json	1539	1	0	0	0	0	0	0	0	145	0	0	0	0	0	0	0	0	0	0	0	4	116	0	0	0	0	0	0
-fsh-generated/resources/ValueSet-local-verrichting-codes-nza.json	895	1	0	0	0	0	0	0	0	142	0	0	0	0	0	0	0	0	0	0	0	5	103	0	0	0	0	0	0
-fsh-generated/resources/ValueSet-local-zorgtype-codes.json	665	0	0	0	0	0	0	0	0	79	0	0	0	0	0	0	0	0	0	0	0	4	99	0	0	0	0	0	0
-fsh-generated/resources/ValueSet-observationCode-san-kpi.json	943	1	0	0	0	0	0	0	0	77	0	0	0	0	0	0	0	0	0	0	0	4	100	0	0	0	0	0	0
-fsh-generated/resources/ValueSet-procedureCode-san-kpi.json	631	1	0	0	0	0	0	0	1	108	0	0	0	0	0	0	0	0	0	0	0	4	133	0	0	0	1	0	0
-/fsh-generated/resources/Binary-alcohol-status-recorded.json	646	-	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	4	8	0	0	0	0	0	0
-/fsh-generated/resources/Binary-ibd-dataset.json	1647	-	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	4	7	0	0	0	0	0	0
-/fsh-generated/resources/Binary-k312-scopie.json	616	-	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	4	6	0	0	0	0	0	0
-/fsh-generated/resources/Binary-k363-calprotectin-before-scopie.json	1516	-	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	4	7	0	0	0	0	0	0
-/fsh-generated/resources/Binary-santeon-default.json	746	-	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	6	6	0	0	0	0	0	0
-/input/includes/mappings-table-styling.html	1215	-	-	-	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
-/input/includes/mappings-styling.html	1190	-	-	-	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0
-/input/includes/menu.xml	893	-	-	-	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
-/fsh-generated/includes/fsh-link-references.md	2890	-	-	-	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0
-/input/pagecontent/ibd-dataset.md	6472	-	-	-	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	4	0	0	0	0	0	0
-/input/pagecontent/kpi-definitions.md	10427	-	-	-	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	3	0	0	0	0	0	0
-/input/pagecontent/CLMs.md	6012	-	-	-	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	2	0	0	0	0	0	0
-/input/pagecontent/index.md	748	-	-	-	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
-/input/pagecontent/profiles.md	5380	-	-	-	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	2	0	0	0	0	0	0
-/input/pagecontent/datasets.md	3177	-	-	-	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0
-/input/pagecontent/deidentification.md	34547	-	-	-	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	7	0	0	0	0	0	0
-/template/config	0	-	-	-	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
-/template/config/_config.yml	140	-	-	-	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
-/temp/pages/_includes/artifacts.xml	216	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	0	0	0	0	0	0	0
-/temp/pages/_includes/fragment-artifacts-table.html	4240	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	1	0	0	0	0	0	0
+Source File	Size	loadResources	load	generateSnapshots	load-configure	scan	loadDepInfo	loadInfo	checkR4R4B	generateNarratives	validate	loadLists	checkConformanceResources	checkConformanceResources2	checkConformanceResources3	generateLogicalMaps	validateExpressions	scanForUsageStats	checkURLsUnique	processProvenanceDetails	translate	generate1	generate2	responsesForQuestionnaire	generateLogicals	makeDependencies	generateExampleZip	generateValidationPack	scanProfilesForR5	scanExamplesForR5
+/fsh-generated/resources/ImplementationGuide-santeon.sim-on-fhir.json	28810	-	0	0	0	0	0	0	17	212	0	0	0	0	0	0	0	1	0	0	0	103	212	0	0	0	0	8	0	1
+fsh-generated/resources/CodeSystem-deidentification-action-cs.json	1144	3	0	0	2	0	0	0	1	8	0	0	0	0	0	0	0	0	0	0	0	10	157	0	0	0	0	1	0	0
+fsh-generated/resources/CodeSystem-nza-dbc-diagnose-0313.json	2042	1	0	0	0	0	0	0	0	5	0	0	0	0	0	0	0	0	0	0	0	9	147	0	0	0	0	1	0	0
+fsh-generated/resources/CodeSystem-nza-dbc-diagnose-0318.json	2214	2	0	0	0	0	0	0	1	4	0	0	0	0	0	0	0	0	0	0	0	9	96	0	0	0	0	0	0	0
+fsh-generated/resources/CodeSystem-nza-zorgactiviteit.json	4366	1	0	0	0	0	0	0	1	4	0	0	0	0	0	0	0	0	0	0	0	11	88	0	0	0	0	1	0	0
+fsh-generated/resources/CodeSystem-nza-zorgtype.json	2134	2	0	0	1	0	0	0	0	3	0	0	0	0	0	0	0	0	0	0	0	11	69	0	0	0	0	0	0	0
+fsh-generated/resources/Group-sb-cva-cohort.json	743	1	0	0	0	0	0	0	1	27	0	0	0	0	0	0	0	0	0	0	0	9	22	0	0	0	0	1	0	0
+fsh-generated/resources/Group-sb-ibd-cohort.json	937	2	0	0	0	0	0	0	0	8	0	0	0	0	0	0	0	0	0	0	0	8	14	0	0	0	0	0	0	0
+fsh-generated/resources/ObservationDefinition-od-alcohol-use.json	696	0	0	0	0	0	0	0	0	79	0	0	0	0	0	0	0	0	0	0	0	6	19	0	0	0	0	0	0	0
+fsh-generated/resources/ObservationDefinition-od-calprotectin.json	752	1	0	0	0	0	0	0	0	5	0	0	0	0	0	0	0	0	0	0	0	7	15	0	0	0	0	0	0	0
+fsh-generated/resources/ObservationDefinition-od-nihss-total.json	726	1	0	0	0	0	0	0	0	2	0	0	0	0	0	0	0	0	0	0	0	8	13	0	0	0	0	0	0	0
+fsh-generated/resources/ObservationDefinition-od-smoking-status.json	677	1	0	0	0	0	0	0	0	5	0	0	0	0	0	0	0	0	0	0	0	9	14	0	0	0	0	0	0	0
+fsh-generated/resources/Parameters-sb-cva-export.json	1457	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0	7	11	0	0	0	0	0	0	0
+fsh-generated/resources/Parameters-sb-ibd-export.json	1219	1	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	7	11	0	0	0	0	0	0	0
+fsh-generated/resources/StructureDefinition-SIMAlgemeneMeting.json	14786	6	0	28	0	0	0	0	0	693	0	0	1	0	0	0	0	2	0	0	0	81	1254	0	0	0	0	9	0	1
+fsh-generated/resources/StructureDefinition-SIMCarePlan.json	6843	2	0	36	0	0	0	0	0	20	0	0	0	0	0	0	0	0	0	0	0	31	362	0	0	0	0	3	0	0
+fsh-generated/resources/StructureDefinition-SIMContact.json	11265	6	0	36	0	0	0	0	0	30	0	0	0	0	0	0	0	0	0	0	0	66	459	0	0	0	0	6	0	1
+fsh-generated/resources/StructureDefinition-SIMDBC.json	11256	8	0	30	1	0	0	0	0	28	0	0	0	0	0	0	0	1	0	0	0	61	430	0	0	0	0	6	0	0
+fsh-generated/resources/StructureDefinition-SIMFasering.json	5409	3	0	15	0	0	0	0	0	13	0	0	0	0	0	0	0	0	0	0	0	20	197	0	0	0	0	4	0	0
+fsh-generated/resources/StructureDefinition-SIMMedicatieAfspraak.json	11080	4	0	28	0	0	0	0	0	25	0	0	0	0	0	0	0	1	0	0	0	39	458	0	0	0	0	6	0	0
+fsh-generated/resources/StructureDefinition-SIMPatient.json	6796	2	0	12	0	0	0	0	0	10	0	0	0	0	0	0	0	0	0	0	0	20	198	0	0	0	0	2	0	0
+fsh-generated/resources/StructureDefinition-SIMVerrichting.json	15519	4	0	20	0	0	0	0	0	24	0	0	0	0	0	0	0	1	0	0	0	35	300	0	0	0	0	5	0	1
+fsh-generated/resources/StructureDefinition-SIMVragenlijstAntwoord.json	11460	4	0	19	0	0	0	0	0	25	0	0	0	0	0	0	0	1	0	0	0	38	424	0	0	0	0	6	0	0
+fsh-generated/resources/StructureDefinition-carePlan-san.json	3317	2	0	40	0	0	0	0	0	25	0	0	0	0	0	0	0	1	0	0	0	54	854	0	0	0	0	9	0	1
+fsh-generated/resources/StructureDefinition-condition-san.json	1001	1	0	61	0	0	0	0	0	29	0	0	1	0	0	0	0	1	0	0	0	161	1175	0	0	0	0	9	0	1
+fsh-generated/resources/StructureDefinition-data-requirement-definition.json	11082	3	0	26	1	0	0	0	0	19	0	0	0	0	0	0	0	0	0	0	0	39	311	0	0	0	0	4	0	0
+fsh-generated/resources/StructureDefinition-dataset-definition.json	7330	3	0	15	0	0	0	0	0	16	0	0	0	0	0	0	0	1	0	0	0	21	259	0	0	0	0	3	0	0
+fsh-generated/resources/StructureDefinition-deidentification-ruleset.json	8519	2	0	15	0	0	0	0	0	13	0	0	0	0	0	0	0	0	0	0	0	18	240	0	0	0	0	2	0	0
+fsh-generated/resources/StructureDefinition-encounter-san.json	4138	2	0	61	0	0	0	0	0	29	0	0	0	0	0	0	0	1	0	0	0	63	612	0	0	1	0	9	1	1
+fsh-generated/resources/StructureDefinition-episodeOfCare-san.json	3690	2	0	34	0	0	0	0	0	17	0	0	0	0	0	0	0	1	0	0	0	47	351	0	0	0	0	5	0	0
+fsh-generated/resources/StructureDefinition-medicationRequest-san.json	5279	2	0	101	0	0	0	0	0	48	0	0	0	0	0	0	0	2	0	0	0	130	1110	0	0	0	0	16	0	1
+fsh-generated/resources/StructureDefinition-observation-san.json	5850	3	0	62	0	0	0	0	0	29	0	0	1	0	0	0	0	1	0	0	0	83	762	0	0	0	0	11	0	1
+fsh-generated/resources/StructureDefinition-od-component.json	1816	1	0	10	0	0	0	0	1	7	0	0	0	0	0	0	0	0	0	0	0	16	190	0	0	0	0	2	0	0
+fsh-generated/resources/StructureDefinition-patient-san.json	4242	2	0	73	0	0	0	0	0	42	0	0	0	0	0	0	0	3	0	0	0	149	1552	0	0	0	0	18	0	1
+fsh-generated/resources/StructureDefinition-procedure-san.json	7613	2	0	53	1	0	0	0	0	38	0	0	0	0	0	0	0	1	0	0	0	107	935	0	0	0	0	13	0	1
+fsh-generated/resources/StructureDefinition-questionnaireResponse-san.json	4822	2	0	33	0	0	0	0	0	23	0	0	0	0	0	0	0	1	0	0	0	48	405	0	0	0	0	8	1	0
+fsh-generated/resources/StructureDefinition-sb-cva-observation.json	4190	3	0	98	0	0	0	0	0	28	0	0	0	0	0	0	0	1	0	0	0	66	522	0	0	0	0	11	0	1
+fsh-generated/resources/StructureDefinition-sb-cva-patient.json	3363	3	0	94	0	0	0	0	0	48	0	0	1	0	0	1	0	2	0	0	0	127	959	0	0	0	0	17	0	2
+fsh-generated/resources/StructureDefinition-sb-cva-procedure.json	4100	4	0	66	0	0	0	0	0	38	0	0	0	0	0	0	0	2	0	0	0	87	585	0	0	0	0	14	0	1
+fsh-generated/resources/StructureDefinition-sb-cva-questionnaireresponse.json	3398	2	0	32	0	0	0	0	0	18	0	0	0	0	0	0	0	1	0	0	0	42	290	0	0	0	0	7	0	0
+fsh-generated/resources/StructureDefinition-sb-ibd-observation.json	3881	3	0	54	1	0	0	0	0	29	0	0	0	0	0	0	0	1	0	0	0	64	511	0	0	0	0	10	0	1
+fsh-generated/resources/StructureDefinition-sb-ibd-procedure.json	3796	4	0	67	0	0	0	0	0	37	0	0	0	0	0	0	0	2	0	0	0	83	720	0	0	0	0	16	0	0
+fsh-generated/resources/StructureDefinition-sb-ibd-questionnaireresponse.json	3070	1	0	30	0	0	0	0	0	17	0	0	0	0	0	0	0	0	0	0	0	28	375	0	0	0	0	6	0	1
+fsh-generated/resources/ValueSet-TabakGebruikStatusCodelijst.json	1377	1	0	0	0	0	0	0	1	869	0	0	0	0	0	0	0	0	0	0	0	9	151	0	0	0	0	1	0	0
+fsh-generated/resources/ValueSet-deidentification-action-vs.json	512	0	0	0	0	0	0	0	0	3	0	0	0	0	0	0	0	0	0	0	0	6	77	0	0	0	0	1	0	0
+fsh-generated/resources/ValueSet-observation-codes-san.json	1120	1	0	0	0	0	0	0	0	160	0	0	0	0	0	0	0	0	0	0	0	6	143	0	0	0	0	0	0	0
+fsh-generated/resources/ValueSet-sb-cva-observation-code.json	690	1	0	0	0	0	0	0	0	55	0	0	0	0	0	0	0	0	0	0	0	7	118	0	0	0	0	1	0	0
+fsh-generated/resources/ValueSet-sb-cva-procedure-code.json	1040	0	0	0	0	0	0	0	1	166	0	0	0	0	0	0	0	0	0	0	0	8	125	0	0	0	0	0	0	0
+fsh-generated/resources/ValueSet-sb-ibd-observation-code.json	697	1	0	0	0	0	0	0	0	54	0	0	0	0	0	0	0	1	0	0	0	7	119	0	0	0	0	1	0	0
+fsh-generated/resources/ValueSet-sb-ibd-procedure-code.json	1455	0	0	0	0	0	0	0	0	3	0	0	0	0	0	0	0	0	0	0	0	7	65	0	0	0	0	0	0	0
+input/resources/Questionnaire-2.16.840.1.113883.2.4.3.11.60.124.27.62--20250714064425.json	46881	6	0	0	0	0	0	0	8	97	0	0	0	0	0	0	0	0	0	0	0	60	464	0	0	0	0	9	0	0
+input/resources/ValueSet-2.16.840.1.113883.2.4.3.11.60.124.11.140--20240925070229.json	3592	1	0	0	1	0	0	0	1	276	0	0	0	0	0	0	0	0	0	0	0	11	101	0	0	0	0	1	0	0
+input/resources/ValueSet-2.16.840.1.113883.2.4.3.11.60.40.2.7.3.2--20200901000000.json	8015	1	0	0	0	0	0	0	1	114	0	0	0	0	0	0	0	0	0	0	0	12	130	0	0	0	0	0	0	0
+/fsh-generated/resources/Binary-cva-acute-procedures.json	1103	-	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	6	10	0	0	0	0	0	0	0
+/fsh-generated/resources/Binary-alcohol-status-recorded.json	659	-	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	6	9	0	0	0	0	0	0	0
+/fsh-generated/resources/Binary-sb-cva-group.json	1513	-	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	7	9	0	0	0	0	0	0	0
+/fsh-generated/resources/Binary-sb-ibd-group.json	3138	-	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	6	11	0	0	0	0	0	0	0
+/fsh-generated/resources/Binary-k312-scopie.json	1852	-	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	5	9	0	0	0	0	0	0	0
+/fsh-generated/resources/Binary-k363-calprotectin-before-scopie.json	1323	-	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	3	9	0	0	0	0	0	0	0
+/fsh-generated/resources/Binary-luscii-prems.json	757	-	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0	4	9	0	0	0	0	0	0	0
+/fsh-generated/resources/Binary-cva-nihss.json	684	-	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	3	9	0	0	0	0	0	0	0
+/fsh-generated/resources/Binary-santeon-default.json	746	-	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	3	9	0	0	0	0	0	0	0
+/fsh-generated/resources/Binary-sb-cva.json	658	-	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	3	9	0	0	0	0	0	0	0
+/fsh-generated/resources/Binary-sb-ibd.json	460	-	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	3	8	0	0	0	0	0	0	0
+/input/includes/mappings-table-styling.html	1215	-	-	-	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0
+/input/includes/mappings-styling.html	1190	-	-	-	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+/input/includes/menu.xml	941	-	-	-	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0
+/fsh-generated/includes/fsh-link-references.md	3755	-	-	-	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+/input/pagecontent/sb-ibd.md	6645	-	-	-	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	3	0	0	0	0	0	0	0
+/input/pagecontent/CLMs.md	5679	-	-	-	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	3	0	0	0	0	0	0	0
+/input/pagecontent/index.md	781	-	-	-	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+/input/pagecontent/profiles.md	5025	-	-	-	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	3	0	0	0	0	0	0	0
+/input/pagecontent/datasets.md	3071	-	-	-	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0
+/input/pagecontent/sb-cva.md	4741	-	-	-	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	2	0	0	0	0	0	0	0
+/input/pagecontent/deidentification.md	34547	-	-	-	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	10	0	0	0	0	0	0	0
+/input/pagecontent/data-requirements.md	14632	-	-	-	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	3	0	0	0	0	0	0	0
+/template/config	0	-	-	-	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0
+/template/config/_config.yml	140	-	-	-	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+/temp/pages/_includes/artifacts.xml	216	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	0	0	0	0	0	0	0	0
+/temp/pages/_includes/fragment-artifacts-table.html	4240	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	1	0	0	0	0	0	0	0

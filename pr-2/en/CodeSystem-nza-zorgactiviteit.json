@@ -1,0 +1,137 @@
+{
+  "resourceType" : "CodeSystem",
+  "id" : "nza-zorgactiviteit",
+  "language" : "en",
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: CodeSystem nza-zorgactiviteit</b></p><a name=\"nza-zorgactiviteit\"> </a><a name=\"hcnza-zorgactiviteit\"> </a><p><b>Properties</b></p><p><b>This code system defines the following properties for its concepts</b></p><table class=\"grid\"><tr><td><b>Name</b></td><td><b>Code</b></td><td><b>URI</b></td><td><b>Type</b></td><td><b>Description</b></td></tr><tr><td>effectiveDate</td><td>effectiveDate</td><td>http://hl7.org/fhir/concept-properties#effectiveDate</td><td>dateTime</td><td>Eerste ingangsdatum van de code in de NZa-tabel</td></tr><tr><td>retirementDate</td><td>retirementDate</td><td>http://hl7.org/fhir/concept-properties#retirementDate</td><td>dateTime</td><td>Laatste afloopdatum van de code in de NZa-tabel (ontbreekt: nog geldig)</td></tr><tr><td>status</td><td>status</td><td>http://hl7.org/fhir/concept-properties#status</td><td>code</td><td>active of retired, op de dag van omzetten</td></tr></table><p><b>Concepts</b></p><p>This case-sensitive code system <code>urn:oid:2.16.840.1.113883.2.4.3.27.15.5</code> provides <b>a fragment</b> that includes following codes:</p><table class=\"codes\"><tr><td style=\"white-space:nowrap\"><b>Code</b></td><td><b>Display</b></td><td><b>effectiveDate</b></td><td><b>status</b></td></tr><tr><td style=\"white-space:nowrap\">034620<a name=\"nza-zorgactiviteit-034620\"> </a></td><td>Diagnostische endoscopie van oesofagus, maag en/of duodenum met behulp van flexibele endoscoop, eventueel inclusief biopten of antroduodenale manometrie.</td><td>2012-01-01</td><td>active</td></tr><tr><td style=\"white-space:nowrap\">034686<a name=\"nza-zorgactiviteit-034686\"> </a></td><td>Diagnostische endoscopie van het colon met behulp van flexibele endoscoop, eventueel inclusief biopten, poliepectomie of colonmanometrie.</td><td>2002-04-01</td><td>active</td></tr><tr><td style=\"white-space:nowrap\">034690<a name=\"nza-zorgactiviteit-034690\"> </a></td><td>Diagnostische endoscopie alleen van het sigmoïd met behulp van een flexibele endoscoop, inclusief eventuele biopten en poliepectomie.</td><td>2002-04-01</td><td>active</td></tr><tr><td style=\"white-space:nowrap\">035582<a name=\"nza-zorgactiviteit-035582\"> </a></td><td>Diagnostische laparoscopie, inclusief eventuele proefexcisie(s) (excl. bij vruchtbaarheidsproblematiek, zie 035583).</td><td>2014-01-01</td><td>active</td></tr></table></div>"
+  },
+  "url" : "urn:oid:2.16.840.1.113883.2.4.3.27.15.5",
+  "version" : "0.1.0-snapshot-99c2b9f",
+  "name" : "NzaZorgactiviteit",
+  "title" : "Zorgactiviteiten (NZa), fragment",
+  "status" : "active",
+  "experimental" : false,
+  "date" : "2026-12-02T10:08:30+00:00",
+  "publisher" : "Santeon",
+  "contact" : [{
+    "name" : "Santeon",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.santeon.nl"
+    }]
+  }],
+  "description" : "Zorgactiviteiten uit het NZa dbc-pakket, bestand '20260101 Zorgactiviteiten Tabel v20251001.csv' (PUC_801981_22). Omgezet door _syncDefinitions.py. De OID is een aanname. Alleen de codes die de definities gebruiken.",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "NL",
+      "display" : "Netherlands"
+    }]
+  }],
+  "caseSensitive" : true,
+  "content" : "fragment",
+  "count" : 4,
+  "property" : [{
+    "code" : "effectiveDate",
+    "uri" : "http://hl7.org/fhir/concept-properties#effectiveDate",
+    "description" : "Eerste ingangsdatum van de code in de NZa-tabel",
+    "type" : "dateTime"
+  },
+  {
+    "code" : "retirementDate",
+    "uri" : "http://hl7.org/fhir/concept-properties#retirementDate",
+    "description" : "Laatste afloopdatum van de code in de NZa-tabel (ontbreekt: nog geldig)",
+    "type" : "dateTime"
+  },
+  {
+    "code" : "status",
+    "uri" : "http://hl7.org/fhir/concept-properties#status",
+    "description" : "active of retired, op de dag van omzetten",
+    "type" : "code"
+  }],
+  "concept" : [{
+    "code" : "034620",
+    "display" : "Diagnostische endoscopie van oesofagus, maag en/of duodenum met behulp van flexibele endoscoop, eventueel inclusief biopten of antroduodenale manometrie.",
+    "designation" : [{
+      "use" : {
+        "display" : "eerdere NZa-omschrijving"
+      },
+      "value" : "Diagnostische endoscopie van oesofagus, maag en/of duodenum met behulp van een flexibele endoscoop, inclusief eventuele biopten."
+    }],
+    "property" : [{
+      "code" : "effectiveDate",
+      "valueDateTime" : "2012-01-01"
+    },
+    {
+      "code" : "status",
+      "valueCode" : "active"
+    }]
+  },
+  {
+    "code" : "034686",
+    "display" : "Diagnostische endoscopie van het colon met behulp van flexibele endoscoop, eventueel inclusief biopten, poliepectomie of colonmanometrie.",
+    "designation" : [{
+      "use" : {
+        "display" : "eerdere NZa-omschrijving"
+      },
+      "value" : "DIAGN. COLOSCOPIE MET FIBERSC."
+    },
+    {
+      "use" : {
+        "display" : "eerdere NZa-omschrijving"
+      },
+      "value" : "Diagnostische coloscopie met behulp van fiberscoop, inclusief eventuele proefexcisie(s) en poliepectomie."
+    },
+    {
+      "use" : {
+        "display" : "eerdere NZa-omschrijving"
+      },
+      "value" : "Diagnostische coloscopie met behulp van fiberscoop, inclusief eventuele proefexcisie(s) en poliepectomie (zie 034691 voor dubbel-ballon-enteroscopie)."
+    },
+    {
+      "use" : {
+        "display" : "eerdere NZa-omschrijving"
+      },
+      "value" : "Diagnostische endoscopie van het colon met behulp van een flexibele endoscoop, inclusief eventuele biopten en poliepectomie."
+    }],
+    "property" : [{
+      "code" : "effectiveDate",
+      "valueDateTime" : "2002-04-01"
+    },
+    {
+      "code" : "status",
+      "valueCode" : "active"
+    }]
+  },
+  {
+    "code" : "034690",
+    "display" : "Diagnostische endoscopie alleen van het sigmoïd met behulp van een flexibele endoscoop, inclusief eventuele biopten en poliepectomie.",
+    "designation" : [{
+      "use" : {
+        "display" : "eerdere NZa-omschrijving"
+      },
+      "value" : "Diagnostische sigmoidoscopie met behulp van fiberscoop, inclusief eventuele proefexcisie(s) en poliepectomie."
+    }],
+    "property" : [{
+      "code" : "effectiveDate",
+      "valueDateTime" : "2002-04-01"
+    },
+    {
+      "code" : "status",
+      "valueCode" : "active"
+    }]
+  },
+  {
+    "code" : "035582",
+    "display" : "Diagnostische laparoscopie, inclusief eventuele proefexcisie(s) (excl. bij vruchtbaarheidsproblematiek, zie 035583).",
+    "property" : [{
+      "code" : "effectiveDate",
+      "valueDateTime" : "2014-01-01"
+    },
+    {
+      "code" : "status",
+      "valueCode" : "active"
+    }]
+  }]
+}

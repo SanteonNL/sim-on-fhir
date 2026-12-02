@@ -1,4 +1,4 @@
-# CareplanCategoryCodelijst - SIM on FHIR v0.1.0
+# CareplanCategoryCodelijst - SIM on FHIR v0.1.0-snapshot-99c2b9f
 
 ## ValueSet: CareplanCategoryCodelijst 
 
@@ -35,14 +35,14 @@ Expansions are not generated for retired value sets
     }]
   },
   "extension" : [{
+    "url" : "http://hl7.org/fhir/StructureDefinition/web-source",
+    "valueUrl" : "http://decor.nictiz.nl/decor/services/RetrieveValueSet?prefix=san-gen-&version=&id=2.16.840.1.113883.2.4.3.11.60.124.11.140&effectiveDate=2024-09-25T07:02:29"
+  },
+  {
     "url" : "http://hl7.org/fhir/StructureDefinition/resource-effectivePeriod",
     "valuePeriod" : {
       "start" : "2024-09-25T07:02:29Z"
     }
-  },
-  {
-    "url" : "http://hl7.org/fhir/StructureDefinition/web-source",
-    "valueUrl" : "http://decor.nictiz.nl/decor/services/RetrieveValueSet?prefix=san-gen-&version=&id=2.16.840.1.113883.2.4.3.11.60.124.11.140&effectiveDate=2024-09-25T07:02:29"
   }],
   "url" : "http://decor.nictiz.nl/fhir/ValueSet/2.16.840.1.113883.2.4.3.11.60.124.11.140--20240925070229",
   "identifier" : [{
@@ -50,7 +50,7 @@ Expansions are not generated for retired value sets
     "system" : "urn:ietf:rfc:3986",
     "value" : "urn:oid:2.16.840.1.113883.2.4.3.11.60.124.11.140"
   }],
-  "version" : "0.1.0",
+  "version" : "0.1.0-snapshot-99c2b9f",
   "name" : "CareplanCategoryCodelijst",
   "title" : "CareplanCategoryCodelijst",
   "status" : "retired",

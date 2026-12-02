@@ -1,0 +1,56 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix loinc: <http://loinc.org/rdf#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# - resource -------------------------------------------------------------------
+
+<https://ig.santeon.nl/sim-on-fhir/ObservationDefinition/od-nihss-total> a fhir:ObservationDefinition ;
+  fhir:nodeRole fhir:treeRoot ;
+  fhir:Resource.id [ fhir:value "od-nihss-total"] ;
+  fhir:Resource.language [ fhir:value "en"] ;
+  fhir:DomainResource.text [
+     fhir:Narrative.status [ fhir:value "generated" ] ;
+     fhir:Narrative.div "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: ObservationDefinition od-nihss-total</b></p><a name=\"od-nihss-total\"> </a><a name=\"hcod-nihss-total\"> </a><p><b>category</b>: <span title=\"Codes:{http://terminology.hl7.org/CodeSystem/observation-category survey}\">Survey</span></p><p><b>code</b>: <span title=\"Codes:{http://loinc.org 72089-6}\">Total score NIH Stroke Scale</span></p><p><b>permittedDataType</b>: Quantity</p><p><b>preferredReportName</b>: NIHSS totaalscore</p><h3>QuantitativeDetails</h3><table class=\"grid\"><tr><td style=\"display: none\">-</td><td><b>Unit</b></td></tr><tr><td style=\"display: none\">*</td><td><span title=\"Codes:{http://unitsofmeasure.org {score}}\">score</span></td></tr></table></div>"
+  ] ;
+  fhir:ObservationDefinition.category [
+     fhir:index -1 ;
+     fhir:CodeableConcept.coding [
+       fhir:index -1 ;
+       fhir:Coding.system [ fhir:value "http://terminology.hl7.org/CodeSystem/observation-category" ] ;
+       fhir:Coding.code [ fhir:value "survey" ]
+     ]
+  ] ;
+  fhir:ObservationDefinition.code [
+     fhir:CodeableConcept.coding [
+       fhir:index -1 ;
+       a loinc:72089-6 ;
+       fhir:Coding.system [ fhir:value "http://loinc.org" ] ;
+       fhir:Coding.code [ fhir:value "72089-6" ] ;
+       fhir:Coding.display [ fhir:value "Total score NIH Stroke Scale" ]
+     ]
+  ] ;
+  fhir:ObservationDefinition.permittedDataType [
+     fhir:value "Quantity" ;
+     fhir:index -1
+  ] ;
+  fhir:ObservationDefinition.preferredReportName [ fhir:value "NIHSS totaalscore"] ;
+  fhir:ObservationDefinition.quantitativeDetails [
+     fhir:ObservationDefinition.quantitativeDetails.unit [
+       fhir:CodeableConcept.coding [
+         fhir:index -1 ;
+         fhir:Coding.system [ fhir:value "http://unitsofmeasure.org" ] ;
+         fhir:Coding.code [ fhir:value "{score}" ] ;
+         fhir:Coding.display [ fhir:value "score" ]
+       ]
+     ]
+  ] .
+
+# - ontology header ------------------------------------------------------------
+
+<https://ig.santeon.nl/sim-on-fhir/ObservationDefinition/od-nihss-total.ttl> a owl:Ontology ;
+  owl:imports fhir:fhir.ttl .
+
+# -------------------------------------------------------------------------------------
+

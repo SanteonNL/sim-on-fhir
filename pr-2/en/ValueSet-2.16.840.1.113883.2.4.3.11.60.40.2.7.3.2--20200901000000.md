@@ -1,10 +1,10 @@
-# AlcoholGebruikStatusCodelijst - SIM on FHIR v0.1.0
+# AlcoholGebruikStatusCodelijst - SIM on FHIR v0.1.0-snapshot-99c2b9f
 
 ## ValueSet: AlcoholGebruikStatusCodelijst 
 
  **References** 
 
-* [zib AlcoholUse](https://simplifier.net/resolve?scope=nictiz.fhir.nl.r4.nl-core@0.12.1-beta.1&canonical=http://nictiz.nl/fhir/StructureDefinition/zib-AlcoholUse)
+This value set is not used here; it may be used elsewhere (e.g. specifications and/or implementations that use this content)
 
 ### Logical Definition (CLD)
 
@@ -32,14 +32,14 @@
     }]
   },
   "extension" : [{
+    "url" : "http://hl7.org/fhir/StructureDefinition/web-source",
+    "valueUrl" : "http://decor.nictiz.nl/decor/services/RetrieveValueSet?prefix=zib2020bbr-&version=&id=2.16.840.1.113883.2.4.3.11.60.40.2.7.3.2&effectiveDate=2020-09-01T00:00:00"
+  },
+  {
     "url" : "http://hl7.org/fhir/StructureDefinition/resource-effectivePeriod",
     "valuePeriod" : {
       "start" : "2020-09-01T00:00:00Z"
     }
-  },
-  {
-    "url" : "http://hl7.org/fhir/StructureDefinition/web-source",
-    "valueUrl" : "http://decor.nictiz.nl/decor/services/RetrieveValueSet?prefix=zib2020bbr-&version=&id=2.16.840.1.113883.2.4.3.11.60.40.2.7.3.2&effectiveDate=2020-09-01T00:00:00"
   }],
   "url" : "http://decor.nictiz.nl/fhir/ValueSet/2.16.840.1.113883.2.4.3.11.60.40.2.7.3.2--20200901000000",
   "identifier" : [{
@@ -47,12 +47,12 @@
     "system" : "urn:ietf:rfc:3986",
     "value" : "urn:oid:2.16.840.1.113883.2.4.3.11.60.40.2.7.3.2"
   }],
-  "version" : "0.1.0",
+  "version" : "0.1.0-snapshot-99c2b9f",
   "name" : "AlcoholGebruikStatusCodelijst",
   "title" : "AlcoholGebruikStatusCodelijst",
   "status" : "active",
   "experimental" : false,
-  "date" : "2026-10-26T15:58:34+00:00",
+  "date" : "2026-12-02T10:08:30+00:00",
   "publisher" : "Santeon",
   "contact" : [{
     "name" : "Santeon",

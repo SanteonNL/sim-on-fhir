@@ -1,4 +1,4 @@
-# Fasering (model) - SIM on FHIR v0.1.0
+# Fasering (model) - SIM on FHIR v0.1.0-snapshot-99c2b9f
 
 ## Logical Model: Fasering (model) 
 
@@ -25,11 +25,11 @@ Other representations of profile: [CSV](../StructureDefinition-SIMFasering.csv),
   "resourceType" : "StructureDefinition",
   "id" : "SIMFasering",
   "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/SIMFasering",
-  "version" : "0.1.0",
+  "version" : "0.1.0-snapshot-99c2b9f",
   "name" : "SIMFasering",
   "title" : "Fasering (model)",
   "status" : "draft",
-  "date" : "2026-12-01T16:25:33+00:00",
+  "date" : "2026-12-02T10:08:30+00:00",
   "publisher" : "Santeon",
   "contact" : [{
     "name" : "Santeon",

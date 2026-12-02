@@ -21,11 +21,11 @@
      ]
   ] ;
   fhir:StructureDefinition.url [ fhir:value "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/patient-san"] ;
-  fhir:StructureDefinition.version [ fhir:value "0.1.0"] ;
+  fhir:StructureDefinition.version [ fhir:value "0.1.0-snapshot-99c2b9f"] ;
   fhir:StructureDefinition.name [ fhir:value "PatientSan"] ;
   fhir:StructureDefinition.title [ fhir:value "Patient (SAN)"] ;
   fhir:StructureDefinition.status [ fhir:value "draft"] ;
-  fhir:StructureDefinition.date [ fhir:value "2026-12-01T16:25:33+00:00"^^xsd:dateTime] ;
+  fhir:StructureDefinition.date [ fhir:value "2026-12-02T10:08:30+00:00"^^xsd:dateTime] ;
   fhir:StructureDefinition.publisher [ fhir:value "Santeon"] ;
   fhir:StructureDefinition.contact [
      fhir:index 0 ;
@@ -56,7 +56,7 @@
   ], [
      fhir:index 1 ;
      fhir:StructureDefinition.mapping.identity [ fhir:value "PatientSanToNlCore" ] ;
-     fhir:StructureDefinition.mapping.uri [ fhir:value "http://ig.nictiz.nl/gbb/StructureDefinition/nl-core-Patient" ] ;
+     fhir:StructureDefinition.mapping.uri [ fhir:value "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/SIMPatient" ] ;
      fhir:StructureDefinition.mapping.name [ fhir:value "Nictiz nl-core-Patient" ] ;
      fhir:StructureDefinition.mapping.comment [ fhir:value "Technische delta-analyse tussen PatientSan en Nictiz nl-core-Patient (referentieversie 1.0.0-alpha.2). Legt per FHIR-element binnen de IBD-scope de uitkomst van de vergelijking vast. Equivalent betekent dat het element is beoordeeld en er geen relevant technisch verschil is vastgesteld. 🟡 Verschil vastgesteld of nader te beoordelen." ]
   ], [

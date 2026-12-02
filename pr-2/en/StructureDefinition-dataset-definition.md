@@ -1,4 +1,4 @@
-# Dataset definition (model) - SIM on FHIR v0.1.0
+# Dataset definition (model) - SIM on FHIR v0.1.0-snapshot-99c2b9f
 
 ## Logical Model: Dataset definition (model) 
 
@@ -25,11 +25,11 @@ Other representations of profile: [CSV](../StructureDefinition-dataset-definitio
   "resourceType" : "StructureDefinition",
   "id" : "dataset-definition",
   "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/dataset-definition",
-  "version" : "0.1.0",
+  "version" : "0.1.0-snapshot-99c2b9f",
   "name" : "DatasetDefinition",
   "title" : "Dataset definition (model)",
   "status" : "draft",
-  "date" : "2026-12-01T16:25:33+00:00",
+  "date" : "2026-12-02T10:08:30+00:00",
   "publisher" : "Santeon",
   "contact" : [{
     "name" : "Santeon",
@@ -38,7 +38,7 @@ Other representations of profile: [CSV](../StructureDefinition-dataset-definitio
       "value" : "https://www.santeon.nl"
     }]
   }],
-  "description" : "One dataset (for example IBD or COPD): the cohort that forms the Group, and the\nKPI definitions whose data the export releases. The generator resolves a dataset\ninto a `Group` (cohort as bulk-data `member-filter`s) and a `Parameters`\n(`_type`, `_typeFilter`, `_elements`), and renders the whole definition as a\nreadable page.",
+  "description" : "One dataset (for example sb-ibd or sb-copd): the data requirement that selects the\npatients of the Group, and the data requirements whose data the export releases. The\ngenerator resolves a dataset into a `Group` (the criteria of the group requirement as\nbulk-data `member-filter`s), a `Parameters`\n(`_type`, `_typeFilter`, `_elements`) and one profile per resource type (derived from\nthe SAN profile), and renders the whole definition as a readable page.",
   "jurisdiction" : [{
     "coding" : [{
       "system" : "urn:iso:std:iso:3166",
@@ -57,13 +57,13 @@ Other representations of profile: [CSV](../StructureDefinition-dataset-definitio
       "id" : "dataset-definition",
       "path" : "dataset-definition",
       "short" : "Dataset definition (model)",
-      "definition" : "One dataset (for example IBD or COPD): the cohort that forms the Group, and the\nKPI definitions whose data the export releases. The generator resolves a dataset\ninto a `Group` (cohort as bulk-data `member-filter`s) and a `Parameters`\n(`_type`, `_typeFilter`, `_elements`), and renders the whole definition as a\nreadable page."
+      "definition" : "One dataset (for example sb-ibd or sb-copd): the data requirement that selects the\npatients of the Group, and the data requirements whose data the export releases. The\ngenerator resolves a dataset into a `Group` (the criteria of the group requirement as\nbulk-data `member-filter`s), a `Parameters`\n(`_type`, `_typeFilter`, `_elements`) and one profile per resource type (derived from\nthe SAN profile), and renders the whole definition as a readable page."
     },
     {
       "id" : "dataset-definition.id",
       "path" : "dataset-definition.id",
-      "short" : "Dataset identifier, e.g. 'ibd'.",
-      "definition" : "Dataset identifier, e.g. 'ibd'.",
+      "short" : "Dataset identifier, e.g. 'sb-ibd'. Prefixes the generated Group, Parameters and profiles.",
+      "definition" : "Dataset identifier, e.g. 'sb-ibd'. Prefixes the generated Group, Parameters and profiles.",
       "min" : 1,
       "max" : "1",
       "type" : [{
@@ -104,65 +104,10 @@ Other representations of profile: [CSV](../StructureDefinition-dataset-definitio
       }]
     },
     {
-      "id" : "dataset-definition.cohort",
-      "path" : "dataset-definition.cohort",
-      "short" : "Who is in the Group.",
-      "definition" : "Who is in the Group.",
-      "min" : 1,
-      "max" : "1",
-      "type" : [{
-        "code" : "BackboneElement"
-      }]
-    },
-    {
-      "id" : "dataset-definition.cohort.description",
-      "path" : "dataset-definition.cohort.description",
-      "short" : "The cohort in words, including anything the criteria cannot express.",
-      "definition" : "The cohort in words, including anything the criteria cannot express.",
-      "min" : 0,
-      "max" : "1",
-      "type" : [{
-        "code" : "markdown"
-      }]
-    },
-    {
-      "id" : "dataset-definition.cohort.criteria",
-      "path" : "dataset-definition.cohort.criteria",
-      "short" : "A member filter. A patient must satisfy every criterion.",
-      "definition" : "A member filter. A patient must satisfy every criterion.",
-      "min" : 1,
-      "max" : "*",
-      "type" : [{
-        "code" : "BackboneElement"
-      }]
-    },
-    {
-      "id" : "dataset-definition.cohort.criteria.resource",
-      "path" : "dataset-definition.cohort.criteria.resource",
-      "short" : "FHIR resource type the criterion searches.",
-      "definition" : "FHIR resource type the criterion searches.",
-      "min" : 1,
-      "max" : "1",
-      "type" : [{
-        "code" : "code"
-      }]
-    },
-    {
-      "id" : "dataset-definition.cohort.criteria.param",
-      "path" : "dataset-definition.cohort.criteria.param",
-      "short" : "A FHIR search parameter.",
-      "definition" : "A FHIR search parameter.",
-      "min" : 0,
-      "max" : "*",
-      "type" : [{
-        "code" : "BackboneElement"
-      }]
-    },
-    {
-      "id" : "dataset-definition.cohort.criteria.param.name",
-      "path" : "dataset-definition.cohort.criteria.param.name",
-      "short" : "Search parameter name including modifier.",
-      "definition" : "Search parameter name including modifier.",
+      "id" : "dataset-definition.group",
+      "path" : "dataset-definition.group",
+      "short" : "Id of the DataRequirementDefinition that selects who is in the Group. Each of its criteria becomes a member-filter (a patient must satisfy every criterion); its description and postFilters describe the Group. Its elements are not used.",
+      "definition" : "Id of the DataRequirementDefinition that selects who is in the Group. Each of its criteria becomes a member-filter (a patient must satisfy every criterion); its description and postFilters describe the Group. Its elements are not used.",
       "min" : 1,
       "max" : "1",
       "type" : [{
@@ -170,54 +115,10 @@ Other representations of profile: [CSV](../StructureDefinition-dataset-definitio
       }]
     },
     {
-      "id" : "dataset-definition.cohort.criteria.param.value",
-      "path" : "dataset-definition.cohort.criteria.param.value",
-      "short" : "Search value; same reference syntax as in a KPI definition.",
-      "definition" : "Search value; same reference syntax as in a KPI definition.",
-      "min" : 1,
-      "max" : "1",
-      "type" : [{
-        "code" : "string"
-      }]
-    },
-    {
-      "id" : "dataset-definition.cohort.postFilter",
-      "path" : "dataset-definition.cohort.postFilter",
-      "short" : "Cohort logic that cannot be expressed as a FHIR search.",
-      "definition" : "Cohort logic that cannot be expressed as a FHIR search.",
-      "min" : 0,
-      "max" : "*",
-      "type" : [{
-        "code" : "BackboneElement"
-      }]
-    },
-    {
-      "id" : "dataset-definition.cohort.postFilter.description",
-      "path" : "dataset-definition.cohort.postFilter.description",
-      "short" : "What is filtered, in words.",
-      "definition" : "What is filtered, in words.",
-      "min" : 1,
-      "max" : "1",
-      "type" : [{
-        "code" : "markdown"
-      }]
-    },
-    {
-      "id" : "dataset-definition.cohort.postFilter.expression",
-      "path" : "dataset-definition.cohort.postFilter.expression",
-      "short" : "Optional formalisation.",
-      "definition" : "Optional formalisation.",
-      "min" : 0,
-      "max" : "1",
-      "type" : [{
-        "code" : "string"
-      }]
-    },
-    {
-      "id" : "dataset-definition.kpi",
-      "path" : "dataset-definition.kpi",
-      "short" : "Id of a KpiDefinition whose data the export releases.",
-      "definition" : "Id of a KpiDefinition whose data the export releases.",
+      "id" : "dataset-definition.requirement",
+      "path" : "dataset-definition.requirement",
+      "short" : "Id of a DataRequirementDefinition whose data the export releases.",
+      "definition" : "Id of a DataRequirementDefinition whose data the export releases.",
       "min" : 1,
       "max" : "*",
       "type" : [{
@@ -227,8 +128,8 @@ Other representations of profile: [CSV](../StructureDefinition-dataset-definitio
     {
       "id" : "dataset-definition.include",
       "path" : "dataset-definition.include",
-      "short" : "Data the dataset releases that does not belong to any KPI, for example the Patient model with a filter on gender. Same shape as a KPI criterion.",
-      "definition" : "Data the dataset releases that does not belong to any KPI, for example the Patient model with a filter on gender. Same shape as a KPI criterion.",
+      "short" : "Data the dataset releases that does not belong to any data requirement, for example the Patient model with a filter on gender. Same shape as a requirement criterion.",
+      "definition" : "Data the dataset releases that does not belong to any data requirement, for example the Patient model with a filter on gender. Same shape as a requirement criterion.",
       "min" : 0,
       "max" : "*",
       "type" : [{
@@ -271,12 +172,23 @@ Other representations of profile: [CSV](../StructureDefinition-dataset-definitio
     {
       "id" : "dataset-definition.include.param.value",
       "path" : "dataset-definition.include.param.value",
-      "short" : "Search value; same reference syntax as in a KPI definition.",
-      "definition" : "Search value; same reference syntax as in a KPI definition.",
-      "min" : 1,
+      "short" : "Search value; same reference syntax as in a data requirement. Either value or coding.",
+      "definition" : "Search value; same reference syntax as in a data requirement. Either value or coding.",
+      "min" : 0,
       "max" : "1",
       "type" : [{
         "code" : "string"
+      }]
+    },
+    {
+      "id" : "dataset-definition.include.param.coding",
+      "path" : "dataset-definition.include.param.coding",
+      "short" : "Codes with their display instead of a value, as in a data requirement.",
+      "definition" : "Codes with their display instead of a value, as in a data requirement.",
+      "min" : 0,
+      "max" : "*",
+      "type" : [{
+        "code" : "Coding"
       }]
     },
     {

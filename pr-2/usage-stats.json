@@ -1,6 +1,6 @@
 {
   "package": "santeon.sim-on-fhir",
-  "version": "0.1.0",
+  "version": "0.1.0-snapshot-99c2b9f",
   "fhirVersion": "4.0.1",
   "jurisdiction": "NL",
   "extensions": [
@@ -45,48 +45,44 @@
     ],
     "Observation": [
       {
-        "url": "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/observation-san",
-        "title": "Observation (SAN)"
-      },
-      {
-        "url": "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/observation-san-kpi",
-        "title": "Observation (SAN KPI)"
-      },
-      {
-        "url": "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/observation-san-tabakgebruik",
-        "title": "Observation TabakGebruik (SAN)"
+        "url": "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/sb-ibd-observation",
+        "title": "Observation (sb-ibd)"
       }
     ],
     "Patient": [
       {
-        "url": "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/patient-san",
-        "title": "Patient (SAN)"
-      },
-      {
-        "url": "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/patient-san-kpi",
-        "title": "Patient (SAN KPI)"
+        "url": "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/sb-cva-patient",
+        "title": "Patient (sb-cva)"
       }
     ],
     "Procedure": [
       {
-        "url": "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/procedure-san",
-        "title": "Procedure (SAN)"
-      },
-      {
-        "url": "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/procedure-san-kpi",
-        "title": "Procedure (SAN KPI)"
+        "url": "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/sb-ibd-procedure",
+        "title": "Procedure (sb-ibd)"
       }
     ],
     "QuestionnaireResponse": [
       {
-        "url": "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/questionnaireResponse-san",
-        "title": "QuestionnaireResponse (SAN)"
+        "url": "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/sb-ibd-questionnaireresponse",
+        "title": "QuestionnaireResponse (sb-ibd)"
       }
     ]
   },
   "usage": {
+    "http://hl7.org/fhir/5.0/StructureDefinition/extension-MedicationRequest.effectiveDosePeriod": [
+      "MedicationRequest"
+    ],
+    "http://hl7.org/fhir/5.0/StructureDefinition/extension-MedicationRequest.renderedDosageInstruction": [
+      "MedicationRequest"
+    ],
     "http://hl7.org/fhir/5.0/StructureDefinition/extension-Procedure.recorded": [
       "Procedure"
+    ],
+    "http://hl7.org/fhir/5.0/StructureDefinition/extension-ValueSet.expansion.contains.property": [
+      "Questionnaire.contained.expansion.contains"
+    ],
+    "http://hl7.org/fhir/5.0/StructureDefinition/extension-ValueSet.expansion.property": [
+      "Questionnaire.contained.expansion"
     ],
     "http://hl7.org/fhir/StructureDefinition/artifact-relatedArtifact": [
       "Condition"
@@ -116,14 +112,33 @@
     "http://hl7.org/fhir/StructureDefinition/individual-pronouns": [
       "Patient"
     ],
+    "http://hl7.org/fhir/StructureDefinition/itemWeight": [
+      "Questionnaire.contained.compose.include.concept"
+    ],
     "http://hl7.org/fhir/StructureDefinition/obligation": [
       "StructureDefinition.snapshot.element"
+    ],
+    "http://hl7.org/fhir/StructureDefinition/ordinalValue": [
+      "Questionnaire.contained.compose.include.concept"
     ],
     "http://hl7.org/fhir/StructureDefinition/patient-sexParameterForClinicalUse": [
       "Patient"
     ],
     "http://hl7.org/fhir/StructureDefinition/procedure-method": [
       "Procedure"
+    ],
+    "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden": [
+      "Questionnaire.item"
+    ],
+    "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl": [
+      "Questionnaire.item.item"
+    ],
+    "http://hl7.org/fhir/StructureDefinition/rendering-markdown": [
+      "Questionnaire.item.item.text"
+    ],
+    "http://hl7.org/fhir/StructureDefinition/resource-effectivePeriod": [
+      "Questionnaire.contained",
+      "ValueSet"
     ],
     "http://hl7.org/fhir/StructureDefinition/structuredefinition-display-hint": [
       "StructureDefinition.snapshot.element"
@@ -136,6 +151,17 @@
     ],
     "http://hl7.org/fhir/StructureDefinition/structuredefinition-imposeProfile": [
       "StructureDefinition"
+    ],
+    "http://hl7.org/fhir/StructureDefinition/valueset-concept-comments": [
+      "ValueSet.compose.include.concept"
+    ],
+    "http://hl7.org/fhir/StructureDefinition/valueset-deprecated": [
+      "ValueSet.compose.include.concept"
+    ],
+    "http://hl7.org/fhir/StructureDefinition/web-source": [
+      "Questionnaire",
+      "Questionnaire.contained",
+      "ValueSet"
     ],
     "http://hl7.org/fhir/tools/StructureDefinition/additional-binding": [
       "StructureDefinition.snapshot.element.binding"
@@ -160,6 +186,12 @@
     ],
     "http://hl7.org/fhir/uv/bulkdata/StructureDefinition/member-filter": [
       "Group"
+    ],
+    "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-preferredTerminologyServer": [
+      "Questionnaire"
+    ],
+    "https://profiles.ihe.net/PHARM/MPD/StructureDefinition/ihe-ext-medicationrequest-prescribedQuantity": [
+      "MedicationRequest.dispenseRequest"
     ]
   }
 }

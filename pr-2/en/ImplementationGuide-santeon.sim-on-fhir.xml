@@ -4,15 +4,15 @@
   <id value="santeon.sim-on-fhir"/>
   <language value="en"/>
   <text>
-    <status value="generated"/><div xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en"><p class="res-header-id"><b>Generated Narrative: ImplementationGuide santeon.sim-on-fhir</b></p><a name="santeon.sim-on-fhir"> </a><a name="hcsanteon.sim-on-fhir"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px">Language: en</p></div><h2>SanteonSimOnFhir</h2><p>The official URL for this implementation guide is: </p><pre>https://ig.santeon.nl/sim-on-fhir/ImplementationGuide/santeon.sim-on-fhir</pre><div><p>How the Santeon Informatie Model (SIM) maps to FHIR: SIM logical models, FHIR profiles, datasets with their KPI definitions, and de-identification of exports.</p>
+    <status value="generated"/><div xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en"><p class="res-header-id"><b>Generated Narrative: ImplementationGuide santeon.sim-on-fhir</b></p><a name="santeon.sim-on-fhir"> </a><a name="hcsanteon.sim-on-fhir"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px">Language: en</p></div><h2>SanteonSimOnFhir</h2><p>The official URL for this implementation guide is: </p><pre>https://ig.santeon.nl/sim-on-fhir/ImplementationGuide/santeon.sim-on-fhir</pre><div><p>How the Santeon Informatie Model (SIM) maps to FHIR: SIM logical models, FHIR profiles, datasets with their data requirements and profiles, and de-identification of exports.</p>
 </div></div>
   </text>
   <url value="https://ig.santeon.nl/sim-on-fhir/ImplementationGuide/santeon.sim-on-fhir"/>
-  <version value="0.1.0"/>
+  <version value="0.1.0-snapshot-99c2b9f"/>
   <name value="SanteonSimOnFhir"/>
   <title value="SIM on FHIR"/>
   <status value="draft"/>
-  <date value="2026-12-01T16:25:33+00:00"/>
+  <date value="2026-12-02T10:08:30+00:00"/>
   <publisher value="Santeon"/>
   <contact>
     <name value="Santeon"/>
@@ -21,7 +21,7 @@
       <value value="https://www.santeon.nl"/>
     </telecom>
   </contact>
-  <description value="How the Santeon Informatie Model (SIM) maps to FHIR: SIM logical models, FHIR profiles, datasets with their KPI definitions, and de-identification of exports."/>
+  <description value="How the Santeon Informatie Model (SIM) maps to FHIR: SIM logical models, FHIR profiles, datasets with their data requirements and profiles, and de-identification of exports."/>
   <jurisdiction>
     <coding>
       <system value="urn:iso:std:iso:3166"/>
@@ -36,6 +36,11 @@
     <uri value="http://ig.nictiz.nl/gbb/ImplementationGuide/nictiz.nl.gbb"/>
     <packageId value="nictiz.nl.gbb"/>
     <version value="1.0.0-alpha.2"/>
+  </dependsOn>
+  <dependsOn id="hl7_fhir_eu_base">
+    <uri value="http://hl7.eu/fhir/base/ImplementationGuide/hl7.fhir.eu.base"/>
+    <packageId value="hl7.fhir.eu.base"/>
+    <version value="2.0.1"/>
   </dependsOn>
   <dependsOn id="hl7_fhir_uv_tools_r4">
     <uri value="http://hl7.org/fhir/tools/ImplementationGuide/hl7.fhir.uv.tools"/>
@@ -310,6 +315,20 @@
       </extension>
     </extension>
     <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/implementationguide-resource-format">
+        <valueCode value="application/fhir+json"/>
+      </extension>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Binary"/>
+      </extension>
+      <reference>
+        <reference value="Binary/cva-acute-procedures"/>
+      </reference>
+      <name value="Acute CVA-verrichtingen"/>
+      <description value="Stroke procedures coded in SNOMED CT: imaging, thrombolysis, thrombectomy, bladder catheter."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
         <valueString value="ObservationDefinition"/>
       </extension>
@@ -339,10 +358,10 @@
         <valueString value="ValueSet"/>
       </extension>
       <reference>
-        <reference value="ValueSet/AlcoholGebruikStatusCodelijst"/>
+        <reference value="ValueSet/2.16.840.1.113883.2.4.3.11.60.40.2.7.3.2--20200901000000"/>
       </reference>
       <name value="AlcoholGebruikStatusCodelijst"/>
-      <description value="Codelijst voor de gecodeerde uitslag van alcoholgebruik."/>
+      <description value="AlcoholGebruikStatusCodelijst"/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -380,6 +399,17 @@
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="ValueSet"/>
+      </extension>
+      <reference>
+        <reference value="ValueSet/2.16.840.1.113883.2.4.3.11.60.124.11.140--20240925070229"/>
+      </reference>
+      <name value="CareplanCategoryCodelijst"/>
+      <description value="CareplanCategoryCodelijst"/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
         <valueString value="StructureDefinition:resource"/>
       </extension>
       <reference>
@@ -401,6 +431,31 @@
       <exampleBoolean value="false"/>
     </resource>
     <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/implementationguide-resource-format">
+        <valueCode value="application/fhir+json"/>
+      </extension>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Binary"/>
+      </extension>
+      <reference>
+        <reference value="Binary/sb-cva-group"/>
+      </reference>
+      <name value="CVA bij volwassenen (Group sb-cva)"/>
+      <description value="Patients in the sb-cva Group: adults with a stroke diagnosis since 2018."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="StructureDefinition:logical"/>
+      </extension>
+      <reference>
+        <reference value="StructureDefinition/data-requirement-definition"/>
+      </reference>
+      <name value="Data requirement (model)"/>
+      <description value="The data a use (a KPI, a questionnaire, an analysis) needs, expressed as a list of&#xA;FHIR search criteria and the elements to release. The data requirements of a dataset&#xA;determine its profiles: the generated profiles accept exactly the codes and elements&#xA;they ask for, and the generated export request selects exactly the records they&#xA;filter on. Every element asked for must be allowed by the hand-written SAN profile&#xA;the generated profile derives from; the generator warns when it is not.&#xA;&#xA;**Parameter values** are FHIR search values and may contain references that the&#xA;generator resolves:&#xA;&#xA;| Reference | Resolves to |&#xA;|---|---|&#xA;| `{vs:&lt;id&gt;}` | canonical URL of the ValueSet with that id |&#xA;| `{od:&lt;id&gt;.code}` | `system|code` token(s) of the ObservationDefinition's code |&#xA;| `{od:&lt;id&gt;.unit}` | `system|code` of the ObservationDefinition's quantitative unit |&#xA;| `{od:&lt;id&gt;.valid}` | canonical URL of the ObservationDefinition's valid coded value set |&#xA;| `{vs:&lt;canonical URL&gt;}` | a ValueSet maintained elsewhere (for example ART-DECOR), referenced by canonical |&#xA;&#xA;A value may also be a literal: `code:in=&lt;canonical URL&gt;` names an external value set, and&#xA;`type=system|code,system|code` lists codes inline. Literal codes on a `code` parameter of a&#xA;requirement criterion are added to the generated code value set.&#xA;&#xA;Anything else in curly braces, such as `{period.start}`, is a placeholder that&#xA;the exporter fills in at run time."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
         <valueString value="StructureDefinition:logical"/>
       </extension>
@@ -408,7 +463,29 @@
         <reference value="StructureDefinition/dataset-definition"/>
       </reference>
       <name value="Dataset definition (model)"/>
-      <description value="One dataset (for example IBD or COPD): the cohort that forms the Group, and the&#xA;KPI definitions whose data the export releases. The generator resolves a dataset&#xA;into a `Group` (cohort as bulk-data `member-filter`s) and a `Parameters`&#xA;(`_type`, `_typeFilter`, `_elements`), and renders the whole definition as a&#xA;readable page."/>
+      <description value="One dataset (for example sb-ibd or sb-copd): the data requirement that selects the&#xA;patients of the Group, and the data requirements whose data the export releases. The&#xA;generator resolves a dataset into a `Group` (the criteria of the group requirement as&#xA;bulk-data `member-filter`s), a `Parameters`&#xA;(`_type`, `_typeFilter`, `_elements`) and one profile per resource type (derived from&#xA;the SAN profile), and renders the whole definition as a readable page."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="CodeSystem"/>
+      </extension>
+      <reference>
+        <reference value="CodeSystem/nza-dbc-diagnose-0313"/>
+      </reference>
+      <name value="DBC-diagnosen specialisme 0313 (NZa), fragment"/>
+      <description value="DBC-diagnosen specialisme 0313 uit het NZa dbc-pakket, bestand '20260101 Elektronische Typeringslijst v20250501.csv' (PUC_789350_22). Omgezet door _syncDefinitions.py. De OID is een aanname. Alleen de codes die de definities gebruiken."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="CodeSystem"/>
+      </extension>
+      <reference>
+        <reference value="CodeSystem/nza-dbc-diagnose-0318"/>
+      </reference>
+      <name value="DBC-diagnosen specialisme 0318 (NZa), fragment"/>
+      <description value="DBC-diagnosen specialisme 0318 uit het NZa dbc-pakket, bestand '20260101 Elektronische Typeringslijst v20250501.csv' (PUC_789350_22). Omgezet door _syncDefinitions.py. De OID is een aanname. Alleen de codes die de definities gebruiken."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -489,17 +566,6 @@
       <exampleBoolean value="false"/>
     </resource>
     <resource>
-      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="Group"/>
-      </extension>
-      <reference>
-        <reference value="Group/ibd-dataset-cohort"/>
-      </reference>
-      <name value="IBD cohort (generated)"/>
-      <description value="Cohort of the IBD dataset as bulk-data member-filters."/>
-      <exampleBoolean value="false"/>
-    </resource>
-    <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/implementationguide-resource-format">
         <valueCode value="application/fhir+json"/>
       </extension>
@@ -507,43 +573,10 @@
         <valueString value="Binary"/>
       </extension>
       <reference>
-        <reference value="Binary/ibd-dataset"/>
+        <reference value="Binary/sb-ibd-group"/>
       </reference>
-      <name value="IBD dataset"/>
-      <description value="Dataset for adult IBD patients."/>
-      <exampleBoolean value="false"/>
-    </resource>
-    <resource>
-      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="Parameters"/>
-      </extension>
-      <reference>
-        <reference value="Parameters/ibd-dataset-export"/>
-      </reference>
-      <name value="IBD export parameters (generated)"/>
-      <description value="_type, _typeFilter and _elements of the IBD export."/>
-      <exampleBoolean value="false"/>
-    </resource>
-    <resource>
-      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="ValueSet"/>
-      </extension>
-      <reference>
-        <reference value="ValueSet/local-specialisme-diagnose-codes"/>
-      </reference>
-      <name value="IBD Specialisme-Diagnose Combinaties"/>
-      <description value="Specialisme-diagnose combinaties die behoren tot het IBD-cohort."/>
-      <exampleBoolean value="false"/>
-    </resource>
-    <resource>
-      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="ValueSet"/>
-      </extension>
-      <reference>
-        <reference value="ValueSet/local-zorgtype-codes"/>
-      </reference>
-      <name value="IBD Zorgtype Codes (11 en 21)"/>
-      <description value="Bevat de toegestane landelijke zorgtypes 11 en 21."/>
+      <name value="IBD bij volwassenen (Group sb-ibd)"/>
+      <description value="Patients in the sb-ibd Group: adults with an IBD DBC since 2018."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -570,19 +603,33 @@
       <reference>
         <reference value="Binary/k363-calprotectin-before-scopie"/>
       </reference>
-      <name value="K3.6.3 Calprotectine voor scopie"/>
+      <name value="K3.6.3 Calprotectine voor scopie per bmi"/>
       <description value="Share of scopies preceded by a faecal calprotectin measurement."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/implementationguide-resource-format">
+        <valueCode value="application/fhir+json"/>
+      </extension>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="StructureDefinition:logical"/>
+        <valueString value="Binary"/>
       </extension>
       <reference>
-        <reference value="StructureDefinition/kpi-definition"/>
+        <reference value="Binary/luscii-prems"/>
       </reference>
-      <name value="KPI definition (model)"/>
-      <description value="The data a KPI needs, expressed as a list of FHIR search criteria. The union of&#xA;all KPI definitions determines the model: the generated profiles accept exactly&#xA;the codes and elements the KPIs ask for, and the generated export request&#xA;selects exactly the records they filter on.&#xA;&#xA;**Parameter values** are FHIR search values and may contain references that the&#xA;generator resolves:&#xA;&#xA;| Reference | Resolves to |&#xA;|---|---|&#xA;| `{vs:&lt;id&gt;}` | canonical URL of the ValueSet with that id |&#xA;| `{od:&lt;id&gt;.code}` | `system|code` token(s) of the ObservationDefinition's code |&#xA;| `{od:&lt;id&gt;.unit}` | `system|code` of the ObservationDefinition's quantitative unit |&#xA;| `{od:&lt;id&gt;.valid}` | canonical URL of the ObservationDefinition's valid coded value set |&#xA;| `{vs:&lt;canonical URL&gt;}` | a ValueSet maintained elsewhere (for example ART-DECOR), referenced by canonical |&#xA;&#xA;A value may also be a literal: `code:in=&lt;canonical URL&gt;` names an external value set, and&#xA;`type=system|code,system|code` lists codes inline. Literal codes on a `code` parameter of a&#xA;KPI criterion are added to the generated code value set.&#xA;&#xA;Anything else in curly braces, such as `{period.start}`, is a placeholder that&#xA;the exporter fills in at run time."/>
+      <name value="Luscii PREMs"/>
+      <description value="Completed Luscii PREM questionnaires (remote care experience)."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Questionnaire"/>
+      </extension>
+      <reference>
+        <reference value="Questionnaire/2.16.840.1.113883.2.4.3.11.60.124.27.62--20250714064425"/>
+      </reference>
+      <name value="Luscii_PREMs"/>
+      <description value="Luscii\_PREMs"/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -608,14 +655,28 @@
       <exampleBoolean value="false"/>
     </resource>
     <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/implementationguide-resource-format">
+        <valueCode value="application/fhir+json"/>
+      </extension>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="StructureDefinition:resource"/>
+        <valueString value="Binary"/>
       </extension>
       <reference>
-        <reference value="StructureDefinition/observation-san-kpi"/>
+        <reference value="Binary/cva-nihss"/>
       </reference>
-      <name value="Observation (SAN KPI)"/>
-      <description value="The one Observation profile of the model, generated from the KPI and dataset definitions. Allowed codes: ObservationCodeSanKpi. Elements nothing asks for are closed."/>
+      <name value="NIHSS bij CVA"/>
+      <description value="NIH Stroke Scale total score, for the severity of a stroke."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="ObservationDefinition"/>
+      </extension>
+      <reference>
+        <reference value="ObservationDefinition/od-nihss-total"/>
+      </reference>
+      <name value="NIHSS totaalscore"/>
+      <description value="Total score of the NIH Stroke Scale (0-42), a score without unit."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -631,13 +692,13 @@
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="ValueSet"/>
+        <valueString value="StructureDefinition:resource"/>
       </extension>
       <reference>
-        <reference value="ValueSet/observationCode-san-kpi"/>
+        <reference value="StructureDefinition/sb-cva-observation"/>
       </reference>
-      <name value="Observation code (SAN KPI)"/>
-      <description value="Every code a KPI definition asks for on Observation. The union of the ObservationDefinition codes and the value sets referenced by the Observation criteria of all KPI definitions."/>
+      <name value="Observation (sb-cva)"/>
+      <description value="Observation as exported in dataset sb-cva: derived from ObservationSan, generated from the data requirements of the dataset. Allowed codes: SbCvaObservationCode. Elements the dataset does not ask for are closed."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -645,10 +706,43 @@
         <valueString value="StructureDefinition:resource"/>
       </extension>
       <reference>
-        <reference value="StructureDefinition/observation-san-tabakgebruik"/>
+        <reference value="StructureDefinition/sb-ibd-observation"/>
       </reference>
-      <name value="Observation TabakGebruik (SAN)"/>
-      <description value="Santeon FHIR R4-profiel voor de vastgelegde rookstatus van een patiënt, gebaseerd op het Santeon Informatiemodel (SIMTabakGebruik) en afgeleid van FHIR R4 Observation."/>
+      <name value="Observation (sb-ibd)"/>
+      <description value="Observation as exported in dataset sb-ibd: derived from ObservationSan, generated from the data requirements of the dataset. Allowed codes: SbIbdObservationCode. Elements the dataset does not ask for are closed."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="ValueSet"/>
+      </extension>
+      <reference>
+        <reference value="ValueSet/sb-cva-observation-code"/>
+      </reference>
+      <name value="Observation code (sb-cva)"/>
+      <description value="Every code the data requirements of dataset sb-cva ask for on Observation: the ObservationDefinition codes and the value sets referenced by its Observation criteria."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="ValueSet"/>
+      </extension>
+      <reference>
+        <reference value="ValueSet/sb-ibd-observation-code"/>
+      </reference>
+      <name value="Observation code (sb-ibd)"/>
+      <description value="Every code the data requirements of dataset sb-ibd ask for on Observation: the ObservationDefinition codes and the value sets referenced by its Observation criteria."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="ValueSet"/>
+      </extension>
+      <reference>
+        <reference value="ValueSet/observation-codes-san"/>
+      </reference>
+      <name value="Observation codes (SAN)"/>
+      <description value="Alle codes van de ObservationDefinitions (input/fsh/definitions/ObservationDefinitions.fsh): de toegestane Observation.code-waarden van ObservationSan."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -667,10 +761,10 @@
         <valueString value="StructureDefinition:resource"/>
       </extension>
       <reference>
-        <reference value="StructureDefinition/patient-san-kpi"/>
+        <reference value="StructureDefinition/patient-san"/>
       </reference>
-      <name value="Patient (SAN KPI)"/>
-      <description value="The one Patient profile of the model, generated from the KPI and dataset definitions. Elements nothing asks for are closed."/>
+      <name value="Patient (SAN)"/>
+      <description value="Santeon FHIR R4-profiel voor patiëntgegevens, gebaseerd op het Santeon Informatiemodel (SIMPatient) en afgeleid van Nictiz nl-core-Patient."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -678,10 +772,10 @@
         <valueString value="StructureDefinition:resource"/>
       </extension>
       <reference>
-        <reference value="StructureDefinition/patient-san"/>
+        <reference value="StructureDefinition/sb-cva-patient"/>
       </reference>
-      <name value="Patient (SAN)"/>
-      <description value="Santeon FHIR R4-profiel voor patiëntgegevens, gebaseerd op het Santeon Informatiemodel (SIMPatient) en afgeleid van Nictiz nl-core-Patient."/>
+      <name value="Patient (sb-cva)"/>
+      <description value="Patient as exported in dataset sb-cva: derived from PatientSan, generated from the data requirements of the dataset. Elements the dataset does not ask for are closed."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -700,17 +794,6 @@
         <valueString value="StructureDefinition:resource"/>
       </extension>
       <reference>
-        <reference value="StructureDefinition/procedure-san-kpi"/>
-      </reference>
-      <name value="Procedure (SAN KPI)"/>
-      <description value="The one Procedure profile of the model, generated from the KPI and dataset definitions. Allowed codes: ProcedureCodeSanKpi. Elements nothing asks for are closed."/>
-      <exampleBoolean value="false"/>
-    </resource>
-    <resource>
-      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="StructureDefinition:resource"/>
-      </extension>
-      <reference>
         <reference value="StructureDefinition/procedure-san"/>
       </reference>
       <name value="Procedure (SAN)"/>
@@ -719,13 +802,46 @@
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="StructureDefinition:resource"/>
+      </extension>
+      <reference>
+        <reference value="StructureDefinition/sb-cva-procedure"/>
+      </reference>
+      <name value="Procedure (sb-cva)"/>
+      <description value="Procedure as exported in dataset sb-cva: derived from ProcedureSan, generated from the data requirements of the dataset. Allowed codes: SbCvaProcedureCode. Elements the dataset does not ask for are closed."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="StructureDefinition:resource"/>
+      </extension>
+      <reference>
+        <reference value="StructureDefinition/sb-ibd-procedure"/>
+      </reference>
+      <name value="Procedure (sb-ibd)"/>
+      <description value="Procedure as exported in dataset sb-ibd: derived from ProcedureSan, generated from the data requirements of the dataset. Allowed codes: SbIbdProcedureCode. Elements the dataset does not ask for are closed."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
         <valueString value="ValueSet"/>
       </extension>
       <reference>
-        <reference value="ValueSet/procedureCode-san-kpi"/>
+        <reference value="ValueSet/sb-cva-procedure-code"/>
       </reference>
-      <name value="Procedure code (SAN KPI)"/>
-      <description value="Every code a KPI definition asks for on Procedure. The union of the ObservationDefinition codes and the value sets referenced by the Procedure criteria of all KPI definitions."/>
+      <name value="Procedure code (sb-cva)"/>
+      <description value="Every code the data requirements of dataset sb-cva ask for on Procedure: the ObservationDefinition codes and the value sets referenced by its Procedure criteria."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="ValueSet"/>
+      </extension>
+      <reference>
+        <reference value="ValueSet/sb-ibd-procedure-code"/>
+      </reference>
+      <name value="Procedure code (sb-ibd)"/>
+      <description value="Every code the data requirements of dataset sb-ibd ask for on Procedure: the ObservationDefinition codes and the value sets referenced by its Procedure criteria."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -737,6 +853,28 @@
       </reference>
       <name value="QuestionnaireResponse (SAN)"/>
       <description value="Santeon FHIR R4-profiel voor ingevulde vragenlijsten, gebaseerd op het Santeon Informatiemodel (SIMVragenlijstAntwoord) en afgeleid van FHIR R4 QuestionnaireResponse."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="StructureDefinition:resource"/>
+      </extension>
+      <reference>
+        <reference value="StructureDefinition/sb-cva-questionnaireresponse"/>
+      </reference>
+      <name value="QuestionnaireResponse (sb-cva)"/>
+      <description value="QuestionnaireResponse as exported in dataset sb-cva: derived from QuestionnaireResponseSan, generated from the data requirements of the dataset. Elements the dataset does not ask for are closed."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="StructureDefinition:resource"/>
+      </extension>
+      <reference>
+        <reference value="StructureDefinition/sb-ibd-questionnaireresponse"/>
+      </reference>
+      <name value="QuestionnaireResponse (sb-ibd)"/>
+      <description value="QuestionnaireResponse as exported in dataset sb-ibd: derived from QuestionnaireResponseSan, generated from the data requirements of the dataset. Elements the dataset does not ask for are closed."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -765,25 +903,75 @@
       <exampleBoolean value="false"/>
     </resource>
     <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/implementationguide-resource-format">
+        <valueCode value="application/fhir+json"/>
+      </extension>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="ValueSet"/>
+        <valueString value="Binary"/>
       </extension>
       <reference>
-        <reference value="ValueSet/Santeon-MetingNaamCodelijst"/>
+        <reference value="Binary/sb-cva"/>
       </reference>
-      <name value="Santeon_MetingNaamCodelijst"/>
-      <description value="ValueSet met metingnamen die binnen het Santeon Informatiemodel worden gebruikt."/>
+      <name value="sb-cva"/>
+      <description value="Dataset for adult stroke (CVA) patients."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="StructureDefinition:logical"/>
+        <valueString value="Parameters"/>
       </extension>
       <reference>
-        <reference value="StructureDefinition/SIMTabakGebruik"/>
+        <reference value="Parameters/sb-cva-export"/>
       </reference>
-      <name value="Tabakgebruik (model)"/>
-      <description value="Generiek logisch model voor de vastgelegde rookstatus van een patiënt binnen het Santeon Informatiemodel."/>
+      <name value="sb-cva export parameters (generated)"/>
+      <description value="_type, _typeFilter and _elements of the sb-cva export."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Group"/>
+      </extension>
+      <reference>
+        <reference value="Group/sb-cva-cohort"/>
+      </reference>
+      <name value="sb-cva Group (generated)"/>
+      <description value="Group of the sb-cva dataset as bulk-data member-filters."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/implementationguide-resource-format">
+        <valueCode value="application/fhir+json"/>
+      </extension>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Binary"/>
+      </extension>
+      <reference>
+        <reference value="Binary/sb-ibd"/>
+      </reference>
+      <name value="sb-ibd"/>
+      <description value="Dataset for adult IBD patients."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Parameters"/>
+      </extension>
+      <reference>
+        <reference value="Parameters/sb-ibd-export"/>
+      </reference>
+      <name value="sb-ibd export parameters (generated)"/>
+      <description value="_type, _typeFilter and _elements of the sb-ibd export."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Group"/>
+      </extension>
+      <reference>
+        <reference value="Group/sb-ibd-cohort"/>
+      </reference>
+      <name value="sb-ibd Group (generated)"/>
+      <description value="Group of the sb-ibd dataset as bulk-data member-filters."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -810,17 +998,6 @@
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="ValueSet"/>
-      </extension>
-      <reference>
-        <reference value="ValueSet/local-verrichting-codes-nza"/>
-      </reference>
-      <name value="Verrichting Type Codes NZa (Scopie)"/>
-      <description value="De specifieke NZa-verrichtingencodes voor de scopie-indicator."/>
-      <exampleBoolean value="false"/>
-    </resource>
-    <resource>
-      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
         <valueString value="StructureDefinition:logical"/>
       </extension>
       <reference>
@@ -832,6 +1009,17 @@
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="CodeSystem"/>
+      </extension>
+      <reference>
+        <reference value="CodeSystem/nza-zorgactiviteit"/>
+      </reference>
+      <name value="Zorgactiviteiten (NZa), fragment"/>
+      <description value="Zorgactiviteiten uit het NZa dbc-pakket, bestand '20260101 Zorgactiviteiten Tabel v20251001.csv' (PUC_801981_22). Omgezet door _syncDefinitions.py. De OID is een aanname. Alleen de codes die de definities gebruiken."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
         <valueString value="StructureDefinition:logical"/>
       </extension>
       <reference>
@@ -839,6 +1027,17 @@
       </reference>
       <name value="Zorgplan (model)"/>
       <description value="Generiek logisch model voor een zorgplan (deelname aan een zorgpad of thuismonitoringprogramma) binnen het Santeon Informatiemodel."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="CodeSystem"/>
+      </extension>
+      <reference>
+        <reference value="CodeSystem/nza-zorgtype"/>
+      </reference>
+      <name value="Zorgtypen (NZa), fragment"/>
+      <description value="Zorgtypen uit het NZa dbc-pakket, bestand '20260101 Elektronische Typeringslijst v20250501.csv' (PUC_789350_22). Omgezet door _syncDefinitions.py. De OID is een aanname. Alleen de codes die de definities gebruiken."/>
       <exampleBoolean value="false"/>
     </resource>
     <page>
@@ -865,14 +1064,19 @@
         <title value="Datasets"/>
         <generation value="markdown"/>
         <page>
-          <nameUrl value="ibd-dataset.html"/>
-          <title value="IBD"/>
+          <nameUrl value="sb-ibd.html"/>
+          <title value="sb-ibd"/>
+          <generation value="markdown"/>
+        </page>
+        <page>
+          <nameUrl value="sb-cva.html"/>
+          <title value="sb-cva"/>
           <generation value="markdown"/>
         </page>
       </page>
       <page>
-        <nameUrl value="kpi-definitions.html"/>
-        <title value="KPI definitions"/>
+        <nameUrl value="data-requirements.html"/>
+        <title value="Data requirements"/>
         <generation value="markdown"/>
       </page>
       <page>
