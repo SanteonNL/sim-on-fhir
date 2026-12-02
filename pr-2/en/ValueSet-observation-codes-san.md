@@ -1,4 +1,4 @@
-# Observation codes (SAN) - SIM on FHIR v0.1.0-snapshot-99c2b9f
+# Observation codes (SAN) - SIM on FHIR v0.1.0-snapshot-0e66779
 
 ## ValueSet: Observation codes (SAN) 
 
@@ -25,12 +25,12 @@
   "resourceType" : "ValueSet",
   "id" : "observation-codes-san",
   "url" : "https://ig.santeon.nl/sim-on-fhir/ValueSet/observation-codes-san",
-  "version" : "0.1.0-snapshot-99c2b9f",
+  "version" : "0.1.0-snapshot-0e66779",
   "name" : "ObservationCodesSan",
   "title" : "Observation codes (SAN)",
   "status" : "draft",
   "experimental" : false,
-  "date" : "2026-12-02T10:08:30+00:00",
+  "date" : "2026-12-02T11:15:07+00:00",
   "publisher" : "Santeon",
   "contact" : [{
     "name" : "Santeon",

@@ -1,4 +1,4 @@
-# Data requirement (model) - SIM on FHIR v0.1.0-snapshot-99c2b9f
+# Data requirement (model) - SIM on FHIR v0.1.0-snapshot-0e66779
 
 ## Logical Model: Data requirement (model) 
 
@@ -25,11 +25,11 @@ Other representations of profile: [CSV](../StructureDefinition-data-requirement-
   "resourceType" : "StructureDefinition",
   "id" : "data-requirement-definition",
   "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/data-requirement-definition",
-  "version" : "0.1.0-snapshot-99c2b9f",
+  "version" : "0.1.0-snapshot-0e66779",
   "name" : "DataRequirementDefinition",
   "title" : "Data requirement (model)",
   "status" : "draft",
-  "date" : "2026-12-02T10:08:30+00:00",
+  "date" : "2026-12-02T11:15:07+00:00",
   "publisher" : "Santeon",
   "contact" : [{
     "name" : "Santeon",

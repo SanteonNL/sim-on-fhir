@@ -1,4 +1,4 @@
-# DBC/Zorgtraject (model) - SIM on FHIR v0.1.0-snapshot-99c2b9f
+# DBC/Zorgtraject (model) - SIM on FHIR v0.1.0-snapshot-0e66779
 
 ## Logical Model: DBC/Zorgtraject (model) 
 
@@ -25,11 +25,11 @@ Other representations of profile: [CSV](../StructureDefinition-SIMDBC.csv), [Exc
   "resourceType" : "StructureDefinition",
   "id" : "SIMDBC",
   "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/SIMDBC",
-  "version" : "0.1.0-snapshot-99c2b9f",
+  "version" : "0.1.0-snapshot-0e66779",
   "name" : "SIMDBC",
   "title" : "DBC/Zorgtraject (model)",
   "status" : "draft",
-  "date" : "2026-12-02T10:08:30+00:00",
+  "date" : "2026-12-02T11:15:07+00:00",
   "publisher" : "Santeon",
   "contact" : [{
     "name" : "Santeon",
