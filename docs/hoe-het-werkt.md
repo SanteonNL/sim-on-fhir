@@ -11,8 +11,9 @@ Je beschrijft **wat je wilt weten** (een indicator, een dataset, een meting) in 
 | Bouwsteen | Wat het beschrijft | Waar je het vindt |
 |---|---|---|
 | **Meting** (ObservationDefinition) | Eén meting: de code, wat voor soort uitslag (getal of code), de eenheid, de toegestane antwoorden | `input/fsh/definitions/ObservationDefinitions.fsh` |
-| **Indicator** (KPI-definitie) | Welke gegevens een indicator nodig heeft, als FHIR-zoekvragen | `input/fsh/definitions/Kpis.fsh` |
-| **Dataset** | Eén export per ziektebeeld: wie in het cohort zit, welke indicatoren erbij horen, welke extra gegevens | `input/fsh/datasets/IBD.fsh` (één bestand per dataset) |
+| **Indicator** (DataRequirements) | Welke gegevens een indicator nodig heeft, als FHIR-zoekvragen | `input/fsh/definitions/DataRequirements.fsh` |
+| **Cohort** (Group) | Wie er in het cohort zit | `input/fsh/definitions/DataRequirements.fsh` |
+| **Dataset** | Eén export per ziektebeeld: de group, welke indicatoren erbij horen, welke extra gegevens | `input/fsh/datasets/IBD.fsh` (één bestand per dataset) |
 | **ValueSet** (lijst van codes) | Welke codes bij een cohort, meting of antwoord horen | lokaal in `input/fsh/valuesets/`, of extern in ART-DECOR of op de NTS (zie hieronder) |
 | **Configuratie externe definities** | Welke externe ValueSets en vragenlijsten we gebruiken, uit welke bron (ART-DECOR, NTS) en op welke versie ze vastgepind zijn | `input/fsh/definitions/external-definitions.yaml` |
 
@@ -121,7 +122,9 @@ De NZa heeft geen API voor nieuwe releases. Bij een nieuw dbc-pakket pas je `puc
 
 ## Wat je doet bij...
 
-**Een nieuwe indicator.** Voeg in `Kpis.fsh` een indicator toe met zijn zoekvragen. Noem hem in `datasets/<naam>.fsh` onder `kpi`. Draai het script.
+**Een nieuwe indicator.** Voeg in `DataRequirements.fsh` een indicator toe met zijn zoekvragen. Noem hem in `datasets/<naam>.fsh`. Draai het script.
+
+Voeg indien nodig een **nieuw veld toe aan het SIM Logical Model** en leg de mapping naar het bijbehorende FHIR-element vast. Volg hiervoor de [modelleerworkflow](modelleerworkflow.md).
 
 **Een nieuwe meting.** Voeg in `ObservationDefinitions.fsh` een meting toe (code, soort uitslag, eenheid of antwoordenlijst). Gebruik hem in een indicator met `{od:<meting>.code}`. Een meting die in geen enkele indicator staat, komt niet in het model.
 

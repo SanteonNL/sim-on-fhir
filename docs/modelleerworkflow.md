@@ -1,159 +1,186 @@
 # Modelleerworkflow SIM-on-FHIR
 
-Gebruik deze werkwijze om een SIM Logical Model of Santeon FHIR-profiel aan
-te passen of toe te voegen. `SIMPatient.fsh` en `PatientSan.fsh` zijn de
-referentievoorbeelden voor de opbouw.
+Gebruik deze workflow als een indicator gegevens nodig heeft die nog niet in
+het SIM Logical Model of het FHIR-profiel staan. Je werkt in drie stappen:
+**gegevens bepalen → SIM Logical Model bijwerken → DataRequirements vastleggen**.
+Daarna genereer en controleer je het resultaat.
 
-## 1. Bepaal de scope
+Als voorbeeld gebruiken we **K3.6.3** (calprotectine vóór een scopie).
 
-Werk bij een nieuwe of gewijzigde indicator in deze volgorde:
-
-1. **Indicator afbakenen.** Leg de populatie, de periode en eventuele
-   relaties tussen gegevens vast, zoals de termijn tussen een meting en
-   een verrichting.
-2. **Benodigde SIM-elementen bepalen.** Bepaal welke SIM-elementen en
-   relaties de indicator nodig heeft en bundel ze per bouwblok. Controleer
-   eerst of je een bestaand bouwblok kunt uitbreiden.
-3. **FHIR-mappings controleren.** Controleer per element of Mapping 3 van
-   het Logical Model het FHIR-doelpad vastlegt dat de indicator nodig heeft.
-   Werk zo nodig het Logical Model of profiel bij volgens stap 2 en 3.
-
-## 2. Pas het Logical Model aan
-
-Werk in `input/fsh/sim/`. Leg per element de betekenis, cardinaliteit, het
-datatype en de eventuele terminologiebinding vast. Onderhoud de mappings in
-deze volgorde.
-
-| Mapping | Wat leg je vast? |
-|---|---|
-| 1. SIM CSV | Uit welk SIM-attribuut het element komt. |
-| 2. Nictiz GBB | De semantische vergelijking met het GBB-afsprakenmodel en de gebruikte referentieversie. Gebruik `Equivalent` als de beoordeling equivalentie vaststelt. Gebruik 🟡 met een korte uitleg bij een verschil of open beoordeling. |
-| 3. Santeon FHIR | Het FHIR-doelpad per SIM-element en de benodigde conversie of invulafspraak, met een conversielabel. Verwijs voor concrete vertaaltabellen naar de beheerde ETL- of transformatiespecificatie. |
-
-Gebruik een specifiek doelpad als de aanleverafspraak een specifiek type
-kiest, bijvoorbeeld `Observation.effectiveDateTime`. Als een mapping nog
-ontbreekt, licht dan kort toe waarom.
-
-### Conversielabels in Mapping 3
-
-Begin elke toelichting met één label, gevolgd door een dubbele punt.
-Gebruik het eerste toepasselijke label uit de tabel. De generator neemt de
-toelichting letterlijk over in Mapping 1 van het FHIR-profiel.
-
-| Label | Gebruik als | Leg vast |
+| Map | Wat staat erin | Pas je aan? |
 |---|---|---|
-| `Afleiding` | De FHIR-waarde wordt berekend, afgeleid of volgens afspraak vast ingevuld. | De brongegevens en de reken- of beslisregel, of de afgesproken vaste waarde. |
-| `Structuurconversie` | Elementen of records worden samengevoegd, opgesplitst of gegroepeerd, een identificatienummer wordt een `Reference`, of een voorwaarde bepaalt het doelpad. | Hoe de structuur wordt opgebouwd, welke sleutel de referentie bepaalt of welk doelpad per voorwaarde geldt. |
-| `Terminologieconversie` | Codes worden vertaald naar een ander codesysteem of een andere ValueSet. | De bron- en doelterminologie en de vertaalregel. Verwijs bij een vertaaltabel naar de beheerde ConceptMap of transformatiespecificatie. |
-| `Datatypeconversie` | De waarde blijft gelijk en het datatype verandert. | Het bron- en doeldatatype en wat er met de precisie gebeurt. |
-| `Direct` | Eén SIM-waarde vult ongewijzigd één FHIR-element. Ook een andere naam, een vast gekozen type of een genest doelpad kan `Direct` zijn. | Het overgenomen datatype en eventuele voorwaarden. |
+| `input/fsh/sim/` | SIM Logical Models, met hun mappings (1 t/m 3) | Ja |
+| `input/fsh/fhir/` | Santeon FHIR-profielen (`<Resource>San.fsh`) | Alleen bij een extra profielregel of Mapping 2 |
+| `input/fsh/definitions/` | `DataRequirements.fsh`, `ObservationDefinitions.fsh`, `external-definitions.yaml` | Ja |
+| `input/fsh/datasets/` | Eén bestand per dataset (`sb-ibd.fsh`, ...) | Ja |
+| `input/fsh/generated/` en het blok Mapping 1 in elk profiel | Output van de generator | **Nooit** |
 
-Vermeld na de hoofdomzetting achtereenvolgens eventuele aanvullende
-omzettingen, voorwaarden, de-identificatie en open punten. Scheid ze met
-een puntkomma. Verwijs voor de-identificatie naar de specificatie. Kies het
-label op basis van de hoofdomzetting. Leg open punten ook vast met
-`// TODO:` in de statussectie.
+## 1. Bepaal welke gegevens de indicator nodig heeft
 
-Voor `SIMContact.BeginDatumTijd` → `Encounter.period.start` luidt de
-toelichting bijvoorbeeld:
+Zoek de leidende indicatordefinitie op in de **HipsETL**-repository:
+
+- `indicatoren/definities/sb-<dataset>/<indicator>.yaml`
+
+Noteer:
+
+- **Populatie:** wie telt mee (dit hoort meestal al bij de cohort-Group van de dataset).
+- **Filters:** codes, periode en voorwaarden, zoals `date ≥ 2018-01-01`.
+- **Velden:** welke gegevens de berekening nodig heeft, per FHIR-resource.
+- **Relaties:** voorwaarden tussen gegevens die FHIR niet kan zoeken, zoals
+  "binnen 90 dagen vóór de scopie" of "laatste meting per patiënt". Die worden
+  later een `postFilter`.
+
+*K3.6.3:* scopieën (`Procedure`, uit K3.1.2) en calprotectinemetingen
+(`Observation`, LOINC `38445-3`, vanaf 2018) met `code`, `value[x]`,
+`effective[x]` en `subject`; relatie: meting binnen 90 dagen vóór de scopie.
+
+## 2. Controleer en vul het SIM Logical Model aan
+
+### 2.1 Hergebruik wat er al is
+
+Zoek per benodigd veld het SIM-element op in `input/fsh/sim/SIM<Bouwblok>.fsh`
+en controleer in **Mapping 3** naar welk FHIR-element het gaat. Staan alle
+velden er al, met het juiste FHIR-doelpad? Ga dan direct naar stap 3.
+
+### 2.2 Voeg een ontbrekend veld toe
+
+Werk in het Logical Model van het juiste bouwblok. Voeg het element toe met
+naam, cardinaliteit, datatype, korte omschrijving en eventueel een binding:
+
+```fsh
+* MetingDatumTijd 0..1 dateTime "Datum en eventueel tijd van het meetmoment"
+* MetingNaam from ObservationCodesSan (required)
+```
+
+Leg daarna in hetzelfde bestand de drie mappings vast:
+
+| Mapping | Wat leg je vast | Voorbeeld |
+|---|---|---|
+| **1. SIM CSV** | De bronkolom: `"<CSV-bestand>;<kolom>"` | `* MetingDatumTijd -> "AlgemeneMeting;MetingDatumTijd"` |
+| **2. Nictiz GBB** | De vergelijking met het GBB-afsprakenmodel en de referentieversie. Gebruik `Equivalent` als het overeenkomt, of 🟡 met korte uitleg bij een verschil of open punt. Ontbreekt een passend GBB-model, licht dat kort toe. | |
+| **3. Santeon FHIR** | Het FHIR-doelpad + een toelichting die begint met een conversielabel | `* MetingDatumTijd -> "Observation.effectiveDateTime" "Direct: SIM dateTime wordt overgenomen als FHIR dateTime."` |
+
+Gebruik in Mapping 3 een **specifiek** doelpad als het type vastligt
+(`Observation.effectiveDateTime`, niet `Observation.effective[x]`).
+
+**Conversielabels.** Begin de toelichting in Mapping 3 met het eerste label dat past:
+
+| Label | Gebruik als |
+|---|---|
+| `Afleiding` | De waarde wordt berekend, afgeleid of vast ingevuld. Leg de regel of vaste waarde vast. |
+| `Structuurconversie` | Velden worden samengevoegd of gesplitst, een ID wordt een `Reference`, of een voorwaarde bepaalt het doelpad. |
+| `Terminologieconversie` | Codes worden vertaald naar een ander codesysteem. Verwijs naar de ConceptMap of transformatiespecificatie. |
+| `Datatypeconversie` | Alleen het datatype verandert. Vermeld bron- en doeltype en wat er met de precisie gebeurt. |
+| `Direct` | Eén SIM-waarde vult ongewijzigd één FHIR-element (ook bij andere naam of genest pad). |
+
+Zet aanvullende omzettingen, voorwaarden, de-identificatie en open punten
+achter de hoofdomzetting, gescheiden door een puntkomma. Bijvoorbeeld:
 
 `Structuurconversie: BeginDatumTijd en EindDatumTijd vormen samen de FHIR Period; dateshift volgens de transformatiespecificatie.`
 
-## 3. Pas het FHIR-profiel aan
+### 2.3 Het FHIR-profiel
 
-Werk in `input/fsh/fhir/`. Gebruik bij een nieuw profiel het toepasselijke
-Nictiz nl-core-profiel als parent waar dat past. Gebruik anders de passende
-FHIR R4-basisresource.
+**Mapping 1 in het profiel genereer je, die schrijf je niet.** De generator
+neemt Mapping 3 van het Logical Model over tussen
+`// BEGIN GENERATED SIM MAPPING` en `// END GENERATED SIM MAPPING` in
+`input/fsh/fhir/<Resource>San.fsh`.
 
-Voeg alleen een profielregel toe voor een afgesproken FHIR-eis die de parent
-nog niet afdekt. Denk aan cardinaliteit, toegestane datatypes,
-terminologiebindingen of referentiedoelen. Voeg Must Support toe als daar een
-concrete ondersteuningseis voor is afgesproken.
+Pas het profiel alleen met de hand aan als:
 
-Leg vast hoe de ETL het veld vult en welk specifiek FHIR-doelpad wordt
-gebruikt in Mapping 3 van het Logical Model. De generator neemt het doelpad
-over in Mapping 1 van het profiel. Voeg alleen een profielregel voor het
-datatype toe als het profiel ook moet afdwingen welke typen het accepteert.
+- er een afgesproken FHIR-eis is die de parent niet afdekt (cardinaliteit,
+  datatype, terminologiebinding, referentiedoel). Voeg dan een profielregel toe
+  onder de profieldefinitie;
+- de wijziging de vergelijking met Nictiz nl-core verandert. Werk dan **Mapping 2** bij.
 
-| Volgorde in het profiel | Wat leg je vast? |
-|---|---|
-| Profieldefinitie | Parent, scopecomment en eventuele aanvullende profielregels. |
-| Mapping 1 | De gegenereerde SIM-herkomstmapping. Onderhoud bronpaden en conversietoelichtingen in Mapping 3 van het Logical Model. |
-| Mapping 2 | De handmatige technische vergelijking met het passende Nictiz nl-core-profiel, inclusief referentieversie. Gebruik `Equivalent` na een afgeronde vergelijking zonder relevant verschil. Gebruik 🟡 met een korte uitleg bij een verschil of open beoordeling. Ontbreekt de vergelijking, vermeld dan kort waarom. |
-| Status en openstaande controles | Eén `// Status:` per bestand en concrete `// TODO:`-regels bij open punten. |
+Maak je een **nieuw profiel**, gebruik dan het passende Nictiz nl-core-profiel
+als parent (anders de FHIR R4-basisresource) en neem de twee
+markeringsregels hierboven op vóór Mapping 2.
 
-Neem bij een nieuw profiel met een SIM-herkomstmapping de onderstaande
-markeringen op vóór Mapping 2. De generator vult het blok.
+### 2.4 Status en open punten
+
+Werk onderaan elk gewijzigd bestand de sectie *Status en openstaande controles* bij:
+één `// Status:` per bestand en een `// TODO:` per open punt. Zet een TODO waar
+de vraag wordt opgelost: een vraag over de ETL-invulling in het Logical Model,
+een vraag over een FHIR-beperking in het profiel.
+
+## 3. Leg de DataRequirements vast
+
+### 3.1 Metingen en codelijsten
+
+- **Meting:** staat de meting nog niet in `input/fsh/definitions/ObservationDefinitions.fsh`?
+  Voeg een `ObservationDefinition` toe (code, soort uitslag, eenheid of antwoordenlijst).
+- **Codelijst:** een eigen lijst komt in `input/fsh/valuesets/`; een externe lijst
+  registreer je met `py -3 _syncDefinitions.py add <url> --key <naam>`.
+  Zie [Hoe het werkt](hoe-het-werkt.md#valuesets-lokaal-art-decor-of-nts).
+
+### 3.2 De DataRequirement
+
+Voeg in `input/fsh/definitions/DataRequirements.fsh` een instance toe.
+Per resource leg je de zoekfilters (`param`) en de vrij te geven velden
+(`element`) vast. Relaties die FHIR niet kan zoeken komen in `postFilter`.
 
 ```fsh
-// BEGIN GENERATED SIM MAPPING
-// END GENERATED SIM MAPPING
+Instance: req-k363-calprotectin-before-scopie
+InstanceOf: DataRequirementDefinition
+Usage: #definition
+Title: "K3.6.3 Calprotectine voor scopie"
+* id = "k363-calprotectin-before-scopie"
+* version = "0.1.0"
+* title = "K3.6.3 Calprotectine voor scopie"
+* description = "Percentage scopieën met een calprotectinemeting in de 90 dagen ervoor."
+* requirement[+] = "k312-scopie"                       // hergebruik een andere requirement
+* criteria[+].resource = #Observation
+* criteria[=].param[+].name = "code"
+* criteria[=].param[=].value = "{od:od-calprotectin.code}"
+* criteria[=].param[+].name = "date"
+* criteria[=].param[=].value = "ge2018-01-01"
+* criteria[=].element[+] = "code"
+* criteria[=].element[+] = "value[x]"
+* criteria[=].element[+] = "effective[x]"
+* criteria[=].element[+] = "subject"
+* postFilter[+].description = "Meting telt alleen binnen 90 dagen vóór de start van een scopie van dezelfde patiënt."
+* postFilter[=].expression = "Observation.effective >= Procedure.performed.start - 90 days and Observation.effective <= Procedure.performed.start and Observation.subject = Procedure.subject"
 ```
 
-Leg een TODO vast waar de vraag wordt opgelost. Een vraag over de
-ETL-invulling hoort bij het Logical Model. Een vraag over een
-FHIR-beperking of technische delta hoort bij het profiel.
+Verwijzingen: `{od:<meting>.code}`, `{vs:<valueset>}` en `{today-18y}`
+(zie [Hoe het werkt](hoe-het-werkt.md#een-indicator)). Elk veld onder
+`element` moet een FHIR-element zijn waarvoor in stap 2 een SIM-mapping bestaat.
 
-## 4. Genereer en valideer
+### 3.3 Opnemen in de dataset
 
-Draai vanuit de root van de repo de generator en SUSHI.
+Voeg de `id` toe aan `input/fsh/datasets/<dataset>.fsh`:
+
+```fsh
+* requirement[+] = "k363-calprotectin-before-scopie"
+```
+
+## 4. Genereer en controleer
+
+Draai vanuit de root van de repository:
 
 ```powershell
 py -3 _generateFromDefinitions.py
 sushi .
+py -3 _buildIG.py --no-tx
 ```
 
-Gebruik `python3 _generateFromDefinitions.py` als je met `python3` werkt.
+Controleer daarna:
 
-1. **Controleer de diff.** Mapping 1 staat in het profielbestand tussen
-   de markeringen. Controleer of de generator de verwachte doelpaden en
-   toelichtingen heeft overgenomen. Beoordeel waarschuwingen en
-   overgeslagen mappings.
-2. **Bouw de IG.** Gebruik het buildcommando uit de README:
+- [ ] **Generator zonder fouten.** Lees elke `WARNING`: een overgeslagen
+      mapping betekent meestal een onjuist doelpad in Mapping 3; een melding
+      "excludes it (0..0)" betekent dat het profiel een gevraagd veld uitsluit.
+- [ ] **Mapping 1** in het profiel bevat het nieuwe doelpad met de juiste toelichting (git diff).
+- [ ] **Exportdefinitie** in `input/fsh/generated/<dataset>/`: de `Parameters`
+      bevatten het resourcetype (`_type`), de zoekvraag (`_typeFilter`) en de velden (`_elements`).
+- [ ] **SUSHI en IG-build** geven geen nieuwe fouten; bekijk nieuwe QA-meldingen.
+- [ ] **De-identificatie:** elk nieuw veld en filter valt onder de regels in `input/fsh/deidentification/`.
+- [ ] **`// Status:` en `// TODO:`** zijn bijgewerkt in het Logical Model en het profiel.
+- [ ] Commit ook de gegenereerde bestanden: CI faalt als ze niet actueel zijn.
 
-   ```powershell
-   py -3 _buildIG.py            # with terminology server
-   py -3 _buildIG.py --no-tx    # without (faster, fewer checks)
-   ```
+## Naslag
 
-   Controleer de gewijzigde modellen, profielen en mappings in de IG
-   en beoordeel nieuwe QA-meldingen.
-3. **Controleer de dataset bij een nieuwe of gewijzigde indicator.**
-   Controleer of de betrokken bouwblokken de benodigde gegevens leveren
-   en of de exportselectie deze gegevens meeneemt. Zie stap 5.
-4. **Werk de // Status: en eventuele // TODO:-regels bij** in het Logical Model en het FHIR-profiel op basis van de uitgevoerde controles.
-
-## 5. Van indicator naar export
-
-De KPI- en datasetdefinities bepalen welke FHIR-gegevens de export
-opvraagt. Zie [Hoe het werkt](hoe-het-werkt.md) voor de uitwerking van
-de KPI, dataset en export.
-
-Als de indicator is afgebakend en de SIM-elementen en FHIR-mappings zijn
-gecontroleerd, werk je in deze volgorde:
-
-1. **Databehoefte bepalen in `DataRequirements.fsh`.** Leg per resourcetype vast welke
-   records de FHIR-zoekvraag moet selecteren en welke velden de export
-   moet leveren. Beschrijf eventuele nabewerking in `postFilter`.
-2. **Meettype en ValueSets koppelen.** Verwijs voor de meetcode naar de
-   passende `ObservationDefinition` met `{od:<meting>.code}`. Verwijs
-   waar nodig naar een ValueSet voor selectiecodes of gecodeerde
-   antwoordwaarden met `{vs:<naam>}`. Voeg een ontbrekende definitie toe
-   als de KPI die nodig heeft.
-3. **KPI opnemen in de dataset.** Neem de indicator op onder `requirement` in
-   `input/fsh/datasets/<naam>.fsh`.
-4. **Gegenereerde exportdefinitie controleren.** Draai de generator en
-   SUSHI zoals beschreven in stap 4. Controleer in
-   `input/fsh/generated/Exports.fsh` de `Group` voor het cohort en de
-   `Parameters` voor de resourcetypen (`_type`), recordselectie
-   (`_typeFilter`) en velden (`_elements`). Hoe de export met deze
-   `Parameters` tegen een FHIR-server wordt getest, is te verifiëren.
-
-### Voorbeeld K3.6.3
-
-| Onderdeel | Taak bij K3.6.3 |
+| Bron | Toepassing |
 |---|---|
-| `ObservationDefinition` `od-calprotectin` | Beschrijft het meettype calprotectine, met LOINC-code `38445-3` en een numerieke uitslag. |
-| `DataRequirements.fsh` (`criteria`) | Vraagt scopieën uit en calprotectinemetingen op. Controleer de selectie en datumfilters in de gegenereerde exportdefinitie. |
-| `postFilter` | Beschrijft de beoogde relatie tussen de calprotectinemeting en de scopie van dezelfde patiënt binnen het 90-dagenvenster. |
-| Berekening | Past de 90-dagenregel toe op de geëxporteerde gegevens. |
+| [HL7 FHIR R4](https://hl7.org/fhir/R4/) | Internationale technische standaard |
+| [FHIR Shorthand (FSH)](https://hl7.org/fhir/uv/shorthand/) | Syntax voor het schrijven van `.fsh`-bestanden |
+| [SUSHI](https://fshschool.org/docs/sushi/) | Compileren van FSH |
