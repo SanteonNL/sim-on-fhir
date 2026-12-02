@@ -146,6 +146,14 @@ Verwijzingen: `{od:<meting>.code}`, `{vs:<valueset>}` en `{today-18y}`
 (zie [Hoe het werkt](hoe-het-werkt.md#een-indicator)). Elk veld onder
 `element` moet een FHIR-element zijn waarvoor in stap 2 een SIM-mapping bestaat.
 
+**`param` of `element`?** Onder `param` staan FHIR-zoekparameters, geen
+veldnamen. Zo zoekt `date` bij Procedure op `performed[x]` en bij Observation
+op `effective[x]`. Zoek per resource op welk element erachter zit, in de tabel
+*Search Parameters* van die resource in de FHIR R4-specificatie (voorbeeld voor
+Procedure: [Procedure – Search Parameters](https://hl7.org/fhir/R4/procedure.html#search)).
+Controleer dat dat element in stap 2 een SIM-mapping heeft, anders vindt de
+export niets. Onder `element` staan wél veldnamen.
+
 ### 3.3 Opnemen in de dataset
 
 Voeg de `id` toe aan `input/fsh/datasets/<dataset>.fsh`:

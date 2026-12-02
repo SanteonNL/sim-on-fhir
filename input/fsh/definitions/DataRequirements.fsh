@@ -118,21 +118,32 @@ Description: "Number of adult IBD patients with a scopie since 2018."
 Instance: req-k363-calprotectin-before-scopie
 InstanceOf: DataRequirementDefinition
 Usage: #definition
-Title: "K3.6.3 Calprotectine voor scopie per bmi"
-Description: "Share of scopies preceded by a faecal calprotectin measurement."
+Title: "K3.6.3 Calprotectine voor scopie"
+Description: "Share of adult IBD patients with a scopie that was preceded by a faecal calprotectin measurement within 90 days."
 * id = "k363-calprotectin-before-scopie"
 * version = "0.1.0"
 * title = "K3.6.3 Calprotectine voor scopie"
-* description = "Percentage scopieën waarbij in de 90 dagen voorafgaand aan de scopie ten minste één fecaal calprotectinemeting is uitgevoerd. De scopieën komen uit K3.1.2; deze requirement voegt alleen de calprotectinemetingen toe."
-// The scopies: everything K3.1.2 asks for is part of this requirement.
-* requirement[+] = "k312-scopie"
-* criteria[+].resource = #Observation
-* criteria[=].param[+].name = "code"  
-* criteria[=].param[=].value = "{od:od-calprotectin.code}"  // Reference to the observation definition.
+* description = "Percentage volwassen IBD-patiënten met een scopie bij wie binnen 90 dagen vóór een scopie ten minste één fecaal calprotectinemeting is gedaan."
+* criteria[+].resource = #Procedure
+* criteria[=].param[+].name = "code"
+* criteria[=].param[=].coding[+] = $NZaZorgactiviteit#034620 "Diagnostische endoscopie van oesofagus, maag en/of duodenum met behulp van flexibele endoscoop, eventueel inclusief biopten of antroduodenale manometrie."
+* criteria[=].param[=].coding[+] = $NZaZorgactiviteit#034686 "Diagnostische endoscopie van het colon met behulp van flexibele endoscoop, eventueel inclusief biopten, poliepectomie of colonmanometrie."
+* criteria[=].param[=].coding[+] = $NZaZorgactiviteit#034690 "Diagnostische endoscopie alleen van het sigmoïd met behulp van een flexibele endoscoop, inclusief eventuele biopten en poliepectomie."
+* criteria[=].param[=].coding[+] = $NZaZorgactiviteit#035582 "Diagnostische laparoscopie, inclusief eventuele proefexcisie(s) (excl. bij vruchtbaarheidsproblematiek, zie 035583)."
 * criteria[=].param[+].name = "date"
 * criteria[=].param[=].value = "ge2018-01-01"
 * criteria[=].element[+] = "code"
-* criteria[=].element[+] = "value[x]"
+* criteria[=].element[+] = "performed[x]"
+* criteria[=].element[+] = "subject"
+* criteria[=].element[+] = "performer"
+* criteria[=].element[+] = "basedOn"
+// Calpro: 90 dagen vóór de eerste mogelijke scopie.
+* criteria[+].resource = #Observation
+* criteria[=].param[+].name = "code"
+* criteria[=].param[=].value = "{od:od-calprotectin.code}" // Reference to the observation definition.
+* criteria[=].param[+].name = "date"
+* criteria[=].param[=].value = "ge2017-10-03"
+* criteria[=].element[+] = "code"
 * criteria[=].element[+] = "effective[x]"
 * criteria[=].element[+] = "subject"
 * postFilter[+].description = "A calprotectin measurement counts only when it falls within the 90 days up to and including the start of a scopie of the same patient. A date relation between two resources cannot be expressed in a FHIR search."

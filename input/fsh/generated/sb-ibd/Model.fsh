@@ -29,14 +29,12 @@ Description: "Procedure as exported in dataset sb-ibd: derived from ProcedureSan
 * code from SbIbdProcedureCode (required)
 * instantiatesCanonical 0..0
 * instantiatesUri 0..0
-* basedOn 0..0
 * partOf 0..0
 * statusReason 0..0
 * category 0..0
 * encounter 0..0
 * recorder 0..0
 * asserter 0..0
-* performer 0..0
 * location 0..0
 * reasonCode 0..0
 * reasonReference 0..0
@@ -83,6 +81,7 @@ Description: "Observation as exported in dataset sb-ibd: derived from Observatio
 * encounter 0..0
 * issued 0..0
 * performer 0..0
+* value[x] 0..0
 * dataAbsentReason 0..0
 * interpretation 0..0
 * note 0..0
@@ -94,7 +93,6 @@ Description: "Observation as exported in dataset sb-ibd: derived from Observatio
 * hasMember 0..0
 * derivedFrom 0..0
 * component 0..0
-* value[x] only Quantity
 * obeys sb-ibd-observation-od-calprotectin
 
 // ---------------------------------------------------------------------
