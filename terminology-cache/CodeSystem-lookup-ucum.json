@@ -1,0 +1,70 @@
+{
+ "resourceType": "CodeSystem",
+ "id": "lookup-ucum",
+ "url": "http://unitsofmeasure.org",
+ "status": "active",
+ "content": "fragment",
+ "description": "Codes checked with CodeSystem/$lookup on https://tx.fhir.org/r4; built by _terminology.py.",
+ "property": [
+  {
+   "code": "inactive",
+   "uri": "http://hl7.org/fhir/concept-properties#inactive",
+   "type": "boolean"
+  },
+  {
+   "code": "checked",
+   "type": "dateTime",
+   "description": "Date of the $lookup"
+  }
+ ],
+ "concept": [
+  {
+   "code": "ug/g",
+   "display": "ug/g",
+   "designation": [
+    {
+     "value": "ug/g"
+    },
+    {
+     "value": "(microgram) / (gram)"
+    },
+    {
+     "value": "microgram per gram"
+    }
+   ],
+   "property": [
+    {
+     "code": "inactive",
+     "valueBoolean": false
+    },
+    {
+     "code": "checked",
+     "valueDateTime": "2026-12-01"
+    }
+   ]
+  },
+  {
+   "code": "{score}",
+   "display": "{score}",
+   "designation": [
+    {
+     "value": "{score}"
+    },
+    {
+     "value": "1"
+    }
+   ],
+   "property": [
+    {
+     "code": "inactive",
+     "valueBoolean": false
+    },
+    {
+     "code": "checked",
+     "valueDateTime": "2026-12-01"
+    }
+   ]
+  }
+ ],
+ "count": 2
+}

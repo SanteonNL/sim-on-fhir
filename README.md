@@ -132,7 +132,7 @@ input/fsh/
 
 ## When you add or modify a SIM model or FHIR profile
 
-The steps, conventions and examples are in [docs/modelleerworkflow.md](docs/modelleerworkflow.md) (start with §1.1). In short:
+The steps, conventions and examples are in [docs/modelleerworkflow.md](docs/modelleerworkflow.md) (start with step 1). In short:
 
 - Change scope, elements, source provenance and the mappings in the Logical Model (`input/fsh/sim/`). The LM-to-FHIR mapping holds the FHIR target paths and the delivery and conversion agreements.
 - Add a rule in `input/fsh/fhir/` only for an agreed FHIR requirement that the parent does not cover. Update the technical delta (mapping 2) if the change affects the comparison with Nictiz nl-core.
