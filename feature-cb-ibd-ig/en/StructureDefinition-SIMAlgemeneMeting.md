@@ -1,4 +1,4 @@
-# Algemene meting (model) - SIM on FHIR v0.1.0-snapshot-e3dc7be
+# Algemene meting (model) - SIM on FHIR v0.1.0-snapshot-863601d
 
 ## Logical Model: Algemene meting (model) 
 
@@ -25,11 +25,11 @@ Other representations of profile: [CSV](../StructureDefinition-SIMAlgemeneMeting
   "resourceType" : "StructureDefinition",
   "id" : "SIMAlgemeneMeting",
   "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/SIMAlgemeneMeting",
-  "version" : "0.1.0-snapshot-e3dc7be",
+  "version" : "0.1.0-snapshot-863601d",
   "name" : "SIMAlgemeneMeting",
   "title" : "Algemene meting (model)",
   "status" : "draft",
-  "date" : "2026-12-02T10:00:26+00:00",
+  "date" : "2026-12-02T11:14:54+00:00",
   "publisher" : "Santeon",
   "contact" : [{
     "name" : "Santeon",

@@ -10,11 +10,11 @@
   "id" : "santeon.sim-on-fhir",
   "language" : "en",
   "url" : "https://ig.santeon.nl/sim-on-fhir/ImplementationGuide/santeon.sim-on-fhir",
-  "version" : "0.1.0-snapshot-e3dc7be",
+  "version" : "0.1.0-snapshot-863601d",
   "name" : "SanteonSimOnFhir",
   "title" : "SIM on FHIR",
   "status" : "draft",
-  "date" : "2026-12-02T10:00:26+00:00",
+  "date" : "2026-12-02T11:14:54+00:00",
   "publisher" : "Santeon",
   "contact" : [{
     "name" : "Santeon",
@@ -837,8 +837,8 @@
       "reference" : {
         "reference" : "Binary/k363-calprotectin-before-scopie"
       },
-      "name" : "K3.6.3 Calprotectine voor scopie per bmi",
-      "description" : "Share of scopies preceded by a faecal calprotectin measurement.",
+      "name" : "K3.6.3 Calprotectine voor scopie",
+      "description" : "Share of adult IBD patients with a scopie that was preceded by a faecal calprotectin measurement within 90 days.",
       "exampleBoolean" : false
     },
     {

@@ -1,4 +1,4 @@
-# DBC-diagnosen specialisme 0313 (NZa), fragment - SIM on FHIR v0.1.0-snapshot-e3dc7be
+# DBC-diagnosen specialisme 0313 (NZa), fragment - SIM on FHIR v0.1.0-snapshot-863601d
 
 ## CodeSystem: DBC-diagnosen specialisme 0313 (NZa), fragment 
 
@@ -19,12 +19,12 @@ This Code system is referenced in the definition of the following value sets:
   "resourceType" : "CodeSystem",
   "id" : "nza-dbc-diagnose-0313",
   "url" : "urn:oid:2.16.840.1.113883.2.4.3.27.15.4.313",
-  "version" : "0.1.0-snapshot-e3dc7be",
+  "version" : "0.1.0-snapshot-863601d",
   "name" : "NzaDbcDiagnose0313",
   "title" : "DBC-diagnosen specialisme 0313 (NZa), fragment",
   "status" : "active",
   "experimental" : false,
-  "date" : "2026-12-02T10:00:26+00:00",
+  "date" : "2026-12-02T11:14:54+00:00",
   "publisher" : "Santeon",
   "contact" : [{
     "name" : "Santeon",

@@ -1,4 +1,4 @@
-# sb-ibd - SIM on FHIR v0.1.0-snapshot-e3dc7be
+# sb-ibd - SIM on FHIR v0.1.0-snapshot-863601d
 
 ## sb-ibd
 
@@ -47,9 +47,10 @@ The fields requested for the patients in the Group; a field with a filter shows 
 | **Procedure** | `code` | `code` | NZa zorgactiviteit:034620 Diagnostische endoscopie van oesofagus, maag en/of duodenum met behulp van flexibele endoscoop, eventueel inclusief biopten of antroduodenale manometrie.034686 Diagnostische endoscopie van het colon met behulp van flexibele endoscoop, eventueel inclusief biopten, poliepectomie of colonmanometrie.034690 Diagnostische endoscopie alleen van het sigmoïd met behulp van een flexibele endoscoop, inclusief eventuele biopten en poliepectomie.035582 Diagnostische laparoscopie, inclusief eventuele proefexcisie(s) (excl. bij vruchtbaarheidsproblematiek, zie 035583). | [K3.1.2 Scopie](Binary-k312-scopie.md),[K3.6.3 Calprotectine voor scopie](Binary-k363-calprotectin-before-scopie.md) |
 |   | `performed[x]` | `date` | ≥ 2018-01-01 |   |
 |   | `subject` |   |   |   |
+|   | `performer` |   |   |   |
+|   | `basedOn` |   |   |   |
 | **Observation** | `code` | `code` | Calprotectine (feces) (LOINC 38445-3) | [K3.6.3 Calprotectine voor scopie](Binary-k363-calprotectin-before-scopie.md) |
-|   | `value[x]` |   |   |   |
-|   | `effective[x]` | `date` | ≥ 2018-01-01 |   |
+|   | `effective[x]` | `date` | ≥ 2017-10-03 |   |
 |   | `subject` |   |   |   |
 | **QuestionnaireResponse** | `questionnaire` | `questionnaire` | [Luscii_PREMs](Questionnaire-2.16.840.1.113883.2.4.3.11.60.124.27.62--20250714064425.md) | [Luscii PREMs](Binary-luscii-prems.md) |
 |   | `authored` | `authored` | ≥ 2018-01-01 |   |
@@ -81,12 +82,12 @@ POST [base]/Group/sb-ibd-cohort/$export
   _typeFilter = Procedure?code=urn:oid:2.16.840.1.113883.2.4.3.27.15.5|034620,urn:oid:2.16.840.1.113883.2.4.3.27.15.5|034686,urn:oid:2.16.840.1.113883.2.4.3.27.15.5|034690,urn:oid:2.16.840.1.113883.2.4.3.27.15.5|035582
                          &date=ge2018-01-01
   _typeFilter = Observation?code=http://loinc.org|38445-3
-                           &date=ge2018-01-01
+                           &date=ge2017-10-03
   _typeFilter = QuestionnaireResponse?questionnaire=http://decor.nictiz.nl/fhir/Questionnaire/2.16.840.1.113883.2.4.3.11.60.124.27.62--20250714064425
                                      &authored=ge2018-01-01
 
-  _elements   = Procedure.identifier,Procedure.code,Procedure.performed[x],Procedure.subject,
-                Observation.identifier,Observation.code,Observation.value[x],Observation.effective[x],Observation.subject,
+  _elements   = Procedure.identifier,Procedure.code,Procedure.performed[x],Procedure.subject,Procedure.performer,Procedure.basedOn,
+                Observation.identifier,Observation.code,Observation.effective[x],Observation.subject,
                 QuestionnaireResponse.identifier,QuestionnaireResponse.questionnaire,QuestionnaireResponse.authored,QuestionnaireResponse.item,QuestionnaireResponse.subject
 
 ```

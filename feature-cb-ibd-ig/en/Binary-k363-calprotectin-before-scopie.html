@@ -7,7 +7,7 @@
 <html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en" dir="ltr">
   <head>
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
-    <title>K3.6.3 Calprotectine voor scopie per bmi - SIM on FHIR v0.1.0-snapshot-e3dc7be</title>
+    <title>K3.6.3 Calprotectine voor scopie - SIM on FHIR v0.1.0-snapshot-863601d</title>
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="author" content="http://hl7.org/fhir"/>
@@ -58,7 +58,7 @@
         <div id="ig-status" data-fhir="generated">
           <p><span style="font-size:12pt;font-weight:bold">SIM on FHIR</span>
             <br/>
-            <span style="display:inline-block;">0.1.0-snapshot-e3dc7be - ci-build
+            <span style="display:inline-block;">0.1.0-snapshot-863601d - ci-build
 
 
 
@@ -142,7 +142,7 @@
     <div id="segment-breadcrumb" class="segment" data-fhir="generated">  <!-- segment-breadcrumb -->
       <div class="container">  <!-- container -->
         <ul class="breadcrumb">
-          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><a href='artifacts.html'><b>Artifacts Summary</b></a></li><li><b>K3.6.3 Calprotectine voor scopie per bmi</b></li>
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><a href='artifacts.html'><b>Artifacts Summary</b></a></li><li><b>K3.6.3 Calprotectine voor scopie</b></li>
 
         </ul>
       </div>  <!-- /container -->
@@ -156,7 +156,7 @@
 
 <!-- layouts\layout-instance-base -->
 <div class="col-12">
-  <!--ReleaseHeader--><p id="publish-box">SIM on FHIR - Local Development build (v0.1.0-snapshot-e3dc7be) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://ig.santeon.nl/sim-on-fhir/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
+  <!--ReleaseHeader--><p id="publish-box">SIM on FHIR - Local Development build (v0.1.0-snapshot-863601d) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://ig.santeon.nl/sim-on-fhir/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
 
 
   
@@ -208,7 +208,7 @@
 
 
 
-  <h2 id="root">Binary: K3.6.3 Calprotectine voor scopie per bmi</h2>
+  <h2 id="root">Binary: K3.6.3 Calprotectine voor scopie</h2>
 
 
   <p></p>
@@ -231,12 +231,50 @@
   "resourceType": "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/data-requirement-definition",
   "id": "k363-calprotectin-before-scopie",
   "title": "K3.6.3 Calprotectine voor scopie",
-  "description": "Percentage scopieën waarbij in de 90 dagen voorafgaand aan de scopie ten minste één fecaal calprotectinemeting is uitgevoerd. De scopieën komen uit K3.1.2; deze requirement voegt alleen de calprotectinemetingen toe.",
+  "description": "Percentage volwassen IBD-patiënten met een scopie bij wie binnen 90 dagen vóór een scopie ten minste één fecaal calprotectinemeting is gedaan.",
   "version": "0.1.0",
-  "requirement": [
-    "k312-scopie"
-  ],
   "criteria": [
+    {
+      "resource": "Procedure",
+      "param": [
+        {
+          "name": "code",
+          "coding": [
+            {
+              "code": "034620",
+              "system": "urn:oid:2.16.840.1.113883.2.4.3.27.15.5",
+              "display": "Diagnostische endoscopie van oesofagus, maag en/of duodenum met behulp van flexibele endoscoop, eventueel inclusief biopten of antroduodenale manometrie."
+            },
+            {
+              "code": "034686",
+              "system": "urn:oid:2.16.840.1.113883.2.4.3.27.15.5",
+              "display": "Diagnostische endoscopie van het colon met behulp van flexibele endoscoop, eventueel inclusief biopten, poliepectomie of colonmanometrie."
+            },
+            {
+              "code": "034690",
+              "system": "urn:oid:2.16.840.1.113883.2.4.3.27.15.5",
+              "display": "Diagnostische endoscopie alleen van het sigmoïd met behulp van een flexibele endoscoop, inclusief eventuele biopten en poliepectomie."
+            },
+            {
+              "code": "035582",
+              "system": "urn:oid:2.16.840.1.113883.2.4.3.27.15.5",
+              "display": "Diagnostische laparoscopie, inclusief eventuele proefexcisie(s) (excl. bij vruchtbaarheidsproblematiek, zie 035583)."
+            }
+          ]
+        },
+        {
+          "name": "date",
+          "value": "ge2018-01-01"
+        }
+      ],
+      "element": [
+        "code",
+        "performed[x]",
+        "subject",
+        "performer",
+        "basedOn"
+      ]
+    },
     {
       "resource": "Observation",
       "param": [
@@ -246,12 +284,11 @@
         },
         {
           "name": "date",
-          "value": "ge2018-01-01"
+          "value": "ge2017-10-03"
         }
       ],
       "element": [
         "code",
-        "value[x]",
         "effective[x]",
         "subject"
       ]
@@ -299,9 +336,9 @@
 
 
           IG © 2025+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.santeon.nl">Santeon</a>.  
-          Package santeon.sim-on-fhir#0.1.0-snapshot-e3dc7be based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Package santeon.sim-on-fhir#0.1.0-snapshot-863601d based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
           Generated 
-  <span title="2026-12-02 10:00:00 +0000">
+  <span title="2026-12-02 11:14:00 +0000">
     2026-12-02
   </span>
 

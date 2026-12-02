@@ -1,4 +1,4 @@
-# Datasets - SIM on FHIR v0.1.0-snapshot-e3dc7be
+# Datasets - SIM on FHIR v0.1.0-snapshot-863601d
 
 ## Datasets
 
@@ -19,7 +19,7 @@ Each dataset is exported on its own Group and has its own generated profiles, de
 | [Acute CVA-verrichtingen](Binary-cva-acute-procedures.md) | 0.1.0 | - | [sb-cva](sb-cva.md) |
 | [NIHSS bij CVA](Binary-cva-nihss.md) | 0.1.0 | - | [sb-cva](sb-cva.md) |
 | [K3.1.2 Scopie](Binary-k312-scopie.md) | 0.1.0 | - | [sb-ibd](sb-ibd.md) |
-| [K3.6.3 Calprotectine voor scopie](Binary-k363-calprotectin-before-scopie.md) | 0.1.0 | [K3.1.2 Scopie](Binary-k312-scopie.md) | [sb-ibd](sb-ibd.md) |
+| [K3.6.3 Calprotectine voor scopie](Binary-k363-calprotectin-before-scopie.md) | 0.1.0 | - | [sb-ibd](sb-ibd.md) |
 | [Luscii PREMs](Binary-luscii-prems.md) | 0.1.0 | - | [sb-cva](sb-cva.md),[sb-ibd](sb-ibd.md) |
 | [CVA bij volwassenen (Group sb-cva)](Binary-sb-cva-group.md) | 0.1.0 | - | [sb-cva](sb-cva.md)(Group) |
 | [IBD bij volwassenen (Group sb-ibd)](Binary-sb-ibd-group.md) | 0.1.0 | - | [sb-ibd](sb-ibd.md)(Group) |

@@ -1,4 +1,4 @@
-# Zorgtypen (NZa), fragment - SIM on FHIR v0.1.0-snapshot-e3dc7be
+# Zorgtypen (NZa), fragment - SIM on FHIR v0.1.0-snapshot-863601d
 
 ## CodeSystem: Zorgtypen (NZa), fragment 
 
@@ -19,12 +19,12 @@ This Code system is referenced in the definition of the following value sets:
   "resourceType" : "CodeSystem",
   "id" : "nza-zorgtype",
   "url" : "https://declaratie.nza.nl/zorgtype",
-  "version" : "0.1.0-snapshot-e3dc7be",
+  "version" : "0.1.0-snapshot-863601d",
   "name" : "NzaZorgtype",
   "title" : "Zorgtypen (NZa), fragment",
   "status" : "active",
   "experimental" : false,
-  "date" : "2026-12-02T10:00:26+00:00",
+  "date" : "2026-12-02T11:14:54+00:00",
   "publisher" : "Santeon",
   "contact" : [{
     "name" : "Santeon",

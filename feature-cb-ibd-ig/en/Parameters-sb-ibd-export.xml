@@ -13,7 +13,7 @@
   </parameter>
   <parameter>
     <name value="_typeFilter"/>
-    <valueString value="Observation?code=http://loinc.org|38445-3&amp;date=ge2018-01-01"/>
+    <valueString value="Observation?code=http://loinc.org|38445-3&amp;date=ge2017-10-03"/>
   </parameter>
   <parameter>
     <name value="_typeFilter"/>
@@ -21,6 +21,6 @@
   </parameter>
   <parameter>
     <name value="_elements"/>
-    <valueString value="Procedure.identifier,Procedure.code,Procedure.performed[x],Procedure.subject,Observation.identifier,Observation.code,Observation.value[x],Observation.effective[x],Observation.subject,QuestionnaireResponse.identifier,QuestionnaireResponse.questionnaire,QuestionnaireResponse.authored,QuestionnaireResponse.item,QuestionnaireResponse.subject"/>
+    <valueString value="Procedure.identifier,Procedure.code,Procedure.performed[x],Procedure.subject,Procedure.performer,Procedure.basedOn,Observation.identifier,Observation.code,Observation.effective[x],Observation.subject,QuestionnaireResponse.identifier,QuestionnaireResponse.questionnaire,QuestionnaireResponse.authored,QuestionnaireResponse.item,QuestionnaireResponse.subject"/>
   </parameter>
 </Parameters>

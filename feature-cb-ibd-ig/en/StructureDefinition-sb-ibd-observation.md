@@ -1,4 +1,4 @@
-# Observation (sb-ibd) - SIM on FHIR v0.1.0-snapshot-e3dc7be
+# Observation (sb-ibd) - SIM on FHIR v0.1.0-snapshot-863601d
 
 ## Resource Profile: Observation (sb-ibd) 
 
@@ -25,11 +25,11 @@ Other representations of profile: [CSV](../StructureDefinition-sb-ibd-observatio
   "resourceType" : "StructureDefinition",
   "id" : "sb-ibd-observation",
   "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/sb-ibd-observation",
-  "version" : "0.1.0-snapshot-e3dc7be",
+  "version" : "0.1.0-snapshot-863601d",
   "name" : "SbIbdObservation",
   "title" : "Observation (sb-ibd)",
   "status" : "draft",
-  "date" : "2026-12-02T10:00:26+00:00",
+  "date" : "2026-12-02T11:14:54+00:00",
   "publisher" : "Santeon",
   "contact" : [{
     "name" : "Santeon",
@@ -146,9 +146,7 @@ Other representations of profile: [CSV](../StructureDefinition-sb-ibd-observatio
     {
       "id" : "Observation.value[x]",
       "path" : "Observation.value[x]",
-      "type" : [{
-        "code" : "Quantity"
-      }]
+      "max" : "0"
     },
     {
       "id" : "Observation.dataAbsentReason",

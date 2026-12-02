@@ -1,4 +1,4 @@
-# Procedure (sb-ibd) - SIM on FHIR v0.1.0-snapshot-e3dc7be
+# Procedure (sb-ibd) - SIM on FHIR v0.1.0-snapshot-863601d
 
 ## Resource Profile: Procedure (sb-ibd) 
 
@@ -29,11 +29,11 @@ Other representations of profile: [CSV](../StructureDefinition-sb-ibd-procedure.
     "valueCanonical" : "http://hl7.eu/fhir/base/StructureDefinition/procedure-eu-core"
   }],
   "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/sb-ibd-procedure",
-  "version" : "0.1.0-snapshot-e3dc7be",
+  "version" : "0.1.0-snapshot-863601d",
   "name" : "SbIbdProcedure",
   "title" : "Procedure (sb-ibd)",
   "status" : "draft",
-  "date" : "2026-12-02T10:00:26+00:00",
+  "date" : "2026-12-02T11:14:54+00:00",
   "publisher" : "Santeon",
   "contact" : [{
     "name" : "Santeon",
@@ -114,11 +114,6 @@ Other representations of profile: [CSV](../StructureDefinition-sb-ibd-procedure.
       "max" : "0"
     },
     {
-      "id" : "Procedure.basedOn",
-      "path" : "Procedure.basedOn",
-      "max" : "0"
-    },
-    {
       "id" : "Procedure.partOf",
       "path" : "Procedure.partOf",
       "max" : "0"
@@ -154,11 +149,6 @@ Other representations of profile: [CSV](../StructureDefinition-sb-ibd-procedure.
     {
       "id" : "Procedure.asserter",
       "path" : "Procedure.asserter",
-      "max" : "0"
-    },
-    {
-      "id" : "Procedure.performer",
-      "path" : "Procedure.performer",
       "max" : "0"
     },
     {
