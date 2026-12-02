@@ -1,4 +1,4 @@
-# Encounter (SAN) - SIM on FHIR v0.1.0
+# Encounter (SAN) - SIM on FHIR v0.1.0-snapshot-e3dc7be
 
 ## Resource Profile: Encounter (SAN) 
 
@@ -25,11 +25,11 @@ Other representations of profile: [CSV](../StructureDefinition-encounter-san.csv
   "resourceType" : "StructureDefinition",
   "id" : "encounter-san",
   "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/encounter-san",
-  "version" : "0.1.0",
+  "version" : "0.1.0-snapshot-e3dc7be",
   "name" : "EncounterSan",
   "title" : "Encounter (SAN)",
   "status" : "draft",
-  "date" : "2026-12-01T15:21:04+00:00",
+  "date" : "2026-12-02T10:00:26+00:00",
   "publisher" : "Santeon",
   "contact" : [{
     "name" : "Santeon",

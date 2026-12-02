@@ -1,4 +1,4 @@
-# FHIR Profiles - SIM on FHIR v0.1.0
+# FHIR Profiles - SIM on FHIR v0.1.0-snapshot-e3dc7be
 
 ## FHIR Profiles
 
@@ -6,7 +6,7 @@ The Santeon FHIR profiles describe the standardised FHIR R4 representation of th
 
 ### Overview
 
-10 profiles: 1 ready for validation, 5 in progress, 4 not reviewed.
+9 profiles: 1 ready for validation, 5 in progress, 3 not reviewed.
 
 | | | | |
 | :--- | :--- | :--- | :--- |
@@ -16,8 +16,7 @@ The Santeon FHIR profiles describe the standardised FHIR R4 representation of th
 | [EpisodeOfCare (SAN)](StructureDefinition-episodeOfCare-san.md) | [DBC/Zorgtraject (SIMDBC)](StructureDefinition-SIMDBC.md) | [SIM Logical Model](StructureDefinition-episodeOfCare-san-mappings.md) | In progress · 3 open checks |
 | [MedicationRequest (SAN)](StructureDefinition-medicationRequest-san.md) | [Medicatieafspraak (SIMMedicatieAfspraak)](StructureDefinition-SIMMedicatieAfspraak.md) | [SIM Logical Model](StructureDefinition-medicationRequest-san-mappings.md) | In progress · 4 open checks |
 | [Observation (SAN)](StructureDefinition-observation-san.md) | [Algemene meting (SIMAlgemeneMeting)](StructureDefinition-SIMAlgemeneMeting.md) | [SIM Logical Model](StructureDefinition-observation-san-mappings.md) | In progress · 2 open checks |
-| [Observation TabakGebruik (SAN)](StructureDefinition-observation-san-tabakgebruik.md) | [Tabakgebruik (SIMTabakGebruik)](StructureDefinition-SIMTabakGebruik.md) | [SIM Logical Model](StructureDefinition-observation-san-tabakgebruik-mappings.md) | Not reviewed · 3 open checks |
-| [Patient (SAN)](StructureDefinition-patient-san.md) | [Patiënt (SIMPatient)](StructureDefinition-SIMPatient.md) | [SIM Logical Model](StructureDefinition-patient-san-mappings.md)·[Nictiz nl-core](StructureDefinition-patient-san-mappings.md) | Ready for validation · 1 open check |
+| [Patient (SAN)](StructureDefinition-patient-san.md) | [Patiënt (SIMPatient)](StructureDefinition-SIMPatient.md) | [SIM Logical Model](StructureDefinition-patient-san-mappings.md) | Ready for validation · 1 open check |
 | [Procedure (SAN)](StructureDefinition-procedure-san.md) | [Verrichting (SIMVerrichting)](StructureDefinition-SIMVerrichting.md) | [SIM Logical Model](StructureDefinition-procedure-san-mappings.md)·[Nictiz nl-core](StructureDefinition-procedure-san-mappings.md) | Not reviewed · 2 open checks |
 | [QuestionnaireResponse (SAN)](StructureDefinition-questionnaireResponse-san.md) | [Vragenlijstantwoord (SIMVragenlijstAntwoord)](StructureDefinition-SIMVragenlijstAntwoord.md) | [SIM Logical Model](StructureDefinition-questionnaireResponse-san-mappings.md) | Not reviewed · 3 open checks |
 

@@ -1,4 +1,4 @@
-# EpisodeOfCare (SAN) - SIM on FHIR v0.1.0
+# EpisodeOfCare (SAN) - SIM on FHIR v0.1.0-snapshot-e3dc7be
 
 ## Resource Profile: EpisodeOfCare (SAN) 
 
@@ -25,11 +25,11 @@ Other representations of profile: [CSV](../StructureDefinition-episodeOfCare-san
   "resourceType" : "StructureDefinition",
   "id" : "episodeOfCare-san",
   "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/episodeOfCare-san",
-  "version" : "0.1.0",
+  "version" : "0.1.0-snapshot-e3dc7be",
   "name" : "EpisodeOfCareSan",
   "title" : "EpisodeOfCare (SAN)",
   "status" : "draft",
-  "date" : "2026-12-01T15:21:04+00:00",
+  "date" : "2026-12-02T10:00:26+00:00",
   "publisher" : "Santeon",
   "contact" : [{
     "name" : "Santeon",
@@ -85,6 +85,15 @@ Other representations of profile: [CSV](../StructureDefinition-episodeOfCare-san
         "identity" : "EpisodeOfCareSanFromSIMDBC",
         "map" : "SIMDBC.SubtrajectNummer",
         "comment" : "Direct: indien één EpisodeOfCare één DBC-subtraject representeert; samengestelde identifier (system|value), waardedeel gehasht volgens de ETL-specificatie."
+      }]
+    },
+    {
+      "id" : "EpisodeOfCare.status",
+      "path" : "EpisodeOfCare.status",
+      "mapping" : [{
+        "identity" : "EpisodeOfCareSanFromSIMDBC",
+        "map" : "SIMDBC.Geldig",
+        "comment" : "Afleiding: Geldig = false -> entered-in-error; Geldig = true zonder SluitingsDatum -> active; Geldig = true met SluitingsDatum -> finished."
       }]
     },
     {

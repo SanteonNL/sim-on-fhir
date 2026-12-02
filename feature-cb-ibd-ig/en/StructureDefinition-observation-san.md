@@ -1,10 +1,10 @@
-# Observation (SAN) - SIM on FHIR v0.1.0
+# Observation (SAN) - SIM on FHIR v0.1.0-snapshot-e3dc7be
 
 ## Resource Profile: Observation (SAN) 
 
 **Usages:**
 
-* This Profile is not used by any profiles in this Specification
+* Derived from this Profile: [Observation (sb-cva)](StructureDefinition-sb-cva-observation.md) and [Observation (sb-ibd)](StructureDefinition-sb-ibd-observation.md)
 
 You can also check for [usages in the FHIR IG Statistics](https://packages2.fhir.org/xig/resource/santeon.sim-on-fhir|current/StructureDefinition/StructureDefinition-observation-san.json)
 
@@ -25,11 +25,11 @@ Other representations of profile: [CSV](../StructureDefinition-observation-san.c
   "resourceType" : "StructureDefinition",
   "id" : "observation-san",
   "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/observation-san",
-  "version" : "0.1.0",
+  "version" : "0.1.0-snapshot-e3dc7be",
   "name" : "ObservationSan",
   "title" : "Observation (SAN)",
   "status" : "draft",
-  "date" : "2026-12-01T15:21:04+00:00",
+  "date" : "2026-12-02T10:00:26+00:00",
   "publisher" : "Santeon",
   "contact" : [{
     "name" : "Santeon",

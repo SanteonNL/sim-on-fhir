@@ -1,33 +1,47 @@
-# santeon.sim-on-fhir#0.1.0: SIM on FHIR(en)
+# santeon.sim-on-fhir#0.1.0-snapshot-e3dc7be: SIM on FHIR(en)
 
 ## Pages
 
 * [Home](index.md)
+* [ValueSet](ValueSet-2.16.840.1.113883.2.4.3.11.60.124.27.62--20250714064425_vs-4a411563-2520-4343-8115-6325207343ce.md)
 * [De-identification](deidentification.md)
-* [IBD](ibd-dataset.md)
+* [ValueSet](ValueSet-2.16.840.1.113883.2.4.3.11.60.124.27.62--20250714064425_vs-2bcaf202-4482-423a-8af2-024482423a77.ai.md)
+* [Data requirements](data-requirements.md)
+* [](ValueSet-2.16.840.1.113883.2.4.3.11.60.124.27.62--20250714064425_vs-b40c81d2-7947-48c2-8c81-d2794748c21f-testing.md)
+* [sb-ibd](sb-ibd.md)
+* [ValueSet](ValueSet-2.16.840.1.113883.2.4.3.11.60.124.27.62--20250714064425_vs-b40c81d2-7947-48c2-8c81-d2794748c21f.ai.md)
 * [SIM Logical Models](CLMs.md)
+* [ValueSet](ValueSet-2.16.840.1.113883.2.4.3.11.60.124.27.62--20250714064425_vs-4a411563-2520-4343-8115-6325207343ce.ai.md)
+* [ValueSet](ValueSet-2.16.840.1.113883.2.4.3.11.60.124.27.62--20250714064425_vs-2bcaf202-4482-423a-8af2-024482423a77.md)
 * [FHIR Profiles](profiles.md)
 * [Datasets](datasets.md)
-* [KPI definitions](kpi-definitions.md)
 * [Artifacts Summary](artifacts.md)
+* [ValueSet](ValueSet-2.16.840.1.113883.2.4.3.11.60.124.27.62--20250714064425_vs-b40c81d2-7947-48c2-8c81-d2794748c21f.md)
+* [](ValueSet-2.16.840.1.113883.2.4.3.11.60.124.27.62--20250714064425_vs-4a411563-2520-4343-8115-6325207343ce-testing.md)
+* [sb-cva](sb-cva.md)
+* [](ValueSet-2.16.840.1.113883.2.4.3.11.60.124.27.62--20250714064425_vs-2bcaf202-4482-423a-8af2-024482423a77-testing.md)
 
 ## Resources
 
 ### CodeSystems
 
 * [De-identification Action Code System](CodeSystem-deidentification-action-cs.md)
+* [DBC-diagnosen specialisme 0313 (NZa), fragment](CodeSystem-nza-dbc-diagnose-0313.md)
+* [DBC-diagnosen specialisme 0318 (NZa), fragment](CodeSystem-nza-dbc-diagnose-0318.md)
+* [Zorgactiviteiten (NZa), fragment](CodeSystem-nza-zorgactiviteit.md)
+* [Zorgtypen (NZa), fragment](CodeSystem-nza-zorgtype.md)
 
 ### ValueSets
 
-* [AlcoholGebruikStatusCodelijst](ValueSet-AlcoholGebruikStatusCodelijst.md)
-* [Santeon_MetingNaamCodelijst](ValueSet-Santeon-MetingNaamCodelijst.md)
+* [CareplanCategoryCodelijst](ValueSet-2.16.840.1.113883.2.4.3.11.60.124.11.140--20240925070229.md)
+* [AlcoholGebruikStatusCodelijst](ValueSet-2.16.840.1.113883.2.4.3.11.60.40.2.7.3.2--20200901000000.md)
 * [TabakGebruikStatusCodelijst](ValueSet-TabakGebruikStatusCodelijst.md)
 * [De-identification Action Value Set](ValueSet-deidentification-action-vs.md)
-* [IBD Specialisme-Diagnose Combinaties](ValueSet-local-specialisme-diagnose-codes.md)
-* [Verrichting Type Codes NZa (Scopie)](ValueSet-local-verrichting-codes-nza.md)
-* [IBD Zorgtype Codes (11 en 21)](ValueSet-local-zorgtype-codes.md)
-* [Observation code (SAN KPI)](ValueSet-observationCode-san-kpi.md)
-* [Procedure code (SAN KPI)](ValueSet-procedureCode-san-kpi.md)
+* [Observation codes (SAN)](ValueSet-observation-codes-san.md)
+* [Observation code (sb-cva)](ValueSet-sb-cva-observation-code.md)
+* [Procedure code (sb-cva)](ValueSet-sb-cva-procedure-code.md)
+* [Observation code (sb-ibd)](ValueSet-sb-ibd-observation-code.md)
+* [Procedure code (sb-ibd)](ValueSet-sb-ibd-procedure-code.md)
 
 ### Logicals
 
@@ -38,12 +52,11 @@
 * [Fasering (model)](StructureDefinition-SIMFasering.md)
 * [Medicatieafspraak (model)](StructureDefinition-SIMMedicatieAfspraak.md)
 * [Patiënt (model)](StructureDefinition-SIMPatient.md)
-* [Tabakgebruik (model)](StructureDefinition-SIMTabakGebruik.md)
 * [Verrichting (model)](StructureDefinition-SIMVerrichting.md)
 * [Vragenlijstantwoord (model)](StructureDefinition-SIMVragenlijstAntwoord.md)
+* [Data requirement (model)](StructureDefinition-data-requirement-definition.md)
 * [Dataset definition (model)](StructureDefinition-dataset-definition.md)
 * [De-identification ruleset (model)](StructureDefinition-deidentification-ruleset.md)
-* [KPI definition (model)](StructureDefinition-kpi-definition.md)
 
 ### Resource Profiles
 
@@ -52,14 +65,17 @@
 * [Encounter (SAN)](StructureDefinition-encounter-san.md)
 * [EpisodeOfCare (SAN)](StructureDefinition-episodeOfCare-san.md)
 * [MedicationRequest (SAN)](StructureDefinition-medicationRequest-san.md)
-* [Observation (SAN KPI)](StructureDefinition-observation-san-kpi.md)
-* [Observation TabakGebruik (SAN)](StructureDefinition-observation-san-tabakgebruik.md)
 * [Observation (SAN)](StructureDefinition-observation-san.md)
-* [Patient (SAN KPI)](StructureDefinition-patient-san-kpi.md)
 * [Patient (SAN)](StructureDefinition-patient-san.md)
-* [Procedure (SAN KPI)](StructureDefinition-procedure-san-kpi.md)
 * [Procedure (SAN)](StructureDefinition-procedure-san.md)
 * [QuestionnaireResponse (SAN)](StructureDefinition-questionnaireResponse-san.md)
+* [Observation (sb-cva)](StructureDefinition-sb-cva-observation.md)
+* [Patient (sb-cva)](StructureDefinition-sb-cva-patient.md)
+* [Procedure (sb-cva)](StructureDefinition-sb-cva-procedure.md)
+* [QuestionnaireResponse (sb-cva)](StructureDefinition-sb-cva-questionnaireresponse.md)
+* [Observation (sb-ibd)](StructureDefinition-sb-ibd-observation.md)
+* [Procedure (sb-ibd)](StructureDefinition-sb-ibd-procedure.md)
+* [QuestionnaireResponse (sb-ibd)](StructureDefinition-sb-ibd-questionnaireresponse.md)
 
 ### Extensions
 
@@ -68,14 +84,21 @@
 ### Binaries
 
 * [alcohol-status-recorded](Binary-alcohol-status-recorded.md)
-* [ibd-dataset](Binary-ibd-dataset.md)
+* [cva-acute-procedures](Binary-cva-acute-procedures.md)
+* [cva-nihss](Binary-cva-nihss.md)
 * [k312-scopie](Binary-k312-scopie.md)
 * [k363-calprotectin-before-scopie](Binary-k363-calprotectin-before-scopie.md)
+* [luscii-prems](Binary-luscii-prems.md)
 * [santeon-default](Binary-santeon-default.md)
+* [sb-cva-group](Binary-sb-cva-group.md)
+* [sb-cva](Binary-sb-cva.md)
+* [sb-ibd-group](Binary-sb-ibd-group.md)
+* [sb-ibd](Binary-sb-ibd.md)
 
 ### Groups
 
-* [IBD cohort](Group-ibd-dataset-cohort.md)
+* [sb-cva Group](Group-sb-cva-cohort.md)
+* [sb-ibd Group](Group-sb-ibd-cohort.md)
 
 ### ImplementationGuides
 
@@ -85,8 +108,14 @@
 
 * [od-alcohol-use](ObservationDefinition-od-alcohol-use.md)
 * [od-calprotectin](ObservationDefinition-od-calprotectin.md)
+* [od-nihss-total](ObservationDefinition-od-nihss-total.md)
 * [od-smoking-status](ObservationDefinition-od-smoking-status.md)
 
 ### Parameters
 
-* [ibd-dataset-export](Parameters-ibd-dataset-export.md)
+* [sb-cva-export](Parameters-sb-cva-export.md)
+* [sb-ibd-export](Parameters-sb-ibd-export.md)
+
+### Questionnaires
+
+* [Luscii_PREMs](Questionnaire-2.16.840.1.113883.2.4.3.11.60.124.27.62--20250714064425.md)

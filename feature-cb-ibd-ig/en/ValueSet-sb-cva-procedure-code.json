@@ -1,0 +1,61 @@
+{
+  "resourceType" : "ValueSet",
+  "id" : "sb-cva-procedure-code",
+  "language" : "en",
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: ValueSet sb-cva-procedure-code</b></p><a name=\"sb-cva-procedure-code\"> </a><a name=\"hcsb-cva-procedure-code\"> </a><ul><li>Include these codes as defined in <a href=\"http://www.snomed.org/\"><code>http://snomed.info/sct</code></a><span title=\"Version is not explicitly stated. No matching Code System found\"> version Not Stated (use latest from terminology server)</span><table class=\"none\"><tr><td style=\"white-space:nowrap\"><b>Code</b></td><td><b>Display</b></td></tr><tr><td><a href=\"http://snomed.info/id/410024004\">410024004</a></td><td style=\"color: #cccccc\">Insertion of catheter into urinary bladder</td></tr><tr><td><a href=\"http://snomed.info/id/582101000119108\">582101000119108</a></td><td style=\"color: #cccccc\">CT angiography of head with contrast</td></tr><tr><td><a href=\"http://snomed.info/id/433111008\">433111008</a></td><td style=\"color: #cccccc\">CT of brain perfusion</td></tr><tr><td><a href=\"http://snomed.info/id/417986000\">417986000</a></td><td style=\"color: #cccccc\">CT angiography of carotid artery with contrast</td></tr><tr><td><a href=\"http://snomed.info/id/417936006\">417936006</a></td><td style=\"color: #cccccc\">Magnetic resonance angiography of vascular structure of head</td></tr><tr><td><a href=\"http://snomed.info/id/77381000146102\">77381000146102</a></td><td/></tr><tr><td><a href=\"http://snomed.info/id/397046001\">397046001</a></td><td style=\"color: #cccccc\">Thrombectomy of artery</td></tr><tr><td><a href=\"http://snomed.info/id/43748006\">43748006</a></td><td style=\"color: #cccccc\">Removal of bladder catheter</td></tr></table></li></ul></div>"
+  },
+  "url" : "https://ig.santeon.nl/sim-on-fhir/ValueSet/sb-cva-procedure-code",
+  "version" : "0.1.0-snapshot-e3dc7be",
+  "name" : "SbCvaProcedureCode",
+  "title" : "Procedure code (sb-cva)",
+  "status" : "draft",
+  "experimental" : false,
+  "date" : "2026-12-02T10:00:26+00:00",
+  "publisher" : "Santeon",
+  "contact" : [{
+    "name" : "Santeon",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.santeon.nl"
+    }]
+  }],
+  "description" : "Every code the data requirements of dataset sb-cva ask for on Procedure: the ObservationDefinition codes and the value sets referenced by its Procedure criteria.",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "NL",
+      "display" : "Netherlands"
+    }]
+  }],
+  "compose" : {
+    "include" : [{
+      "system" : "http://snomed.info/sct",
+      "concept" : [{
+        "code" : "410024004"
+      },
+      {
+        "code" : "582101000119108"
+      },
+      {
+        "code" : "433111008"
+      },
+      {
+        "code" : "417986000"
+      },
+      {
+        "code" : "417936006"
+      },
+      {
+        "code" : "77381000146102"
+      },
+      {
+        "code" : "397046001"
+      },
+      {
+        "code" : "43748006"
+      }]
+    }]
+  }
+}

@@ -1,271 +1,328 @@
 [{
-  "id" : "ibd-dataset-cohort",
+  "id" : "sb-cva-cohort",
   "type" : "Group",
-  "name" : "IBD cohort"
+  "name" : "sb-cva Group"
+},
+{
+  "id" : "sb-ibd-cohort",
+  "type" : "Group",
+  "name" : "sb-ibd Group"
+},
+{
+  "id" : "2.16.840.1.113883.2.4.3.11.60.124.27.62--20250714064425",
+  "type" : "Questionnaire",
+  "url" : "http://decor.nictiz.nl/fhir/Questionnaire/2.16.840.1.113883.2.4.3.11.60.124.27.62--20250714064425",
+  "version" : "0.1.0-snapshot-e3dc7be",
+  "name" : "Luscii_PREMs",
+  "oids" : ["2.16.840.1.113883.2.4.3.11.60.124.27.62"]
+},
+{
+  "id" : "2.16.840.1.113883.2.4.3.11.60.124.11.140--20240925070229",
+  "type" : "ValueSet",
+  "url" : "http://decor.nictiz.nl/fhir/ValueSet/2.16.840.1.113883.2.4.3.11.60.124.11.140--20240925070229",
+  "version" : "0.1.0-snapshot-e3dc7be",
+  "name" : "CareplanCategoryCodelijst",
+  "oids" : ["2.16.840.1.113883.2.4.3.11.60.124.11.140"]
+},
+{
+  "id" : "2.16.840.1.113883.2.4.3.11.60.40.2.7.3.2--20200901000000",
+  "type" : "ValueSet",
+  "url" : "http://decor.nictiz.nl/fhir/ValueSet/2.16.840.1.113883.2.4.3.11.60.40.2.7.3.2--20200901000000",
+  "version" : "0.1.0-snapshot-e3dc7be",
+  "name" : "AlcoholGebruikStatusCodelijst",
+  "oids" : ["2.16.840.1.113883.2.4.3.11.60.40.2.7.3.2"]
+},
+{
+  "id" : "nza-zorgtype",
+  "type" : "CodeSystem",
+  "url" : "https://declaratie.nza.nl/zorgtype",
+  "version" : "0.1.0-snapshot-e3dc7be",
+  "name" : "NzaZorgtype"
 },
 {
   "id" : "deidentification-action-cs",
   "type" : "CodeSystem",
   "url" : "https://ig.santeon.nl/sim-on-fhir/CodeSystem/deidentification-action-cs",
-  "version" : "0.1.0",
+  "version" : "0.1.0-snapshot-e3dc7be",
   "name" : "DeidentificationActionCS"
 },
 {
   "id" : "santeon.sim-on-fhir",
   "type" : "ImplementationGuide",
   "url" : "https://ig.santeon.nl/sim-on-fhir/ImplementationGuide/santeon.sim-on-fhir",
-  "version" : "0.1.0",
+  "version" : "0.1.0-snapshot-e3dc7be",
   "name" : "SanteonSimOnFhir"
 },
 {
   "id" : "SIMAlgemeneMeting",
   "type" : "StructureDefinition",
   "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/SIMAlgemeneMeting",
-  "version" : "0.1.0",
+  "version" : "0.1.0-snapshot-e3dc7be",
   "name" : "SIMAlgemeneMeting"
 },
 {
   "id" : "SIMCarePlan",
   "type" : "StructureDefinition",
   "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/SIMCarePlan",
-  "version" : "0.1.0",
+  "version" : "0.1.0-snapshot-e3dc7be",
   "name" : "SIMCarePlan"
 },
 {
   "id" : "SIMContact",
   "type" : "StructureDefinition",
   "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/SIMContact",
-  "version" : "0.1.0",
+  "version" : "0.1.0-snapshot-e3dc7be",
   "name" : "SIMContact"
 },
 {
   "id" : "SIMDBC",
   "type" : "StructureDefinition",
   "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/SIMDBC",
-  "version" : "0.1.0",
+  "version" : "0.1.0-snapshot-e3dc7be",
   "name" : "SIMDBC"
 },
 {
   "id" : "SIMFasering",
   "type" : "StructureDefinition",
   "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/SIMFasering",
-  "version" : "0.1.0",
+  "version" : "0.1.0-snapshot-e3dc7be",
   "name" : "SIMFasering"
 },
 {
   "id" : "SIMMedicatieAfspraak",
   "type" : "StructureDefinition",
   "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/SIMMedicatieAfspraak",
-  "version" : "0.1.0",
+  "version" : "0.1.0-snapshot-e3dc7be",
   "name" : "SIMMedicatieAfspraak"
 },
 {
   "id" : "SIMPatient",
   "type" : "StructureDefinition",
   "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/SIMPatient",
-  "version" : "0.1.0",
+  "version" : "0.1.0-snapshot-e3dc7be",
   "name" : "SIMPatient"
-},
-{
-  "id" : "SIMTabakGebruik",
-  "type" : "StructureDefinition",
-  "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/SIMTabakGebruik",
-  "version" : "0.1.0",
-  "name" : "SIMTabakGebruik"
 },
 {
   "id" : "SIMVerrichting",
   "type" : "StructureDefinition",
   "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/SIMVerrichting",
-  "version" : "0.1.0",
+  "version" : "0.1.0-snapshot-e3dc7be",
   "name" : "SIMVerrichting"
 },
 {
   "id" : "SIMVragenlijstAntwoord",
   "type" : "StructureDefinition",
   "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/SIMVragenlijstAntwoord",
-  "version" : "0.1.0",
+  "version" : "0.1.0-snapshot-e3dc7be",
   "name" : "SIMVragenlijstAntwoord"
 },
 {
   "id" : "carePlan-san",
   "type" : "StructureDefinition",
   "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/carePlan-san",
-  "version" : "0.1.0",
+  "version" : "0.1.0-snapshot-e3dc7be",
   "name" : "CarePlanSan"
 },
 {
   "id" : "condition-san",
   "type" : "StructureDefinition",
   "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/condition-san",
-  "version" : "0.1.0",
+  "version" : "0.1.0-snapshot-e3dc7be",
   "name" : "ConditionSan"
+},
+{
+  "id" : "data-requirement-definition",
+  "type" : "StructureDefinition",
+  "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/data-requirement-definition",
+  "version" : "0.1.0-snapshot-e3dc7be",
+  "name" : "DataRequirementDefinition"
 },
 {
   "id" : "dataset-definition",
   "type" : "StructureDefinition",
   "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/dataset-definition",
-  "version" : "0.1.0",
+  "version" : "0.1.0-snapshot-e3dc7be",
   "name" : "DatasetDefinition"
 },
 {
   "id" : "deidentification-ruleset",
   "type" : "StructureDefinition",
   "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/deidentification-ruleset",
-  "version" : "0.1.0",
+  "version" : "0.1.0-snapshot-e3dc7be",
   "name" : "DeidentificationRuleset"
 },
 {
   "id" : "encounter-san",
   "type" : "StructureDefinition",
   "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/encounter-san",
-  "version" : "0.1.0",
+  "version" : "0.1.0-snapshot-e3dc7be",
   "name" : "EncounterSan"
 },
 {
   "id" : "episodeOfCare-san",
   "type" : "StructureDefinition",
   "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/episodeOfCare-san",
-  "version" : "0.1.0",
+  "version" : "0.1.0-snapshot-e3dc7be",
   "name" : "EpisodeOfCareSan"
-},
-{
-  "id" : "kpi-definition",
-  "type" : "StructureDefinition",
-  "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/kpi-definition",
-  "version" : "0.1.0",
-  "name" : "KpiDefinition"
 },
 {
   "id" : "medicationRequest-san",
   "type" : "StructureDefinition",
   "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/medicationRequest-san",
-  "version" : "0.1.0",
+  "version" : "0.1.0-snapshot-e3dc7be",
   "name" : "MedicationRequestSan"
 },
 {
   "id" : "observation-san",
   "type" : "StructureDefinition",
   "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/observation-san",
-  "version" : "0.1.0",
+  "version" : "0.1.0-snapshot-e3dc7be",
   "name" : "ObservationSan"
-},
-{
-  "id" : "observation-san-kpi",
-  "type" : "StructureDefinition",
-  "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/observation-san-kpi",
-  "version" : "0.1.0",
-  "name" : "ObservationSanKpi"
-},
-{
-  "id" : "observation-san-tabakgebruik",
-  "type" : "StructureDefinition",
-  "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/observation-san-tabakgebruik",
-  "version" : "0.1.0",
-  "name" : "ObservationSanTabakGebruik"
 },
 {
   "id" : "od-component",
   "type" : "StructureDefinition",
   "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/od-component",
-  "version" : "0.1.0",
+  "version" : "0.1.0-snapshot-e3dc7be",
   "name" : "ODComponent"
 },
 {
   "id" : "patient-san",
   "type" : "StructureDefinition",
   "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/patient-san",
-  "version" : "0.1.0",
+  "version" : "0.1.0-snapshot-e3dc7be",
   "name" : "PatientSan"
-},
-{
-  "id" : "patient-san-kpi",
-  "type" : "StructureDefinition",
-  "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/patient-san-kpi",
-  "version" : "0.1.0",
-  "name" : "PatientSanKpi"
 },
 {
   "id" : "procedure-san",
   "type" : "StructureDefinition",
   "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/procedure-san",
-  "version" : "0.1.0",
+  "version" : "0.1.0-snapshot-e3dc7be",
   "name" : "ProcedureSan"
-},
-{
-  "id" : "procedure-san-kpi",
-  "type" : "StructureDefinition",
-  "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/procedure-san-kpi",
-  "version" : "0.1.0",
-  "name" : "ProcedureSanKpi"
 },
 {
   "id" : "questionnaireResponse-san",
   "type" : "StructureDefinition",
   "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/questionnaireResponse-san",
-  "version" : "0.1.0",
+  "version" : "0.1.0-snapshot-e3dc7be",
   "name" : "QuestionnaireResponseSan"
 },
 {
-  "id" : "AlcoholGebruikStatusCodelijst",
-  "type" : "ValueSet",
-  "url" : "https://ig.santeon.nl/sim-on-fhir/ValueSet/AlcoholGebruikStatusCodelijst",
-  "version" : "0.1.0",
-  "name" : "AlcoholGebruikStatusCodelijst"
+  "id" : "sb-cva-observation",
+  "type" : "StructureDefinition",
+  "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/sb-cva-observation",
+  "version" : "0.1.0-snapshot-e3dc7be",
+  "name" : "SbCvaObservation"
 },
 {
-  "id" : "Santeon-MetingNaamCodelijst",
-  "type" : "ValueSet",
-  "url" : "https://ig.santeon.nl/sim-on-fhir/ValueSet/Santeon-MetingNaamCodelijst",
-  "version" : "0.1.0",
-  "name" : "Santeon_MetingNaamCodelijst"
+  "id" : "sb-cva-patient",
+  "type" : "StructureDefinition",
+  "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/sb-cva-patient",
+  "version" : "0.1.0-snapshot-e3dc7be",
+  "name" : "SbCvaPatient"
+},
+{
+  "id" : "sb-cva-procedure",
+  "type" : "StructureDefinition",
+  "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/sb-cva-procedure",
+  "version" : "0.1.0-snapshot-e3dc7be",
+  "name" : "SbCvaProcedure"
+},
+{
+  "id" : "sb-cva-questionnaireresponse",
+  "type" : "StructureDefinition",
+  "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/sb-cva-questionnaireresponse",
+  "version" : "0.1.0-snapshot-e3dc7be",
+  "name" : "SbCvaQuestionnaireResponse"
+},
+{
+  "id" : "sb-ibd-observation",
+  "type" : "StructureDefinition",
+  "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/sb-ibd-observation",
+  "version" : "0.1.0-snapshot-e3dc7be",
+  "name" : "SbIbdObservation"
+},
+{
+  "id" : "sb-ibd-procedure",
+  "type" : "StructureDefinition",
+  "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/sb-ibd-procedure",
+  "version" : "0.1.0-snapshot-e3dc7be",
+  "name" : "SbIbdProcedure"
+},
+{
+  "id" : "sb-ibd-questionnaireresponse",
+  "type" : "StructureDefinition",
+  "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/sb-ibd-questionnaireresponse",
+  "version" : "0.1.0-snapshot-e3dc7be",
+  "name" : "SbIbdQuestionnaireResponse"
 },
 {
   "id" : "TabakGebruikStatusCodelijst",
   "type" : "ValueSet",
   "url" : "https://ig.santeon.nl/sim-on-fhir/ValueSet/TabakGebruikStatusCodelijst",
-  "version" : "0.1.0",
+  "version" : "0.1.0-snapshot-e3dc7be",
   "name" : "TabakGebruikStatusCodelijst"
 },
 {
   "id" : "deidentification-action-vs",
   "type" : "ValueSet",
   "url" : "https://ig.santeon.nl/sim-on-fhir/ValueSet/deidentification-action-vs",
-  "version" : "0.1.0",
+  "version" : "0.1.0-snapshot-e3dc7be",
   "name" : "DeidentificationActionVS"
 },
 {
-  "id" : "local-specialisme-diagnose-codes",
+  "id" : "observation-codes-san",
   "type" : "ValueSet",
-  "url" : "https://ig.santeon.nl/sim-on-fhir/ValueSet/local-specialisme-diagnose-codes",
-  "version" : "0.1.0",
-  "name" : "LocalSpecialismeDiagnoseCodes"
+  "url" : "https://ig.santeon.nl/sim-on-fhir/ValueSet/observation-codes-san",
+  "version" : "0.1.0-snapshot-e3dc7be",
+  "name" : "ObservationCodesSan"
 },
 {
-  "id" : "local-verrichting-codes-nza",
+  "id" : "sb-cva-observation-code",
   "type" : "ValueSet",
-  "url" : "https://ig.santeon.nl/sim-on-fhir/ValueSet/local-verrichting-codes-nza",
-  "version" : "0.1.0",
-  "name" : "LocalVerrichtingCodesNZa"
+  "url" : "https://ig.santeon.nl/sim-on-fhir/ValueSet/sb-cva-observation-code",
+  "version" : "0.1.0-snapshot-e3dc7be",
+  "name" : "SbCvaObservationCode"
 },
 {
-  "id" : "local-zorgtype-codes",
+  "id" : "sb-cva-procedure-code",
   "type" : "ValueSet",
-  "url" : "https://ig.santeon.nl/sim-on-fhir/ValueSet/local-zorgtype-codes",
-  "version" : "0.1.0",
-  "name" : "LocalZorgtypeCodes"
+  "url" : "https://ig.santeon.nl/sim-on-fhir/ValueSet/sb-cva-procedure-code",
+  "version" : "0.1.0-snapshot-e3dc7be",
+  "name" : "SbCvaProcedureCode"
 },
 {
-  "id" : "observationCode-san-kpi",
+  "id" : "sb-ibd-observation-code",
   "type" : "ValueSet",
-  "url" : "https://ig.santeon.nl/sim-on-fhir/ValueSet/observationCode-san-kpi",
-  "version" : "0.1.0",
-  "name" : "ObservationCodeSanKpi"
+  "url" : "https://ig.santeon.nl/sim-on-fhir/ValueSet/sb-ibd-observation-code",
+  "version" : "0.1.0-snapshot-e3dc7be",
+  "name" : "SbIbdObservationCode"
 },
 {
-  "id" : "procedureCode-san-kpi",
+  "id" : "sb-ibd-procedure-code",
   "type" : "ValueSet",
-  "url" : "https://ig.santeon.nl/sim-on-fhir/ValueSet/procedureCode-san-kpi",
-  "version" : "0.1.0",
-  "name" : "ProcedureCodeSanKpi"
+  "url" : "https://ig.santeon.nl/sim-on-fhir/ValueSet/sb-ibd-procedure-code",
+  "version" : "0.1.0-snapshot-e3dc7be",
+  "name" : "SbIbdProcedureCode"
+},
+{
+  "id" : "nza-dbc-diagnose-0313",
+  "type" : "CodeSystem",
+  "url" : "urn:oid:2.16.840.1.113883.2.4.3.27.15.4.313",
+  "version" : "0.1.0-snapshot-e3dc7be",
+  "name" : "NzaDbcDiagnose0313"
+},
+{
+  "id" : "nza-dbc-diagnose-0318",
+  "type" : "CodeSystem",
+  "url" : "urn:oid:2.16.840.1.113883.2.4.3.27.15.4.318",
+  "version" : "0.1.0-snapshot-e3dc7be",
+  "name" : "NzaDbcDiagnose0318"
+},
+{
+  "id" : "nza-zorgactiviteit",
+  "type" : "CodeSystem",
+  "url" : "urn:oid:2.16.840.1.113883.2.4.3.27.15.5",
+  "version" : "0.1.0-snapshot-e3dc7be",
+  "name" : "NzaZorgactiviteit"
 }]

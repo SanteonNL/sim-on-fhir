@@ -1,5 +1,61 @@
 {
   "codeSystems" : [{
+    "url" : "http://decor.nictiz.nl/fhir/ValueSet/2.16.840.1.113883.2.4.3.11.60.124.11.131--20240910075307",
+    "version" : "1.0.0",
+    "status" : "draft",
+    "name" : "Luscii_PREMs_AL_01",
+    "title" : "Luscii_PREMs_AL_01",
+    "description" : "Luscii\\_PREMs\\_AL\\_01",
+    "systems" : ["https://santeon.nl/sct"],
+    "oids" : ["2.16.840.1.113883.2.4.3.11.60.124.11.131"],
+    "sources" : ["2.16.840.1.113883.2.4.3.11.60.124.11.131"]
+  },
+  {
+    "url" : "http://decor.nictiz.nl/fhir/ValueSet/2.16.840.1.113883.2.4.3.11.60.124.11.132--20240910075603",
+    "version" : "1.0.0",
+    "status" : "draft",
+    "name" : "Luscii_PREMs_AL_02",
+    "title" : "Luscii_PREMs_AL_02",
+    "description" : "Luscii\\_PREMs\\_AL\\_02",
+    "systems" : ["https://santeon.nl/sct"],
+    "oids" : ["2.16.840.1.113883.2.4.3.11.60.124.11.132"],
+    "sources" : ["2.16.840.1.113883.2.4.3.11.60.124.11.132"]
+  },
+  {
+    "url" : "http://decor.nictiz.nl/fhir/ValueSet/2.16.840.1.113883.2.4.3.11.60.124.11.133--20240910075946",
+    "version" : "1.0.0",
+    "status" : "draft",
+    "name" : "Luscii_PREMs_AL_03",
+    "title" : "Luscii_PREMs_AL_03",
+    "description" : "Luscii\\_PREMs\\_AL\\_03",
+    "systems" : ["https://santeon.nl/sct"],
+    "oids" : ["2.16.840.1.113883.2.4.3.11.60.124.11.133"],
+    "sources" : ["2.16.840.1.113883.2.4.3.11.60.124.11.133"]
+  },
+  {
+    "url" : "http://decor.nictiz.nl/fhir/ValueSet/2.16.840.1.113883.2.4.3.11.60.124.11.140--20240925070229",
+    "version" : "0.1.0-snapshot-e3dc7be",
+    "status" : "retired",
+    "name" : "CareplanCategoryCodelijst",
+    "title" : "CareplanCategoryCodelijst",
+    "description" : "CareplanCategoryCodelijst",
+    "systems" : ["https://santeon.nl/sct"],
+    "oids" : ["2.16.840.1.113883.2.4.3.11.60.124.11.140"],
+    "sources" : ["2.16.840.1.113883.2.4.3.11.60.124.11.140"]
+  },
+  {
+    "url" : "http://decor.nictiz.nl/fhir/ValueSet/2.16.840.1.113883.2.4.3.11.60.40.2.7.3.2--20200901000000",
+    "version" : "0.1.0-snapshot-e3dc7be",
+    "status" : "active",
+    "name" : "AlcoholGebruikStatusCodelijst",
+    "title" : "AlcoholGebruikStatusCodelijst",
+    "description" : "AlcoholGebruikStatusCodelijst",
+    "systems" : ["http://terminology.hl7.org/CodeSystem/v3-NullFlavor",
+    "http://snomed.info/sct"],
+    "oids" : ["2.16.840.1.113883.2.4.3.11.60.40.2.7.3.2"],
+    "sources" : ["2.16.840.1.113883.2.4.3.11.60.40.2.7.3.2"]
+  },
+  {
     "url" : "http://terminology.hl7.org/ValueSet/v3-ActPriority",
     "version" : "3.0.0",
     "status" : "active",
@@ -14,46 +70,18 @@
     "StructureDefinition-SIMContact.html" : "Contact (model)"
   },
   {
-    "url" : "https://ig.santeon.nl/sim-on-fhir/ValueSet/AlcoholGebruikStatusCodelijst",
-    "version" : "0.1.0",
-    "status" : "draft",
-    "name" : "AlcoholGebruikStatusCodelijst",
-    "title" : "AlcoholGebruikStatusCodelijst",
-    "description" : "Codelijst voor de gecodeerde uitslag van alcoholgebruik.",
-    "systems" : ["http://terminology.hl7.org/CodeSystem/v3-NullFlavor",
-    "http://snomed.info/sct"]
-  },
-  {
-    "url" : "https://ig.santeon.nl/sim-on-fhir/ValueSet/Santeon-MetingNaamCodelijst",
-    "version" : "0.1.0",
-    "status" : "draft",
-    "name" : "Santeon_MetingNaamCodelijst",
-    "title" : "Santeon_MetingNaamCodelijst",
-    "description" : "ValueSet met metingnamen die binnen het Santeon Informatiemodel worden gebruikt.",
-    "systems" : ["https://santeon.nl/sct",
-    "http://loinc.org",
-    "http://snomed.info/sct"],
-    "uses" : {
-    },
-    "StructureDefinition-SIMAlgemeneMeting.html" : "Algemene meting (model)"
-  },
-  {
     "url" : "https://ig.santeon.nl/sim-on-fhir/ValueSet/TabakGebruikStatusCodelijst",
-    "version" : "0.1.0",
+    "version" : "0.1.0-snapshot-e3dc7be",
     "status" : "draft",
     "name" : "TabakGebruikStatusCodelijst",
     "title" : "TabakGebruikStatusCodelijst",
     "description" : "Codelijst voor de rookstatus van een patiënt, zoals gebruikt in het Santeon Informatiemodel (SIM-versie 2024-04-24).",
     "systems" : ["http://terminology.hl7.org/CodeSystem/v3-NullFlavor",
-    "http://snomed.info/sct"],
-    "uses" : {
-    },
-    "StructureDefinition-observation-san-tabakgebruik.html" : "Observation TabakGebruik (SAN)",
-    "StructureDefinition-SIMTabakGebruik.html" : "Tabakgebruik (model)"
+    "http://snomed.info/sct"]
   },
   {
     "url" : "https://ig.santeon.nl/sim-on-fhir/ValueSet/deidentification-action-vs",
-    "version" : "0.1.0",
+    "version" : "0.1.0-snapshot-e3dc7be",
     "status" : "active",
     "name" : "DeidentificationActionVS",
     "title" : "De-identification Action Value Set",
@@ -64,57 +92,63 @@
     "StructureDefinition-deidentification-ruleset.html" : "De-identification ruleset (model)"
   },
   {
-    "url" : "https://ig.santeon.nl/sim-on-fhir/ValueSet/local-specialisme-diagnose-codes",
-    "version" : "0.1.0",
-    "status" : "active",
-    "name" : "LocalSpecialismeDiagnoseCodes",
-    "title" : "IBD Specialisme-Diagnose Combinaties",
-    "description" : "Specialisme-diagnose combinaties die behoren tot het IBD-cohort.",
-    "systems" : ["https://ig.santeon.nl/CodeSystem/specialisme-diagnose"]
-  },
-  {
-    "url" : "https://ig.santeon.nl/sim-on-fhir/ValueSet/local-verrichting-codes-nza",
-    "version" : "0.1.0",
-    "status" : "active",
-    "name" : "LocalVerrichtingCodesNZa",
-    "title" : "Verrichting Type Codes NZa (Scopie)",
-    "description" : "De specifieke NZa-verrichtingencodes voor de scopie-indicator.",
-    "systems" : ["https://declaratie.nza.nl/zorgactiviteit"],
-    "uses" : {
-    },
-    "ValueSet-procedureCode-san-kpi.html" : "Procedure code (SAN KPI)"
-  },
-  {
-    "url" : "https://ig.santeon.nl/sim-on-fhir/ValueSet/local-zorgtype-codes",
-    "version" : "0.1.0",
-    "status" : "active",
-    "name" : "LocalZorgtypeCodes",
-    "title" : "IBD Zorgtype Codes (11 en 21)",
-    "description" : "Bevat de toegestane landelijke zorgtypes 11 en 21.",
-    "systems" : ["https://declaratie.nza.nl/zorgtype"]
-  },
-  {
-    "url" : "https://ig.santeon.nl/sim-on-fhir/ValueSet/observationCode-san-kpi",
-    "version" : "0.1.0",
+    "url" : "https://ig.santeon.nl/sim-on-fhir/ValueSet/observation-codes-san",
+    "version" : "0.1.0-snapshot-e3dc7be",
     "status" : "draft",
-    "name" : "ObservationCodeSanKpi",
-    "title" : "Observation code (SAN KPI)",
-    "description" : "Every code a KPI definition asks for on Observation. The union of the ObservationDefinition codes and the value sets referenced by the Observation criteria of all KPI definitions.",
+    "name" : "ObservationCodesSan",
+    "title" : "Observation codes (SAN)",
+    "description" : "Alle codes van de ObservationDefinitions (input/fsh/definitions/ObservationDefinitions.fsh): de toegestane Observation.code-waarden van ObservationSan.",
     "systems" : ["http://loinc.org", "http://snomed.info/sct"],
     "uses" : {
     },
-    "StructureDefinition-observation-san-kpi.html" : "Observation (SAN KPI)"
+    "StructureDefinition-SIMAlgemeneMeting.html" : "Algemene meting (model)"
   },
   {
-    "url" : "https://ig.santeon.nl/sim-on-fhir/ValueSet/procedureCode-san-kpi",
-    "version" : "0.1.0",
+    "url" : "https://ig.santeon.nl/sim-on-fhir/ValueSet/sb-cva-observation-code",
+    "version" : "0.1.0-snapshot-e3dc7be",
     "status" : "draft",
-    "name" : "ProcedureCodeSanKpi",
-    "title" : "Procedure code (SAN KPI)",
-    "description" : "Every code a KPI definition asks for on Procedure. The union of the ObservationDefinition codes and the value sets referenced by the Procedure criteria of all KPI definitions.",
-    "systems" : ["https://declaratie.nza.nl/zorgactiviteit"],
+    "name" : "SbCvaObservationCode",
+    "title" : "Observation code (sb-cva)",
+    "description" : "Every code the data requirements of dataset sb-cva ask for on Observation: the ObservationDefinition codes and the value sets referenced by its Observation criteria.",
+    "systems" : ["http://loinc.org"],
     "uses" : {
     },
-    "StructureDefinition-procedure-san-kpi.html" : "Procedure (SAN KPI)"
+    "StructureDefinition-sb-cva-observation.html" : "Observation (sb-cva)"
+  },
+  {
+    "url" : "https://ig.santeon.nl/sim-on-fhir/ValueSet/sb-cva-procedure-code",
+    "version" : "0.1.0-snapshot-e3dc7be",
+    "status" : "draft",
+    "name" : "SbCvaProcedureCode",
+    "title" : "Procedure code (sb-cva)",
+    "description" : "Every code the data requirements of dataset sb-cva ask for on Procedure: the ObservationDefinition codes and the value sets referenced by its Procedure criteria.",
+    "systems" : ["http://snomed.info/sct"],
+    "uses" : {
+    },
+    "StructureDefinition-sb-cva-procedure.html" : "Procedure (sb-cva)"
+  },
+  {
+    "url" : "https://ig.santeon.nl/sim-on-fhir/ValueSet/sb-ibd-observation-code",
+    "version" : "0.1.0-snapshot-e3dc7be",
+    "status" : "draft",
+    "name" : "SbIbdObservationCode",
+    "title" : "Observation code (sb-ibd)",
+    "description" : "Every code the data requirements of dataset sb-ibd ask for on Observation: the ObservationDefinition codes and the value sets referenced by its Observation criteria.",
+    "systems" : ["http://loinc.org"],
+    "uses" : {
+    },
+    "StructureDefinition-sb-ibd-observation.html" : "Observation (sb-ibd)"
+  },
+  {
+    "url" : "https://ig.santeon.nl/sim-on-fhir/ValueSet/sb-ibd-procedure-code",
+    "version" : "0.1.0-snapshot-e3dc7be",
+    "status" : "draft",
+    "name" : "SbIbdProcedureCode",
+    "title" : "Procedure code (sb-ibd)",
+    "description" : "Every code the data requirements of dataset sb-ibd ask for on Procedure: the ObservationDefinition codes and the value sets referenced by its Procedure criteria.",
+    "systems" : ["urn:oid:2.16.840.1.113883.2.4.3.27.15.5"],
+    "uses" : {
+    },
+    "StructureDefinition-sb-ibd-procedure.html" : "Procedure (sb-ibd)"
   }]
 }

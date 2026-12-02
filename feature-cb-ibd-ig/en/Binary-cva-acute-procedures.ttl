@@ -1,0 +1,21 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# - resource -------------------------------------------------------------------
+
+<https://ig.santeon.nl/sim-on-fhir/Binary/cva-acute-procedures> a fhir:Binary ;
+  fhir:nodeRole fhir:treeRoot ;
+  fhir:Resource.id [ fhir:value "cva-acute-procedures"] ;
+  fhir:Resource.language [ fhir:value "en"] ;
+  fhir:Binary.contentType [ fhir:value "application/fhir+json"] ;
+  fhir:Binary.data [ fhir:value "ewogICJyZXNvdXJjZVR5cGUiOiAiaHR0cHM6Ly9pZy5zYW50ZW9uLm5sL3NpbS1vbi1maGlyL1N0cnVjdHVyZURlZmluaXRpb24vZGF0YS1yZXF1aXJlbWVudC1kZWZpbml0aW9uIiwKICAiaWQiOiAiY3ZhLWFjdXRlLXByb2NlZHVyZXMiLAogICJ0aXRsZSI6ICJBY3V0ZSBDVkEtdmVycmljaHRpbmdlbiIsCiAgImRlc2NyaXB0aW9uIjogIkluYnJlbmdlbiBibGFhc2thdGhldGVyLCBibGFhc2thdGhldGVyLCBDVEEgdmFuIGhvb2ZkLCBDVCBwZXJmdXNpZSB2YW4gaGVyc2VuZW4sIENUQSB2YW4gYW9ydGEgZW4gY2Fyb3RpcywgTVJBIHZhbiBob29mZCwgSVZULCBJQVQuIEJyb246IEhpcHNFVEwgZGF0YXNldF9zYi1jdmEueWFtbCwgVmVycmljaHRpbmcgKFZlcnJpY2h0aW5nVHlwZUNvZGVTbm9tZWRDVCkuIERlIGNvZGVzIHN0YWFuIGlubGluZTsgemUga29tZW4gaW4gZGUgZ2VnZW5lcmVlcmRlIGNvZGUgdmFsdWUgc2V0IHZhbiBzYi1jdmEuIiwKICAidmVyc2lvbiI6ICIwLjEuMCIsCiAgImNyaXRlcmlhIjogWwogICAgewogICAgICAicmVzb3VyY2UiOiAiUHJvY2VkdXJlIiwKICAgICAgInBhcmFtIjogWwogICAgICAgIHsKICAgICAgICAgICJuYW1lIjogImNvZGUiLAogICAgICAgICAgInZhbHVlIjogImh0dHA6Ly9zbm9tZWQuaW5mby9zY3R8NDEwMDI0MDA0LGh0dHA6Ly9zbm9tZWQuaW5mby9zY3R8NTgyMTAxMDAwMTE5MTA4LGh0dHA6Ly9zbm9tZWQuaW5mby9zY3R8NDMzMTExMDA4LGh0dHA6Ly9zbm9tZWQuaW5mby9zY3R8NDE3OTg2MDAwLGh0dHA6Ly9zbm9tZWQuaW5mby9zY3R8NDE3OTM2MDA2LGh0dHA6Ly9zbm9tZWQuaW5mby9zY3R8NzczODEwMDAxNDYxMDIsaHR0cDovL3Nub21lZC5pbmZvL3NjdHwzOTcwNDYwMDEsaHR0cDovL3Nub21lZC5pbmZvL3NjdHw0Mzc0ODAwNiIKICAgICAgICB9LAogICAgICAgIHsKICAgICAgICAgICJuYW1lIjogImRhdGUiLAogICAgICAgICAgInZhbHVlIjogImdlMjAxOC0wMS0wMSIKICAgICAgICB9CiAgICAgIF0sCiAgICAgICJlbGVtZW50IjogWwogICAgICAgICJjb2RlIiwKICAgICAgICAicGVyZm9ybWVkW3hdIiwKICAgICAgICAic3ViamVjdCIKICAgICAgXQogICAgfQogIF0KfQo="^^xsd:base64Binary] .
+
+# - ontology header ------------------------------------------------------------
+
+<https://ig.santeon.nl/sim-on-fhir/Binary/cva-acute-procedures.ttl> a owl:Ontology ;
+  owl:imports fhir:fhir.ttl .
+
+# -------------------------------------------------------------------------------------
+

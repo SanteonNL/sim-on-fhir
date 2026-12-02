@@ -35,7 +35,7 @@
 "SIMDBC.ZorgProduct.coding.display","DBC;ZorgProductOmschrijving","",""
 "SIMDBC.ZorgProduct.text","","",""
 "SIMDBC.Gevuld","DBC;DBCgevuld","",""
-"SIMDBC.Geldig","DBC;DBCgeldig","",""
+"SIMDBC.Geldig","DBC;DBCgeldig","EpisodeOfCare.status","Afleiding: Geldig = false -> entered-in-error; Geldig = true zonder SluitingsDatum -> active; Geldig = true met SluitingsDatum -> finished."
 "SIMDBC.OpeningsDatum","DBC;DBCOpeningsDatum","EpisodeOfCare.period.start","Structuurconversie: SIM OpeningsDatum en SluitingsDatum vormen samen de FHIR Period; OpeningsDatum vult period.start; SIM date naar FHIR dateTime met behoud van datumprecisie (geen tijdstip toevoegen); alleen indien de DBC-openingsdatum overeenkomt met de start van de zorgepisode."
 "SIMDBC.SluitingsDatum","DBC;DBCSluitingsDatum","EpisodeOfCare.period.end","Structuurconversie: SIM OpeningsDatum en SluitingsDatum vormen samen de FHIR Period; SluitingsDatum vult period.end; SIM date naar FHIR dateTime met behoud van datumprecisie (geen tijdstip toevoegen); alleen indien de DBC-sluitingsdatum overeenkomt met het einde van de zorgepisode."
 "SIMDBC.UitvoerderSpecialisme","","",""

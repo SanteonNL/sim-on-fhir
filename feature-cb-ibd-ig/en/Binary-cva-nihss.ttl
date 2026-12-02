@@ -1,0 +1,21 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# - resource -------------------------------------------------------------------
+
+<https://ig.santeon.nl/sim-on-fhir/Binary/cva-nihss> a fhir:Binary ;
+  fhir:nodeRole fhir:treeRoot ;
+  fhir:Resource.id [ fhir:value "cva-nihss"] ;
+  fhir:Resource.language [ fhir:value "en"] ;
+  fhir:Binary.contentType [ fhir:value "application/fhir+json"] ;
+  fhir:Binary.data [ fhir:value "ewogICJyZXNvdXJjZVR5cGUiOiAiaHR0cHM6Ly9pZy5zYW50ZW9uLm5sL3NpbS1vbi1maGlyL1N0cnVjdHVyZURlZmluaXRpb24vZGF0YS1yZXF1aXJlbWVudC1kZWZpbml0aW9uIiwKICAiaWQiOiAiY3ZhLW5paHNzIiwKICAidGl0bGUiOiAiTklIU1MgYmlqIENWQSIsCiAgImRlc2NyaXB0aW9uIjogIk5JSFNTLXRvdGFhbHNjb3JlIChlcm5zdCB2YW4gaGV0IENWQSkgdmFuYWYgMjAxOC4gQnJvbjogSGlwc0VUTCBkYXRhc2V0X3NiLWN2YS55YW1sLCBBbGdlbWVuZU1ldGluZyAoTE9JTkMgNzIwODktNikuIiwKICAidmVyc2lvbiI6ICIwLjEuMCIsCiAgImNyaXRlcmlhIjogWwogICAgewogICAgICAicmVzb3VyY2UiOiAiT2JzZXJ2YXRpb24iLAogICAgICAicGFyYW0iOiBbCiAgICAgICAgewogICAgICAgICAgIm5hbWUiOiAiY29kZSIsCiAgICAgICAgICAidmFsdWUiOiAie29kOm9kLW5paHNzLXRvdGFsLmNvZGV9IgogICAgICAgIH0sCiAgICAgICAgewogICAgICAgICAgIm5hbWUiOiAiZGF0ZSIsCiAgICAgICAgICAidmFsdWUiOiAiZ2UyMDE4LTAxLTAxIgogICAgICAgIH0KICAgICAgXSwKICAgICAgImVsZW1lbnQiOiBbCiAgICAgICAgImNvZGUiLAogICAgICAgICJ2YWx1ZVt4XSIsCiAgICAgICAgImVmZmVjdGl2ZVt4XSIsCiAgICAgICAgInN1YmplY3QiCiAgICAgIF0KICAgIH0KICBdCn0K"^^xsd:base64Binary] .
+
+# - ontology header ------------------------------------------------------------
+
+<https://ig.santeon.nl/sim-on-fhir/Binary/cva-nihss.ttl> a owl:Ontology ;
+  owl:imports fhir:fhir.ttl .
+
+# -------------------------------------------------------------------------------------
+

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ObservationDefinition xmlns="http://hl7.org/fhir">
+  <id value="od-nihss-total"/>
+  <text>
+    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: ObservationDefinition od-nihss-total</b></p><a name="od-nihss-total"> </a><a name="hcod-nihss-total"> </a><p><b>category</b>: <span title="Codes:{http://terminology.hl7.org/CodeSystem/observation-category survey}">Survey</span></p><p><b>code</b>: <span title="Codes:{http://loinc.org 72089-6}">Total score NIH Stroke Scale</span></p><p><b>permittedDataType</b>: Quantity</p><p><b>preferredReportName</b>: NIHSS totaalscore</p><h3>QuantitativeDetails</h3><table class="grid"><tr><td style="display: none">-</td><td><b>Unit</b></td></tr><tr><td style="display: none">*</td><td><span title="Codes:{http://unitsofmeasure.org {score}}">score</span></td></tr></table></div>
+  </text>
+  <category>
+    <coding>
+      <system value="http://terminology.hl7.org/CodeSystem/observation-category"/>
+      <code value="survey"/>
+    </coding>
+  </category>
+  <code>
+    <coding>
+      <system value="http://loinc.org"/>
+      <code value="72089-6"/>
+      <display value="Total score NIH Stroke Scale"/>
+    </coding>
+  </code>
+  <permittedDataType value="Quantity"/>
+  <preferredReportName value="NIHSS totaalscore"/>
+  <quantitativeDetails>
+    <unit>
+      <coding>
+        <system value="http://unitsofmeasure.org"/>
+        <code value="{score}"/>
+        <display value="score"/>
+      </coding>
+    </unit>
+  </quantitativeDetails>
+</ObservationDefinition>

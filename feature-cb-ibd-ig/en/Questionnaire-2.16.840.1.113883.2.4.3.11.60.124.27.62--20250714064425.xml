@@ -1,0 +1,1076 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Questionnaire xmlns="http://hl7.org/fhir">
+  <id value="2.16.840.1.113883.2.4.3.11.60.124.27.62--20250714064425"/>
+  <meta>
+    <lastUpdated value="2025-07-14T07:32:26Z"/>
+    <tag>
+      <system value="http://hl7.org/fhir/FHIR-version"/>
+      <code value="4.0.1"/>
+    </tag>
+  </meta>
+  <language value="en"/>
+  <text>
+    <status value="generated"/>
+  </text>
+  <contained>
+    <ValueSet>
+      <id value="vs-2bcaf202-4482-423a-8af2-024482423a77"/>
+      <meta>
+        <lastUpdated value="2024-09-10T08:42:27Z"/>
+        <profile value="http://hl7.org/fhir/StructureDefinition/shareablevalueset"/>
+        <tag>
+          <system value="http://hl7.org/fhir/FHIR-version"/>
+          <code value="4.0.1"/>
+        </tag>
+      </meta>
+      <extension url="http://hl7.org/fhir/StructureDefinition/web-source">
+        <valueUrl value="http://decor.nictiz.nl/decor/services/RetrieveValueSet?prefix=san-gen-&amp;version=&amp;id=2.16.840.1.113883.2.4.3.11.60.124.11.131&amp;effectiveDate=2024-09-10T07:53:07"/>
+      </extension>
+      <extension url="http://hl7.org/fhir/StructureDefinition/resource-effectivePeriod">
+        <valuePeriod>
+          <start value="2024-09-10T07:53:07Z"/>
+        </valuePeriod>
+      </extension>
+      <url value="http://decor.nictiz.nl/fhir/ValueSet/2.16.840.1.113883.2.4.3.11.60.124.11.131--20240910075307"/>
+      <identifier>
+        <use value="official"/>
+        <system value="urn:ietf:rfc:3986"/>
+        <value value="urn:oid:2.16.840.1.113883.2.4.3.11.60.124.11.131"/>
+      </identifier>
+      <version value="1.0.0"/>
+      <name value="Luscii_PREMs_AL_01"/>
+      <title value="Luscii_PREMs_AL_01"/>
+      <status value="draft"/>
+      <experimental value="false"/>
+      <date value="2024-09-10T08:42:27Z"/>
+      <publisher value="Santeon"/>
+      <contact>
+        <name value="Santeon"/>
+        <telecom>
+          <system value="email"/>
+          <value value="j.hendrikx@santeon.nl"/>
+        </telecom>
+      </contact>
+      <description value="Luscii\_PREMs\_AL\_01"/>
+      <immutable value="false"/>
+      <compose>
+        <include>
+          <system value="https://santeon.nl/sct"/>
+          <concept>
+            <extension url="http://hl7.org/fhir/StructureDefinition/ordinalValue">
+              <valueDecimal value="1"/>
+            </extension>
+            <extension url="http://hl7.org/fhir/StructureDefinition/itemWeight">
+              <valueDecimal value="1"/>
+            </extension>
+            <code value="AC_000259"/>
+            <display value="1 Erg slecht"/>
+          </concept>
+          <concept>
+            <extension url="http://hl7.org/fhir/StructureDefinition/ordinalValue">
+              <valueDecimal value="2"/>
+            </extension>
+            <extension url="http://hl7.org/fhir/StructureDefinition/itemWeight">
+              <valueDecimal value="2"/>
+            </extension>
+            <code value="AC_000088"/>
+            <display value="2"/>
+          </concept>
+          <concept>
+            <extension url="http://hl7.org/fhir/StructureDefinition/ordinalValue">
+              <valueDecimal value="3"/>
+            </extension>
+            <extension url="http://hl7.org/fhir/StructureDefinition/itemWeight">
+              <valueDecimal value="3"/>
+            </extension>
+            <code value="AC_000089"/>
+            <display value="3"/>
+          </concept>
+          <concept>
+            <extension url="http://hl7.org/fhir/StructureDefinition/ordinalValue">
+              <valueDecimal value="4"/>
+            </extension>
+            <extension url="http://hl7.org/fhir/StructureDefinition/itemWeight">
+              <valueDecimal value="4"/>
+            </extension>
+            <code value="AC_000090"/>
+            <display value="4"/>
+          </concept>
+          <concept>
+            <extension url="http://hl7.org/fhir/StructureDefinition/ordinalValue">
+              <valueDecimal value="5"/>
+            </extension>
+            <extension url="http://hl7.org/fhir/StructureDefinition/itemWeight">
+              <valueDecimal value="5"/>
+            </extension>
+            <code value="AC_000254"/>
+            <display value="5 Erg goed"/>
+          </concept>
+        </include>
+      </compose>
+      <expansion>
+        <extension url="http://hl7.org/fhir/5.0/StructureDefinition/extension-ValueSet.expansion.property">
+          <extension url="code">
+            <valueCode value="itemWeight"/>
+          </extension>
+          <extension url="uri">
+            <valueUri value="http://hl7.org/fhir/concept-properties#itemWeight"/>
+          </extension>
+        </extension>
+        <identifier value="urn:uuid:589f1460-5bf3-4c3a-9f14-605bf3ac3a88"/>
+        <timestamp value="2026-11-23T12:57:26.938Z"/>
+        <total value="5"/>
+        <contains>
+          <extension url="http://hl7.org/fhir/5.0/StructureDefinition/extension-ValueSet.expansion.contains.property">
+            <extension url="code">
+              <valueCode value="itemWeight"/>
+            </extension>
+            <extension url="value">
+              <valueDecimal value="1"/>
+            </extension>
+          </extension>
+          <system value="https://santeon.nl/sct"/>
+          <code value="AC_000259"/>
+          <display value="1 Erg slecht"/>
+          <designation>
+            <language value="nl-NL"/>
+            <use>
+              <system value="http://snomed.info/sct"/>
+              <code value="900000000000003001"/>
+              <display value="Fully specified name"/>
+            </use>
+            <value value="1 Erg slecht"/>
+          </designation>
+        </contains>
+        <contains>
+          <extension url="http://hl7.org/fhir/5.0/StructureDefinition/extension-ValueSet.expansion.contains.property">
+            <extension url="code">
+              <valueCode value="itemWeight"/>
+            </extension>
+            <extension url="value">
+              <valueDecimal value="2"/>
+            </extension>
+          </extension>
+          <system value="https://santeon.nl/sct"/>
+          <code value="AC_000088"/>
+          <display value="2"/>
+          <designation>
+            <language value="nl-NL"/>
+            <use>
+              <system value="http://snomed.info/sct"/>
+              <code value="900000000000003001"/>
+              <display value="Fully specified name"/>
+            </use>
+            <value value="2"/>
+          </designation>
+        </contains>
+        <contains>
+          <extension url="http://hl7.org/fhir/5.0/StructureDefinition/extension-ValueSet.expansion.contains.property">
+            <extension url="code">
+              <valueCode value="itemWeight"/>
+            </extension>
+            <extension url="value">
+              <valueDecimal value="3"/>
+            </extension>
+          </extension>
+          <system value="https://santeon.nl/sct"/>
+          <code value="AC_000089"/>
+          <display value="3"/>
+          <designation>
+            <language value="nl-NL"/>
+            <use>
+              <system value="http://snomed.info/sct"/>
+              <code value="900000000000003001"/>
+              <display value="Fully specified name"/>
+            </use>
+            <value value="3"/>
+          </designation>
+        </contains>
+        <contains>
+          <extension url="http://hl7.org/fhir/5.0/StructureDefinition/extension-ValueSet.expansion.contains.property">
+            <extension url="code">
+              <valueCode value="itemWeight"/>
+            </extension>
+            <extension url="value">
+              <valueDecimal value="4"/>
+            </extension>
+          </extension>
+          <system value="https://santeon.nl/sct"/>
+          <code value="AC_000090"/>
+          <display value="4"/>
+          <designation>
+            <language value="nl-NL"/>
+            <use>
+              <system value="http://snomed.info/sct"/>
+              <code value="900000000000003001"/>
+              <display value="Fully specified name"/>
+            </use>
+            <value value="4"/>
+          </designation>
+        </contains>
+        <contains>
+          <extension url="http://hl7.org/fhir/5.0/StructureDefinition/extension-ValueSet.expansion.contains.property">
+            <extension url="code">
+              <valueCode value="itemWeight"/>
+            </extension>
+            <extension url="value">
+              <valueDecimal value="5"/>
+            </extension>
+          </extension>
+          <system value="https://santeon.nl/sct"/>
+          <code value="AC_000254"/>
+          <display value="5 Erg goed"/>
+          <designation>
+            <language value="nl-NL"/>
+            <use>
+              <system value="http://snomed.info/sct"/>
+              <code value="900000000000003001"/>
+              <display value="Fully specified name"/>
+            </use>
+            <value value="5 Erg goed"/>
+          </designation>
+        </contains>
+      </expansion>
+    </ValueSet>
+  </contained>
+  <contained>
+    <ValueSet>
+      <id value="vs-b40c81d2-7947-48c2-8c81-d2794748c21f"/>
+      <meta>
+        <lastUpdated value="2024-09-10T08:42:36Z"/>
+        <profile value="http://hl7.org/fhir/StructureDefinition/shareablevalueset"/>
+        <tag>
+          <system value="http://hl7.org/fhir/FHIR-version"/>
+          <code value="4.0.1"/>
+        </tag>
+      </meta>
+      <extension url="http://hl7.org/fhir/StructureDefinition/web-source">
+        <valueUrl value="http://decor.nictiz.nl/decor/services/RetrieveValueSet?prefix=san-gen-&amp;version=&amp;id=2.16.840.1.113883.2.4.3.11.60.124.11.132&amp;effectiveDate=2024-09-10T07:56:03"/>
+      </extension>
+      <extension url="http://hl7.org/fhir/StructureDefinition/resource-effectivePeriod">
+        <valuePeriod>
+          <start value="2024-09-10T07:56:03Z"/>
+        </valuePeriod>
+      </extension>
+      <url value="http://decor.nictiz.nl/fhir/ValueSet/2.16.840.1.113883.2.4.3.11.60.124.11.132--20240910075603"/>
+      <identifier>
+        <use value="official"/>
+        <system value="urn:ietf:rfc:3986"/>
+        <value value="urn:oid:2.16.840.1.113883.2.4.3.11.60.124.11.132"/>
+      </identifier>
+      <version value="1.0.0"/>
+      <name value="Luscii_PREMs_AL_02"/>
+      <title value="Luscii_PREMs_AL_02"/>
+      <status value="draft"/>
+      <experimental value="false"/>
+      <date value="2024-09-10T08:42:36Z"/>
+      <publisher value="Santeon"/>
+      <contact>
+        <name value="Santeon"/>
+        <telecom>
+          <system value="email"/>
+          <value value="j.hendrikx@santeon.nl"/>
+        </telecom>
+      </contact>
+      <description value="Luscii\_PREMs\_AL\_02"/>
+      <immutable value="false"/>
+      <compose>
+        <include>
+          <system value="https://santeon.nl/sct"/>
+          <concept>
+            <extension url="http://hl7.org/fhir/StructureDefinition/ordinalValue">
+              <valueDecimal value="0"/>
+            </extension>
+            <extension url="http://hl7.org/fhir/StructureDefinition/itemWeight">
+              <valueDecimal value="0"/>
+            </extension>
+            <code value="AC_000255"/>
+            <display value="0 Zeer onwaarschijnlijk"/>
+          </concept>
+          <concept>
+            <extension url="http://hl7.org/fhir/StructureDefinition/ordinalValue">
+              <valueDecimal value="1"/>
+            </extension>
+            <extension url="http://hl7.org/fhir/StructureDefinition/itemWeight">
+              <valueDecimal value="1"/>
+            </extension>
+            <code value="AC_000087"/>
+            <display value="1"/>
+          </concept>
+          <concept>
+            <extension url="http://hl7.org/fhir/StructureDefinition/ordinalValue">
+              <valueDecimal value="2"/>
+            </extension>
+            <extension url="http://hl7.org/fhir/StructureDefinition/itemWeight">
+              <valueDecimal value="2"/>
+            </extension>
+            <code value="AC_000088"/>
+            <display value="2"/>
+          </concept>
+          <concept>
+            <extension url="http://hl7.org/fhir/StructureDefinition/ordinalValue">
+              <valueDecimal value="3"/>
+            </extension>
+            <extension url="http://hl7.org/fhir/StructureDefinition/itemWeight">
+              <valueDecimal value="3"/>
+            </extension>
+            <code value="AC_000089"/>
+            <display value="3"/>
+          </concept>
+          <concept>
+            <extension url="http://hl7.org/fhir/StructureDefinition/ordinalValue">
+              <valueDecimal value="4"/>
+            </extension>
+            <extension url="http://hl7.org/fhir/StructureDefinition/itemWeight">
+              <valueDecimal value="4"/>
+            </extension>
+            <code value="AC_000090"/>
+            <display value="4"/>
+          </concept>
+          <concept>
+            <extension url="http://hl7.org/fhir/StructureDefinition/ordinalValue">
+              <valueDecimal value="5"/>
+            </extension>
+            <extension url="http://hl7.org/fhir/StructureDefinition/itemWeight">
+              <valueDecimal value="5"/>
+            </extension>
+            <code value="AC_000091"/>
+            <display value="5"/>
+          </concept>
+          <concept>
+            <extension url="http://hl7.org/fhir/StructureDefinition/ordinalValue">
+              <valueDecimal value="6"/>
+            </extension>
+            <extension url="http://hl7.org/fhir/StructureDefinition/itemWeight">
+              <valueDecimal value="6"/>
+            </extension>
+            <code value="AC_000092"/>
+            <display value="6"/>
+          </concept>
+          <concept>
+            <extension url="http://hl7.org/fhir/StructureDefinition/ordinalValue">
+              <valueDecimal value="7"/>
+            </extension>
+            <extension url="http://hl7.org/fhir/StructureDefinition/itemWeight">
+              <valueDecimal value="7"/>
+            </extension>
+            <code value="AC_000093"/>
+            <display value="7"/>
+          </concept>
+          <concept>
+            <extension url="http://hl7.org/fhir/StructureDefinition/ordinalValue">
+              <valueDecimal value="8"/>
+            </extension>
+            <extension url="http://hl7.org/fhir/StructureDefinition/itemWeight">
+              <valueDecimal value="8"/>
+            </extension>
+            <code value="AC_000094"/>
+            <display value="8"/>
+          </concept>
+          <concept>
+            <extension url="http://hl7.org/fhir/StructureDefinition/ordinalValue">
+              <valueDecimal value="9"/>
+            </extension>
+            <extension url="http://hl7.org/fhir/StructureDefinition/itemWeight">
+              <valueDecimal value="9"/>
+            </extension>
+            <code value="AC_000095"/>
+            <display value="9"/>
+          </concept>
+          <concept>
+            <extension url="http://hl7.org/fhir/StructureDefinition/ordinalValue">
+              <valueDecimal value="10"/>
+            </extension>
+            <extension url="http://hl7.org/fhir/StructureDefinition/itemWeight">
+              <valueDecimal value="10"/>
+            </extension>
+            <code value="AC_000256"/>
+            <display value="10 Zeer waarschijnlijk"/>
+          </concept>
+        </include>
+      </compose>
+      <expansion>
+        <extension url="http://hl7.org/fhir/5.0/StructureDefinition/extension-ValueSet.expansion.property">
+          <extension url="code">
+            <valueCode value="itemWeight"/>
+          </extension>
+          <extension url="uri">
+            <valueUri value="http://hl7.org/fhir/concept-properties#itemWeight"/>
+          </extension>
+        </extension>
+        <identifier value="urn:uuid:8bd02387-c47d-47f2-9023-87c47d97f2e4"/>
+        <timestamp value="2026-11-23T12:57:26.938Z"/>
+        <total value="11"/>
+        <contains>
+          <extension url="http://hl7.org/fhir/5.0/StructureDefinition/extension-ValueSet.expansion.contains.property">
+            <extension url="code">
+              <valueCode value="itemWeight"/>
+            </extension>
+            <extension url="value">
+              <valueDecimal value="0"/>
+            </extension>
+          </extension>
+          <system value="https://santeon.nl/sct"/>
+          <code value="AC_000255"/>
+          <display value="0 Zeer onwaarschijnlijk"/>
+          <designation>
+            <language value="nl-NL"/>
+            <use>
+              <system value="http://snomed.info/sct"/>
+              <code value="900000000000003001"/>
+              <display value="Fully specified name"/>
+            </use>
+            <value value="0 Zeer onwaarschijnlijk"/>
+          </designation>
+        </contains>
+        <contains>
+          <extension url="http://hl7.org/fhir/5.0/StructureDefinition/extension-ValueSet.expansion.contains.property">
+            <extension url="code">
+              <valueCode value="itemWeight"/>
+            </extension>
+            <extension url="value">
+              <valueDecimal value="1"/>
+            </extension>
+          </extension>
+          <system value="https://santeon.nl/sct"/>
+          <code value="AC_000087"/>
+          <display value="1"/>
+          <designation>
+            <language value="nl-NL"/>
+            <use>
+              <system value="http://snomed.info/sct"/>
+              <code value="900000000000003001"/>
+              <display value="Fully specified name"/>
+            </use>
+            <value value="1"/>
+          </designation>
+        </contains>
+        <contains>
+          <extension url="http://hl7.org/fhir/5.0/StructureDefinition/extension-ValueSet.expansion.contains.property">
+            <extension url="code">
+              <valueCode value="itemWeight"/>
+            </extension>
+            <extension url="value">
+              <valueDecimal value="2"/>
+            </extension>
+          </extension>
+          <system value="https://santeon.nl/sct"/>
+          <code value="AC_000088"/>
+          <display value="2"/>
+          <designation>
+            <language value="nl-NL"/>
+            <use>
+              <system value="http://snomed.info/sct"/>
+              <code value="900000000000003001"/>
+              <display value="Fully specified name"/>
+            </use>
+            <value value="2"/>
+          </designation>
+        </contains>
+        <contains>
+          <extension url="http://hl7.org/fhir/5.0/StructureDefinition/extension-ValueSet.expansion.contains.property">
+            <extension url="code">
+              <valueCode value="itemWeight"/>
+            </extension>
+            <extension url="value">
+              <valueDecimal value="3"/>
+            </extension>
+          </extension>
+          <system value="https://santeon.nl/sct"/>
+          <code value="AC_000089"/>
+          <display value="3"/>
+          <designation>
+            <language value="nl-NL"/>
+            <use>
+              <system value="http://snomed.info/sct"/>
+              <code value="900000000000003001"/>
+              <display value="Fully specified name"/>
+            </use>
+            <value value="3"/>
+          </designation>
+        </contains>
+        <contains>
+          <extension url="http://hl7.org/fhir/5.0/StructureDefinition/extension-ValueSet.expansion.contains.property">
+            <extension url="code">
+              <valueCode value="itemWeight"/>
+            </extension>
+            <extension url="value">
+              <valueDecimal value="4"/>
+            </extension>
+          </extension>
+          <system value="https://santeon.nl/sct"/>
+          <code value="AC_000090"/>
+          <display value="4"/>
+          <designation>
+            <language value="nl-NL"/>
+            <use>
+              <system value="http://snomed.info/sct"/>
+              <code value="900000000000003001"/>
+              <display value="Fully specified name"/>
+            </use>
+            <value value="4"/>
+          </designation>
+        </contains>
+        <contains>
+          <extension url="http://hl7.org/fhir/5.0/StructureDefinition/extension-ValueSet.expansion.contains.property">
+            <extension url="code">
+              <valueCode value="itemWeight"/>
+            </extension>
+            <extension url="value">
+              <valueDecimal value="5"/>
+            </extension>
+          </extension>
+          <system value="https://santeon.nl/sct"/>
+          <code value="AC_000091"/>
+          <display value="5"/>
+          <designation>
+            <language value="nl-NL"/>
+            <use>
+              <system value="http://snomed.info/sct"/>
+              <code value="900000000000003001"/>
+              <display value="Fully specified name"/>
+            </use>
+            <value value="5"/>
+          </designation>
+        </contains>
+        <contains>
+          <extension url="http://hl7.org/fhir/5.0/StructureDefinition/extension-ValueSet.expansion.contains.property">
+            <extension url="code">
+              <valueCode value="itemWeight"/>
+            </extension>
+            <extension url="value">
+              <valueDecimal value="6"/>
+            </extension>
+          </extension>
+          <system value="https://santeon.nl/sct"/>
+          <code value="AC_000092"/>
+          <display value="6"/>
+          <designation>
+            <language value="nl-NL"/>
+            <use>
+              <system value="http://snomed.info/sct"/>
+              <code value="900000000000003001"/>
+              <display value="Fully specified name"/>
+            </use>
+            <value value="6"/>
+          </designation>
+        </contains>
+        <contains>
+          <extension url="http://hl7.org/fhir/5.0/StructureDefinition/extension-ValueSet.expansion.contains.property">
+            <extension url="code">
+              <valueCode value="itemWeight"/>
+            </extension>
+            <extension url="value">
+              <valueDecimal value="7"/>
+            </extension>
+          </extension>
+          <system value="https://santeon.nl/sct"/>
+          <code value="AC_000093"/>
+          <display value="7"/>
+          <designation>
+            <language value="nl-NL"/>
+            <use>
+              <system value="http://snomed.info/sct"/>
+              <code value="900000000000003001"/>
+              <display value="Fully specified name"/>
+            </use>
+            <value value="7"/>
+          </designation>
+        </contains>
+        <contains>
+          <extension url="http://hl7.org/fhir/5.0/StructureDefinition/extension-ValueSet.expansion.contains.property">
+            <extension url="code">
+              <valueCode value="itemWeight"/>
+            </extension>
+            <extension url="value">
+              <valueDecimal value="8"/>
+            </extension>
+          </extension>
+          <system value="https://santeon.nl/sct"/>
+          <code value="AC_000094"/>
+          <display value="8"/>
+          <designation>
+            <language value="nl-NL"/>
+            <use>
+              <system value="http://snomed.info/sct"/>
+              <code value="900000000000003001"/>
+              <display value="Fully specified name"/>
+            </use>
+            <value value="8"/>
+          </designation>
+        </contains>
+        <contains>
+          <extension url="http://hl7.org/fhir/5.0/StructureDefinition/extension-ValueSet.expansion.contains.property">
+            <extension url="code">
+              <valueCode value="itemWeight"/>
+            </extension>
+            <extension url="value">
+              <valueDecimal value="9"/>
+            </extension>
+          </extension>
+          <system value="https://santeon.nl/sct"/>
+          <code value="AC_000095"/>
+          <display value="9"/>
+          <designation>
+            <language value="nl-NL"/>
+            <use>
+              <system value="http://snomed.info/sct"/>
+              <code value="900000000000003001"/>
+              <display value="Fully specified name"/>
+            </use>
+            <value value="9"/>
+          </designation>
+        </contains>
+        <contains>
+          <extension url="http://hl7.org/fhir/5.0/StructureDefinition/extension-ValueSet.expansion.contains.property">
+            <extension url="code">
+              <valueCode value="itemWeight"/>
+            </extension>
+            <extension url="value">
+              <valueDecimal value="10"/>
+            </extension>
+          </extension>
+          <system value="https://santeon.nl/sct"/>
+          <code value="AC_000256"/>
+          <display value="10 Zeer waarschijnlijk"/>
+          <designation>
+            <language value="nl-NL"/>
+            <use>
+              <system value="http://snomed.info/sct"/>
+              <code value="900000000000003001"/>
+              <display value="Fully specified name"/>
+            </use>
+            <value value="10 Zeer waarschijnlijk "/>
+          </designation>
+        </contains>
+      </expansion>
+    </ValueSet>
+  </contained>
+  <contained>
+    <ValueSet>
+      <id value="vs-4a411563-2520-4343-8115-6325207343ce"/>
+      <meta>
+        <lastUpdated value="2024-09-10T08:42:44Z"/>
+        <profile value="http://hl7.org/fhir/StructureDefinition/shareablevalueset"/>
+        <tag>
+          <system value="http://hl7.org/fhir/FHIR-version"/>
+          <code value="4.0.1"/>
+        </tag>
+      </meta>
+      <extension url="http://hl7.org/fhir/StructureDefinition/web-source">
+        <valueUrl value="http://decor.nictiz.nl/decor/services/RetrieveValueSet?prefix=san-gen-&amp;version=&amp;id=2.16.840.1.113883.2.4.3.11.60.124.11.133&amp;effectiveDate=2024-09-10T07:59:46"/>
+      </extension>
+      <extension url="http://hl7.org/fhir/StructureDefinition/resource-effectivePeriod">
+        <valuePeriod>
+          <start value="2024-09-10T07:59:46Z"/>
+        </valuePeriod>
+      </extension>
+      <url value="http://decor.nictiz.nl/fhir/ValueSet/2.16.840.1.113883.2.4.3.11.60.124.11.133--20240910075946"/>
+      <identifier>
+        <use value="official"/>
+        <system value="urn:ietf:rfc:3986"/>
+        <value value="urn:oid:2.16.840.1.113883.2.4.3.11.60.124.11.133"/>
+      </identifier>
+      <version value="1.0.0"/>
+      <name value="Luscii_PREMs_AL_03"/>
+      <title value="Luscii_PREMs_AL_03"/>
+      <status value="draft"/>
+      <experimental value="false"/>
+      <date value="2024-09-10T08:42:44Z"/>
+      <publisher value="Santeon"/>
+      <contact>
+        <name value="Santeon"/>
+        <telecom>
+          <system value="email"/>
+          <value value="j.hendrikx@santeon.nl"/>
+        </telecom>
+      </contact>
+      <description value="Luscii\_PREMs\_AL\_03"/>
+      <immutable value="false"/>
+      <compose>
+        <include>
+          <system value="https://santeon.nl/sct"/>
+          <concept>
+            <extension url="http://hl7.org/fhir/StructureDefinition/ordinalValue">
+              <valueDecimal value="1"/>
+            </extension>
+            <extension url="http://hl7.org/fhir/StructureDefinition/itemWeight">
+              <valueDecimal value="1"/>
+            </extension>
+            <code value="AC_000257"/>
+            <display value="1 Sterk oneens"/>
+          </concept>
+          <concept>
+            <extension url="http://hl7.org/fhir/StructureDefinition/ordinalValue">
+              <valueDecimal value="2"/>
+            </extension>
+            <extension url="http://hl7.org/fhir/StructureDefinition/itemWeight">
+              <valueDecimal value="2"/>
+            </extension>
+            <code value="AC_000088"/>
+            <display value="2"/>
+          </concept>
+          <concept>
+            <extension url="http://hl7.org/fhir/StructureDefinition/ordinalValue">
+              <valueDecimal value="3"/>
+            </extension>
+            <extension url="http://hl7.org/fhir/StructureDefinition/itemWeight">
+              <valueDecimal value="3"/>
+            </extension>
+            <code value="AC_000089"/>
+            <display value="3"/>
+          </concept>
+          <concept>
+            <extension url="http://hl7.org/fhir/StructureDefinition/ordinalValue">
+              <valueDecimal value="4"/>
+            </extension>
+            <extension url="http://hl7.org/fhir/StructureDefinition/itemWeight">
+              <valueDecimal value="4"/>
+            </extension>
+            <code value="AC_000090"/>
+            <display value="4"/>
+          </concept>
+          <concept>
+            <extension url="http://hl7.org/fhir/StructureDefinition/ordinalValue">
+              <valueDecimal value="5"/>
+            </extension>
+            <extension url="http://hl7.org/fhir/StructureDefinition/itemWeight">
+              <valueDecimal value="5"/>
+            </extension>
+            <code value="AC_000258"/>
+            <display value="5 Sterk mee eens"/>
+          </concept>
+        </include>
+      </compose>
+      <expansion>
+        <extension url="http://hl7.org/fhir/5.0/StructureDefinition/extension-ValueSet.expansion.property">
+          <extension url="code">
+            <valueCode value="itemWeight"/>
+          </extension>
+          <extension url="uri">
+            <valueUri value="http://hl7.org/fhir/concept-properties#itemWeight"/>
+          </extension>
+        </extension>
+        <identifier value="urn:uuid:66168908-14a7-42fa-9689-0814a7a2faaf"/>
+        <timestamp value="2026-11-23T12:57:26.938Z"/>
+        <total value="5"/>
+        <contains>
+          <extension url="http://hl7.org/fhir/5.0/StructureDefinition/extension-ValueSet.expansion.contains.property">
+            <extension url="code">
+              <valueCode value="itemWeight"/>
+            </extension>
+            <extension url="value">
+              <valueDecimal value="1"/>
+            </extension>
+          </extension>
+          <system value="https://santeon.nl/sct"/>
+          <code value="AC_000257"/>
+          <display value="1 Sterk oneens"/>
+          <designation>
+            <language value="nl-NL"/>
+            <use>
+              <system value="http://snomed.info/sct"/>
+              <code value="900000000000003001"/>
+              <display value="Fully specified name"/>
+            </use>
+            <value value="1 Sterk oneens"/>
+          </designation>
+        </contains>
+        <contains>
+          <extension url="http://hl7.org/fhir/5.0/StructureDefinition/extension-ValueSet.expansion.contains.property">
+            <extension url="code">
+              <valueCode value="itemWeight"/>
+            </extension>
+            <extension url="value">
+              <valueDecimal value="2"/>
+            </extension>
+          </extension>
+          <system value="https://santeon.nl/sct"/>
+          <code value="AC_000088"/>
+          <display value="2"/>
+          <designation>
+            <language value="nl-NL"/>
+            <use>
+              <system value="http://snomed.info/sct"/>
+              <code value="900000000000003001"/>
+              <display value="Fully specified name"/>
+            </use>
+            <value value="2"/>
+          </designation>
+        </contains>
+        <contains>
+          <extension url="http://hl7.org/fhir/5.0/StructureDefinition/extension-ValueSet.expansion.contains.property">
+            <extension url="code">
+              <valueCode value="itemWeight"/>
+            </extension>
+            <extension url="value">
+              <valueDecimal value="3"/>
+            </extension>
+          </extension>
+          <system value="https://santeon.nl/sct"/>
+          <code value="AC_000089"/>
+          <display value="3"/>
+          <designation>
+            <language value="nl-NL"/>
+            <use>
+              <system value="http://snomed.info/sct"/>
+              <code value="900000000000003001"/>
+              <display value="Fully specified name"/>
+            </use>
+            <value value="3"/>
+          </designation>
+        </contains>
+        <contains>
+          <extension url="http://hl7.org/fhir/5.0/StructureDefinition/extension-ValueSet.expansion.contains.property">
+            <extension url="code">
+              <valueCode value="itemWeight"/>
+            </extension>
+            <extension url="value">
+              <valueDecimal value="4"/>
+            </extension>
+          </extension>
+          <system value="https://santeon.nl/sct"/>
+          <code value="AC_000090"/>
+          <display value="4"/>
+          <designation>
+            <language value="nl-NL"/>
+            <use>
+              <system value="http://snomed.info/sct"/>
+              <code value="900000000000003001"/>
+              <display value="Fully specified name"/>
+            </use>
+            <value value="4"/>
+          </designation>
+        </contains>
+        <contains>
+          <extension url="http://hl7.org/fhir/5.0/StructureDefinition/extension-ValueSet.expansion.contains.property">
+            <extension url="code">
+              <valueCode value="itemWeight"/>
+            </extension>
+            <extension url="value">
+              <valueDecimal value="5"/>
+            </extension>
+          </extension>
+          <system value="https://santeon.nl/sct"/>
+          <code value="AC_000258"/>
+          <display value="5 Sterk mee eens"/>
+          <designation>
+            <language value="nl-NL"/>
+            <use>
+              <system value="http://snomed.info/sct"/>
+              <code value="900000000000003001"/>
+              <display value="Fully specified name"/>
+            </use>
+            <value value="5 Sterk mee eens"/>
+          </designation>
+        </contains>
+      </expansion>
+    </ValueSet>
+  </contained>
+  <extension url="http://hl7.org/fhir/StructureDefinition/web-source">
+    <valueUrl value="http://decor.nictiz.nl/decor/services/RetrieveQuestionnaire?prefix=san-gen-&amp;version=&amp;id=2.16.840.1.113883.2.4.3.11.60.124.27.62&amp;effectiveDate=2025-07-14T06:44:25&amp;format=html"/>
+  </extension>
+  <extension url="http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-preferredTerminologyServer">
+    <valueUrl value="https://decor.nictiz.nl/fhir/4.0/public"/>
+  </extension>
+  <url value="http://decor.nictiz.nl/fhir/Questionnaire/2.16.840.1.113883.2.4.3.11.60.124.27.62--20250714064425"/>
+  <identifier>
+    <system value="urn:ietf:rfc:3986"/>
+    <value value="urn:oid:2.16.840.1.113883.2.4.3.11.60.124.27.62"/>
+  </identifier>
+  <version value="0.1.0-snapshot-e3dc7be"/>
+  <name value="Luscii_PREMs"/>
+  <title value="Luscii_PREMs"/>
+  <status value="draft"/>
+  <experimental value="false"/>
+  <date value="2025-07-14T07:32:26Z"/>
+  <publisher value="Santeon"/>
+  <contact>
+    <name value="Santeon"/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.santeon.nl"/>
+    </telecom>
+  </contact>
+  <description value="Luscii\_PREMs"/>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="NL"/>
+      <display value="Netherlands"/>
+    </coding>
+  </jurisdiction>
+  <effectivePeriod>
+    <start value="2025-07-14T06:44:25Z"/>
+  </effectivePeriod>
+  <code>
+    <system value="https://santeon.nl/sct"/>
+    <code value="QC_000020"/>
+    <display value="Luscii_PREMs"/>
+  </code>
+  <item>
+    <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+      <valueBoolean value="false"/>
+    </extension>
+    <linkId value="2.16.840.1.113883.2.4.3.11.60.124.2.2359"/>
+    <code>
+      <system value="https://santeon.nl/sct"/>
+      <code value="IC_000253"/>
+      <display value="Hoe ervaar je deze vorm van begeleiding in het algemeen?"/>
+    </code>
+    <text value="Hoe ervaar je deze vorm van begeleiding in het algemeen?"/>
+    <type value="choice"/>
+    <enableBehavior value="all"/>
+    <required value="false"/>
+    <repeats value="false"/>
+    <readOnly value="false"/>
+    <answerValueSet value="#vs-2bcaf202-4482-423a-8af2-024482423a77"/>
+  </item>
+  <item>
+    <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+      <valueBoolean value="false"/>
+    </extension>
+    <linkId value="2.16.840.1.113883.2.4.3.11.60.124.2.2362"/>
+    <code>
+      <system value="https://santeon.nl/sct"/>
+      <code value="IC_000254"/>
+      <display value="Hoe waarschijnlijk is het dat je zorg op afstand met deze app zou aanbevelen aan andere patiënten?"/>
+    </code>
+    <text value="Hoe waarschijnlijk is het dat je zorg op afstand met deze app zou aanbevelen aan andere patiënten?"/>
+    <type value="choice"/>
+    <enableBehavior value="all"/>
+    <required value="false"/>
+    <repeats value="false"/>
+    <readOnly value="false"/>
+    <answerValueSet value="#vs-b40c81d2-7947-48c2-8c81-d2794748c21f"/>
+  </item>
+  <item>
+    <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+      <valueBoolean value="false"/>
+    </extension>
+    <linkId value="2.16.840.1.113883.2.4.3.11.60.124.2.2363"/>
+    <code>
+      <system value="https://santeon.nl/sct"/>
+      <code value="IC_000255"/>
+      <display value="Door zorg op afstand met deze app voel ik mij veiliger."/>
+    </code>
+    <text value="Door zorg op afstand met deze app voel ik mij veiliger."/>
+    <type value="choice"/>
+    <enableBehavior value="all"/>
+    <required value="false"/>
+    <repeats value="false"/>
+    <readOnly value="false"/>
+    <answerValueSet value="#vs-4a411563-2520-4343-8115-6325207343ce"/>
+    <item>
+      <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl">
+        <valueCodeableConcept>
+          <coding>
+            <system value="http://hl7.org/fhir/questionnaire-item-control"/>
+            <code value="help"/>
+            <display value="Help-Button"/>
+          </coding>
+          <text value="Help-Button"/>
+        </valueCodeableConcept>
+      </extension>
+      <linkId value="2.16.840.1.113883.2.4.3.11.60.124.2.2363-help"/>
+      <text value="Door zorg op afstand met deze app voel ik mij veiliger.">
+        <extension url="http://hl7.org/fhir/StructureDefinition/rendering-markdown">
+          <valueMarkdown value="Door zorg op afstand met deze app voel ik mij veiliger."/>
+        </extension>
+      </text>
+      <type value="display"/>
+    </item>
+  </item>
+  <item>
+    <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+      <valueBoolean value="false"/>
+    </extension>
+    <linkId value="2.16.840.1.113883.2.4.3.11.60.124.2.2364"/>
+    <code>
+      <system value="https://santeon.nl/sct"/>
+      <code value="IC_000256"/>
+      <display value="Dankzij deze vorm van telebegeleiding hoef ik minder vaak naar het ziekenhuis of de huisarts."/>
+    </code>
+    <text value="Dankzij deze vorm van telebegeleiding hoef ik minder vaak naar het ziekenhuis of de huisarts."/>
+    <type value="choice"/>
+    <enableBehavior value="all"/>
+    <required value="false"/>
+    <repeats value="false"/>
+    <readOnly value="false"/>
+    <answerValueSet value="#vs-4a411563-2520-4343-8115-6325207343ce"/>
+    <item>
+      <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl">
+        <valueCodeableConcept>
+          <coding>
+            <system value="http://hl7.org/fhir/questionnaire-item-control"/>
+            <code value="help"/>
+            <display value="Help-Button"/>
+          </coding>
+          <text value="Help-Button"/>
+        </valueCodeableConcept>
+      </extension>
+      <linkId value="2.16.840.1.113883.2.4.3.11.60.124.2.2364-help"/>
+      <text value="Dankzij deze vorm van telebegeleiding hoef ik minder vaak naar het ziekenhuis of de huisarts.">
+        <extension url="http://hl7.org/fhir/StructureDefinition/rendering-markdown">
+          <valueMarkdown value="Dankzij deze vorm van telebegeleiding hoef ik minder vaak naar het ziekenhuis of de huisarts."/>
+        </extension>
+      </text>
+      <type value="display"/>
+    </item>
+  </item>
+  <item>
+    <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+      <valueBoolean value="false"/>
+    </extension>
+    <linkId value="2.16.840.1.113883.2.4.3.11.60.124.2.2365"/>
+    <code>
+      <system value="https://santeon.nl/sct"/>
+      <code value="IC_000257"/>
+      <display value="Door zorg op afstand met deze app weet ik beter wat ik kan doen als het wat minder gaat."/>
+    </code>
+    <text value="Door zorg op afstand met deze app weet ik beter wat ik kan doen als het wat minder gaat."/>
+    <type value="choice"/>
+    <enableBehavior value="all"/>
+    <required value="false"/>
+    <repeats value="false"/>
+    <readOnly value="false"/>
+    <answerValueSet value="#vs-4a411563-2520-4343-8115-6325207343ce"/>
+    <item>
+      <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl">
+        <valueCodeableConcept>
+          <coding>
+            <system value="http://hl7.org/fhir/questionnaire-item-control"/>
+            <code value="help"/>
+            <display value="Help-Button"/>
+          </coding>
+          <text value="Help-Button"/>
+        </valueCodeableConcept>
+      </extension>
+      <linkId value="2.16.840.1.113883.2.4.3.11.60.124.2.2365-help"/>
+      <text value="Door zorg op afstand met deze app weet ik beter wat ik kan doen als het wat minder gaat.">
+        <extension url="http://hl7.org/fhir/StructureDefinition/rendering-markdown">
+          <valueMarkdown value="Door zorg op afstand met deze app weet ik beter wat ik kan doen als het wat minder gaat."/>
+        </extension>
+      </text>
+      <type value="display"/>
+    </item>
+  </item>
+  <item>
+    <extension url="http://hl7.org/fhir/StructureDefinition/questionnaire-hidden">
+      <valueBoolean value="false"/>
+    </extension>
+    <linkId value="2.16.840.1.113883.2.4.3.11.60.124.2.2360"/>
+    <code>
+      <system value="https://santeon.nl/sct"/>
+      <code value="QC_000020"/>
+      <display value="Luscii_PREMs"/>
+    </code>
+    <text value="MetaData"/>
+    <type value="group"/>
+    <enableBehavior value="all"/>
+    <required value="false"/>
+    <repeats value="false"/>
+    <readOnly value="false"/>
+  </item>
+</Questionnaire>

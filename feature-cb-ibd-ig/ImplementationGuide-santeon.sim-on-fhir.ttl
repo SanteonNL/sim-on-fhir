@@ -11,14 +11,14 @@
   fhir:Resource.language [ fhir:value "en"] ;
   fhir:DomainResource.text [
      fhir:Narrative.status [ fhir:value "generated" ] ;
-     fhir:Narrative.div "<div xml:lang=\"en\" xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en\"><p class=\"res-header-id\"><b>Generated Narrative: ImplementationGuide santeon.sim-on-fhir</b></p><a name=\"santeon.sim-on-fhir\"> </a><a name=\"hcsanteon.sim-on-fhir\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\">Language: en</p></div><h2>SanteonSimOnFhir</h2><p>The official URL for this implementation guide is: </p><pre>https://ig.santeon.nl/sim-on-fhir/ImplementationGuide/santeon.sim-on-fhir</pre><div><p>How the Santeon Informatie Model (SIM) maps to FHIR: SIM logical models, FHIR profiles, datasets with their KPI definitions, and de-identification of exports.</p>\n</div></div>"
+     fhir:Narrative.div "<div xml:lang=\"en\" xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en\"><p class=\"res-header-id\"><b>Generated Narrative: ImplementationGuide santeon.sim-on-fhir</b></p><a name=\"santeon.sim-on-fhir\"> </a><a name=\"hcsanteon.sim-on-fhir\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\">Language: en</p></div><h2>SanteonSimOnFhir</h2><p>The official URL for this implementation guide is: </p><pre>https://ig.santeon.nl/sim-on-fhir/ImplementationGuide/santeon.sim-on-fhir</pre><div><p>How the Santeon Informatie Model (SIM) maps to FHIR: SIM logical models, FHIR profiles, datasets with their data requirements and profiles, and de-identification of exports.</p>\n</div></div>"
   ] ;
   fhir:ImplementationGuide.url [ fhir:value "https://ig.santeon.nl/sim-on-fhir/ImplementationGuide/santeon.sim-on-fhir"] ;
-  fhir:ImplementationGuide.version [ fhir:value "0.1.0"] ;
+  fhir:ImplementationGuide.version [ fhir:value "0.1.0-snapshot-e3dc7be"] ;
   fhir:ImplementationGuide.name [ fhir:value "SanteonSimOnFhir"] ;
   fhir:ImplementationGuide.title [ fhir:value "SIM on FHIR"] ;
   fhir:ImplementationGuide.status [ fhir:value "draft"] ;
-  fhir:ImplementationGuide.date [ fhir:value "2026-12-01T15:21:04+00:00"^^xsd:dateTime] ;
+  fhir:ImplementationGuide.date [ fhir:value "2026-12-02T10:00:26+00:00"^^xsd:dateTime] ;
   fhir:ImplementationGuide.publisher [ fhir:value "Santeon"] ;
   fhir:ImplementationGuide.contact [
      fhir:index 0 ;
@@ -29,7 +29,7 @@
        fhir:ContactPoint.value [ fhir:value "https://www.santeon.nl" ]
      ]
   ] ;
-  fhir:ImplementationGuide.description [ fhir:value "How the Santeon Informatie Model (SIM) maps to FHIR: SIM logical models, FHIR profiles, datasets with their KPI definitions, and de-identification of exports."] ;
+  fhir:ImplementationGuide.description [ fhir:value "How the Santeon Informatie Model (SIM) maps to FHIR: SIM logical models, FHIR profiles, datasets with their data requirements and profiles, and de-identification of exports."] ;
   fhir:ImplementationGuide.jurisdiction [
      fhir:index 0 ;
      fhir:CodeableConcept.coding [
@@ -56,6 +56,15 @@
      fhir:ImplementationGuide.dependsOn.version [ fhir:value "1.0.0-alpha.2" ]
   ], [
      fhir:index 1 ;
+     fhir:Element.id [ fhir:value "hl7_fhir_eu_base" ] ;
+     fhir:ImplementationGuide.dependsOn.uri [
+       fhir:value "http://hl7.eu/fhir/base/ImplementationGuide/hl7.fhir.eu.base" ;
+       fhir:link <http://hl7.eu/fhir/base/ImplementationGuide/hl7.fhir.eu.base>
+     ] ;
+     fhir:ImplementationGuide.dependsOn.packageId [ fhir:value "hl7.fhir.eu.base" ] ;
+     fhir:ImplementationGuide.dependsOn.version [ fhir:value "2.0.1" ]
+  ], [
+     fhir:index 2 ;
      fhir:Element.id [ fhir:value "hl7_fhir_uv_tools_r4" ] ;
      fhir:ImplementationGuide.dependsOn.uri [
        fhir:value "http://hl7.org/fhir/tools/ImplementationGuide/hl7.fhir.uv.tools" ;
@@ -64,7 +73,7 @@
      fhir:ImplementationGuide.dependsOn.packageId [ fhir:value "hl7.fhir.uv.tools.r4" ] ;
      fhir:ImplementationGuide.dependsOn.version [ fhir:value "1.3.0" ]
   ], [
-     fhir:index 2 ;
+     fhir:index 3 ;
      fhir:Element.id [ fhir:value "hl7_terminology_r4" ] ;
      fhir:ImplementationGuide.dependsOn.uri [
        fhir:value "http://terminology.hl7.org/ImplementationGuide/hl7.terminology" ;
@@ -73,7 +82,7 @@
      fhir:ImplementationGuide.dependsOn.packageId [ fhir:value "hl7.terminology.r4" ] ;
      fhir:ImplementationGuide.dependsOn.version [ fhir:value "7.4.0" ]
   ], [
-     fhir:index 3 ;
+     fhir:index 4 ;
      fhir:Element.id [ fhir:value "hl7_fhir_uv_extensions_r4" ] ;
      fhir:ImplementationGuide.dependsOn.uri [
        fhir:value "http://hl7.org/fhir/extensions/ImplementationGuide/hl7.fhir.uv.extensions" ;
@@ -472,6 +481,24 @@
        fhir:index 0 ;
        fhir:Element.extension [
          fhir:index 0 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/implementationguide-resource-format" ] ;
+         fhir:Extension.valueCode [ fhir:value "application/fhir+json" ]
+       ], [
+         fhir:index 1 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "Binary" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://ig.santeon.nl/sim-on-fhir/Binary/cva-acute-procedures> ;
+         fhir:Reference.reference [ fhir:value "Binary/cva-acute-procedures" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "Acute CVA-verrichtingen" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Stroke procedures coded in SNOMED CT: imaging, thrombolysis, thrombectomy, bladder catheter." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
+     ], [
+       fhir:index 1 ;
+       fhir:Element.extension [
+         fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
          fhir:Extension.valueString [ fhir:value "ObservationDefinition" ]
        ] ;
@@ -483,7 +510,7 @@
        fhir:ImplementationGuide.definition.resource.description [ fhir:value "Alcohol use status; the answer is a code from the valid coded value set." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
-       fhir:index 1 ;
+       fhir:index 2 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/implementationguide-resource-format" ] ;
@@ -501,21 +528,21 @@
        fhir:ImplementationGuide.definition.resource.description [ fhir:value "Alcohol use status recorded, with a coded answer." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
-       fhir:index 2 ;
+       fhir:index 3 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
          fhir:Extension.valueString [ fhir:value "ValueSet" ]
        ] ;
        fhir:ImplementationGuide.definition.resource.reference [
-         fhir:link <https://ig.santeon.nl/sim-on-fhir/ValueSet/AlcoholGebruikStatusCodelijst> ;
-         fhir:Reference.reference [ fhir:value "ValueSet/AlcoholGebruikStatusCodelijst" ]
+         fhir:link <https://ig.santeon.nl/sim-on-fhir/ValueSet/2.16.840.1.113883.2.4.3.11.60.40.2.7.3.2--20200901000000> ;
+         fhir:Reference.reference [ fhir:value "ValueSet/2.16.840.1.113883.2.4.3.11.60.40.2.7.3.2--20200901000000" ]
        ] ;
        fhir:ImplementationGuide.definition.resource.name [ fhir:value "AlcoholGebruikStatusCodelijst" ] ;
-       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Codelijst voor de gecodeerde uitslag van alcoholgebruik." ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "AlcoholGebruikStatusCodelijst" ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
-       fhir:index 3 ;
+       fhir:index 4 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -529,7 +556,7 @@
        fhir:ImplementationGuide.definition.resource.description [ fhir:value "Generiek logisch model voor een algemene meting binnen het Santeon Informatiemodel." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
-       fhir:index 4 ;
+       fhir:index 5 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -543,7 +570,7 @@
        fhir:ImplementationGuide.definition.resource.description [ fhir:value "Faecal calprotectin, numeric result in microgram per gram." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
-       fhir:index 5 ;
+       fhir:index 6 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -557,7 +584,21 @@
        fhir:ImplementationGuide.definition.resource.description [ fhir:value "Santeon FHIR R4-profiel voor zorgplannen (deelname aan een zorgpad of thuismonitoringprogramma), gebaseerd op het Santeon Informatiemodel (SIMCarePlan) en afgeleid van FHIR R4 CarePlan." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
-       fhir:index 6 ;
+       fhir:index 7 ;
+       fhir:Element.extension [
+         fhir:index 0 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "ValueSet" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://ig.santeon.nl/sim-on-fhir/ValueSet/2.16.840.1.113883.2.4.3.11.60.124.11.140--20240925070229> ;
+         fhir:Reference.reference [ fhir:value "ValueSet/2.16.840.1.113883.2.4.3.11.60.124.11.140--20240925070229" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "CareplanCategoryCodelijst" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "CareplanCategoryCodelijst" ] ;
+       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
+     ], [
+       fhir:index 8 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -571,7 +612,7 @@
        fhir:ImplementationGuide.definition.resource.description [ fhir:value "Santeon FHIR R4-profiel voor aandoeningen en diagnoses, afgeleid van Nictiz nl-core-Condition. SIMDBC is de beoogde bron voor de diagnosegegevens. De mapping vanuit het Santeon Informatiemodel is nog niet vastgelegd." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
-       fhir:index 7 ;
+       fhir:index 9 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -585,7 +626,39 @@
        fhir:ImplementationGuide.definition.resource.description [ fhir:value "Generiek logisch model voor een zorgcontact binnen het Santeon Informatiemodel." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
-       fhir:index 8 ;
+       fhir:index 10 ;
+       fhir:Element.extension [
+         fhir:index 0 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/implementationguide-resource-format" ] ;
+         fhir:Extension.valueCode [ fhir:value "application/fhir+json" ]
+       ], [
+         fhir:index 1 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "Binary" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://ig.santeon.nl/sim-on-fhir/Binary/sb-cva-group> ;
+         fhir:Reference.reference [ fhir:value "Binary/sb-cva-group" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "CVA bij volwassenen (Group sb-cva)" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Patients in the sb-cva Group: adults with a stroke diagnosis since 2018." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
+     ], [
+       fhir:index 11 ;
+       fhir:Element.extension [
+         fhir:index 0 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "StructureDefinition:logical" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://ig.santeon.nl/sim-on-fhir/StructureDefinition/data-requirement-definition> ;
+         fhir:Reference.reference [ fhir:value "StructureDefinition/data-requirement-definition" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "Data requirement (model)" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "The data a use (a KPI, a questionnaire, an analysis) needs, expressed as a list of\nFHIR search criteria and the elements to release. The data requirements of a dataset\ndetermine its profiles: the generated profiles accept exactly the codes and elements\nthey ask for, and the generated export request selects exactly the records they\nfilter on. Every element asked for must be allowed by the hand-written SAN profile\nthe generated profile derives from; the generator warns when it is not.\n\n**Parameter values** are FHIR search values and may contain references that the\ngenerator resolves:\n\n| Reference | Resolves to |\n|---|---|\n| `{vs:<id>}` | canonical URL of the ValueSet with that id |\n| `{od:<id>.code}` | `system|code` token(s) of the ObservationDefinition's code |\n| `{od:<id>.unit}` | `system|code` of the ObservationDefinition's quantitative unit |\n| `{od:<id>.valid}` | canonical URL of the ObservationDefinition's valid coded value set |\n| `{vs:<canonical URL>}` | a ValueSet maintained elsewhere (for example ART-DECOR), referenced by canonical |\n\nA value may also be a literal: `code:in=<canonical URL>` names an external value set, and\n`type=system|code,system|code` lists codes inline. Literal codes on a `code` parameter of a\nrequirement criterion are added to the generated code value set.\n\nAnything else in curly braces, such as `{period.start}`, is a placeholder that\nthe exporter fills in at run time." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
+     ], [
+       fhir:index 12 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -596,10 +669,38 @@
          fhir:Reference.reference [ fhir:value "StructureDefinition/dataset-definition" ]
        ] ;
        fhir:ImplementationGuide.definition.resource.name [ fhir:value "Dataset definition (model)" ] ;
-       fhir:ImplementationGuide.definition.resource.description [ fhir:value "One dataset (for example IBD or COPD): the cohort that forms the Group, and the\nKPI definitions whose data the export releases. The generator resolves a dataset\ninto a `Group` (cohort as bulk-data `member-filter`s) and a `Parameters`\n(`_type`, `_typeFilter`, `_elements`), and renders the whole definition as a\nreadable page." ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "One dataset (for example sb-ibd or sb-copd): the data requirement that selects the\npatients of the Group, and the data requirements whose data the export releases. The\ngenerator resolves a dataset into a `Group` (the criteria of the group requirement as\nbulk-data `member-filter`s), a `Parameters`\n(`_type`, `_typeFilter`, `_elements`) and one profile per resource type (derived from\nthe SAN profile), and renders the whole definition as a readable page." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
-       fhir:index 9 ;
+       fhir:index 13 ;
+       fhir:Element.extension [
+         fhir:index 0 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "CodeSystem" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://ig.santeon.nl/sim-on-fhir/CodeSystem/nza-dbc-diagnose-0313> ;
+         fhir:Reference.reference [ fhir:value "CodeSystem/nza-dbc-diagnose-0313" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "DBC-diagnosen specialisme 0313 (NZa), fragment" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "DBC-diagnosen specialisme 0313 uit het NZa dbc-pakket, bestand '20260101 Elektronische Typeringslijst v20250501.csv' (PUC_789350_22). Omgezet door _syncDefinitions.py. De OID is een aanname. Alleen de codes die de definities gebruiken." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
+     ], [
+       fhir:index 14 ;
+       fhir:Element.extension [
+         fhir:index 0 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "CodeSystem" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://ig.santeon.nl/sim-on-fhir/CodeSystem/nza-dbc-diagnose-0318> ;
+         fhir:Reference.reference [ fhir:value "CodeSystem/nza-dbc-diagnose-0318" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "DBC-diagnosen specialisme 0318 (NZa), fragment" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "DBC-diagnosen specialisme 0318 uit het NZa dbc-pakket, bestand '20260101 Elektronische Typeringslijst v20250501.csv' (PUC_789350_22). Omgezet door _syncDefinitions.py. De OID is een aanname. Alleen de codes die de definities gebruiken." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
+     ], [
+       fhir:index 15 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -613,7 +714,7 @@
        fhir:ImplementationGuide.definition.resource.description [ fhir:value "Generiek logisch model voor een DBC binnen het Santeon Informatiemodel." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
-       fhir:index 10 ;
+       fhir:index 16 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -627,7 +728,7 @@
        fhir:ImplementationGuide.definition.resource.description [ fhir:value "The transformations a de-identification rule may apply to an element." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
-       fhir:index 11 ;
+       fhir:index 17 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -641,7 +742,7 @@
        fhir:ImplementationGuide.definition.resource.description [ fhir:value "Allowed values for a de-identification rule's action." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
-       fhir:index 12 ;
+       fhir:index 18 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -655,7 +756,7 @@
        fhir:ImplementationGuide.definition.resource.description [ fhir:value "A fully-resolved (effective) set of de-identification rules for one export.\nIt carries the actual rules in force, with no reference to a base ruleset\nplus differences. Together with the export Parameters (which declare the\nreleased elements via _elements), it fully describes how an export is\nde-identified." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
-       fhir:index 13 ;
+       fhir:index 19 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -669,7 +770,7 @@
        fhir:ImplementationGuide.definition.resource.description [ fhir:value "Santeon FHIR R4-profiel voor zorgcontacten, gebaseerd op het Santeon Informatiemodel (SIMContact) en afgeleid van FHIR R4 Encounter." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
-       fhir:index 14 ;
+       fhir:index 20 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -683,7 +784,7 @@
        fhir:ImplementationGuide.definition.resource.description [ fhir:value "Santeon FHIR R4-profiel voor zorgepisodes, gebaseerd op het Santeon Informatiemodel (SIMDBC) en afgeleid van FHIR R4 EpisodeOfCare." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
-       fhir:index 15 ;
+       fhir:index 21 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -697,21 +798,7 @@
        fhir:ImplementationGuide.definition.resource.description [ fhir:value "Generiek logisch model voor een procesfasering binnen het Santeon Informatiemodel, bijvoorbeeld faseringen rondom een operatie." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
-       fhir:index 16 ;
-       fhir:Element.extension [
-         fhir:index 0 ;
-         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
-         fhir:Extension.valueString [ fhir:value "Group" ]
-       ] ;
-       fhir:ImplementationGuide.definition.resource.reference [
-         fhir:link <https://ig.santeon.nl/sim-on-fhir/Group/ibd-dataset-cohort> ;
-         fhir:Reference.reference [ fhir:value "Group/ibd-dataset-cohort" ]
-       ] ;
-       fhir:ImplementationGuide.definition.resource.name [ fhir:value "IBD cohort (generated)" ] ;
-       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Cohort of the IBD dataset as bulk-data member-filters." ] ;
-       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
-     ], [
-       fhir:index 17 ;
+       fhir:index 22 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/implementationguide-resource-format" ] ;
@@ -722,56 +809,14 @@
          fhir:Extension.valueString [ fhir:value "Binary" ]
        ] ;
        fhir:ImplementationGuide.definition.resource.reference [
-         fhir:link <https://ig.santeon.nl/sim-on-fhir/Binary/ibd-dataset> ;
-         fhir:Reference.reference [ fhir:value "Binary/ibd-dataset" ]
+         fhir:link <https://ig.santeon.nl/sim-on-fhir/Binary/sb-ibd-group> ;
+         fhir:Reference.reference [ fhir:value "Binary/sb-ibd-group" ]
        ] ;
-       fhir:ImplementationGuide.definition.resource.name [ fhir:value "IBD dataset" ] ;
-       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Dataset for adult IBD patients." ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "IBD bij volwassenen (Group sb-ibd)" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Patients in the sb-ibd Group: adults with an IBD DBC since 2018." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
-       fhir:index 18 ;
-       fhir:Element.extension [
-         fhir:index 0 ;
-         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
-         fhir:Extension.valueString [ fhir:value "Parameters" ]
-       ] ;
-       fhir:ImplementationGuide.definition.resource.reference [
-         fhir:link <https://ig.santeon.nl/sim-on-fhir/Parameters/ibd-dataset-export> ;
-         fhir:Reference.reference [ fhir:value "Parameters/ibd-dataset-export" ]
-       ] ;
-       fhir:ImplementationGuide.definition.resource.name [ fhir:value "IBD export parameters (generated)" ] ;
-       fhir:ImplementationGuide.definition.resource.description [ fhir:value "_type, _typeFilter and _elements of the IBD export." ] ;
-       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
-     ], [
-       fhir:index 19 ;
-       fhir:Element.extension [
-         fhir:index 0 ;
-         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
-         fhir:Extension.valueString [ fhir:value "ValueSet" ]
-       ] ;
-       fhir:ImplementationGuide.definition.resource.reference [
-         fhir:link <https://ig.santeon.nl/sim-on-fhir/ValueSet/local-specialisme-diagnose-codes> ;
-         fhir:Reference.reference [ fhir:value "ValueSet/local-specialisme-diagnose-codes" ]
-       ] ;
-       fhir:ImplementationGuide.definition.resource.name [ fhir:value "IBD Specialisme-Diagnose Combinaties" ] ;
-       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Specialisme-diagnose combinaties die behoren tot het IBD-cohort." ] ;
-       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
-     ], [
-       fhir:index 20 ;
-       fhir:Element.extension [
-         fhir:index 0 ;
-         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
-         fhir:Extension.valueString [ fhir:value "ValueSet" ]
-       ] ;
-       fhir:ImplementationGuide.definition.resource.reference [
-         fhir:link <https://ig.santeon.nl/sim-on-fhir/ValueSet/local-zorgtype-codes> ;
-         fhir:Reference.reference [ fhir:value "ValueSet/local-zorgtype-codes" ]
-       ] ;
-       fhir:ImplementationGuide.definition.resource.name [ fhir:value "IBD Zorgtype Codes (11 en 21)" ] ;
-       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Bevat de toegestane landelijke zorgtypes 11 en 21." ] ;
-       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
-     ], [
-       fhir:index 21 ;
+       fhir:index 23 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/implementationguide-resource-format" ] ;
@@ -789,7 +834,7 @@
        fhir:ImplementationGuide.definition.resource.description [ fhir:value "Number of adult IBD patients with a scopie since 2018." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
-       fhir:index 22 ;
+       fhir:index 24 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/implementationguide-resource-format" ] ;
@@ -803,25 +848,43 @@
          fhir:link <https://ig.santeon.nl/sim-on-fhir/Binary/k363-calprotectin-before-scopie> ;
          fhir:Reference.reference [ fhir:value "Binary/k363-calprotectin-before-scopie" ]
        ] ;
-       fhir:ImplementationGuide.definition.resource.name [ fhir:value "K3.6.3 Calprotectine voor scopie" ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "K3.6.3 Calprotectine voor scopie per bmi" ] ;
        fhir:ImplementationGuide.definition.resource.description [ fhir:value "Share of scopies preceded by a faecal calprotectin measurement." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
-       fhir:index 23 ;
+       fhir:index 25 ;
+       fhir:Element.extension [
+         fhir:index 0 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/implementationguide-resource-format" ] ;
+         fhir:Extension.valueCode [ fhir:value "application/fhir+json" ]
+       ], [
+         fhir:index 1 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "Binary" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://ig.santeon.nl/sim-on-fhir/Binary/luscii-prems> ;
+         fhir:Reference.reference [ fhir:value "Binary/luscii-prems" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "Luscii PREMs" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Completed Luscii PREM questionnaires (remote care experience)." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
+     ], [
+       fhir:index 26 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
-         fhir:Extension.valueString [ fhir:value "StructureDefinition:logical" ]
+         fhir:Extension.valueString [ fhir:value "Questionnaire" ]
        ] ;
        fhir:ImplementationGuide.definition.resource.reference [
-         fhir:link <https://ig.santeon.nl/sim-on-fhir/StructureDefinition/kpi-definition> ;
-         fhir:Reference.reference [ fhir:value "StructureDefinition/kpi-definition" ]
+         fhir:link <https://ig.santeon.nl/sim-on-fhir/Questionnaire/2.16.840.1.113883.2.4.3.11.60.124.27.62--20250714064425> ;
+         fhir:Reference.reference [ fhir:value "Questionnaire/2.16.840.1.113883.2.4.3.11.60.124.27.62--20250714064425" ]
        ] ;
-       fhir:ImplementationGuide.definition.resource.name [ fhir:value "KPI definition (model)" ] ;
-       fhir:ImplementationGuide.definition.resource.description [ fhir:value "The data a KPI needs, expressed as a list of FHIR search criteria. The union of\nall KPI definitions determines the model: the generated profiles accept exactly\nthe codes and elements the KPIs ask for, and the generated export request\nselects exactly the records they filter on.\n\n**Parameter values** are FHIR search values and may contain references that the\ngenerator resolves:\n\n| Reference | Resolves to |\n|---|---|\n| `{vs:<id>}` | canonical URL of the ValueSet with that id |\n| `{od:<id>.code}` | `system|code` token(s) of the ObservationDefinition's code |\n| `{od:<id>.unit}` | `system|code` of the ObservationDefinition's quantitative unit |\n| `{od:<id>.valid}` | canonical URL of the ObservationDefinition's valid coded value set |\n| `{vs:<canonical URL>}` | a ValueSet maintained elsewhere (for example ART-DECOR), referenced by canonical |\n\nA value may also be a literal: `code:in=<canonical URL>` names an external value set, and\n`type=system|code,system|code` lists codes inline. Literal codes on a `code` parameter of a\nKPI criterion are added to the generated code value set.\n\nAnything else in curly braces, such as `{period.start}`, is a placeholder that\nthe exporter fills in at run time." ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "Luscii_PREMs" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Luscii\\_PREMs" ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
-       fhir:index 24 ;
+       fhir:index 27 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -835,7 +898,7 @@
        fhir:ImplementationGuide.definition.resource.description [ fhir:value "Generiek logisch model voor een medicatieafspraak binnen het Santeon Informatiemodel." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
-       fhir:index 25 ;
+       fhir:index 28 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -849,21 +912,39 @@
        fhir:ImplementationGuide.definition.resource.description [ fhir:value "Santeon FHIR R4-profiel voor medicatieafspraken, gebaseerd op het Santeon Informatiemodel (SIMMedicatieAfspraak) en afgeleid van FHIR R4 MedicationRequest." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
-       fhir:index 26 ;
+       fhir:index 29 ;
+       fhir:Element.extension [
+         fhir:index 0 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/implementationguide-resource-format" ] ;
+         fhir:Extension.valueCode [ fhir:value "application/fhir+json" ]
+       ], [
+         fhir:index 1 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "Binary" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://ig.santeon.nl/sim-on-fhir/Binary/cva-nihss> ;
+         fhir:Reference.reference [ fhir:value "Binary/cva-nihss" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "NIHSS bij CVA" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "NIH Stroke Scale total score, for the severity of a stroke." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
+     ], [
+       fhir:index 30 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
-         fhir:Extension.valueString [ fhir:value "StructureDefinition:resource" ]
+         fhir:Extension.valueString [ fhir:value "ObservationDefinition" ]
        ] ;
        fhir:ImplementationGuide.definition.resource.reference [
-         fhir:link <https://ig.santeon.nl/sim-on-fhir/StructureDefinition/observation-san-kpi> ;
-         fhir:Reference.reference [ fhir:value "StructureDefinition/observation-san-kpi" ]
+         fhir:link <https://ig.santeon.nl/sim-on-fhir/ObservationDefinition/od-nihss-total> ;
+         fhir:Reference.reference [ fhir:value "ObservationDefinition/od-nihss-total" ]
        ] ;
-       fhir:ImplementationGuide.definition.resource.name [ fhir:value "Observation (SAN KPI)" ] ;
-       fhir:ImplementationGuide.definition.resource.description [ fhir:value "The one Observation profile of the model, generated from the KPI and dataset definitions. Allowed codes: ObservationCodeSanKpi. Elements nothing asks for are closed." ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "NIHSS totaalscore" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Total score of the NIH Stroke Scale (0-42), a score without unit." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
-       fhir:index 27 ;
+       fhir:index 31 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -877,35 +958,77 @@
        fhir:ImplementationGuide.definition.resource.description [ fhir:value "Santeon FHIR R4-profiel voor algemene metingen, gebaseerd op het Santeon Informatiemodel (SIMAlgemeneMeting) en afgeleid van FHIR R4 Observation." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
-       fhir:index 28 ;
-       fhir:Element.extension [
-         fhir:index 0 ;
-         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
-         fhir:Extension.valueString [ fhir:value "ValueSet" ]
-       ] ;
-       fhir:ImplementationGuide.definition.resource.reference [
-         fhir:link <https://ig.santeon.nl/sim-on-fhir/ValueSet/observationCode-san-kpi> ;
-         fhir:Reference.reference [ fhir:value "ValueSet/observationCode-san-kpi" ]
-       ] ;
-       fhir:ImplementationGuide.definition.resource.name [ fhir:value "Observation code (SAN KPI)" ] ;
-       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Every code a KPI definition asks for on Observation. The union of the ObservationDefinition codes and the value sets referenced by the Observation criteria of all KPI definitions." ] ;
-       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
-     ], [
-       fhir:index 29 ;
+       fhir:index 32 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
          fhir:Extension.valueString [ fhir:value "StructureDefinition:resource" ]
        ] ;
        fhir:ImplementationGuide.definition.resource.reference [
-         fhir:link <https://ig.santeon.nl/sim-on-fhir/StructureDefinition/observation-san-tabakgebruik> ;
-         fhir:Reference.reference [ fhir:value "StructureDefinition/observation-san-tabakgebruik" ]
+         fhir:link <https://ig.santeon.nl/sim-on-fhir/StructureDefinition/sb-cva-observation> ;
+         fhir:Reference.reference [ fhir:value "StructureDefinition/sb-cva-observation" ]
        ] ;
-       fhir:ImplementationGuide.definition.resource.name [ fhir:value "Observation TabakGebruik (SAN)" ] ;
-       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Santeon FHIR R4-profiel voor de vastgelegde rookstatus van een patiënt, gebaseerd op het Santeon Informatiemodel (SIMTabakGebruik) en afgeleid van FHIR R4 Observation." ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "Observation (sb-cva)" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Observation as exported in dataset sb-cva: derived from ObservationSan, generated from the data requirements of the dataset. Allowed codes: SbCvaObservationCode. Elements the dataset does not ask for are closed." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
-       fhir:index 30 ;
+       fhir:index 33 ;
+       fhir:Element.extension [
+         fhir:index 0 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "StructureDefinition:resource" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://ig.santeon.nl/sim-on-fhir/StructureDefinition/sb-ibd-observation> ;
+         fhir:Reference.reference [ fhir:value "StructureDefinition/sb-ibd-observation" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "Observation (sb-ibd)" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Observation as exported in dataset sb-ibd: derived from ObservationSan, generated from the data requirements of the dataset. Allowed codes: SbIbdObservationCode. Elements the dataset does not ask for are closed." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
+     ], [
+       fhir:index 34 ;
+       fhir:Element.extension [
+         fhir:index 0 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "ValueSet" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://ig.santeon.nl/sim-on-fhir/ValueSet/sb-cva-observation-code> ;
+         fhir:Reference.reference [ fhir:value "ValueSet/sb-cva-observation-code" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "Observation code (sb-cva)" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Every code the data requirements of dataset sb-cva ask for on Observation: the ObservationDefinition codes and the value sets referenced by its Observation criteria." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
+     ], [
+       fhir:index 35 ;
+       fhir:Element.extension [
+         fhir:index 0 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "ValueSet" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://ig.santeon.nl/sim-on-fhir/ValueSet/sb-ibd-observation-code> ;
+         fhir:Reference.reference [ fhir:value "ValueSet/sb-ibd-observation-code" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "Observation code (sb-ibd)" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Every code the data requirements of dataset sb-ibd ask for on Observation: the ObservationDefinition codes and the value sets referenced by its Observation criteria." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
+     ], [
+       fhir:index 36 ;
+       fhir:Element.extension [
+         fhir:index 0 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "ValueSet" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://ig.santeon.nl/sim-on-fhir/ValueSet/observation-codes-san> ;
+         fhir:Reference.reference [ fhir:value "ValueSet/observation-codes-san" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "Observation codes (SAN)" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Alle codes van de ObservationDefinitions (input/fsh/definitions/ObservationDefinitions.fsh): de toegestane Observation.code-waarden van ObservationSan." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
+     ], [
+       fhir:index 37 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -919,21 +1042,7 @@
        fhir:ImplementationGuide.definition.resource.description [ fhir:value "Points from a panel ObservationDefinition (e.g. blood pressure) to the ObservationDefinition of one of its components (e.g. systolic). The component's own code and unit become a constraint on Observation.component in the generated profile." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
-       fhir:index 31 ;
-       fhir:Element.extension [
-         fhir:index 0 ;
-         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
-         fhir:Extension.valueString [ fhir:value "StructureDefinition:resource" ]
-       ] ;
-       fhir:ImplementationGuide.definition.resource.reference [
-         fhir:link <https://ig.santeon.nl/sim-on-fhir/StructureDefinition/patient-san-kpi> ;
-         fhir:Reference.reference [ fhir:value "StructureDefinition/patient-san-kpi" ]
-       ] ;
-       fhir:ImplementationGuide.definition.resource.name [ fhir:value "Patient (SAN KPI)" ] ;
-       fhir:ImplementationGuide.definition.resource.description [ fhir:value "The one Patient profile of the model, generated from the KPI and dataset definitions. Elements nothing asks for are closed." ] ;
-       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
-     ], [
-       fhir:index 32 ;
+       fhir:index 38 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -947,7 +1056,21 @@
        fhir:ImplementationGuide.definition.resource.description [ fhir:value "Santeon FHIR R4-profiel voor patiëntgegevens, gebaseerd op het Santeon Informatiemodel (SIMPatient) en afgeleid van Nictiz nl-core-Patient." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
-       fhir:index 33 ;
+       fhir:index 39 ;
+       fhir:Element.extension [
+         fhir:index 0 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "StructureDefinition:resource" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://ig.santeon.nl/sim-on-fhir/StructureDefinition/sb-cva-patient> ;
+         fhir:Reference.reference [ fhir:value "StructureDefinition/sb-cva-patient" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "Patient (sb-cva)" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Patient as exported in dataset sb-cva: derived from PatientSan, generated from the data requirements of the dataset. Elements the dataset does not ask for are closed." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
+     ], [
+       fhir:index 40 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -961,21 +1084,7 @@
        fhir:ImplementationGuide.definition.resource.description [ fhir:value "Generiek logisch model voor patiëntgegevens binnen het Santeon Informatiemodel." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
-       fhir:index 34 ;
-       fhir:Element.extension [
-         fhir:index 0 ;
-         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
-         fhir:Extension.valueString [ fhir:value "StructureDefinition:resource" ]
-       ] ;
-       fhir:ImplementationGuide.definition.resource.reference [
-         fhir:link <https://ig.santeon.nl/sim-on-fhir/StructureDefinition/procedure-san-kpi> ;
-         fhir:Reference.reference [ fhir:value "StructureDefinition/procedure-san-kpi" ]
-       ] ;
-       fhir:ImplementationGuide.definition.resource.name [ fhir:value "Procedure (SAN KPI)" ] ;
-       fhir:ImplementationGuide.definition.resource.description [ fhir:value "The one Procedure profile of the model, generated from the KPI and dataset definitions. Allowed codes: ProcedureCodeSanKpi. Elements nothing asks for are closed." ] ;
-       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
-     ], [
-       fhir:index 35 ;
+       fhir:index 41 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -989,21 +1098,63 @@
        fhir:ImplementationGuide.definition.resource.description [ fhir:value "Santeon FHIR R4-profiel voor verrichtingen, gebaseerd op het Santeon Informatiemodel (SIMVerrichting) en afgeleid van Nictiz nl-core-Procedure." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
-       fhir:index 36 ;
+       fhir:index 42 ;
+       fhir:Element.extension [
+         fhir:index 0 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "StructureDefinition:resource" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://ig.santeon.nl/sim-on-fhir/StructureDefinition/sb-cva-procedure> ;
+         fhir:Reference.reference [ fhir:value "StructureDefinition/sb-cva-procedure" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "Procedure (sb-cva)" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Procedure as exported in dataset sb-cva: derived from ProcedureSan, generated from the data requirements of the dataset. Allowed codes: SbCvaProcedureCode. Elements the dataset does not ask for are closed." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
+     ], [
+       fhir:index 43 ;
+       fhir:Element.extension [
+         fhir:index 0 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "StructureDefinition:resource" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://ig.santeon.nl/sim-on-fhir/StructureDefinition/sb-ibd-procedure> ;
+         fhir:Reference.reference [ fhir:value "StructureDefinition/sb-ibd-procedure" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "Procedure (sb-ibd)" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Procedure as exported in dataset sb-ibd: derived from ProcedureSan, generated from the data requirements of the dataset. Allowed codes: SbIbdProcedureCode. Elements the dataset does not ask for are closed." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
+     ], [
+       fhir:index 44 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
          fhir:Extension.valueString [ fhir:value "ValueSet" ]
        ] ;
        fhir:ImplementationGuide.definition.resource.reference [
-         fhir:link <https://ig.santeon.nl/sim-on-fhir/ValueSet/procedureCode-san-kpi> ;
-         fhir:Reference.reference [ fhir:value "ValueSet/procedureCode-san-kpi" ]
+         fhir:link <https://ig.santeon.nl/sim-on-fhir/ValueSet/sb-cva-procedure-code> ;
+         fhir:Reference.reference [ fhir:value "ValueSet/sb-cva-procedure-code" ]
        ] ;
-       fhir:ImplementationGuide.definition.resource.name [ fhir:value "Procedure code (SAN KPI)" ] ;
-       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Every code a KPI definition asks for on Procedure. The union of the ObservationDefinition codes and the value sets referenced by the Procedure criteria of all KPI definitions." ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "Procedure code (sb-cva)" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Every code the data requirements of dataset sb-cva ask for on Procedure: the ObservationDefinition codes and the value sets referenced by its Procedure criteria." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
-       fhir:index 37 ;
+       fhir:index 45 ;
+       fhir:Element.extension [
+         fhir:index 0 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "ValueSet" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://ig.santeon.nl/sim-on-fhir/ValueSet/sb-ibd-procedure-code> ;
+         fhir:Reference.reference [ fhir:value "ValueSet/sb-ibd-procedure-code" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "Procedure code (sb-ibd)" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Every code the data requirements of dataset sb-ibd ask for on Procedure: the ObservationDefinition codes and the value sets referenced by its Procedure criteria." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
+     ], [
+       fhir:index 46 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -1017,7 +1168,35 @@
        fhir:ImplementationGuide.definition.resource.description [ fhir:value "Santeon FHIR R4-profiel voor ingevulde vragenlijsten, gebaseerd op het Santeon Informatiemodel (SIMVragenlijstAntwoord) en afgeleid van FHIR R4 QuestionnaireResponse." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
-       fhir:index 38 ;
+       fhir:index 47 ;
+       fhir:Element.extension [
+         fhir:index 0 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "StructureDefinition:resource" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://ig.santeon.nl/sim-on-fhir/StructureDefinition/sb-cva-questionnaireresponse> ;
+         fhir:Reference.reference [ fhir:value "StructureDefinition/sb-cva-questionnaireresponse" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "QuestionnaireResponse (sb-cva)" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "QuestionnaireResponse as exported in dataset sb-cva: derived from QuestionnaireResponseSan, generated from the data requirements of the dataset. Elements the dataset does not ask for are closed." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
+     ], [
+       fhir:index 48 ;
+       fhir:Element.extension [
+         fhir:index 0 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "StructureDefinition:resource" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://ig.santeon.nl/sim-on-fhir/StructureDefinition/sb-ibd-questionnaireresponse> ;
+         fhir:Reference.reference [ fhir:value "StructureDefinition/sb-ibd-questionnaireresponse" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "QuestionnaireResponse (sb-ibd)" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "QuestionnaireResponse as exported in dataset sb-ibd: derived from QuestionnaireResponseSan, generated from the data requirements of the dataset. Elements the dataset does not ask for are closed." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
+     ], [
+       fhir:index 49 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -1031,7 +1210,7 @@
        fhir:ImplementationGuide.definition.resource.description [ fhir:value "Tobacco smoking status (illustrative); the answers come from the Nationale Terminologieserver. No KPI uses this measurement yet, so it is not part of the generated model." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
-       fhir:index 39 ;
+       fhir:index 50 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/implementationguide-resource-format" ] ;
@@ -1049,35 +1228,99 @@
        fhir:ImplementationGuide.definition.resource.description [ fhir:value "The default ruleset every Santeon export inherits unless overridden." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
-       fhir:index 40 ;
+       fhir:index 51 ;
+       fhir:Element.extension [
+         fhir:index 0 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/implementationguide-resource-format" ] ;
+         fhir:Extension.valueCode [ fhir:value "application/fhir+json" ]
+       ], [
+         fhir:index 1 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "Binary" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://ig.santeon.nl/sim-on-fhir/Binary/sb-cva> ;
+         fhir:Reference.reference [ fhir:value "Binary/sb-cva" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "sb-cva" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Dataset for adult stroke (CVA) patients." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
+     ], [
+       fhir:index 52 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
-         fhir:Extension.valueString [ fhir:value "ValueSet" ]
+         fhir:Extension.valueString [ fhir:value "Parameters" ]
        ] ;
        fhir:ImplementationGuide.definition.resource.reference [
-         fhir:link <https://ig.santeon.nl/sim-on-fhir/ValueSet/Santeon-MetingNaamCodelijst> ;
-         fhir:Reference.reference [ fhir:value "ValueSet/Santeon-MetingNaamCodelijst" ]
+         fhir:link <https://ig.santeon.nl/sim-on-fhir/Parameters/sb-cva-export> ;
+         fhir:Reference.reference [ fhir:value "Parameters/sb-cva-export" ]
        ] ;
-       fhir:ImplementationGuide.definition.resource.name [ fhir:value "Santeon_MetingNaamCodelijst" ] ;
-       fhir:ImplementationGuide.definition.resource.description [ fhir:value "ValueSet met metingnamen die binnen het Santeon Informatiemodel worden gebruikt." ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "sb-cva export parameters (generated)" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "_type, _typeFilter and _elements of the sb-cva export." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
-       fhir:index 41 ;
+       fhir:index 53 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
-         fhir:Extension.valueString [ fhir:value "StructureDefinition:logical" ]
+         fhir:Extension.valueString [ fhir:value "Group" ]
        ] ;
        fhir:ImplementationGuide.definition.resource.reference [
-         fhir:link <https://ig.santeon.nl/sim-on-fhir/StructureDefinition/SIMTabakGebruik> ;
-         fhir:Reference.reference [ fhir:value "StructureDefinition/SIMTabakGebruik" ]
+         fhir:link <https://ig.santeon.nl/sim-on-fhir/Group/sb-cva-cohort> ;
+         fhir:Reference.reference [ fhir:value "Group/sb-cva-cohort" ]
        ] ;
-       fhir:ImplementationGuide.definition.resource.name [ fhir:value "Tabakgebruik (model)" ] ;
-       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Generiek logisch model voor de vastgelegde rookstatus van een patiënt binnen het Santeon Informatiemodel." ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "sb-cva Group (generated)" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Group of the sb-cva dataset as bulk-data member-filters." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
-       fhir:index 42 ;
+       fhir:index 54 ;
+       fhir:Element.extension [
+         fhir:index 0 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/implementationguide-resource-format" ] ;
+         fhir:Extension.valueCode [ fhir:value "application/fhir+json" ]
+       ], [
+         fhir:index 1 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "Binary" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://ig.santeon.nl/sim-on-fhir/Binary/sb-ibd> ;
+         fhir:Reference.reference [ fhir:value "Binary/sb-ibd" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "sb-ibd" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Dataset for adult IBD patients." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
+     ], [
+       fhir:index 55 ;
+       fhir:Element.extension [
+         fhir:index 0 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "Parameters" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://ig.santeon.nl/sim-on-fhir/Parameters/sb-ibd-export> ;
+         fhir:Reference.reference [ fhir:value "Parameters/sb-ibd-export" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "sb-ibd export parameters (generated)" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "_type, _typeFilter and _elements of the sb-ibd export." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
+     ], [
+       fhir:index 56 ;
+       fhir:Element.extension [
+         fhir:index 0 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "Group" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://ig.santeon.nl/sim-on-fhir/Group/sb-ibd-cohort> ;
+         fhir:Reference.reference [ fhir:value "Group/sb-ibd-cohort" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "sb-ibd Group (generated)" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Group of the sb-ibd dataset as bulk-data member-filters." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
+     ], [
+       fhir:index 57 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -1091,7 +1334,7 @@
        fhir:ImplementationGuide.definition.resource.description [ fhir:value "Codelijst voor de rookstatus van een patiënt, zoals gebruikt in het Santeon Informatiemodel (SIM-versie 2024-04-24)." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
-       fhir:index 43 ;
+       fhir:index 58 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -1105,21 +1348,7 @@
        fhir:ImplementationGuide.definition.resource.description [ fhir:value "Generiek logisch model voor een verrichting binnen het Santeon Informatiemodel." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
-       fhir:index 44 ;
-       fhir:Element.extension [
-         fhir:index 0 ;
-         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
-         fhir:Extension.valueString [ fhir:value "ValueSet" ]
-       ] ;
-       fhir:ImplementationGuide.definition.resource.reference [
-         fhir:link <https://ig.santeon.nl/sim-on-fhir/ValueSet/local-verrichting-codes-nza> ;
-         fhir:Reference.reference [ fhir:value "ValueSet/local-verrichting-codes-nza" ]
-       ] ;
-       fhir:ImplementationGuide.definition.resource.name [ fhir:value "Verrichting Type Codes NZa (Scopie)" ] ;
-       fhir:ImplementationGuide.definition.resource.description [ fhir:value "De specifieke NZa-verrichtingencodes voor de scopie-indicator." ] ;
-       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
-     ], [
-       fhir:index 45 ;
+       fhir:index 59 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -1133,7 +1362,21 @@
        fhir:ImplementationGuide.definition.resource.description [ fhir:value "Generiek logisch model voor een antwoord op een vraag uit een ingevulde vragenlijst binnen het Santeon Informatiemodel." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
-       fhir:index 46 ;
+       fhir:index 60 ;
+       fhir:Element.extension [
+         fhir:index 0 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "CodeSystem" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://ig.santeon.nl/sim-on-fhir/CodeSystem/nza-zorgactiviteit> ;
+         fhir:Reference.reference [ fhir:value "CodeSystem/nza-zorgactiviteit" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "Zorgactiviteiten (NZa), fragment" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Zorgactiviteiten uit het NZa dbc-pakket, bestand '20260101 Zorgactiviteiten Tabel v20251001.csv' (PUC_801981_22). Omgezet door _syncDefinitions.py. De OID is een aanname. Alleen de codes die de definities gebruiken." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
+     ], [
+       fhir:index 61 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -1145,6 +1388,20 @@
        ] ;
        fhir:ImplementationGuide.definition.resource.name [ fhir:value "Zorgplan (model)" ] ;
        fhir:ImplementationGuide.definition.resource.description [ fhir:value "Generiek logisch model voor een zorgplan (deelname aan een zorgpad of thuismonitoringprogramma) binnen het Santeon Informatiemodel." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
+     ], [
+       fhir:index 62 ;
+       fhir:Element.extension [
+         fhir:index 0 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "CodeSystem" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://ig.santeon.nl/sim-on-fhir/CodeSystem/nza-zorgtype> ;
+         fhir:Reference.reference [ fhir:value "CodeSystem/nza-zorgtype" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "Zorgtypen (NZa), fragment" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Zorgtypen uit het NZa dbc-pakket, bestand '20260101 Elektronische Typeringslijst v20250501.csv' (PUC_789350_22). Omgezet door _syncDefinitions.py. De OID is een aanname. Alleen de codes die de definities gebruiken." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ] ;
      fhir:ImplementationGuide.definition.page [
@@ -1173,14 +1430,19 @@
          fhir:ImplementationGuide.definition.page.generation [ fhir:value "markdown" ] ;
          fhir:ImplementationGuide.definition.page.page [
            fhir:index 0 ;
-           fhir:ImplementationGuide.definition.page.nameUrl [ fhir:value "ibd-dataset.html" ] ;
-           fhir:ImplementationGuide.definition.page.title [ fhir:value "IBD" ] ;
+           fhir:ImplementationGuide.definition.page.nameUrl [ fhir:value "sb-ibd.html" ] ;
+           fhir:ImplementationGuide.definition.page.title [ fhir:value "sb-ibd" ] ;
+           fhir:ImplementationGuide.definition.page.generation [ fhir:value "markdown" ]
+         ], [
+           fhir:index 1 ;
+           fhir:ImplementationGuide.definition.page.nameUrl [ fhir:value "sb-cva.html" ] ;
+           fhir:ImplementationGuide.definition.page.title [ fhir:value "sb-cva" ] ;
            fhir:ImplementationGuide.definition.page.generation [ fhir:value "markdown" ]
          ]
        ], [
          fhir:index 4 ;
-         fhir:ImplementationGuide.definition.page.nameUrl [ fhir:value "kpi-definitions.html" ] ;
-         fhir:ImplementationGuide.definition.page.title [ fhir:value "KPI definitions" ] ;
+         fhir:ImplementationGuide.definition.page.nameUrl [ fhir:value "data-requirements.html" ] ;
+         fhir:ImplementationGuide.definition.page.title [ fhir:value "Data requirements" ] ;
          fhir:ImplementationGuide.definition.page.generation [ fhir:value "markdown" ]
        ], [
          fhir:index 5 ;

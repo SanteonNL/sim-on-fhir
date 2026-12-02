@@ -1,4 +1,4 @@
-# CarePlan (SAN) - SIM on FHIR v0.1.0
+# CarePlan (SAN) - SIM on FHIR v0.1.0-snapshot-e3dc7be
 
 ## Resource Profile: CarePlan (SAN) 
 
@@ -25,11 +25,11 @@ Other representations of profile: [CSV](../StructureDefinition-carePlan-san.csv)
   "resourceType" : "StructureDefinition",
   "id" : "carePlan-san",
   "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/carePlan-san",
-  "version" : "0.1.0",
+  "version" : "0.1.0-snapshot-e3dc7be",
   "name" : "CarePlanSan",
   "title" : "CarePlan (SAN)",
   "status" : "draft",
-  "date" : "2026-12-01T15:21:04+00:00",
+  "date" : "2026-12-02T10:00:26+00:00",
   "publisher" : "Santeon",
   "contact" : [{
     "name" : "Santeon",

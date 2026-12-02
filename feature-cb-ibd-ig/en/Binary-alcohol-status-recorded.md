@@ -1,11 +1,11 @@
-# Alcoholgebruik vastgelegd - SIM on FHIR v0.1.0
+# Alcoholgebruik vastgelegd - SIM on FHIR v0.1.0-snapshot-e3dc7be
 
 ## Binary: Alcoholgebruik vastgelegd
 
 ```
 
 {
-  "resourceType": "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/kpi-definition",
+  "resourceType": "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/data-requirement-definition",
   "id": "alcohol-status-recorded",
   "title": "Alcoholgebruik vastgelegd",
   "description": "Is de alcoholgebruikstatus vastgelegd met een gecodeerde uitslag?",

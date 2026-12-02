@@ -1,0 +1,89 @@
+{
+  "resourceType" : "CodeSystem",
+  "id" : "nza-zorgtype",
+  "language" : "en",
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: CodeSystem nza-zorgtype</b></p><a name=\"nza-zorgtype\"> </a><a name=\"hcnza-zorgtype\"> </a><p><b>Properties</b></p><p><b>This code system defines the following properties for its concepts</b></p><table class=\"grid\"><tr><td><b>Name</b></td><td><b>Code</b></td><td><b>URI</b></td><td><b>Type</b></td><td><b>Description</b></td></tr><tr><td>effectiveDate</td><td>effectiveDate</td><td>http://hl7.org/fhir/concept-properties#effectiveDate</td><td>dateTime</td><td>Eerste ingangsdatum van de code in de NZa-tabel</td></tr><tr><td>retirementDate</td><td>retirementDate</td><td>http://hl7.org/fhir/concept-properties#retirementDate</td><td>dateTime</td><td>Laatste afloopdatum van de code in de NZa-tabel (ontbreekt: nog geldig)</td></tr><tr><td>status</td><td>status</td><td>http://hl7.org/fhir/concept-properties#status</td><td>code</td><td>active of retired, op de dag van omzetten</td></tr></table><p><b>Concepts</b></p><p>This case-sensitive code system <code>https://declaratie.nza.nl/zorgtype</code> provides <b>a fragment</b> that includes following codes:</p><table class=\"codes\"><tr><td style=\"white-space:nowrap\"><b>Code</b></td><td><b>Display</b></td><td><b>effectiveDate</b></td><td><b>status</b></td></tr><tr><td style=\"white-space:nowrap\">11<a name=\"nza-zorgtype-11\"> </a></td><td>Reguliere zorg</td><td>2002-04-01</td><td>active</td></tr><tr><td style=\"white-space:nowrap\">21<a name=\"nza-zorgtype-21\"> </a></td><td>Vervolg</td><td>2002-04-01</td><td>active</td></tr></table></div>"
+  },
+  "url" : "https://declaratie.nza.nl/zorgtype",
+  "version" : "0.1.0-snapshot-e3dc7be",
+  "name" : "NzaZorgtype",
+  "title" : "Zorgtypen (NZa), fragment",
+  "status" : "active",
+  "experimental" : false,
+  "date" : "2026-12-02T10:00:26+00:00",
+  "publisher" : "Santeon",
+  "contact" : [{
+    "name" : "Santeon",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.santeon.nl"
+    }]
+  }],
+  "description" : "Zorgtypen uit het NZa dbc-pakket, bestand '20260101 Elektronische Typeringslijst v20250501.csv' (PUC_789350_22). Omgezet door _syncDefinitions.py. De OID is een aanname. Alleen de codes die de definities gebruiken.",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "NL",
+      "display" : "Netherlands"
+    }]
+  }],
+  "caseSensitive" : true,
+  "content" : "fragment",
+  "count" : 2,
+  "property" : [{
+    "code" : "effectiveDate",
+    "uri" : "http://hl7.org/fhir/concept-properties#effectiveDate",
+    "description" : "Eerste ingangsdatum van de code in de NZa-tabel",
+    "type" : "dateTime"
+  },
+  {
+    "code" : "retirementDate",
+    "uri" : "http://hl7.org/fhir/concept-properties#retirementDate",
+    "description" : "Laatste afloopdatum van de code in de NZa-tabel (ontbreekt: nog geldig)",
+    "type" : "dateTime"
+  },
+  {
+    "code" : "status",
+    "uri" : "http://hl7.org/fhir/concept-properties#status",
+    "description" : "active of retired, op de dag van omzetten",
+    "type" : "code"
+  }],
+  "concept" : [{
+    "code" : "11",
+    "display" : "Reguliere zorg",
+    "designation" : [{
+      "use" : {
+        "display" : "eerdere NZa-omschrijving"
+      },
+      "value" : "reguliere zorg"
+    }],
+    "property" : [{
+      "code" : "effectiveDate",
+      "valueDateTime" : "2002-04-01"
+    },
+    {
+      "code" : "status",
+      "valueCode" : "active"
+    }]
+  },
+  {
+    "code" : "21",
+    "display" : "Vervolg",
+    "designation" : [{
+      "use" : {
+        "display" : "eerdere NZa-omschrijving"
+      },
+      "value" : "vervolg"
+    }],
+    "property" : [{
+      "code" : "effectiveDate",
+      "valueDateTime" : "2002-04-01"
+    },
+    {
+      "code" : "status",
+      "valueCode" : "active"
+    }]
+  }]
+}

@@ -1,0 +1,21 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# - resource -------------------------------------------------------------------
+
+<https://ig.santeon.nl/sim-on-fhir/Binary/sb-cva-group> a fhir:Binary ;
+  fhir:nodeRole fhir:treeRoot ;
+  fhir:Resource.id [ fhir:value "sb-cva-group"] ;
+  fhir:Resource.language [ fhir:value "en"] ;
+  fhir:Binary.contentType [ fhir:value "application/fhir+json"] ;
+  fhir:Binary.data [ fhir:value "ewogICJyZXNvdXJjZVR5cGUiOiAiaHR0cHM6Ly9pZy5zYW50ZW9uLm5sL3NpbS1vbi1maGlyL1N0cnVjdHVyZURlZmluaXRpb24vZGF0YS1yZXF1aXJlbWVudC1kZWZpbml0aW9uIiwKICAiaWQiOiAic2ItY3ZhLWdyb3VwIiwKICAidGl0bGUiOiAiQ1ZBIGJpaiB2b2x3YXNzZW5lbiAoR3JvdXAgc2ItY3ZhKSIsCiAgImRlc2NyaXB0aW9uIjogIkFsbGUgcGF0acOrbnRlbiB2YW4gMTggamFhciBvZiBvdWRlciBvcCBoZXQgbW9tZW50IHZhbiBhYW5sZXZlcmVuIG1ldCBlZW4gZGlhZ25vc2UgaGVyc2VuaW5mYXJjdCAoSUNELTEwIEk2Mylcbm9mIGhlcnNlbmJsb2VkaW5nIChJQ0QtMTAgSTYxLCBJNjIpLCBpbmNsdXNpZWYgc3ViY29kZXMsIG1ldCBlZW4gYmVnaW5kYXR1bSBvcCBvZiBuYSAwMS0wMS0yMDE4LlxuSW4gSGlwc0VUTCBrb21lbiBkZSBwYXRpw6tudGVuIGRhYXJuYWFzdCBvb2sgdWl0IERCQydzIG5ldXJvbG9naWUvY2FyZGlvbG9naWUgZW4gdWl0IGRlIERBU0EtcmVnaXN0cmF0aWU7IGRhdCBpc1xuaW4gZGl0IHZvb3JiZWVsZCB3ZWdnZWxhdGVuLiIsCiAgInZlcnNpb24iOiAiMC4xLjAiLAogICJjcml0ZXJpYSI6IFsKICAgIHsKICAgICAgInJlc291cmNlIjogIlBhdGllbnQiLAogICAgICAicGFyYW0iOiBbCiAgICAgICAgewogICAgICAgICAgIm5hbWUiOiAiYmlydGhkYXRlIiwKICAgICAgICAgICJ2YWx1ZSI6ICJsZXt0b2RheS0xOHl9IgogICAgICAgIH0KICAgICAgXQogICAgfSwKICAgIHsKICAgICAgInJlc291cmNlIjogIkNvbmRpdGlvbiIsCiAgICAgICJwYXJhbSI6IFsKICAgICAgICB7CiAgICAgICAgICAibmFtZSI6ICJjb2RlOmJlbG93IiwKICAgICAgICAgICJjb2RpbmciOiBbCiAgICAgICAgICAgIHsKICAgICAgICAgICAgICAiY29kZSI6ICJJNjEiLAogICAgICAgICAgICAgICJzeXN0ZW0iOiAiaHR0cDovL2hsNy5vcmcvZmhpci9zaWQvaWNkLTEwLW5sIiwKICAgICAgICAgICAgICAiZGlzcGxheSI6ICJJbnRyYWNlcmVicmFsZSBibG9lZGluZyIKICAgICAgICAgICAgfSwKICAgICAgICAgICAgewogICAgICAgICAgICAgICJjb2RlIjogIkk2MiIsCiAgICAgICAgICAgICAgInN5c3RlbSI6ICJodHRwOi8vaGw3Lm9yZy9maGlyL3NpZC9pY2QtMTAtbmwiLAogICAgICAgICAgICAgICJkaXNwbGF5IjogIk92ZXJpZ2UgbmlldC10cmF1bWF0aXNjaGUgaW50cmFjcmFuacOrbGUgYmxvZWRpbmciCiAgICAgICAgICAgIH0sCiAgICAgICAgICAgIHsKICAgICAgICAgICAgICAiY29kZSI6ICJJNjMiLAogICAgICAgICAgICAgICJzeXN0ZW0iOiAiaHR0cDovL2hsNy5vcmcvZmhpci9zaWQvaWNkLTEwLW5sIiwKICAgICAgICAgICAgICAiZGlzcGxheSI6ICJIZXJzZW5pbmZhcmN0IgogICAgICAgICAgICB9CiAgICAgICAgICBdCiAgICAgICAgfSwKICAgICAgICB7CiAgICAgICAgICAibmFtZSI6ICJvbnNldC1kYXRlIiwKICAgICAgICAgICJ2YWx1ZSI6ICJnZTIwMTgtMDEtMDEiCiAgICAgICAgfQogICAgICBdCiAgICB9CiAgXQp9Cg=="^^xsd:base64Binary] .
+
+# - ontology header ------------------------------------------------------------
+
+<https://ig.santeon.nl/sim-on-fhir/Binary/sb-cva-group.ttl> a owl:Ontology ;
+  owl:imports fhir:fhir.ttl .
+
+# -------------------------------------------------------------------------------------
+

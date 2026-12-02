@@ -1,4 +1,4 @@
-# MedicationRequest (SAN) - SIM on FHIR v0.1.0
+# MedicationRequest (SAN) - SIM on FHIR v0.1.0-snapshot-e3dc7be
 
 ## Resource Profile: MedicationRequest (SAN) 
 
@@ -25,11 +25,11 @@ Other representations of profile: [CSV](../StructureDefinition-medicationRequest
   "resourceType" : "StructureDefinition",
   "id" : "medicationRequest-san",
   "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/medicationRequest-san",
-  "version" : "0.1.0",
+  "version" : "0.1.0-snapshot-e3dc7be",
   "name" : "MedicationRequestSan",
   "title" : "MedicationRequest (SAN)",
   "status" : "draft",
-  "date" : "2026-12-01T15:21:04+00:00",
+  "date" : "2026-12-02T10:00:26+00:00",
   "publisher" : "Santeon",
   "contact" : [{
     "name" : "Santeon",
@@ -81,7 +81,7 @@ Other representations of profile: [CSV](../StructureDefinition-medicationRequest
   "kind" : "resource",
   "abstract" : false,
   "type" : "MedicationRequest",
-  "baseDefinition" : "http://hl7.org/fhir/StructureDefinition/MedicationRequest",
+  "baseDefinition" : "http://hl7.eu/fhir/base/StructureDefinition/medicationRequest-eu-core",
   "derivation" : "constraint",
   "differential" : {
     "element" : [{

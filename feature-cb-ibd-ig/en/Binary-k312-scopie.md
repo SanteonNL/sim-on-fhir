@@ -1,22 +1,43 @@
-# K3.1.2 Scopie - SIM on FHIR v0.1.0
+# K3.1.2 Scopie - SIM on FHIR v0.1.0-snapshot-e3dc7be
 
 ## Binary: K3.1.2 Scopie
 
 ```
 
 {
-  "resourceType": "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/kpi-definition",
+  "resourceType": "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/data-requirement-definition",
   "id": "k312-scopie",
   "title": "K3.1.2 Scopie",
-  "description": "Aantal volwassen IBD-patiënten met een scopie-verrichting vanaf 2018.",
+  "description": "Aantal volwassen IBD-patiënten met een scopie-verrichting vanaf 2018. Alleen de NZa-scopiecodes 034620, 034686, 034690 en 035582; de codes staan inline.",
   "version": "0.1.0",
   "criteria": [
     {
       "resource": "Procedure",
       "param": [
         {
-          "name": "code:in",
-          "value": "{vs:local-verrichting-codes-nza}"
+          "name": "code",
+          "coding": [
+            {
+              "code": "034620",
+              "system": "urn:oid:2.16.840.1.113883.2.4.3.27.15.5",
+              "display": "Diagnostische endoscopie van oesofagus, maag en/of duodenum met behulp van flexibele endoscoop, eventueel inclusief biopten of antroduodenale manometrie."
+            },
+            {
+              "code": "034686",
+              "system": "urn:oid:2.16.840.1.113883.2.4.3.27.15.5",
+              "display": "Diagnostische endoscopie van het colon met behulp van flexibele endoscoop, eventueel inclusief biopten, poliepectomie of colonmanometrie."
+            },
+            {
+              "code": "034690",
+              "system": "urn:oid:2.16.840.1.113883.2.4.3.27.15.5",
+              "display": "Diagnostische endoscopie alleen van het sigmoïd met behulp van een flexibele endoscoop, inclusief eventuele biopten en poliepectomie."
+            },
+            {
+              "code": "035582",
+              "system": "urn:oid:2.16.840.1.113883.2.4.3.27.15.5",
+              "display": "Diagnostische laparoscopie, inclusief eventuele proefexcisie(s) (excl. bij vruchtbaarheidsproblematiek, zie 035583)."
+            }
+          ]
         },
         {
           "name": "date",

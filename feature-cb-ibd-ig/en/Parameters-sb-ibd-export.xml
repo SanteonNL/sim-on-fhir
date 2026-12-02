@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Parameters xmlns="http://hl7.org/fhir">
+  <id value="sb-ibd-export"/>
+  <language value="en"/>
+  <parameter>
+    <name value="_type"/>
+    <valueString value="Procedure,Observation,QuestionnaireResponse"/>
+  </parameter>
+  <parameter>
+    <name value="_typeFilter"/>
+    <valueString value="Procedure?code=urn:oid:2.16.840.1.113883.2.4.3.27.15.5|034620,urn:oid:2.16.840.1.113883.2.4.3.27.15.5|034686,urn:oid:2.16.840.1.113883.2.4.3.27.15.5|034690,urn:oid:2.16.840.1.113883.2.4.3.27.15.5|035582&amp;date=ge2018-01-01"/>
+  </parameter>
+  <parameter>
+    <name value="_typeFilter"/>
+    <valueString value="Observation?code=http://loinc.org|38445-3&amp;date=ge2018-01-01"/>
+  </parameter>
+  <parameter>
+    <name value="_typeFilter"/>
+    <valueString value="QuestionnaireResponse?questionnaire=http://decor.nictiz.nl/fhir/Questionnaire/2.16.840.1.113883.2.4.3.11.60.124.27.62--20250714064425&amp;authored=ge2018-01-01"/>
+  </parameter>
+  <parameter>
+    <name value="_elements"/>
+    <valueString value="Procedure.identifier,Procedure.code,Procedure.performed[x],Procedure.subject,Observation.identifier,Observation.code,Observation.value[x],Observation.effective[x],Observation.subject,QuestionnaireResponse.identifier,QuestionnaireResponse.questionnaire,QuestionnaireResponse.authored,QuestionnaireResponse.item,QuestionnaireResponse.subject"/>
+  </parameter>
+</Parameters>

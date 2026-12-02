@@ -1,0 +1,88 @@
+{
+  "resourceType" : "CodeSystem",
+  "id" : "nza-dbc-diagnose-0318",
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: CodeSystem nza-dbc-diagnose-0318</b></p><a name=\"nza-dbc-diagnose-0318\"> </a><a name=\"hcnza-dbc-diagnose-0318\"> </a><p><b>Properties</b></p><p><b>This code system defines the following properties for its concepts</b></p><table class=\"grid\"><tr><td><b>Name</b></td><td><b>Code</b></td><td><b>URI</b></td><td><b>Type</b></td><td><b>Description</b></td></tr><tr><td>effectiveDate</td><td>effectiveDate</td><td>http://hl7.org/fhir/concept-properties#effectiveDate</td><td>dateTime</td><td>Eerste ingangsdatum van de code in de NZa-tabel</td></tr><tr><td>retirementDate</td><td>retirementDate</td><td>http://hl7.org/fhir/concept-properties#retirementDate</td><td>dateTime</td><td>Laatste afloopdatum van de code in de NZa-tabel (ontbreekt: nog geldig)</td></tr><tr><td>status</td><td>status</td><td>http://hl7.org/fhir/concept-properties#status</td><td>code</td><td>active of retired, op de dag van omzetten</td></tr></table><p><b>Concepts</b></p><p>This case-sensitive code system <code>urn:oid:2.16.840.1.113883.2.4.3.27.15.4.318</code> provides <b>a fragment</b> that includes following codes:</p><table class=\"codes\"><tr><td style=\"white-space:nowrap\"><b>Code</b></td><td><b>Display</b></td><td><b>effectiveDate</b></td><td><b>status</b></td></tr><tr><td style=\"white-space:nowrap\">601<a name=\"nza-dbc-diagnose-0318-601\"> </a></td><td>Morbus Crohn</td><td>2002-04-01</td><td>active</td></tr><tr><td style=\"white-space:nowrap\">602<a name=\"nza-dbc-diagnose-0318-602\"> </a></td><td>Colitis ulcerosa</td><td>2002-04-01</td><td>active</td></tr></table></div>"
+  },
+  "url" : "urn:oid:2.16.840.1.113883.2.4.3.27.15.4.318",
+  "version" : "0.1.0-snapshot-e3dc7be",
+  "name" : "NzaDbcDiagnose0318",
+  "title" : "DBC-diagnosen specialisme 0318 (NZa), fragment",
+  "status" : "active",
+  "experimental" : false,
+  "date" : "2026-12-02T10:00:26+00:00",
+  "publisher" : "Santeon",
+  "contact" : [{
+    "name" : "Santeon",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.santeon.nl"
+    }]
+  }],
+  "description" : "DBC-diagnosen specialisme 0318 uit het NZa dbc-pakket, bestand '20260101 Elektronische Typeringslijst v20250501.csv' (PUC_789350_22). Omgezet door _syncDefinitions.py. De OID is een aanname. Alleen de codes die de definities gebruiken.",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "NL",
+      "display" : "Netherlands"
+    }]
+  }],
+  "caseSensitive" : true,
+  "content" : "fragment",
+  "count" : 2,
+  "property" : [{
+    "code" : "effectiveDate",
+    "uri" : "http://hl7.org/fhir/concept-properties#effectiveDate",
+    "description" : "Eerste ingangsdatum van de code in de NZa-tabel",
+    "type" : "dateTime"
+  },
+  {
+    "code" : "retirementDate",
+    "uri" : "http://hl7.org/fhir/concept-properties#retirementDate",
+    "description" : "Laatste afloopdatum van de code in de NZa-tabel (ontbreekt: nog geldig)",
+    "type" : "dateTime"
+  },
+  {
+    "code" : "status",
+    "uri" : "http://hl7.org/fhir/concept-properties#status",
+    "description" : "active of retired, op de dag van omzetten",
+    "type" : "code"
+  }],
+  "concept" : [{
+    "code" : "601",
+    "display" : "Morbus Crohn",
+    "designation" : [{
+      "use" : {
+        "display" : "eerdere NZa-omschrijving"
+      },
+      "value" : "m. Crohn"
+    }],
+    "property" : [{
+      "code" : "effectiveDate",
+      "valueDateTime" : "2002-04-01"
+    },
+    {
+      "code" : "status",
+      "valueCode" : "active"
+    }]
+  },
+  {
+    "code" : "602",
+    "display" : "Colitis ulcerosa",
+    "designation" : [{
+      "use" : {
+        "display" : "eerdere NZa-omschrijving"
+      },
+      "value" : "colitis ulcerosa*"
+    }],
+    "property" : [{
+      "code" : "effectiveDate",
+      "valueDateTime" : "2002-04-01"
+    },
+    {
+      "code" : "status",
+      "valueCode" : "active"
+    }]
+  }]
+}

@@ -1,55 +1,50 @@
-
-
-<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE HTML>
-
-
-
 <html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en" dir="ltr">
   <head>
-    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
-    <title>Verrichting (model) - SIM on FHIR v0.1.0</title>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8"/>
+    <title>Verrichting (model) - SIM on FHIR v0.1.0-snapshot-e3dc7be</title>
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="author" content="http://hl7.org/fhir"/>
 
-    <link href="fhir.css" rel="stylesheet"/>
+    <link rel="stylesheet" href="fhir.css"/>
 
     <!-- Bootstrap core CSS -->
-    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+    <link rel="stylesheet" href="assets/css/bootstrap-fhir.css"/>
 
     <!-- Project extras -->
-    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
-    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
-  	<link href="assets/css/prism.css" rel="stylesheet" />
-    <link href="assets/css/liquid.css" rel="stylesheet" />
-    <link href="assets/css/project.css" rel="stylesheet"/>
+    <link rel="stylesheet" href="assets/css/pygments-manni.css"/>
+    <link rel="stylesheet" href="assets/css/jquery-ui.css"/>
+  	<link rel="stylesheet" href="assets/css/prism.css"/>
+    <link rel="stylesheet" href="assets/css/liquid.css"/>
+    <link rel="stylesheet" href="assets/css/project.css"/>
   	<!-- Placeholder for child template CSS declarations -->
 
-    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
-    <script type="text/javascript" src="assets/js/direction-management.js"> </script>
+    <script src="fhir-table-scripts.js" type="text/javascript"> </script>
+    <script src="assets/js/direction-management.js" type="text/javascript"> </script>
 
     <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
-    <!--[if lt IE 9]>
+    <!-- [if lt IE 9]>
     <script src="assets/js/html5shiv.js"></script>
     <script src="assets/js/respond.min.js"></script>
-    <![endif]-->
+    <![endif] -->
 
     <!-- Favicons -->
-    <link rel="fhir-logo" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
-    <link rel="fhir-logo" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
-    <link rel="fhir-logo" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link sizes="144x144" rel="fhir-logo" href="assets/ico/icon-fhir-144.png"/>
+    <link sizes="114x114" rel="fhir-logo" href="assets/ico/icon-fhir-114.png"/>
+    <link sizes="72x72" rel="fhir-logo" href="assets/ico/icon-fhir-72.png"/>
     <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
     <link rel="shortcut icon" href="assets/ico/favicon.png"/>
   </head>
   <body onload="document.body.style.opacity='1'">
 
-	  <script type="text/javascript" src="assets/js/prism.js"></script>
-	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
-	  <script type="text/javascript" src="assets/js/prism-cql.js"></script>
-    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
-    <style type="text/css">h2{--heading-prefix:"7.11"}
-    h3,h4,h5,h6{--heading-prefix:"7.11"}</style>
+	  <script src="assets/js/prism.js" type="text/javascript"></script>
+	  <script src="assets/js/prism-fhirpath.js" type="text/javascript"></script>
+	  <script src="assets/js/prism-cql.js" type="text/javascript"></script>
+    <script src="assets/js/mermaid-init.js" type="text/javascript"></script>
+    <style type="text/css">h2{--heading-prefix:"7.10"}
+    h3,h4,h5,h6{--heading-prefix:"7.10"}</style>
     <div id="segment-header" class="segment">  <!-- segment-header -->
       <div class="container">  <!-- container -->
 
@@ -59,11 +54,11 @@
         <div id="ig-status" data-fhir="generated">
           <p><span style="font-size:12pt;font-weight:bold">SIM on FHIR</span>
             <br/>
-            <span style="display:inline-block;">0.1.0 - ci-build
+            <span style="display:inline-block;">0.1.0-snapshot-e3dc7be - ci-build
 
 
 
-  <img alt="Netherlands flag" src="../assets/images/nld.svg" height="16" title="Netherlands"/>
+  <img src="../assets/images/nld.svg" alt="Netherlands flag" title="Netherlands" height="16"/>
 
 
             </span>
@@ -78,17 +73,17 @@
         <!-- HEADER CONTENT -->
 
         <nav class="navbar navbar-inverse">
-          <!--status-bar-->
+          <!-- status-bar -->
           <div class="container">
 
-            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+            <button data-target=".navbar-inverse-collapse" data-toggle="collapse" type="button" class="navbar-toggle">
               <span class="icon-bar"> </span>
               <span class="icon-bar"> </span>
               <span class="icon-bar"> </span>
             </button>
-            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <a href="http://hl7.org/fhir/R4/index.html" class="navbar-brand hidden">FHIR</a>
             <div class="nav-collapse collapse navbar-inverse-collapse">
-              <ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+              <ul class="nav navbar-nav">
   <li>
     <a href="index.html">Home</a>
   </li>
@@ -106,17 +101,20 @@
     <ul class="dropdown-menu">
       <!-- datasets:start (generated by _generateFromDefinitions.py) -->
       <li>
-        <a href="ibd-dataset.html">IBD</a>
+        <a href="sb-cva.html">sb-cva</a>
       </li>
       <li>
-        <a href="datasets.html">All datasets and derived model</a>
+        <a href="sb-ibd.html">sb-ibd</a>
+      </li>
+      <li>
+        <a href="datasets.html">All datasets</a>
       </li>
       <!-- datasets:end -->
     </ul>
   </li>
   
   <li>
-    <a href="kpi-definitions.html">KPI definitions</a>
+    <a href="data-requirements.html">Data requirements</a>
   </li>
   <li>
     <a href="deidentification.html">De-identification</a>
@@ -135,12 +133,12 @@
       <!-- /HEADER CONTENT -->
       </div>  <!-- /container -->
     </div>  <!-- /segment-navbar -->
-    <!--status-bar-->
+    <!-- status-bar -->
 
     <div id="segment-breadcrumb" class="segment" data-fhir="generated">  <!-- segment-breadcrumb -->
       <div class="container">  <!-- container -->
         <ul class="breadcrumb">
-          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><a href='artifacts.html'><b>Artifacts Summary</b></a></li><li><b>Verrichting (model)</b></li>
+          <li><a href="toc.html"><b>Table of Contents</b></a></li><li><a href="artifacts.html"><b>Artifacts Summary</b></a></li><li><b>Verrichting (model)</b></li>
 
         </ul>
       </div>  <!-- /container -->
@@ -154,7 +152,7 @@
 
 <!-- layouts\layout-profile-mappings -->
 <div style="counter-reset: section 5" class="col-12">
-  <!--ReleaseHeader--><p id="publish-box">SIM on FHIR - Local Development build (v0.1.0) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://ig.santeon.nl/sim-on-fhir/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
+  <!-- ReleaseHeader --><p id="publish-box">SIM on FHIR - Local Development build (v0.1.0-snapshot-e3dc7be) built by the FHIR (HL7&reg; FHIR&reg; Standard) Build Tools. See the <a href="https://ig.santeon.nl/sim-on-fhir/history.html">Directory of published versions</a></p><!-- EndReleaseHeader -->
   
 
 
@@ -231,7 +229,7 @@
           
 
             as of 
-2026-12-01
+2026-12-02
 
           
         
@@ -250,127 +248,304 @@
 
 
   <h3>Mappings to Structures in this Implementation Guide</h3>
-<table border="0" fhir="generated-heirarchy" cellpadding="0" cellspacing="0" id="SIMVerrichtingMi" class="xhtTableBorder0" data-fhir="generated-heirarchy"><tr fhir="generated-heirarchy" class="xhtRowBorder1" data-fhir="generated-heirarchy"><th scope="col" style="" class="hierarchy xhtCellBorder0"><a href="https://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#table-views" title="The logical name of the element">Name</a></th><th scope="col" style="" class="hierarchy xhtCellBorder0 xhtCellLeftLine"><a href="StructureDefinition-procedure-san.html" title="Procedure (SAN)">FHIR-mapping naar ProcedureSan</a><a name="SIMVerrichtingToFHIR"> </a><span style="float: right"><a href="https://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#table-views" title="Legend for this format"><img src="http://hl7.org/fhir/R4/help16.png" alt="doco" onLoad="fhirTableInit(this)" style="background-color: inherit"/></a></span></th></tr>
+<div><fieldset style="border: none; padding: 0; margin: 0 0 4px 0; font-size: 11px; font-family: verdana" id="ctSIMVerrichtingMi"><legend style="float: left; padding: 0 6px 0 0; font-weight: bold">Show Mappings:</legend><label style="margin-right: 12px; white-space: nowrap"><input onClick="htColToggle(this)" checked="checked" type="checkbox" data-col-toggle="map-SIMVerrichtingToFHIR"/> FHIR-mapping naar ProcedureSan</label><label style="margin-right: 12px; white-space: nowrap"><input onClick="htColToggle(this)" checked="checked" type="checkbox" data-col-toggle="map-ProcedureSanFromSIMVerrichting"/> SIM Logical Model SIMVerrichting</label><label style="margin-right: 12px; white-space: nowrap"><input onClick="htColToggle(this)" checked="checked" type="checkbox" data-col-toggle="map-ProcedureSanFromSIMVerrichting"/> SIM Logical Model SIMVerrichting</label></fieldset>
+<table border="0" fhir="generated-heirarchy" cellpadding="0" cellspacing="0" id="SIMVerrichtingMi" class="xhtTableBorder0" data-fhir="generated-heirarchy"><tr fhir="generated-heirarchy" class="xhtRowBorder1" data-fhir="generated-heirarchy"><th scope="col" style="" class="hierarchy xhtCellBorder0"><a href="https://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#table-views" title="The logical name of the element">Name</a></th><th scope="col" style="" data-col="map-SIMVerrichtingToFHIR" class="hierarchy xhtCellBorder0 xhtCellLeftLine"><a href="StructureDefinition-procedure-san.html" title="Procedure (SAN)">FHIR-mapping naar ProcedureSan</a><a name="SIMVerrichtingToFHIR"> </a></th><th scope="col" style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine"><a href="StructureDefinition-sb-cva-procedure.html" title="Procedure (sb-cva)">SIM Logical Model SIMVerrichting</a><a name="ProcedureSanFromSIMVerrichting"> </a></th><th scope="col" style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine"><a href="StructureDefinition-sb-ibd-procedure.html" title="Procedure (sb-ibd)">SIM Logical Model SIMVerrichting</a><a name="ProcedureSanFromSIMVerrichting"> </a><span style="float: right"><a href="https://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#table-views" title="Legend for this format"><img src="http://hl7.org/fhir/R4/help16.png" alt="doco" onLoad="fhirTableInit(this)" style="background-color: inherit"/></a></span></th></tr>
 <tr fhir="generated-heirarchy" id="i-a" class="xhtRowBorder0 xhtRowEven" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck0.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><span class="xhtPieceBold">Mapping Comments</span></td>
-<td style="" class="hierarchy xhtCellBorder0 xhtCellLeftLine">Mapping van SIMVerrichting-elementen naar het Santeon FHIR-profiel ProcedureSan, inclusief harmonisatie met FHIR-standaarden en toelichting op benodigde conversies.</td></tr>
+<td style="" data-col="map-SIMVerrichtingToFHIR" class="hierarchy xhtCellBorder0 xhtCellLeftLine">Mapping van SIMVerrichting-elementen naar het Santeon FHIR-profiel ProcedureSan, inclusief harmonisatie met FHIR-standaarden en toelichting op benodigde conversies.</td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">Herkomst van de ProcedureSan-elementen in Verrichting (SIMVerrichting), met de conversietoelichting. Afgeleid van SIMVerrichtingToFHIR; wijzigingen alleen daar aanbrengen.</td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">Herkomst van de ProcedureSan-elementen in Verrichting (SIMVerrichting), met de conversietoelichting. Afgeleid van SIMVerrichtingToFHIR; wijzigingen alleen daar aanbrengen.</td></tr>
 <tr fhir="generated-heirarchy" id="i-b" class="xhtRowBorder0 xhtRowOdd" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck1.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_element.gif" alt="" style="background-color: #F7F7F7; background-color: inherit" title="Element" class="hierarchy"/> <a href="StructureDefinition-SIMVerrichting-definitions.html#SIMVerrichting" title="Generiek logisch model voor een verrichting binnen het Santeon Informatiemodel.">SIMVerrichting</a><a name="i-SIMVerrichting"> </a></td>
-<td style="" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
-<div></div></td></tr>
+<td style="" data-col="map-SIMVerrichtingToFHIR" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><ul></ul></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><ul></ul></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-ba" class="xhtRowBorder0 xhtRowEven" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck10.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_datatype.gif" alt="" style="background-color: white; background-color: inherit" title="Data Type" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">SIMVerrichting / </span><a href="StructureDefinition-SIMVerrichting-definitions.html#SIMVerrichting.VerrichtingID" title="Uniek ID (key) binnen patiënt per verrichting">VerrichtingID</a><a name="i-SIMVerrichting.VerrichtingID"> </a></td>
-<td style="" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
-<div><a href="StructureDefinition-procedure-san.html#Procedure.identifier" title="Procedure.identifier">Procedure.identifier</a><br/><span style="background-color: #fffde7"><i>Direct: samengestelde identifier (system|value); het waardedeel wordt gehasht volgens de ETL-specificatie.</i></span></div></td></tr>
+<td style="" data-col="map-SIMVerrichtingToFHIR" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><a href="StructureDefinition-procedure-san.html#Procedure.identifier" title="Procedure.identifier">Procedure.identifier</a><br/><span style="background-color: #fffde7"><i>Direct: samengestelde identifier (system|value); het waardedeel wordt gehasht volgens de ETL-specificatie.</i></span></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><a name="l450">​</a><a href="StructureDefinition-sb-cva-procedure.html#Procedure.identifier">Procedure.identifier</a></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><a name="l456">​</a><a href="StructureDefinition-sb-ibd-procedure.html#Procedure.identifier">Procedure.identifier</a></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-bb" class="xhtRowBorder0 xhtRowOdd" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck10.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_datatype.gif" alt="" style="background-color: #F7F7F7; background-color: inherit" title="Data Type" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">SIMVerrichting / </span><a href="StructureDefinition-SIMVerrichting-definitions.html#SIMVerrichting.ContactID" title="Uniek ID (key) binnen patiënt per contact">ContactID</a><a name="i-SIMVerrichting.ContactID"> </a></td>
-<td style="" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
-<div><a href="StructureDefinition-procedure-san.html#Procedure.encounter" title="Procedure.encounter">Procedure.encounter</a><br/><span style="background-color: #fffde7"><i>Structuurconversie: Encounter-reference op basis van ContactID.</i></span></div></td></tr>
+<td style="" data-col="map-SIMVerrichtingToFHIR" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><a href="StructureDefinition-procedure-san.html#Procedure.encounter" title="Procedure.encounter">Procedure.encounter</a><br/><span style="background-color: #fffde7"><i>Structuurconversie: Encounter-reference op basis van ContactID.</i></span></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><a href="StructureDefinition-sb-cva-procedure.html#Procedure.encounter">Procedure.encounter</a></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><a href="StructureDefinition-sb-ibd-procedure.html#Procedure.encounter">Procedure.encounter</a></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-bc" class="xhtRowBorder0 xhtRowEven" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck10.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_datatype.gif" alt="" style="background-color: white; background-color: inherit" title="Data Type" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">SIMVerrichting / </span><a href="StructureDefinition-SIMVerrichting-definitions.html#SIMVerrichting.OperatieID" title="Uniek ID (key) binnen patiënt per OK">OperatieID</a><a name="i-SIMVerrichting.OperatieID"> </a></td>
-<td style="" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
-<div></div></td></tr>
+<td style="" data-col="map-SIMVerrichtingToFHIR" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><ul></ul></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><ul></ul></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-bd" class="xhtRowBorder0 xhtRowOdd" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck10.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_datatype.gif" alt="" style="background-color: #F7F7F7; background-color: inherit" title="Data Type" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">SIMVerrichting / </span><a href="StructureDefinition-SIMVerrichting-definitions.html#SIMVerrichting.SubtrajectNummer" title="Identificatienummer van het DBC-subtraject">SubtrajectNummer</a><a name="i-SIMVerrichting.SubtrajectNummer"> </a></td>
-<td style="" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
-<div></div></td></tr>
+<td style="" data-col="map-SIMVerrichtingToFHIR" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><ul></ul></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><ul></ul></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-be" class="xhtRowBorder0 xhtRowEven" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck10.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_datatype.gif" alt="" style="background-color: white; background-color: inherit" title="Data Type" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">SIMVerrichting / </span><a href="StructureDefinition-SIMVerrichting-definitions.html#SIMVerrichting.PatientIdentificatienummer" title="Identificatienummer van de patiënt">PatientIdentificatienummer</a><a name="i-SIMVerrichting.PatientIdentificatienummer"> </a></td>
-<td style="" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
-<div><a href="StructureDefinition-procedure-san.html#Procedure.subject" title="Procedure.subject">Procedure.subject</a><br/><span style="background-color: #fffde7"><i>Structuurconversie: Patient-reference op basis van identificatienummer.</i></span></div></td></tr>
+<td style="" data-col="map-SIMVerrichtingToFHIR" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><a href="StructureDefinition-procedure-san.html#Procedure.subject" title="Procedure.subject">Procedure.subject</a><br/><span style="background-color: #fffde7"><i>Structuurconversie: Patient-reference op basis van identificatienummer.</i></span></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><a href="StructureDefinition-sb-cva-procedure.html#Procedure.subject">Procedure.subject</a></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><a name="l580">​</a><a href="StructureDefinition-sb-ibd-procedure.html#Procedure.subject">Procedure.subject</a></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-bf" class="xhtRowBorder0 xhtRowOdd" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck11.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img onClick="tableRowAction(this)" src="tbl_vjoin-open.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_datatype.gif" alt="" style="background-color: #F7F7F7; background-color: inherit" title="Data Type" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">SIMVerrichting / </span><a href="StructureDefinition-SIMVerrichting-definitions.html#SIMVerrichting.VerrichtingType" title="Type verrichting, gecodeerd met NZa, SNOMED CT en/of DHD. Meerdere coderingen worden alleen gecombineerd wanneer zij hetzelfde verrichtingsconcept vertegenwoordigen.">VerrichtingType</a><a name="i-SIMVerrichting.VerrichtingType"> </a></td>
-<td style="" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
-<div><a href="StructureDefinition-procedure-san.html#Procedure.code" title="Procedure.code">Procedure.code</a><br/><span style="background-color: #fffde7"><i>Direct: NZa-, SNOMED CT- en DHD-coderingen worden alleen gecombineerd wanneer zij hetzelfde concept vertegenwoordigen. Het SIM-systeem NZa wordt in de NZa-coding https://declaratie.nza.nl/zorgactiviteit, het systeem van de lokale ValueSet local-verrichting-codes-nza.</i></span></div></td></tr>
+<td style="" data-col="map-SIMVerrichtingToFHIR" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><a href="StructureDefinition-procedure-san.html#Procedure.code" title="Procedure.code">Procedure.code</a><br/><span style="background-color: #fffde7"><i>Direct: NZa-, SNOMED CT- en DHD-coderingen worden alleen gecombineerd wanneer zij hetzelfde concept vertegenwoordigen. Het SIM-systeem NZa wordt in de NZa-coding https://declaratie.nza.nl/zorgactiviteit, het systeem van de lokale ValueSet local-verrichting-codes-nza.</i></span></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><a href="StructureDefinition-sb-cva-procedure.html#Procedure.code">Procedure.code</a></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><a href="StructureDefinition-sb-ibd-procedure.html#Procedure.code">Procedure.code</a></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-bfa" class="xhtRowBorder0 xhtRowEven" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck110.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vline.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_primitive.png" alt="" style="background-color: white; background-color: inherit" title="Primitive Data Type" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">SIMVerrichting / VerrichtingType / </span><a href="StructureDefinition-SIMVerrichting-definitions.html#SIMVerrichting.VerrichtingType.id" title="Unique id for the element within a resource (for internal references). This may be any string value that does not contain spaces.">@id</a><a name="i-SIMVerrichting.VerrichtingType.id"> </a></td>
-<td style="" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
-<div></div></td></tr>
+<td style="" data-col="map-SIMVerrichtingToFHIR" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><ul></ul></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><ul></ul></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-bfb" class="xhtRowBorder0 xhtRowOdd" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck112.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vline.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_slice_extension.png" alt="" style="background-color: #F7F7F7; background-color: inherit" title="Extension Slice Definition" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">SIMVerrichting / VerrichtingType / </span><a href="StructureDefinition-SIMVerrichting-definitions.html#SIMVerrichting.VerrichtingType.extension" title="May be used to represent additional information that is not part of the basic definition of the element. To make the use of extensions safe and manageable, there is a strict set of governance  applied to the definition and use of extensions. Though any implementer can define an extension, there is a set of requirements that SHALL be met as part of the definition of the extension.">extension</a><a name="i-SIMVerrichting.VerrichtingType.extension"> </a></td>
-<td style="" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
-<div></div></td></tr>
+<td style="" data-col="map-SIMVerrichtingToFHIR" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><ul></ul></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><ul></ul></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-bfc" class="xhtRowBorder0 xhtRowEven" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck111.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vline.png" alt="" style="background-color: inherit" class="hierarchy"/><img onClick="tableRowAction(this)" src="tbl_vjoin-open.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_datatype.gif" alt="" style="background-color: white; background-color: inherit" title="Data Type" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">SIMVerrichting / VerrichtingType / </span><a href="StructureDefinition-SIMVerrichting-definitions.html#SIMVerrichting.VerrichtingType.coding" title="A reference to a code defined by a terminology system.">coding</a><a name="i-SIMVerrichting.VerrichtingType.coding"> </a></td>
-<td style="" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
-<div></div></td></tr>
+<td style="" data-col="map-SIMVerrichtingToFHIR" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><ul></ul></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><ul></ul></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-bfca" class="xhtRowBorder0 xhtRowOdd" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck1110.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vline.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vline.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_element.gif" alt="" style="background-color: #F7F7F7; background-color: inherit" title="Element" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">SIMVerrichting / VerrichtingType / coding / </span><a href="StructureDefinition-SIMVerrichting-definitions.html#SIMVerrichting.VerrichtingType.coding.system">system</a><a name="i-SIMVerrichting.VerrichtingType.coding.system"> </a></td>
-<td style="" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
-<div></div></td></tr>
+<td style="" data-col="map-SIMVerrichtingToFHIR" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><ul></ul></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><ul></ul></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-bfcb" class="xhtRowBorder0 xhtRowEven" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck1110.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vline.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vline.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_element.gif" alt="" style="background-color: white; background-color: inherit" title="Element" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">SIMVerrichting / VerrichtingType / coding / </span><a href="StructureDefinition-SIMVerrichting-definitions.html#SIMVerrichting.VerrichtingType.coding.code">code</a><a name="i-SIMVerrichting.VerrichtingType.coding.code"> </a></td>
-<td style="" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
-<div></div></td></tr>
+<td style="" data-col="map-SIMVerrichtingToFHIR" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><ul></ul></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><ul></ul></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-bfcc" class="xhtRowBorder0 xhtRowOdd" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck1100.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vline.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vline.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin_end.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_element.gif" alt="" style="background-color: #F7F7F7; background-color: inherit" title="Element" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">SIMVerrichting / VerrichtingType / coding / </span><a href="StructureDefinition-SIMVerrichting-definitions.html#SIMVerrichting.VerrichtingType.coding.display">display</a><a name="i-SIMVerrichting.VerrichtingType.coding.display"> </a></td>
-<td style="" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
-<div></div></td></tr>
+<td style="" data-col="map-SIMVerrichtingToFHIR" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><ul></ul></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><ul></ul></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-bfd" class="xhtRowBorder0 xhtRowEven" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck100.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vline.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin_end.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_primitive.png" alt="" style="background-color: white; background-color: inherit" title="Primitive Data Type" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">SIMVerrichting / VerrichtingType / </span><a href="StructureDefinition-SIMVerrichting-definitions.html#SIMVerrichting.VerrichtingType.text" title="A human language representation of the concept as seen/selected/uttered by the user who entered the data and/or which represents the intended meaning of the user.">text</a><a name="i-SIMVerrichting.VerrichtingType.text"> </a></td>
-<td style="" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
-<div></div></td></tr>
+<td style="" data-col="map-SIMVerrichtingToFHIR" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><ul></ul></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><ul></ul></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-bg" class="xhtRowBorder0 xhtRowOdd" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck10.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_primitive.png" alt="" style="background-color: #F7F7F7; background-color: inherit" title="Primitive Data Type" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">SIMVerrichting / </span><a href="StructureDefinition-SIMVerrichting-definitions.html#SIMVerrichting.VerrichtingAantal" title="Aantal verrichtingen">VerrichtingAantal</a><a name="i-SIMVerrichting.VerrichtingAantal"> </a></td>
-<td style="" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
-<div></div></td></tr>
+<td style="" data-col="map-SIMVerrichtingToFHIR" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><ul></ul></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><ul></ul></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-bh" class="xhtRowBorder0 xhtRowEven" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck10.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_primitive.png" alt="" style="background-color: white; background-color: inherit" title="Primitive Data Type" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">SIMVerrichting / </span><a href="StructureDefinition-SIMVerrichting-definitions.html#SIMVerrichting.VerrichtingStartDatum" title="Datum en eventueel tijd waarop de verrichting is gestart">VerrichtingStartDatum</a><a name="i-SIMVerrichting.VerrichtingStartDatum"> </a></td>
-<td style="" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
-<div>Procedure.performedPeriod.start<br/><span style="background-color: #fffde7"><i>Structuurconversie: bij een verrichting met tijdsduur performedPeriod.start, anders performedDateTime; dateshift volgens afzonderlijke transformatiespecificatie.</i></span></div></td></tr>
+<td style="" data-col="map-SIMVerrichtingToFHIR" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div>Procedure.performedPeriod.start<br/><span style="background-color: #fffde7"><i>Structuurconversie: bij een verrichting met tijdsduur performedPeriod.start, anders performedDateTime; dateshift volgens afzonderlijke transformatiespecificatie.</i></span></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><a name="l869">​</a><a href="StructureDefinition-sb-cva-procedure.html#Procedure.performed[x]:performedPeriod.start">Procedure.performed[x].start</a></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><a name="l875">​</a><a href="StructureDefinition-sb-ibd-procedure.html#Procedure.performed[x]:performedPeriod.start">Procedure.performed[x].start</a></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-bi" class="xhtRowBorder0 xhtRowOdd" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck10.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_primitive.png" alt="" style="background-color: #F7F7F7; background-color: inherit" title="Primitive Data Type" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">SIMVerrichting / </span><a href="StructureDefinition-SIMVerrichting-definitions.html#SIMVerrichting.VerrichtingEindDatum" title="Datum en eventueel tijd waarop de verrichting is beëindigd">VerrichtingEindDatum</a><a name="i-SIMVerrichting.VerrichtingEindDatum"> </a></td>
-<td style="" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
-<div>Procedure.performedPeriod.end<br/><span style="background-color: #fffde7"><i>Structuurconversie: bij een verrichting met tijdsduur performedPeriod.end, anders performedDateTime; dateshift volgens afzonderlijke transformatiespecificatie.</i></span></div></td></tr>
+<td style="" data-col="map-SIMVerrichtingToFHIR" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div>Procedure.performedPeriod.end<br/><span style="background-color: #fffde7"><i>Structuurconversie: bij een verrichting met tijdsduur performedPeriod.end, anders performedDateTime; dateshift volgens afzonderlijke transformatiespecificatie.</i></span></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><a name="l903">​</a><a href="StructureDefinition-sb-cva-procedure.html#Procedure.performed[x]:performedPeriod.end">Procedure.performed[x].end</a></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><a name="l909">​</a><a href="StructureDefinition-sb-ibd-procedure.html#Procedure.performed[x]:performedPeriod.end">Procedure.performed[x].end</a></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-bj" class="xhtRowBorder0 xhtRowEven" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck11.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img onClick="tableRowAction(this)" src="tbl_vjoin-open.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_datatype.gif" alt="" style="background-color: white; background-color: inherit" title="Data Type" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">SIMVerrichting / </span><a href="StructureDefinition-SIMVerrichting-definitions.html#SIMVerrichting.AanvragerSpecialisme" title="Medisch specialisme dat de verrichting heeft aangevraagd">AanvragerSpecialisme</a><a name="i-SIMVerrichting.AanvragerSpecialisme"> </a></td>
-<td style="" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
-<div><a href="StructureDefinition-procedure-san.html#Procedure.basedOn" title="Procedure.basedOn">Procedure.basedOn</a><br/><span style="background-color: #fffde7"><i>Structuurconversie: een contained ServiceRequest (status, intent = order, subject = dezelfde patiënt) met requester naar een contained PractitionerRole met specialty = AanvragerSpecialisme (AGB-specialismecode, systeem urn:oid:2.16.840.1.113883.2.4.6.7); basedOn verwijst naar die ServiceRequest; er wordt geen zorgverlener geïdentificeerd.</i></span></div></td></tr>
+<td style="" data-col="map-SIMVerrichtingToFHIR" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><a href="StructureDefinition-procedure-san.html#Procedure.basedOn" title="Procedure.basedOn">Procedure.basedOn</a><br/><span style="background-color: #fffde7"><i>Structuurconversie: een contained ServiceRequest (status, intent = order, subject = dezelfde patiënt) met requester naar een contained PractitionerRole met specialty = AanvragerSpecialisme (AGB-specialismecode, systeem urn:oid:2.16.840.1.113883.2.4.6.7); basedOn verwijst naar die ServiceRequest; er wordt geen zorgverlener geïdentificeerd.</i></span></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><a href="StructureDefinition-sb-cva-procedure.html#Procedure.basedOn">Procedure.basedOn</a></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><a href="StructureDefinition-sb-ibd-procedure.html#Procedure.basedOn">Procedure.basedOn</a></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-bja" class="xhtRowBorder0 xhtRowOdd" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck110.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vline.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_primitive.png" alt="" style="background-color: #F7F7F7; background-color: inherit" title="Primitive Data Type" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">SIMVerrichting / AanvragerSpecialisme / </span><a href="StructureDefinition-SIMVerrichting-definitions.html#SIMVerrichting.AanvragerSpecialisme.id" title="Unique id for the element within a resource (for internal references). This may be any string value that does not contain spaces.">@id</a><a name="i-SIMVerrichting.AanvragerSpecialisme.id"> </a></td>
-<td style="" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
-<div></div></td></tr>
+<td style="" data-col="map-SIMVerrichtingToFHIR" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><ul></ul></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><ul></ul></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-bjb" class="xhtRowBorder0 xhtRowEven" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck112.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vline.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_slice_extension.png" alt="" style="background-color: white; background-color: inherit" title="Extension Slice Definition" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">SIMVerrichting / AanvragerSpecialisme / </span><a href="StructureDefinition-SIMVerrichting-definitions.html#SIMVerrichting.AanvragerSpecialisme.extension" title="May be used to represent additional information that is not part of the basic definition of the element. To make the use of extensions safe and manageable, there is a strict set of governance  applied to the definition and use of extensions. Though any implementer can define an extension, there is a set of requirements that SHALL be met as part of the definition of the extension.">extension</a><a name="i-SIMVerrichting.AanvragerSpecialisme.extension"> </a></td>
-<td style="" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
-<div></div></td></tr>
+<td style="" data-col="map-SIMVerrichtingToFHIR" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><ul></ul></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><ul></ul></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-bjc" class="xhtRowBorder0 xhtRowOdd" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck111.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vline.png" alt="" style="background-color: inherit" class="hierarchy"/><img onClick="tableRowAction(this)" src="tbl_vjoin-open.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_datatype.gif" alt="" style="background-color: #F7F7F7; background-color: inherit" title="Data Type" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">SIMVerrichting / AanvragerSpecialisme / </span><a href="StructureDefinition-SIMVerrichting-definitions.html#SIMVerrichting.AanvragerSpecialisme.coding" title="A reference to a code defined by a terminology system.">coding</a><a name="i-SIMVerrichting.AanvragerSpecialisme.coding"> </a></td>
-<td style="" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
-<div></div></td></tr>
+<td style="" data-col="map-SIMVerrichtingToFHIR" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><ul></ul></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><ul></ul></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-bjca" class="xhtRowBorder0 xhtRowEven" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck1110.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vline.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vline.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_element.gif" alt="" style="background-color: white; background-color: inherit" title="Element" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">SIMVerrichting / AanvragerSpecialisme / coding / </span><a href="StructureDefinition-SIMVerrichting-definitions.html#SIMVerrichting.AanvragerSpecialisme.coding.system">system</a><a name="i-SIMVerrichting.AanvragerSpecialisme.coding.system"> </a></td>
-<td style="" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
-<div></div></td></tr>
+<td style="" data-col="map-SIMVerrichtingToFHIR" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><ul></ul></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><ul></ul></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-bjcb" class="xhtRowBorder0 xhtRowOdd" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck1100.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vline.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vline.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin_end.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_element.gif" alt="" style="background-color: #F7F7F7; background-color: inherit" title="Element" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">SIMVerrichting / AanvragerSpecialisme / coding / </span><a href="StructureDefinition-SIMVerrichting-definitions.html#SIMVerrichting.AanvragerSpecialisme.coding.code">code</a><a name="i-SIMVerrichting.AanvragerSpecialisme.coding.code"> </a></td>
-<td style="" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
-<div></div></td></tr>
+<td style="" data-col="map-SIMVerrichtingToFHIR" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><ul></ul></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><ul></ul></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-bjd" class="xhtRowBorder0 xhtRowEven" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck100.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vline.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin_end.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_primitive.png" alt="" style="background-color: white; background-color: inherit" title="Primitive Data Type" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">SIMVerrichting / AanvragerSpecialisme / </span><a href="StructureDefinition-SIMVerrichting-definitions.html#SIMVerrichting.AanvragerSpecialisme.text" title="A human language representation of the concept as seen/selected/uttered by the user who entered the data and/or which represents the intended meaning of the user.">text</a><a name="i-SIMVerrichting.AanvragerSpecialisme.text"> </a></td>
-<td style="" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
-<div></div></td></tr>
+<td style="" data-col="map-SIMVerrichtingToFHIR" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><ul></ul></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><ul></ul></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-bk" class="xhtRowBorder0 xhtRowOdd" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck11.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img onClick="tableRowAction(this)" src="tbl_vjoin-open.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_datatype.gif" alt="" style="background-color: #F7F7F7; background-color: inherit" title="Data Type" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">SIMVerrichting / </span><a href="StructureDefinition-SIMVerrichting-definitions.html#SIMVerrichting.UitvoerderSpecialisme" title="Medisch specialisme dat de verrichting heeft uitgevoerd">UitvoerderSpecialisme</a><a name="i-SIMVerrichting.UitvoerderSpecialisme"> </a></td>
-<td style="" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
-<div><a href="StructureDefinition-procedure-san.html#Procedure.performer.actor" title="Procedure.performer.actor">Procedure.performer.actor</a><br/><span style="background-color: #fffde7"><i>Structuurconversie: een contained PractitionerRole met specialty = UitvoerderSpecialisme (AGB-specialismecode, systeem urn:oid:2.16.840.1.113883.2.4.6.7); performer.actor verwijst naar die PractitionerRole; er wordt geen zorgverlener geïdentificeerd.</i></span></div></td></tr>
+<td style="" data-col="map-SIMVerrichtingToFHIR" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><a href="StructureDefinition-procedure-san.html#Procedure.performer.actor" title="Procedure.performer.actor">Procedure.performer.actor</a><br/><span style="background-color: #fffde7"><i>Structuurconversie: een contained PractitionerRole met specialty = UitvoerderSpecialisme (AGB-specialismecode, systeem urn:oid:2.16.840.1.113883.2.4.6.7); performer.actor verwijst naar die PractitionerRole; er wordt geen zorgverlener geïdentificeerd.</i></span></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><a name="l1143">​</a><a href="StructureDefinition-sb-cva-procedure.html#Procedure.performer.actor">Procedure.performer.actor</a></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><a name="l1149">​</a><a href="StructureDefinition-sb-ibd-procedure.html#Procedure.performer.actor">Procedure.performer.actor</a></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-bka" class="xhtRowBorder0 xhtRowEven" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck110.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vline.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_primitive.png" alt="" style="background-color: white; background-color: inherit" title="Primitive Data Type" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">SIMVerrichting / UitvoerderSpecialisme / </span><a href="StructureDefinition-SIMVerrichting-definitions.html#SIMVerrichting.UitvoerderSpecialisme.id" title="Unique id for the element within a resource (for internal references). This may be any string value that does not contain spaces.">@id</a><a name="i-SIMVerrichting.UitvoerderSpecialisme.id"> </a></td>
-<td style="" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
-<div></div></td></tr>
+<td style="" data-col="map-SIMVerrichtingToFHIR" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><ul></ul></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><ul></ul></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-bkb" class="xhtRowBorder0 xhtRowOdd" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck112.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vline.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_slice_extension.png" alt="" style="background-color: #F7F7F7; background-color: inherit" title="Extension Slice Definition" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">SIMVerrichting / UitvoerderSpecialisme / </span><a href="StructureDefinition-SIMVerrichting-definitions.html#SIMVerrichting.UitvoerderSpecialisme.extension" title="May be used to represent additional information that is not part of the basic definition of the element. To make the use of extensions safe and manageable, there is a strict set of governance  applied to the definition and use of extensions. Though any implementer can define an extension, there is a set of requirements that SHALL be met as part of the definition of the extension.">extension</a><a name="i-SIMVerrichting.UitvoerderSpecialisme.extension"> </a></td>
-<td style="" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
-<div></div></td></tr>
+<td style="" data-col="map-SIMVerrichtingToFHIR" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><ul></ul></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><ul></ul></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-bkc" class="xhtRowBorder0 xhtRowEven" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck111.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vline.png" alt="" style="background-color: inherit" class="hierarchy"/><img onClick="tableRowAction(this)" src="tbl_vjoin-open.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_datatype.gif" alt="" style="background-color: white; background-color: inherit" title="Data Type" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">SIMVerrichting / UitvoerderSpecialisme / </span><a href="StructureDefinition-SIMVerrichting-definitions.html#SIMVerrichting.UitvoerderSpecialisme.coding" title="A reference to a code defined by a terminology system.">coding</a><a name="i-SIMVerrichting.UitvoerderSpecialisme.coding"> </a></td>
-<td style="" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
-<div></div></td></tr>
+<td style="" data-col="map-SIMVerrichtingToFHIR" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><ul></ul></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><ul></ul></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-bkca" class="xhtRowBorder0 xhtRowOdd" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck1110.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vline.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vline.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_element.gif" alt="" style="background-color: #F7F7F7; background-color: inherit" title="Element" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">SIMVerrichting / UitvoerderSpecialisme / coding / </span><a href="StructureDefinition-SIMVerrichting-definitions.html#SIMVerrichting.UitvoerderSpecialisme.coding.system">system</a><a name="i-SIMVerrichting.UitvoerderSpecialisme.coding.system"> </a></td>
-<td style="" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
-<div></div></td></tr>
+<td style="" data-col="map-SIMVerrichtingToFHIR" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><ul></ul></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><ul></ul></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-bkcb" class="xhtRowBorder0 xhtRowEven" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck1100.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vline.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vline.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin_end.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_element.gif" alt="" style="background-color: white; background-color: inherit" title="Element" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">SIMVerrichting / UitvoerderSpecialisme / coding / </span><a href="StructureDefinition-SIMVerrichting-definitions.html#SIMVerrichting.UitvoerderSpecialisme.coding.code">code</a><a name="i-SIMVerrichting.UitvoerderSpecialisme.coding.code"> </a></td>
-<td style="" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
-<div></div></td></tr>
+<td style="" data-col="map-SIMVerrichtingToFHIR" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><ul></ul></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><ul></ul></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-bkd" class="xhtRowBorder0 xhtRowOdd" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck100.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vline.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin_end.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_primitive.png" alt="" style="background-color: #F7F7F7; background-color: inherit" title="Primitive Data Type" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">SIMVerrichting / UitvoerderSpecialisme / </span><a href="StructureDefinition-SIMVerrichting-definitions.html#SIMVerrichting.UitvoerderSpecialisme.text" title="A human language representation of the concept as seen/selected/uttered by the user who entered the data and/or which represents the intended meaning of the user.">text</a><a name="i-SIMVerrichting.UitvoerderSpecialisme.text"> </a></td>
-<td style="" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
-<div></div></td></tr>
+<td style="" data-col="map-SIMVerrichtingToFHIR" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><ul></ul></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><ul></ul></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-bl" class="xhtRowBorder0 xhtRowEven" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck01.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img onClick="tableRowAction(this)" src="tbl_vjoin_end-open.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_datatype.gif" alt="" style="background-color: white; background-color: inherit" title="Data Type" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">SIMVerrichting / </span><a href="StructureDefinition-SIMVerrichting-definitions.html#SIMVerrichting.VerrichtingCategorie" title="Duiding tot welke zorgprofielklasse een verrichting behoort">VerrichtingCategorie</a><a name="i-SIMVerrichting.VerrichtingCategorie"> </a></td>
-<td style="" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
-<div><a href="StructureDefinition-procedure-san.html#Procedure.category" title="Procedure.category">Procedure.category</a><br/><span style="background-color: #fffde7"><i>Direct: SIM CodeableConcept wordt overgenomen als FHIR CodeableConcept.</i></span></div></td></tr>
+<td style="" data-col="map-SIMVerrichtingToFHIR" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><a href="StructureDefinition-procedure-san.html#Procedure.category" title="Procedure.category">Procedure.category</a><br/><span style="background-color: #fffde7"><i>Direct: SIM CodeableConcept wordt overgenomen als FHIR CodeableConcept.</i></span></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><a href="StructureDefinition-sb-cva-procedure.html#Procedure.category">Procedure.category</a></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><a href="StructureDefinition-sb-ibd-procedure.html#Procedure.category">Procedure.category</a></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-bla" class="xhtRowBorder0 xhtRowOdd" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck010.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_blank.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_primitive.png" alt="" style="background-color: #F7F7F7; background-color: inherit" title="Primitive Data Type" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">SIMVerrichting / VerrichtingCategorie / </span><a href="StructureDefinition-SIMVerrichting-definitions.html#SIMVerrichting.VerrichtingCategorie.id" title="Unique id for the element within a resource (for internal references). This may be any string value that does not contain spaces.">@id</a><a name="i-SIMVerrichting.VerrichtingCategorie.id"> </a></td>
-<td style="" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
-<div></div></td></tr>
+<td style="" data-col="map-SIMVerrichtingToFHIR" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><ul></ul></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><ul></ul></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-blb" class="xhtRowBorder0 xhtRowEven" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck012.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_blank.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_slice_extension.png" alt="" style="background-color: white; background-color: inherit" title="Extension Slice Definition" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">SIMVerrichting / VerrichtingCategorie / </span><a href="StructureDefinition-SIMVerrichting-definitions.html#SIMVerrichting.VerrichtingCategorie.extension" title="May be used to represent additional information that is not part of the basic definition of the element. To make the use of extensions safe and manageable, there is a strict set of governance  applied to the definition and use of extensions. Though any implementer can define an extension, there is a set of requirements that SHALL be met as part of the definition of the extension.">extension</a><a name="i-SIMVerrichting.VerrichtingCategorie.extension"> </a></td>
-<td style="" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
-<div></div></td></tr>
+<td style="" data-col="map-SIMVerrichtingToFHIR" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><ul></ul></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><ul></ul></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-blc" class="xhtRowBorder0 xhtRowOdd" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck011.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_blank.png" alt="" style="background-color: inherit" class="hierarchy"/><img onClick="tableRowAction(this)" src="tbl_vjoin-open.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_datatype.gif" alt="" style="background-color: #F7F7F7; background-color: inherit" title="Data Type" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">SIMVerrichting / VerrichtingCategorie / </span><a href="StructureDefinition-SIMVerrichting-definitions.html#SIMVerrichting.VerrichtingCategorie.coding" title="A reference to a code defined by a terminology system.">coding</a><a name="i-SIMVerrichting.VerrichtingCategorie.coding"> </a></td>
-<td style="" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
-<div></div></td></tr>
+<td style="" data-col="map-SIMVerrichtingToFHIR" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><ul></ul></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><ul></ul></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-blca" class="xhtRowBorder0 xhtRowEven" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck0110.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_blank.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vline.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_element.gif" alt="" style="background-color: white; background-color: inherit" title="Element" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">SIMVerrichting / VerrichtingCategorie / coding / </span><a href="StructureDefinition-SIMVerrichting-definitions.html#SIMVerrichting.VerrichtingCategorie.coding.system">system</a><a name="i-SIMVerrichting.VerrichtingCategorie.coding.system"> </a></td>
-<td style="" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
-<div></div></td></tr>
+<td style="" data-col="map-SIMVerrichtingToFHIR" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><ul></ul></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><ul></ul></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-blcb" class="xhtRowBorder0 xhtRowOdd" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck0110.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_blank.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vline.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_element.gif" alt="" style="background-color: #F7F7F7; background-color: inherit" title="Element" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">SIMVerrichting / VerrichtingCategorie / coding / </span><a href="StructureDefinition-SIMVerrichting-definitions.html#SIMVerrichting.VerrichtingCategorie.coding.code">code</a><a name="i-SIMVerrichting.VerrichtingCategorie.coding.code"> </a></td>
-<td style="" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
-<div></div></td></tr>
+<td style="" data-col="map-SIMVerrichtingToFHIR" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><ul></ul></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><ul></ul></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-blcc" class="xhtRowBorder0 xhtRowEven" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck0100.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_blank.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vline.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin_end.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_element.gif" alt="" style="background-color: white; background-color: inherit" title="Element" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">SIMVerrichting / VerrichtingCategorie / coding / </span><a href="StructureDefinition-SIMVerrichting-definitions.html#SIMVerrichting.VerrichtingCategorie.coding.display">display</a><a name="i-SIMVerrichting.VerrichtingCategorie.coding.display"> </a></td>
-<td style="" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
-<div></div></td></tr>
+<td style="" data-col="map-SIMVerrichtingToFHIR" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><ul></ul></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><ul></ul></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-bld" class="xhtRowBorder0 xhtRowOdd" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck000.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_blank.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin_end.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_primitive.png" alt="" style="background-color: #F7F7F7; background-color: inherit" title="Primitive Data Type" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">SIMVerrichting / VerrichtingCategorie / </span><a href="StructureDefinition-SIMVerrichting-definitions.html#SIMVerrichting.VerrichtingCategorie.text" title="A human language representation of the concept as seen/selected/uttered by the user who entered the data and/or which represents the intended meaning of the user.">text</a><a name="i-SIMVerrichting.VerrichtingCategorie.text"> </a></td>
-<td style="" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
-<div></div></td></tr>
-<tr fhir="generated-heirarchy" data-fhir="generated-heirarchy"><td colspan="2" class="hierarchy"><br/><a href="https://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#table-views" title="Legend for this format"><img src="http://hl7.org/fhir/R4/help16.png" alt="doco" style="background-color: inherit"/> Documentation for this format</a></td></tr></table><h3>Mappings to other Structures</h3>
+<td style="" data-col="map-SIMVerrichtingToFHIR" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><ul></ul></div></td>
+<td style="" data-col="map-ProcedureSanFromSIMVerrichting" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
+<div><ul></ul></div></td></tr>
+<tr fhir="generated-heirarchy" data-fhir="generated-heirarchy"><td colspan="4" class="hierarchy"><br/><a href="https://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#table-views" title="Legend for this format"><img src="http://hl7.org/fhir/R4/help16.png" alt="doco" style="background-color: inherit"/> Documentation for this format</a></td></tr></table><script type="text/javascript">  // 5e3adf73-359d-459b-a07d-e5dcd04ef6ca
+if (typeof htColToggle === 'undefined') {
+  window.htColApply = function(k, show) {
+    document.querySelectorAll('[data-col="'+k+'"]').forEach(function(c) { c.style.display = show ? '' : 'none'; });
+    document.querySelectorAll('input[data-col-toggle="'+k+'"]').forEach(function(c) { c.checked = show; });
+  };
+  window.htColToggle = function(cb) {
+    var k = cb.getAttribute('data-col-toggle');
+    try { if (cb.checked) { localStorage.removeItem('ht-col-'+k); } else { localStorage.setItem('ht-col-'+k, 'false'); } } catch (e) { }
+    htColApply(k, cb.checked);
+  };
+}
+document.querySelectorAll('#ctSIMVerrichtingMi input[data-col-toggle]').forEach(function(cb) {
+  var k = cb.getAttribute('data-col-toggle');
+  var s = null;
+  try { s = localStorage.getItem('ht-col-'+k); } catch (e) { }
+  if (s === 'false') { htColApply(k, false); }
+});
+</script></div><h3>Mappings to other Structures</h3>
 <table border="0" fhir="generated-heirarchy" cellpadding="0" cellspacing="0" id="SIMVerrichtingMe" class="xhtTableBorder0" data-fhir="generated-heirarchy"><tr fhir="generated-heirarchy" class="xhtRowBorder1" data-fhir="generated-heirarchy"><th scope="col" style="" class="hierarchy xhtCellBorder0"><a href="https://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#table-views" title="The logical name of the element">Name</a></th><th scope="col" style="" class="hierarchy xhtCellBorder0 xhtCellLeftLine"><a href="http://ig.nictiz.nl/gbb/1.0.0-alpha.2/StructureDefinition-LogicalModelProcedure.html" title="LogicalModelProcedure">Nictiz GBB-afsprakenmodel</a><a name="SIMVerrichtingToGBB"> </a><span style="float: right"><a href="https://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#table-views" title="Legend for this format"><img src="http://hl7.org/fhir/R4/help16.png" alt="doco" onLoad="fhirTableInit(this)" style="background-color: inherit"/></a></span></th></tr>
 <tr fhir="generated-heirarchy" id="e-a" class="xhtRowBorder0 xhtRowEven" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck0.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><span class="xhtPieceBold">Mapping Comments</span></td>
 <td style="" class="hierarchy xhtCellBorder0 xhtCellLeftLine">Semantische vergelijking tussen SIMVerrichting en Nictiz GBB Procedure (referentieversie 1.0.0-alpha.2). Legt per element binnen de IBD-scope de uitkomst van de vergelijking vast. Equivalent betekent dat het element is beoordeeld en er geen relevant semantisch verschil is vastgesteld. &#x1F7E1; Verschil vastgesteld of nader te beoordelen.</td></tr>
@@ -626,17 +801,17 @@
     </div>  <!-- /container -->
   </div>  <!-- /segment-content -->
 
-  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
-  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
-  <script type="text/javascript" src="assets/js/flags.js"> </script>
+  <script src="assets/js/jquery.js" type="text/javascript"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script src="assets/js/jquery-ui.min.js" type="text/javascript"> </script>
+  <script src="assets/js/flags.js" type="text/javascript"> </script>
 
-  <script type="text/javascript" src="assets/js/tabs.js"> </script>
+  <script src="assets/js/tabs.js" type="text/javascript"> </script>
 
-  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
-  <script type="text/javascript" src="assets/js/togglechanges.js"> </script>
-  <script type="text/javascript" src="assets/js/requirements-table.js"> </script>
+  <script src="assets/js/window-hash.js" type="text/javascript"> </script>
+  <script src="assets/js/togglechanges.js" type="text/javascript"> </script>
+  <script src="assets/js/requirements-table.js" type="text/javascript"> </script>
   <a name="bottom"> </a>
-  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+  <div igtool="footer" id="segment-footer" class="segment">  <!-- segment-footer -->
     <div class="container" data-fhir="generated">  <!-- container -->
 
       <div class="inner-wrapper">
@@ -644,11 +819,11 @@
 
 
 
-          IG © 2025+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.santeon.nl">Santeon</a>.  
-          Package santeon.sim-on-fhir#0.1.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          IG &copy; 2025+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.santeon.nl">Santeon</a>.  
+          Package santeon.sim-on-fhir#0.1.0-snapshot-e3dc7be based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
           Generated 
-  <span title="2026-12-01 15:21:00 +0000">
-    2026-12-01
+  <span title="2026-12-02 10:00:00 +0000">
+    2026-12-02
   </span>
 
           <br/>
@@ -672,14 +847,13 @@
   <!-- Bootstrap core JavaScript
   ================================================== -->
   <!-- Placed at the end of the document so the pages load faster -->
-  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
-  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
-  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
-  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
-  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
-  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <script src="assets/js/bootstrap.min.js" type="text/javascript"> </script>
+  <script src="assets/js/respond.min.js" type="text/javascript"> </script>
+  <script src="assets/js/anchor.min.js" type="text/javascript"> </script>
+  <script src="assets/js/clipboard.min.js" type="text/javascript"> </script>
+  <script src="assets/js/clipboard-btn.js" type="text/javascript"> </script>
+  <script src="assets/js/anchor-hover.js" type="text/javascript"> </script>
   <!-- Analytics Below
   ================================================== -->
   </body>
 </html>
-

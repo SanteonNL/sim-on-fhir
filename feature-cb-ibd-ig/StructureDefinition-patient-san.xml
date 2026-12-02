@@ -15,11 +15,11 @@
     <valueCanonical value="http://hl7.eu/fhir/base/StructureDefinition/patient-eu-core"/>
   </extension>
   <url value="https://ig.santeon.nl/sim-on-fhir/StructureDefinition/patient-san"/>
-  <version value="0.1.0"/>
+  <version value="0.1.0-snapshot-e3dc7be"/>
   <name value="PatientSan"/>
   <title value="Patient (SAN)"/>
   <status value="draft"/>
-  <date value="2026-12-01T15:21:04+00:00"/>
+  <date value="2026-12-02T10:00:26+00:00"/>
   <publisher value="Santeon"/>
   <contact>
     <name value="Santeon"/>
@@ -45,7 +45,7 @@
   </mapping>
   <mapping>
     <identity value="PatientSanToNlCore"/>
-    <uri value="http://ig.nictiz.nl/gbb/StructureDefinition/nl-core-Patient"/>
+    <uri value="https://ig.santeon.nl/sim-on-fhir/StructureDefinition/SIMPatient"/>
     <name value="Nictiz nl-core-Patient"/>
     <comment value="Technische delta-analyse tussen PatientSan en Nictiz nl-core-Patient (referentieversie 1.0.0-alpha.2). Legt per FHIR-element binnen de IBD-scope de uitkomst van de vergelijking vast. Equivalent betekent dat het element is beoordeeld en er geen relevant technisch verschil is vastgesteld. 🟡 Verschil vastgesteld of nader te beoordelen."/>
   </mapping>
