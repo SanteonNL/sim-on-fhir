@@ -1,4 +1,4 @@
-# Procedure code (sb-cva) - SIM on FHIR v0.1.0-snapshot-863601d
+# Procedure code (sb-cva) - SIM on FHIR v0.1.0-snapshot-e8e894c
 
 ## ValueSet: Procedure code (sb-cva) 
 
@@ -25,12 +25,12 @@
   "resourceType" : "ValueSet",
   "id" : "sb-cva-procedure-code",
   "url" : "https://ig.santeon.nl/sim-on-fhir/ValueSet/sb-cva-procedure-code",
-  "version" : "0.1.0-snapshot-863601d",
+  "version" : "0.1.0-snapshot-e8e894c",
   "name" : "SbCvaProcedureCode",
   "title" : "Procedure code (sb-cva)",
   "status" : "draft",
   "experimental" : false,
-  "date" : "2026-12-02T11:14:54+00:00",
+  "date" : "2026-12-04T12:01:34+00:00",
   "publisher" : "Santeon",
   "contact" : [{
     "name" : "Santeon",
