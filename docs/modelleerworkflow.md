@@ -1,51 +1,31 @@
 # Modelleerworkflow SIM-on-FHIR
 
-Gebruik deze workflow als een indicator gegevens nodig heeft die nog niet in
-het SIM Logical Model of het FHIR-profiel staan. Je werkt in drie stappen:
-**gegevens bepalen → SIM Logical Model bijwerken → DataRequirements vastleggen**.
-Daarna genereer en controleer je het resultaat.
-
-Als voorbeeld gebruiken we **K3.6.3** (calprotectine vóór een scopie).
-
-| Map | Wat staat erin | Pas je aan? |
-|---|---|---|
-| `input/fsh/sim/` | SIM Logical Models, met hun mappings (1 t/m 3) | Ja |
-| `input/fsh/fhir/` | Santeon FHIR-profielen (`<Resource>San.fsh`) | Alleen bij een extra profielregel of Mapping 2 |
-| `input/fsh/definitions/` | `DataRequirements.fsh`, `ObservationDefinitions.fsh`, `external-definitions.yaml` | Ja |
-| `input/fsh/datasets/` | Eén bestand per dataset (`sb-ibd.fsh`, ...) | Ja |
-| `input/fsh/generated/` en het blok Mapping 1 in elk profiel | Output van de generator | **Nooit** |
+Begin bij de indicator en zoek de benodigde gegevens op in het huidige SIM. **De betekenis van het gegeven bepaalt het logische bouwblok.** Gebruik het Nictiz GBB-afsprakenmodel als referentie voor die keuze. Leg daarna vast hoe het logische element samenhangt met de huidige SIM CSV, de GBB en FHIR.
 
 ## 1. Bepaal welke gegevens de indicator nodig heeft
 
 Zoek de leidende indicatordefinitie op in de **HipsETL**-repository:
 
-- `indicatoren/definities/sb-<dataset>/<indicator>.yaml`
+- `HipsETL/indicatoren/definities/sb-<dataset>/<indicator>.yaml`
 
 Noteer:
 
 - **Populatie:** wie telt mee (dit hoort meestal al bij de cohort-Group van de dataset).
-- **Filters:** codes, periode en voorwaarden, zoals `date ≥ 2018-01-01`.
-- **Velden:** welke gegevens de berekening nodig heeft, per FHIR-resource.
-- **Relaties:** voorwaarden tussen gegevens die FHIR niet kan zoeken, zoals
-  "binnen 90 dagen vóór de scopie" of "laatste meting per patiënt". Die worden
-  later een `postFilter`.
+- **Gegevens:** Welke gegevens zijn nodig voor selectie, koppeling en berekening? Zoek de bijbehorende kolommen op in de huidige SIM CSV.
+- **Filters:** Welke codes, perioden en voorwaarden gelden? Benoem op welk gegeven elke voorwaarde van toepassing is.
+- **Relaties:** Welke gegevens moeten bij elkaar horen en binnen welke termijn? Voorwaarden tussen gegevens die FHIR niet kan zoeken, die worden later een `postFilter`.
 
-*K3.6.3:* scopieën (`Procedure`, uit K3.1.2) en calprotectinemetingen
-(`Observation`, LOINC `38445-3`, vanaf 2018) met `code`, `value[x]`,
-`effective[x]` en `subject`; relatie: meting binnen 90 dagen vóór de scopie.
+Bij K3.6.3 moet je een calprotectinemeting kunnen koppelen aan een scopie van dezelfde patiënt. Daarvoor heb je onder meer het meetmoment en de startdatum van de scopie nodig. Controleer of het zoekvenster metingen tot 90 dagen vóór de eerste toegestane scopiedatum omvat.
 
-## 2. Controleer en vul het SIM Logical Model aan
+## 2. Hergebruik het SIM-element of modelleer wat ontbreekt
 
-### 2.1 Hergebruik wat er al is
+**Hergebruik.** Zoek per benodigd veld het SIM-element op in `input/fsh/sim/SIM<Bouwblok>.fsh`. Heeft een bestaand element dezelfde betekenis, hoort het bij het juiste bouwblok en dekken de bestaande mappings het gebruik voor deze indicator? Hergebruik het element. Zijn alle benodigde gegevens gedekt, ga dan naar stap 3.
 
-Zoek per benodigd veld het SIM-element op in `input/fsh/sim/SIM<Bouwblok>.fsh`
-en controleer in **Mapping 3** naar welk FHIR-element het gaat. Staan alle
-velden er al, met het juiste FHIR-doelpad? Ga dan direct naar stap 3.
+**Nieuw of gewijzigd gegeven.** Werk per gegeven in deze volgorde:
 
-### 2.2 Voeg een ontbrekend veld toe
-
-Werk in het Logical Model van het juiste bouwblok. Voeg het element toe met
-naam, cardinaliteit, datatype, korte omschrijving en eventueel een binding:
+1. **Bepaal wat de bronwaarde beschrijft.** Gebruik de indicatordefinitie, de betekenis van het SIM-veld en zo nodig de ETL1-transformatie of informatie van data-analisten. Van welk bouwblok is dit een eigenschap?
+2. **Kies het logische bouwblok met de GBB als referentie.** Zoek het gegeven op in de gebruikte GBB-versie. Komen betekenis en object overeen, volg dan de GBB-indeling. Ontbreekt een passend element of verschilt de betekenis, kies dan het bouwblok dat het gegeven inhoudelijk beschrijft en licht de keuze toe.
+3. **Leg het element en de mappings vast.** Werk in `input/fsh/sim/SIM<Bouwblok>.fsh`. Geef het element een naam, cardinaliteit, datatype, korte omschrijving en waar nodig een terminologiebinding.
 
 ```fsh
 * MetingDatumTijd 0..1 dateTime "Datum en eventueel tijd van het meetmoment"
@@ -54,14 +34,11 @@ naam, cardinaliteit, datatype, korte omschrijving en eventueel een binding:
 
 Leg daarna in hetzelfde bestand de drie mappings vast:
 
-| Mapping | Wat leg je vast | Voorbeeld |
+| Mapping in het Logical Model | Wat leg je vast | Voorbeeld |
 |---|---|---|
-| **1. SIM CSV** | De bronkolom: `"<CSV-bestand>;<kolom>"` | `* MetingDatumTijd -> "AlgemeneMeting;MetingDatumTijd"` |
-| **2. Nictiz GBB** | De vergelijking met het GBB-afsprakenmodel en de referentieversie. Gebruik `Equivalent` als het overeenkomt, of 🟡 met korte uitleg bij een verschil of open punt. Ontbreekt een passend GBB-model, licht dat kort toe. | |
-| **3. Santeon FHIR** | Het FHIR-doelpad + een toelichting die begint met een conversielabel | `* MetingDatumTijd -> "Observation.effectiveDateTime" "Direct: SIM dateTime wordt overgenomen als FHIR dateTime."` |
-
-Gebruik in Mapping 3 een **specifiek** doelpad als het type vastligt
-(`Observation.effectiveDateTime`, niet `Observation.effective[x]`).
+| **1. SIM CSV** | De bronkolom: `"<CSV-model>;<veld>"` | `* MetingDatumTijd -> "AlgemeneMeting;MetingDatumTijd"` |
+| **2. Nictiz GBB** | De vergelijking met het GBB-afsprakenmodel en de referentieversie. Gebruik `Equivalent` als het overeenkomt, of 🟡 met korte uitleg bij een verschil, een open punt of een ontbrekend GBB-element. Ontbreekt een passend GBB-model, licht dat kort toe. | |
+| **3. Santeon FHIR** | Het FHIR-doelpad + een toelichting die begint met een **conversielabel** | `* MetingDatumTijd -> "Observation.effectiveDateTime" "Direct: SIM dateTime wordt overgenomen als FHIR dateTime."` |
 
 **Conversielabels.** Begin de toelichting in Mapping 3 met het eerste label dat past:
 
@@ -78,34 +55,12 @@ achter de hoofdomzetting, gescheiden door een puntkomma. Bijvoorbeeld:
 
 `Structuurconversie: BeginDatumTijd en EindDatumTijd vormen samen de FHIR Period; dateshift volgens de transformatiespecificatie.`
 
-### 2.3 Het FHIR-profiel
+## 3. Het FHIR-profiel
+**FHIR-profiel.** De generator neemt Mapping 3 van het Logical Model over tussen `// BEGIN GENERATED SIM MAPPING` en `// END GENERATED SIM MAPPING` in Mapping 1 van het FHIR-profiel `input/fsh/fhir/<Resource>San.fsh`. Voeg alleen een handmatige profielregel toe als de parent een afgesproken eis onvoldoende afdekt. Werk Mapping 2 van het profiel bij als de delta met nl-core verandert. Kies bij een **nieuw profiel** een passende nl-core-parent of anders de FHIR R4-basisresource. Neem de blueprint uit bestaande profielen over inclusief het blok voor de gegenereerde Mapping 1.
 
-**Mapping 1 in het profiel genereer je, die schrijf je niet.** De generator
-neemt Mapping 3 van het Logical Model over tussen
-`// BEGIN GENERATED SIM MAPPING` en `// END GENERATED SIM MAPPING` in
-`input/fsh/fhir/<Resource>San.fsh`.
+## 4. Leg de DataRequirements vast
 
-Pas het profiel alleen met de hand aan als:
-
-- er een afgesproken FHIR-eis is die de parent niet afdekt (cardinaliteit,
-  datatype, terminologiebinding, referentiedoel). Voeg dan een profielregel toe
-  onder de profieldefinitie;
-- de wijziging de vergelijking met Nictiz nl-core verandert. Werk dan **Mapping 2** bij.
-
-Maak je een **nieuw profiel**, gebruik dan het passende Nictiz nl-core-profiel
-als parent (anders de FHIR R4-basisresource) en neem de twee
-markeringsregels hierboven op vóór Mapping 2.
-
-### 2.4 Status en open punten
-
-Werk onderaan elk gewijzigd bestand de sectie *Status en openstaande controles* bij:
-één `// Status:` per bestand en een `// TODO:` per open punt. Zet een TODO waar
-de vraag wordt opgelost: een vraag over de ETL-invulling in het Logical Model,
-een vraag over een FHIR-beperking in het profiel.
-
-## 3. Leg de DataRequirements vast
-
-### 3.1 Metingen en codelijsten
+### 4.1 Metingen en codelijsten
 
 - **Meting:** staat de meting nog niet in `input/fsh/definitions/ObservationDefinitions.fsh`?
   Voeg een `ObservationDefinition` toe (code, soort uitslag, eenheid of antwoordenlijst).
@@ -113,7 +68,7 @@ een vraag over een FHIR-beperking in het profiel.
   registreer je met `py -3 _syncDefinitions.py add <url> --key <naam>`.
   Zie [Hoe het werkt](hoe-het-werkt.md#valuesets-lokaal-art-decor-of-nts).
 
-### 3.2 De DataRequirement
+### 4.2 De DataRequirement
 
 Voeg in `input/fsh/definitions/DataRequirements.fsh` een instance toe.
 Per resource leg je de zoekfilters (`param`) en de vrij te geven velden
@@ -124,21 +79,34 @@ Instance: req-k363-calprotectin-before-scopie
 InstanceOf: DataRequirementDefinition
 Usage: #definition
 Title: "K3.6.3 Calprotectine voor scopie"
+Description: "Share of adult IBD patients with a scopie that was preceded by a faecal calprotectin measurement within 90 days."
 * id = "k363-calprotectin-before-scopie"
 * version = "0.1.0"
 * title = "K3.6.3 Calprotectine voor scopie"
-* description = "Percentage scopieën met een calprotectinemeting in de 90 dagen ervoor."
-* requirement[+] = "k312-scopie"                       // hergebruik een andere requirement
-* criteria[+].resource = #Observation
+* description = "Percentage volwassen IBD-patiënten met een scopie bij wie binnen 90 dagen vóór een scopie ten minste één fecaal calprotectinemeting is gedaan."
+* criteria[+].resource = #Procedure
 * criteria[=].param[+].name = "code"
-* criteria[=].param[=].value = "{od:od-calprotectin.code}"
+* criteria[=].param[=].coding[+] = $NZaZorgactiviteit#034620 "Diagnostische endoscopie van oesofagus, maag en/of duodenum met behulp van flexibele endoscoop, eventueel inclusief biopten of antroduodenale manometrie."
+* criteria[=].param[=].coding[+] = $NZaZorgactiviteit#034686 "Diagnostische endoscopie van het colon met behulp van flexibele endoscoop, eventueel inclusief biopten, poliepectomie of colonmanometrie."
+* criteria[=].param[=].coding[+] = $NZaZorgactiviteit#034690 "Diagnostische endoscopie alleen van het sigmoïd met behulp van een flexibele endoscoop, inclusief eventuele biopten en poliepectomie."
+* criteria[=].param[=].coding[+] = $NZaZorgactiviteit#035582 "Diagnostische laparoscopie, inclusief eventuele proefexcisie(s) (excl. bij vruchtbaarheidsproblematiek, zie 035583)."
 * criteria[=].param[+].name = "date"
 * criteria[=].param[=].value = "ge2018-01-01"
 * criteria[=].element[+] = "code"
-* criteria[=].element[+] = "value[x]"
+* criteria[=].element[+] = "performed[x]"
+* criteria[=].element[+] = "subject"
+* criteria[=].element[+] = "performer"
+* criteria[=].element[+] = "basedOn"
+// Calpro: 90 dagen vóór de eerste mogelijke scopie.
+* criteria[+].resource = #Observation
+* criteria[=].param[+].name = "code"
+* criteria[=].param[=].value = "{od:od-calprotectin.code}" // Reference to the observation definition.
+* criteria[=].param[+].name = "date"
+* criteria[=].param[=].value = "ge2017-10-03"
+* criteria[=].element[+] = "code"
 * criteria[=].element[+] = "effective[x]"
 * criteria[=].element[+] = "subject"
-* postFilter[+].description = "Meting telt alleen binnen 90 dagen vóór de start van een scopie van dezelfde patiënt."
+* postFilter[+].description = "A calprotectin measurement counts only when it falls within the 90 days up to and including the start of a scopie of the same patient. A date relation between two resources cannot be expressed in a FHIR search."
 * postFilter[=].expression = "Observation.effective >= Procedure.performed.start - 90 days and Observation.effective <= Procedure.performed.start and Observation.subject = Procedure.subject"
 ```
 
@@ -154,7 +122,7 @@ Procedure: [Procedure – Search Parameters](https://hl7.org/fhir/R4/procedure.h
 Controleer dat dat element in stap 2 een SIM-mapping heeft, anders vindt de
 export niets. Onder `element` staan wél veldnamen.
 
-### 3.3 Opnemen in de dataset
+### 4.3 Opnemen in de dataset
 
 Voeg de `id` toe aan `input/fsh/datasets/<dataset>.fsh`:
 
@@ -162,7 +130,7 @@ Voeg de `id` toe aan `input/fsh/datasets/<dataset>.fsh`:
 * requirement[+] = "k363-calprotectin-before-scopie"
 ```
 
-## 4. Genereer en controleer
+## 5. Genereer en controleer
 
 Draai vanuit de root van de repository:
 
@@ -177,7 +145,7 @@ Controleer daarna:
 - [ ] **Generator zonder fouten.** Lees elke `WARNING`: een overgeslagen
       mapping betekent meestal een onjuist doelpad in Mapping 3; een melding
       "excludes it (0..0)" betekent dat het profiel een gevraagd veld uitsluit.
-- [ ] **Mapping 1** in het profiel bevat het nieuwe doelpad met de juiste toelichting (git diff).
+- [ ] **Mapping 1** in het profiel bevat het nieuwe doelpad met de juiste toelichting.
 - [ ] **Exportdefinitie** in `input/fsh/generated/<dataset>/`: de `Parameters`
       bevatten het resourcetype (`_type`), de zoekvraag (`_typeFilter`) en de velden (`_elements`).
 - [ ] **SUSHI en IG-build** geven geen nieuwe fouten; bekijk nieuwe QA-meldingen.

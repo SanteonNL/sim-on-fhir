@@ -82,7 +82,7 @@ Target: "http://ig.nictiz.nl/gbb/StructureDefinition/LogicalModelProcedure"
 * VerrichtingType -> "Procedure.procedureName" "🟡 Verschil in terminologiebinding: SIM gebruikt NZa, SNOMED CT en/of DHD; GBB gebruikt een required SNOMED CT ValueSet."
 * VerrichtingStartDatum -> "Procedure.startDateTime" "Equivalent"
 * VerrichtingCategorie -> "Procedure.procedureType" "🟡 Verschil in terminologiebinding: SIM gebruikt lokale zorgprofielklassen (25 codes); GBB gebruikt een required SNOMED CT ValueSet (3 codes). Geen directe één-op-één-equivalentie."
-// Geen directe GBB-equivalent vastgesteld: ContactID, OperatieID, SubtrajectNummer, VerrichtingAantal, AanvragerSpecialisme (SIM-specifiek) en UitvoerderSpecialisme.
+// 🟡 Geen GBB: geen direct GBB-element vastgesteld; ContactID, OperatieID, SubtrajectNummer, VerrichtingAantal, AanvragerSpecialisme (SIM-specifiek) en UitvoerderSpecialisme.
 // GBB-elementen zonder direct SIM-equivalent: currentActionState (1..1) en dateAndTimeActionstepPerformed (1..1).
 
 // Buiten IBD-scope - nog niet meegenomen

@@ -1278,7 +1278,7 @@ CONVENTION_NOTE = [
     'The modelling convention (the fixed mapping order, delta indicators and '
     "consistency checks) is described in `docs/modelleerworkflow.md` in the project repository. "
 "Delta outcomes against Nictiz GBB and Nictiz nl-core are recorded per element: "
-"Equivalent, or 🟡 for a difference or an open assessment. The modelling status is recorded separately.",
+"Equivalent, or 🟡 for a difference, an open assessment or no GBB element. The modelling status is recorded separately.",
 ]
 
 
