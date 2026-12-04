@@ -1,4 +1,4 @@
-# Verrichting (model) - SIM on FHIR v0.1.0-snapshot-0e66779
+# Verrichting (model) - SIM on FHIR v0.1.0-snapshot-f0eafeb
 
 ## Logical Model: Verrichting (model) 
 
@@ -25,11 +25,11 @@ Other representations of profile: [CSV](../StructureDefinition-SIMVerrichting.cs
   "resourceType" : "StructureDefinition",
   "id" : "SIMVerrichting",
   "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/SIMVerrichting",
-  "version" : "0.1.0-snapshot-0e66779",
+  "version" : "0.1.0-snapshot-f0eafeb",
   "name" : "SIMVerrichting",
   "title" : "Verrichting (model)",
   "status" : "draft",
-  "date" : "2026-12-02T11:15:07+00:00",
+  "date" : "2026-12-04T12:01:32+00:00",
   "publisher" : "Santeon",
   "contact" : [{
     "name" : "Santeon",

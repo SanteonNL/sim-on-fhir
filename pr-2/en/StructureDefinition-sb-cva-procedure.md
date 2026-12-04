@@ -1,4 +1,4 @@
-# Procedure (sb-cva) - SIM on FHIR v0.1.0-snapshot-0e66779
+# Procedure (sb-cva) - SIM on FHIR v0.1.0-snapshot-f0eafeb
 
 ## Resource Profile: Procedure (sb-cva) 
 
@@ -29,11 +29,11 @@ Other representations of profile: [CSV](../StructureDefinition-sb-cva-procedure.
     "valueCanonical" : "http://hl7.eu/fhir/base/StructureDefinition/procedure-eu-core"
   }],
   "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/sb-cva-procedure",
-  "version" : "0.1.0-snapshot-0e66779",
+  "version" : "0.1.0-snapshot-f0eafeb",
   "name" : "SbCvaProcedure",
   "title" : "Procedure (sb-cva)",
   "status" : "draft",
-  "date" : "2026-12-02T11:15:07+00:00",
+  "date" : "2026-12-04T12:01:32+00:00",
   "publisher" : "Santeon",
   "contact" : [{
     "name" : "Santeon",

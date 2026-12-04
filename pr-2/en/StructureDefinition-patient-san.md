@@ -1,4 +1,4 @@
-# Patient (SAN) - SIM on FHIR v0.1.0-snapshot-0e66779
+# Patient (SAN) - SIM on FHIR v0.1.0-snapshot-f0eafeb
 
 ## Resource Profile: Patient (SAN) 
 
@@ -29,11 +29,11 @@ Other representations of profile: [CSV](../StructureDefinition-patient-san.csv),
     "valueCanonical" : "http://hl7.eu/fhir/base/StructureDefinition/patient-eu-core"
   }],
   "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/patient-san",
-  "version" : "0.1.0-snapshot-0e66779",
+  "version" : "0.1.0-snapshot-f0eafeb",
   "name" : "PatientSan",
   "title" : "Patient (SAN)",
   "status" : "draft",
-  "date" : "2026-12-02T11:15:07+00:00",
+  "date" : "2026-12-04T12:01:32+00:00",
   "publisher" : "Santeon",
   "contact" : [{
     "name" : "Santeon",

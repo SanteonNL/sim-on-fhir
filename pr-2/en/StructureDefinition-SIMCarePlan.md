@@ -1,4 +1,4 @@
-# Zorgplan (model) - SIM on FHIR v0.1.0-snapshot-0e66779
+# Zorgplan (model) - SIM on FHIR v0.1.0-snapshot-f0eafeb
 
 ## Logical Model: Zorgplan (model) 
 
@@ -25,11 +25,11 @@ Other representations of profile: [CSV](../StructureDefinition-SIMCarePlan.csv),
   "resourceType" : "StructureDefinition",
   "id" : "SIMCarePlan",
   "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/SIMCarePlan",
-  "version" : "0.1.0-snapshot-0e66779",
+  "version" : "0.1.0-snapshot-f0eafeb",
   "name" : "SIMCarePlan",
   "title" : "Zorgplan (model)",
   "status" : "draft",
-  "date" : "2026-12-02T11:15:07+00:00",
+  "date" : "2026-12-04T12:01:32+00:00",
   "publisher" : "Santeon",
   "contact" : [{
     "name" : "Santeon",

@@ -1,4 +1,4 @@
-# SIM Logical Models - SIM on FHIR v0.1.0-snapshot-0e66779
+# SIM Logical Models - SIM on FHIR v0.1.0-snapshot-f0eafeb
 
 ## SIM Logical Models
 
@@ -44,5 +44,5 @@ Each conversion note starts with one label, the first that applies:
 * **Validated** – the agreed content reviews and technical validations have been completed and checked.
 * **Open checks** – the number of `// TODO:` items in the FSH source of this definition.
 
-The modelling convention (the fixed mapping order, delta indicators and consistency checks) is described in `docs/modelleerworkflow.md` in the project repository. Delta outcomes against Nictiz GBB and Nictiz nl-core are recorded per element: Equivalent, or 🟡 for a difference or an open assessment. The modelling status is recorded separately.
+The modelling convention (the fixed mapping order, delta indicators and consistency checks) is described in `docs/modelleerworkflow.md` in the project repository. Delta outcomes against Nictiz GBB and Nictiz nl-core are recorded per element: Equivalent, or 🟡 for a difference, an open assessment or no GBB element. The modelling status is recorded separately.
 
