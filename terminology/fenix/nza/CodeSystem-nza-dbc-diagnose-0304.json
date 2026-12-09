@@ -1,0 +1,4953 @@
+{
+  "resourceType": "CodeSystem",
+  "id": "nza-dbc-diagnose-0304",
+  "url": "urn:oid:2.16.840.1.113883.2.4.3.27.15.4.304",
+  "version": "20250501",
+  "name": "NzaDbcDiagnose0304",
+  "title": "DBC-diagnosen specialisme 0304 (NZa)",
+  "status": "active",
+  "experimental": false,
+  "publisher": "Nederlandse Zorgautoriteit (NZa)",
+  "description": "DBC-diagnosen specialisme 0304 uit het NZa dbc-pakket, bestand '20260101 Elektronische Typeringslijst v20250501.csv' (PUC_789350_22). Omgezet door FENIX (queries/nza/conformance/codesystem.sql). De OID is een aanname.",
+  "caseSensitive": true,
+  "content": "complete",
+  "count": 229,
+  "property": [
+    {
+      "code": "effectiveDate",
+      "uri": "http://hl7.org/fhir/concept-properties#effectiveDate",
+      "description": "Eerste ingangsdatum van de code in de NZa-tabel",
+      "type": "dateTime"
+    },
+    {
+      "code": "retirementDate",
+      "uri": "http://hl7.org/fhir/concept-properties#retirementDate",
+      "description": "Laatste afloopdatum van de code in de NZa-tabel (ontbreekt: nog geldig)",
+      "type": "dateTime"
+    },
+    {
+      "code": "status",
+      "uri": "http://hl7.org/fhir/concept-properties#status",
+      "description": "active of retired, op de dag van omzetten",
+      "type": "code"
+    }
+  ],
+  "concept": [
+    {
+      "code": "000",
+      "display": "Traject",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2008-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "001",
+      "display": "Eenvoudig 1 malig consult zonder behandeling \u003c 20'",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "eenvoudig 1 malig consult zonder behandeling \u003c 20'"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "002",
+      "display": "Complex 1 malig consult zonder behandeling \u003e20' , second opinion",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "complex 1 malig consult zonder behandeling \u003e20' , second opinion"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "003",
+      "display": "Kortdurende conservatieve (mede)behandeling, cons. behandeling hypertrofische littekens, inclusief evt. inspuitingen, spalk- drukpak behandeling =\u003c 3 contacten",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "kortdurende conservatieve (mede)behandeling, cons. behandeling hypertrophische littekens, inclusief evt. inspuitingen, spalk- drukpak behandeling  =\u003c 3 contacten"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "004",
+      "display": "Langdurige conservatieve (mede)behandeling, conservatieve behandeling hypertr. littekens, incl. evt. inspuitingen, spalk- drukpak behandeling \u003e 3 contacten",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "langdurige conservatieve (mede)behandeling, conservatieve behandeling hypertr. littekens, incl. evt. inspuitingen, spalk- drukpak behandeling \u003e 3 contacten"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "005",
+      "display": "Klinische conservatieve behandeling , VAC-therapie decubitus",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "klinische conservatieve behandeling , VAC-therapie decubitus"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "006",
+      "display": "deel behandeling in ander ziekenhuis. (Deze DBC geldt alleen voor het 'andere' ziekenhuis)",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2003-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "007",
+      "display": "cosmetische chirurgie, derde compartiments zorg (niet declarabel)",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2003-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "009",
+      "display": "ICC",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2007-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "011",
+      "display": "Verwonding niet in FG, waarvoor transpositie / transplantatie\u003c 1%, wondtoilet / hechten / plakken, kleine necrotectomie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "verwonding niet in FG, waarvoor transpositie / transplantatie\u003c 1%, wondtoilet / hechten / plakken, kleine necrotectomie"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "012",
+      "display": "Verwonding niet in FG, waarvoor transpositie of transplantatie 1-3%, of verwonding in FG waarvoor behandeling \u003c1%, grote necrotectomie / wondtoilet",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "verwonding niet in FG, waarvoor transpositie of transplantatie 1-3%, of verwonding in FG waarvoor behandeling \u003c1%, grote necrotectomie / wondtoilet"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "013",
+      "display": "Verwonding niet in FG waarvoor transpositie of transplantatie \u003e3%, of verwonding in FG waarvoor behandeling 1-3%, necrotectomie / wondtoilet onder narcose",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "verwonding niet in FG waarvoor transpositie of transplantatie \u003e3%, of verwonding in FG waarvoor behandeling 1-3%, necrotectomie / wondtoilet onder narcose"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "014",
+      "display": "Verwonding in FG \u003e3%, of waarvoor axiale lap transpositie, uitgebreid gelaatstrauma",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "verwonding in FG \u003e3%, of waarvoor axiale lap transpositie, uitgebreid gelaatstrauma"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "015",
+      "display": "Verwonding waarvoor microvasculaire vrije lap transplantatie, multipele axiale lappen, uitgebreid composit gelaatstrauma",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "verwonding waarvoor microvasculaire vrije lap transplantatie, multipele axiale lappen, uitgebreid composit gelaatstrauma"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "020",
+      "display": "herstel defect niet FG met transpositie of transplantatie \u003c 1%, incl. evt.verwijderen TE",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2007-06-30"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "021",
+      "display": "herstel defect niet in FG, waarvoor transpositie of transplantatie 1-3%, of sluiten defect w.o. in FG \u003c1%, dogear correcties, incl. evt. verwijderen TE",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2007-06-30"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "022",
+      "display": "herstel defect niet in FG, waarvoor transpositie of transplantatie \u003e3%, of sluiten defect w.o. in FG 1-3%, incl. evt. verwijderen TE",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2007-06-30"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "023",
+      "display": "Herstel defect w.o. in FG \u003e3% of sluiten defect met axiale lap transp., incl. evt. verw. TE",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "herstel defect w.o. in FG \u003e3% of sluiten defect met axiale lap transp., incl. evt. verw. TE"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "024",
+      "display": "Herstel defect met microvasculaire vrije huid/spierlap, of multipele axiale lappen",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "herstel defect met microvasculaire vrije huid/spierlap, of multipele axiale lappen"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "025",
+      "display": "Herstel defect met microvasculaire vrije huid / spier / bot-lap",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "herstel defect met microvasculaire vrije huid / spier / bot-lap"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "026",
+      "display": "Herstel contourdefect met kunststof implantaat (bv trechterborst)",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "herstel contourdefect met kunststof implantaat (bv trechterborst)"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "027",
+      "display": "Herstel defect met Tissue Expander(s), betreft inbrengen TE(s) en alle inspuitingen",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "herstel defect met Tissue Expander(s), betreft inbrengen TE(s) en alle inspuitingen"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "031",
+      "display": "excisie 1-3 benigne tumoren / naevi niet in FG, abces drainage, kleine necrotectomie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2007-06-30"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "032",
+      "display": "excisie 1-3 ben. tumoren / naevi w.o. in FG of 4-10 niet in FG, of mal. tumor niet in FG",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2007-06-30"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "033",
+      "display": "excisie benigne tumor / PW en transpositie of transplantatie 1-3% niet in FG, of maligne tumor in FG waarvoor transp. of transpl. \u003c1%, 4-10 naevi w.o. in FG",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2007-06-30"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "034",
+      "display": "excisie benigne tumoren / PW waarvoor transpositie of transplantatie \u003e3% niet in FG, idem voor maligne tumor in FG 1-3% of niet in FG \u003e3%, meer dan 10 benigne tumoren / naevi, 2-5 maligne tumoren",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2007-06-30"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "035",
+      "display": "Excisie tumoren / PW met axiale lap transpositie, excisie met vriescoupe, \u003e 5 maligne tumoren, grote tumoren / PW \u003e 10%",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "excisie tumoren / PW met axiale lap transpositie, excisie met vriescoupe, \u003e 5 maligne tumoren, grote tumoren / PW \u003e 10%"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "036",
+      "display": "Excisie tumoren met microvasculaire vrije lap, of multipele axiale lappen",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "excisie tumoren met microvasculaire vrije lap, of multipele axiale lappen"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "037",
+      "display": "Nacorrectie axiale of vrije lap na bovenstaande",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "nacorrectie axiale of vrije lap na bovenstaande"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "040",
+      "display": "Conservatieve behandeling",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "conservatieve behandeling"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "041",
+      "display": "Transplantatie \u003c1% niet in FG",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "transplantatie \u003c1% niet in FG"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "042",
+      "display": "Transplantatie 1-3% niet in FG, of transplantatie w.o.in FG \u003c1%",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "transplantatie 1-3% niet in FG, of transplantatie w.o.in FG \u003c1%"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "043",
+      "display": "Transplantatie niet in FG \u003e3%, of 1-3% w.o. in FG of huid-dermistransplantatie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "transplantatie niet in FG \u003e3%, of 1-3% w.o. in FG of huid-dermistransplantatie"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "044",
+      "display": "Transplantatie w.o. in FG \u003e3%, (voor secundaire correcties zie ad 02_)",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "transplantatie w.o. in FG \u003e3%, (voor secundaire correcties zie ad 02_)"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "051",
+      "display": "Dermabrasie, peeling, laserbehandeling \u003c 1% per behandeling",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "dermabrasie, peeling, laserbehandeling \u003c 1% per behandeling"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "052",
+      "display": "Dermabrasie, peeling, laserbehandeling \u003e 1% per behandeling",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "dermabrasie, peeling, laserbehandeling \u003e 1% per behandeling"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "053",
+      "display": "Tatoeage, dermatografie per behandeling",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "tatouage, dermatografie per behandeling"
+        },
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Tatouage, dermatografie per behandeling"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "054",
+      "display": "Dermolipectomie bovenarm enkel of dubbelzijdig",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "dermolipectomie bovenarm enkel of dubbelzijdig"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "055",
+      "display": "Dermolipectomie bovenbeen enkel of dubbelzijdig",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "dermolipectomie bovenbeen enkel of dubbelzijdig"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "061",
+      "display": "Liposuctie hals, epigastrio, buik",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "liposuctie hals, epigastrio, buik"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "062",
+      "display": "Liposuctie armen, bovenbenen heupen, trochanteren, billen, knieen, onderbenen",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "liposuctie armen, bovenbenen heupen, trochanteren, billen, knieen, onderbenen"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "063",
+      "display": "Liposuctie combinatie 2 regio's bdz.",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "liposuctie combinatie 2 regio's bdz."
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "064",
+      "display": "Liposuctie combinaties 3 of meer regio's bdz.",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "liposuctie combinaties 3 of meer regio's bdz."
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "065",
+      "display": "Lipofilling niet-FG (excl. lipofilling na clitoris- en/of labiareconstructie bij status na VGV)",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "lipofilling niet-FG"
+        },
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Lipofilling niet-FG"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "066",
+      "display": "Lipofilling FG",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "lipofilling FG"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "067",
+      "display": "Lipofilling na clitoris- en/of labiareconstructie bij status na VGV",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2024-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "071",
+      "display": "Lysis gesteelde lap, pre-ciscie van lap, pre-operatief ligeren vaten",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "lysis gesteelde lap, pre-ciscie van lap, pre-operatief ligeren vaten"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "072",
+      "display": "Pre-fabricatie kleine lap",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "pre-fabricatie kleine lap"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "073",
+      "display": "Pre-fabricatie grote lap, of complexe lap",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "pre-fabricatie grote lap, of complexe lap"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "074",
+      "display": "Inductie weefselgroei",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "inductie weefselgroei"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "111",
+      "display": "Implantatie kunststof, dermis, fascie, klein gebied",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "implantatie kunststof, dermis, fascie, klein gebied"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "112",
+      "display": "Implantatie kunststof, dermis, fascie, groot gebied",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "implantatie kunststof, dermis, fascie, groot gebied"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "121",
+      "display": "Facelift enkel of dubbelzijdig",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "facelift enkel of dubbelzijdig"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "122",
+      "display": "Facelift + halslift en/of voorhoofdslift",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "facelift + halslift en/of voorhoofdslift"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "123",
+      "display": "Voorhoofdslift",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "voorhoofdslift"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "124",
+      "display": "Hals- onderkincorrectie, platysma, plastiek, open procedure",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "hals- onderkincorrectie, platysma, plastiek, open procedure"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "125",
+      "display": "Locale correctie ptosis wenkbrauwen",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "locale correctie ptosis wenkbrauwen"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "126",
+      "display": "Torticollis release",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "torticollis release"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "131",
+      "display": "Blepharoplastiek, onder of boven enkel- of dubbelzijdig",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "blepharoplastiek, onder of boven enkel- of dubbelzijdig"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "132",
+      "display": "Blepharoplastiek, onder en boven",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "blepharoplastiek, onder en boven"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2003-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "133",
+      "display": "Correctie ptosis palpebrae, levator platiek of frontalis suspensie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "correctie ptosis palpebrae, levator platiek of frontalis suspensie"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "134",
+      "display": "Entropion- of ectropion correctie, cantopexie, tarsorafie, opheffen tarsorafie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "entropion- of ectropion correctie, cantopexie, tarsorafie, opheffen tarsorafie"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "135",
+      "display": "Inbrengen goudgewicht",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "inbrengen goudgewicht"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "136",
+      "display": "Ooglidreconstructie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "ooglidreconstructie"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "151",
+      "display": "Correctie weke delen kraakbenig skelet",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "correctie weke delen kraakbenig skelet"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "152",
+      "display": "Correctie benige + kraakbenige skelet",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "correctie benige + kraakbenige skelet"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "153",
+      "display": "Repositie verse fractuur",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "repositie verse fractuur"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "154",
+      "display": "Rhinophyma shaving of laser",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "rhinophyma shaving of laser"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "161",
+      "display": "Correctie weke delen, enkel- of dubbelzijdig",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "correctie weke delen, enkel- of dubbelzijdig"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "162",
+      "display": "Correctie oorskelet enkel- of dubbelzijdig",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "correctie oorskelet enkel- of dubbelzijdig"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "163",
+      "display": "Oorreconstructie bij agenesie per fase",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "oorreconstructie bij agenesie per fase"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2015-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "164",
+      "display": "Correctie congenitale oorafwijking, cupears enkel- of dubbelzijdig",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "correctie congenitale oorafwijking, cupears enkel- of dubbelzijdig"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "165",
+      "display": "Oor(re)constructie per fase (bv. bij agenesie)",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2016-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "171",
+      "display": "Primaire lipsluiting / fusie incl. neuscorrectie enkel of dubbelzijdig",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "primaire lipsluiting / fusie incl. neuscorrectie enkel of dubbelzijdig"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "172",
+      "display": "Secundaire lip- en / of neus / columella correctie enkel of dubbelzijdig",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "secundaire lip- en / of neus / columella correctie enkel of dubbelzijdig"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "173",
+      "display": "Palatorafia anterior, of posterior of totalis",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "palatorafia anterior, of posterior of totalis"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "174",
+      "display": "Farynxplastiek",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "pharynxplastiek"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "175",
+      "display": "Botimplantaat in kaak",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "botimplantaat in kaak"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "176",
+      "display": "Sluiten fistel palatum met locale transpositie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "sluiten fistel palatum met locale transpositie"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "181",
+      "display": "Alloplastische reconstructie schedel",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "alloplastische reconstructie schedel"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "182",
+      "display": "Reconstructie schedeldak en / of orbita, enkel- of dubbelzijdig dmv bottranspositie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "reconstructie schedeldak en / of orbita, enkel- of dubbelzijdig dmv bottranspositie"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "183",
+      "display": "Le Fort I",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "184",
+      "display": "Le Fort II of III of osteotomie en distractie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "185",
+      "display": "Reconstructie met ongevasculariseerd weefsel van schedel, orbita, neus, mandibula",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "reconstructie met ongevasculariseerd weefsel van schedel, orbita, neus, mandibula"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "186",
+      "display": "Reconstructie met gevasculariseerd weefsel van schedel, orbita, neus, mandibula",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "reconstructie met gevasculariseerd weefsel van schedel, orbita, neus, mandibula"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "187",
+      "display": "Monoblok osteotomie of mediane faciotomie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "monoblok osteotomie of mediane faciotomie"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "191",
+      "display": "Meloplastiek statische correctie, wig excisie lip, cutane wenkbrauwlift",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "meloplastiek statische correctie, wig excisie lip, cutane wenkbrauwlift"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "192",
+      "display": "Continuiteitsherstel n. facialis zonder transplantaat",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "continuiteitsherstel n. facialis zonder transplantaat"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "193",
+      "display": "Continuiteitsherstel n. facialis met transplantaat, cross-face zenuw- transplant., jump anast.",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "continuiteitsherstel n. facialis met transplantaat, cross-face zenuw- transplant., jump anast."
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "194",
+      "display": "Microvasculaire spierlap transplantatie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "microvasculaire spierlap transplantatie"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "195",
+      "display": "Transpositie temporalis spier-fascielap",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "transpositie temporalis spier-fascielap"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "196",
+      "display": "Neurotomie gelaat",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "neurotomie gelaat"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "211",
+      "display": "Mammareductie, ptosiscorrectie enkel- of dubbelzijdig",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "mammareductie, ptosiscorrectie enkel- of dubbelzijdig"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "212",
+      "display": "Ptosiscorrectie met augmentatie enkel- of dubbelzijdig",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "ptosiscorrectie met augmentatie enkel- of dubbelzijdig"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "213",
+      "display": "Gynaecomastie enkel- of dubbelzijdig",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "gynaecomastie enkel- of dubbelzijdig"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "214",
+      "display": "Subcutane mastectomie enkel- of dubbelzijdig +/- inbrengen prothese",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "subcutane mastectiomie enkel- of dubbelzijdig +/- inbrengen prothese"
+        },
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Subcutane mastectiomie enkel- of dubbelzijdig +/- inbrengen prothese"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "215",
+      "display": "Mamma augmentatie enkel- of dubbelzijdig",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "mamma augmentatie enkel- of dubbelzijdig"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "216",
+      "display": "Capsul(ect)omie evt vervangen protheses, verwijderen protheses, enkel- of dubbelzijdig",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "capsul(ect)omie evt vervangen protheses, verwijderen protheses, enkel- of dubbelzijdig"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "221",
+      "display": "Inbrengen prothese, vervangen prothese, enkel- of dubbelzijdig",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "inbrengen prothese, vervangen prothese, enkel- of dubbelzijdig"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "222",
+      "display": "Inbrengen tissue expander enkelzijdig + insuflaties",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "inbrengen tissue expander enkelzijdig + insuflaties"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "223",
+      "display": "Inbrengen tissue expander, dubbelzijdig + insuflaties",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "inbrengen tissue expander, dubbelzijdig + insuflaties"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "224",
+      "display": "Axiale (huid/spier)lap reconstructie, zoals TRAM of LD +/- prothese enkelzijdig",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "axiale (huid/spier)lap reconstructie, zoals TRAM of LD +/- prothese enkelzijdig"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "225",
+      "display": "Microchirurgische vrije lap reconstructie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "microchirurgische vrije lap reconstructie"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "226",
+      "display": "Tepel(hof) reconstr. chirurgisch of tatoeage/dermatografie per behandeling enkel of dubbelz",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "tepel(hof) reconstr. chirurgisch of tatouage/dermatografie per behandeling enkel of dubbelz."
+        },
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Tepel(hof) reconstr. chirurgisch of tatouage/dermatografie per behandeling enkel of dubbelz."
+        },
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Tepel(hof) reconstr. chirurgisch of tatoeage/dermatografie per behandeling enkel of dubbelz."
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "230",
+      "display": "Overige technieken bij mammareconstructie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2015-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "231",
+      "display": "Abdominoplastiek, incl navel reinsertie en reven fascia abdominalis",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "abdominoplastiek, incl navel reinsertie en reven fascia abdominalis"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "232",
+      "display": "Vetschortresectie (dermolipectomie) zonder navelreinsertie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "vetschortresectie (dermolipectomie) zonder navelreinsertie"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "233",
+      "display": "Mini-abdominoplastiek +/- liposuctie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "mini-abdominoplastiek +/- liposuctie"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "234",
+      "display": "Lower body lift, inclusief opbouwplastiek billen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2017-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "241",
+      "display": "Phimosis, meatotomie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "phimosis, meatotomie"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "242",
+      "display": "Verwijdingsplastiek preaputium dmv transpositie, labia reductie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "verwijdingsplastiek preaputium dmv transpositie, labia reductie"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "243",
+      "display": "Chordectomie, correctie Peyronie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "chordectomie, correctie Peyronie"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "244",
+      "display": "Correctie hypospadie evt met chordectomie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "correctie hypospadie evt met chordectomie"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "245",
+      "display": "Correctie epispadie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "correctie epispadie"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "246",
+      "display": "Herstelingrepen bij status na VGV",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2024-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "251",
+      "display": "Resectie mannelijk geslachtsorgaan (scrotum en/of penis)",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "resectie mannelijk geslachtsorgaan (scrotum en/of penis)"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "252",
+      "display": "Reconstructie geslachtsorgaan mbv locale transpositielappen",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "reconstructie geslachtsorgaan mbv locale transpositielappen"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "253",
+      "display": "Reconstructie geslachtsorgaan mbv microvasculaire vrije lap transplantatie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "reconstructie geslachtsorgaan mbv microvasculaire vrije lap transplantatie"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "300",
+      "display": "Behandeling sympathisch reflex dystrofie (conservatief)",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "behandeling sympathisch reflex dystrofie (conservatief)"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "301",
+      "display": "Spalkbehandeling vingers voor contracturen",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "spalkbehandeling vingers voor contracturen"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "302",
+      "display": "Abces incisie vingers, hand, haematoom ontlasting, (pees)panaritium",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "abces incisie vingers, hand, haematoom ontlasting, (pees)panaritium"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "303",
+      "display": "Extirpatie ganglion, cyste",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "extirpatie ganglion, cyste"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "304",
+      "display": "Nagel-, nagelmatrix resectie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "nagel-, nagelmatrix resectie"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "305",
+      "display": "Lymfoveneuze anastomose (LVA) operatie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2023-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "311",
+      "display": "Compartimentssyndroom, fasciotomie, decompressie, drukspuitletsel",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "compartimentssyndroom, fasciotomie, decompressie, drukspuitletsel"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "312",
+      "display": "Verwonding, hechten, wondtoilet, transplantatie/transpositie \u003c 0.5%, evt. met osteosynthese",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "verwonding, hechten, wondtoilet, transplantatie/transpositie \u003c 0.5%, evt. met osteosynthese"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "313",
+      "display": "Verwonding, waarvoor transpositie of transplantatie 0.5-1% evt. met osteosynthese",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "verwonding, waarvoor transpositie of transplantatie 0.5-1% evt. met osteosynth."
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "314",
+      "display": "Verwonding, waarvoor transpositie of transplantatie \u003e 1%, of herstel multipele structuren evt. met osteosynthese",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "verwonding, waarvoor transpositie of transplantatie \u003e 1%, of herstel multipele structuren evt. met osteosynthese"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "315",
+      "display": "Verwonding waarvoor axiale lap transpositie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "verwonding waarvoor axiale lap transpositie"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "316",
+      "display": "Verwonding, waarvoor microvasc. vrije lap transplantatie, vingerreplantatie, of herstel mult. structuren met axiale lap transpositie, revascularisatie arm / been",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "verwonding, waarvoor microvasc. vrije lap transplantatie, vingerreplantatie, of herstel mult. structuren met axiale lap transpositie, revascularisatie arm / been"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "317",
+      "display": "Hand replantatie, replantatie 2 of meer vingers / stralen",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "hand replantatie, replantatie 2 of meer vingers / stralen"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "320",
+      "display": "Conservatieve behandeling, repositie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "conservatieve behandeling, repositie"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "321",
+      "display": "Enkelvoudige fractuur, luxatie, waarvoor K-draad fixatie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "enkelvoudige fractuur, luxatie, waarvoor K-draad fixatie"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "322",
+      "display": "Fractuur, luxatie waarvoor plaat of schroef fixatie, open reductie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "fractuur, luxatie waarvoor plaat of schroef fixatie, open reductie"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "323",
+      "display": "Multipele fracturen, luxaties waarvoor osteosynthese",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "multipele fracturen, luxaties waarvoor osteosynthese"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "324",
+      "display": "Reinsertie volaire plaat, herstel collaterale banden",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "reinsertie volaire plaat, herstel collaterale banden"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "330",
+      "display": "Inspuiting(en) tendinitis, volledige behandeling",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "inspuiting(en) tendinitis, volledige behandeling"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "331",
+      "display": "Triggerfingerrelease",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "triggerfingerrelease"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "332",
+      "display": "Tenolyse",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "tenolyse"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "333",
+      "display": "Verkorten, verlengen, uitsnijden pezen, myotomie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "verkorten, verlengen, uitsnijden pezen, myotomie"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "334",
+      "display": "Pully reconstructie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "pully reconstructie"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "335",
+      "display": "Inbrengen silastic rod",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "inbrengen silastic rod"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "336",
+      "display": "Pees herstel met transplantaat incl. nemen transplantaat",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "pees herstel met transplantaat incl. nemen transplantaat"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "337",
+      "display": "Pees transpositie / reinsertie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "pees transpositie / reinsertie"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "338",
+      "display": "Multipele pees transposities",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "multipele pees transposities"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "340",
+      "display": "Mallet finger conservatief",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "mallet finger conservatief"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "341",
+      "display": "Mallet finger chirurgisch, strekpees letsel 1-2 pezen",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "mallet finger chirurgisch, strekpees letsel 1-2 pezen"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "342",
+      "display": "Correctie boutoniere, swanneck, herstel letstel strekapparaat",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "correctie boutoniere, swanneck, herstel letstel strekapparaat"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "343",
+      "display": "Herstel letsel multipele strekpezen \u003e2",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "herstel letsel multipele strekpezen \u003e2"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "344",
+      "display": "Herstel letsel buigpees in de peeskoker + ev. vaatzenuwletsel 1 straal",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "herstel letsel buigpees in de peeskoker + ev. vaatzenuwletsel 1 straal"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "345",
+      "display": "Herstel letsel buigpees + ev. vaatzenuwletsel multipele stralen",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "herstel letsel buigpees + ev. vaatzenuwletsel multipele stralen"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "346",
+      "display": "Herstel buig- / strekpeesletsel pols, onderarm, 1-3 pezen",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "herstel buig- / strekpeesletsel pols, onderarm, 1-3 pezen"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "347",
+      "display": "Herstel uitgebreid peesletsel pols, onderarm, 'spagetti pols' \u003e3 pezen",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "herstel uitgebreid peesletsel pols, onderarm, 'spagetti pols' \u003e3 pezen"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "348",
+      "display": "Herstel buigpeesletsel pols, onderarm + zenuw- en/of vaatletsel",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "herstel buigpeesletsel pols, onderarm + zenuw- en/of vaatletsel"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "350",
+      "display": "Inspuiting(en) CTS, neuroom, diagnostisch",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "inspuiting(en) CTS, neuroom, diagnostisch"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "351",
+      "display": "CTS, decompressie carpale tunnel / klieven retinaculum, open of endoscopisch",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "352",
+      "display": "Decompressie overige compressie syndromen, neurolyse (incl recidief CTS)",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "decompressie overige compressie syndromen, neurolyse (incl recidief CTS)"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "353",
+      "display": "Behandeling neuroom, zenuw tumor",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "behandeling neuroom, zenuw tumor"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "354",
+      "display": "Microchirurgisch herstel 1-2 digitale zenuwen",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "microchirurgisch herstel 1-2 digitale zenuwen"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "355",
+      "display": "Microchir. herstel hoofdzenuw(en) medianus, ulnaris, radialis of \u003e2 dig. zenuwen",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "microchir. herstel hoofdzenuw(en) medianus, ulnaris, radialis of \u003e2 dig. zenuwen"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "356",
+      "display": "Zenuwherstel inclusief nemen transplantaat",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "zenuwherstel inclusief nemen transplantaat"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "357",
+      "display": "Microchirurgisch herstel plexus brachialis",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "microchirurgisch herstel plexus brachialis"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "360",
+      "display": "Inspuiting(en), volledige behandeling: gewrichten",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "inspuiting(en), volledige behandeling: gewrichten"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "361",
+      "display": "Artrodese IG / MCP / CMC",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "artrodese IG / MCP / CMC"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "362",
+      "display": "Artroplastiek IG / MCP autoloog materiaal / kunststof gewricht + strekpeestranspositie (1 straal)",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "artroplastiek IG / MCP autoloog materiaal / kunststof gewricht + strekpeestranspositie (1 straal)"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "363",
+      "display": "Multipele artroplastieken + strekpees- reposities + evt synovectomie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "multipele artroplastieken + strekpees- reposities + evt synovectomie"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "364",
+      "display": "CMC1 resectie artroplastiek, autoloog materiaal, ligament reconstr., kunststof gewricht",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "365",
+      "display": "Artrolyse",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "artrolyse"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "366",
+      "display": "Artrolyse incl tenolyse / peestransposities",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "artrolyse incl tenolyse / peestransposities"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "371",
+      "display": "Excochleatie, sequestrectomie, exostose, correctie carpal bossing",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "excochleatie, sequestrectomie, exostose, correctie carpal bossing"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "372",
+      "display": "Verwijderen K-draden, osteosynthese materiaal",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "verwijderen K-draden, osteosynthese materiaal"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "373",
+      "display": "Botstandcorrectie, osteotomie, pseudartrose + evt botplastiek",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "botstandcorrectie, osteotomie, pseudartrose + evt botplastiek"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "374",
+      "display": "Botverlenging, distractie osteotomie + evt botplastiek",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "botverlenging, distractie osteotomie + evt botplastiek"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "375",
+      "display": "Amputatie vinger partieel of geheel",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "amputatie vinger partieel of geheel"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "376",
+      "display": "Straalamputatie evt met straattrans-positie / handversmalling",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "straalamputatie evt met straattrans-positie / handversmalling"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "377",
+      "display": "Hand / pols / onderarm amputatie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "hand / pols / onderarm amputatie"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "378",
+      "display": "Verwijdering boventallige vinger of teen",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "verwijdering boventallige vinger of teen"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "379",
+      "display": "Teen, duim, vingertransplantatie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "teen, duim, vingertransplantatie"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "380",
+      "display": "Inspuiting(en), volledige behandeling Dupuytren,reuma,artrosis,synovitis",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "inspuiting(en), volledige behandeling: Dupuy,reuma,artrosis,synovitis"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "381",
+      "display": "Selectieve fasciectomie evt met transpositie of transplantatie 1 straal",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "selectieve fasciectomie evt met transpositie of transplantatie 1 straal"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "382",
+      "display": "Selectieve fasciectomie evt met transpositie of transplantatie multipele stralen",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "selectieve fasciectomie evt met transpositie of transplantatie multipele stralen"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "383",
+      "display": "Synovectomie buigpees / strekpees / gewricht 1 straal",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "synovectomie buigpees / strekpees / gewricht 1 straal"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "384",
+      "display": "Synovectomie buigpezen / strekpezen / gewrichten / multipele stralen, synov. pols",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "synovectomie buigpezen / strekpezen / gewrichten / multipele stralen, synov. pols"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "385",
+      "display": "Intrinsic release, intrinsic transpositie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "intrinsic release, intrinsic transpositie"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "386",
+      "display": "Combinatie multipele reuma correctieve ingrepen",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "combinatie multipele reuma correctieve ingrepen"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "387",
+      "display": "Percutane naaldfasciotomie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2026-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "391",
+      "display": "Separatie syndactylie 1 straal",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "separatie syndactylie 1 straal"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "392",
+      "display": "Separatie syndactylie multipele stralen",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "separatie syndactylie multipele stralen"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "393",
+      "display": "Correctie complexe syndactylie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "correctie complexe syndactylie"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "394",
+      "display": "Correctie onderarm deficienties",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "correctie onderarm deficienties"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "395",
+      "display": "Vinger hypoplasie falanx transplantatie, falanx dystractie osteotomie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "vinger hypoplasie phalanx transplantatie, phalanx dystractie osteotomie"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "396",
+      "display": "Pollicisatie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "pollicisatie"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "410",
+      "display": "Inspuiting(en), volledige behandeling algemeen / diagnostisch",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "inspuiting(en), volledige behandeling: algemeen / diagnostisch"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "411",
+      "display": "Spalk behandeling",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "spalk behandeling"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "412",
+      "display": "Artroscopie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "artroscopie"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "413",
+      "display": "Denervatie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "denervatie"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "414",
+      "display": "Uitgebreide analyse chronische polsklachten",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "uitgebreide analyse chronische polsklachten"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "420",
+      "display": "Fractuur / luxatie carpalia conservatief",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "fractuur / luxatie carpalia conservatief"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "421",
+      "display": "Fractuur / luxatie carpalia operatief",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "fractuur luxatie carpalia operatief"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "422",
+      "display": "Behandeling pseudartrosis carpalia met bottransplantaat",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "behandeling pseudartrosis carpalia met bottransplantaat"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "423",
+      "display": "Inbrengen botspaan",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "inbrengen botspaan"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "431",
+      "display": "Ligament reconstructie incl peestransplantaat",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "ligament reconstructie incl peestransplantaat"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "432",
+      "display": "TFC herstel, plastiek",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "433",
+      "display": "Stabilisatie distale ulna",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "stabilisatie distale ulna"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "441",
+      "display": "Resectie carpalia / proximale rij carpectomie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "resectie carpalia / proximale rij carpectomie"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "442",
+      "display": "Intercarpale artrodese",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "intercarpale artrodese"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "443",
+      "display": "Totale pols artrodese",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "totale pols artrodese"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "444",
+      "display": "Polsartroplastiek kunstgewricht",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "polsartroplastiek kunstgewricht"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "445",
+      "display": "(hemi)Resectie distale ulna / Sauvé-Kapandji procedure",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "(hemi)resectie distale ulna / Sauvé-Kapandji procedure"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "450",
+      "display": "Distale radius fractuur conservatief",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "distale radius fractuur conservatief"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "451",
+      "display": "Distale radius fractuur chirurgisch",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "distale radius fractuur chirurgisch"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "452",
+      "display": "Osteotomie radius / ulna",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "osteotomie radius / ulna"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "453",
+      "display": "Behandeling Volkmanse contractuur per fase",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "behandeling Volkmanse contractuur per fase"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "454",
+      "display": "Arthroscopie diagnostisch en/of therapeutisch",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "arthroscopie diagnostisch en/of therapeutisch"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "501",
+      "display": "Defect/tekort niet FG met transpositie of transplantatie \u003c 1%, incl. evt.verwijderen TE",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "defect/tekort niet FG met transpositie of transplantatie \u003c 1%,  incl. evt.verwijderen TE"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2007-07-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "502",
+      "display": "Littekencorrectie niet FG met transpositie of transplantatie \u003c 1%",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "littekencorrectie niet FG met transpositie of transplantatie \u003c 1%"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2007-07-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "503",
+      "display": "Herstel defect/tekort niet in FG, waarvoor transpositie of transplantatie 1-3%, of sluiten defect w.o. in FG \u003c1%, dogear correcties, incl. evt. verwijderen TE",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "herstel defect/tekort niet in FG, waarvoor transpositie of transplantatie 1-3%, of sluiten defect w.o. in FG \u003c1%, dogear correcties, incl. evt. verwijderen TE"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2007-07-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "504",
+      "display": "Littekencorrectie niet in FG, waarvoor transpositie of transplantatie 1-3%, of littekencorrectie w.o. in FG \u003c1%, dogear correcties",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "littekencorrectie niet in FG, waarvoor transpositie of transplantatie 1-3%, of littekencorrectie w.o. in FG \u003c1%, dogear correcties"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2007-07-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "505",
+      "display": "Herstel defect/tekort niet in FG, waarvoor transpositie of transplantatie \u003e3%, of sluiten defect/tekort w.o. in FG 1-3%, incl. evt. verwijderen TE",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "herstel defect/tekort niet in FG, waarvoor transpositie of transplantatie \u003e3%, of sluiten defect/tekort w.o. in FG 1-3%, incl. evt. verwijderen TE"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2007-07-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "506",
+      "display": "Littekencorrectie niet in FG, waarvoor transpositie of transplantatie \u003e3%, of littekencorrectie w.o. in FG 1-3%",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "littekencorrectie niet in FG, waarvoor transpositie of transplantatie \u003e3%, of littekencorrectie w.o. in FG 1-3%"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2007-07-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "507",
+      "display": "Abces drainage, kleine necrotectomie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "abces drainage, kleine necrotectomie"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2007-07-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "508",
+      "display": "Excisie 1-3 benigne tumoren / naevi niet in FG, littekencorrectie niet FG met transpositie of transplantatie \u003c 1%",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "excisie 1-3 benigne tumoren / naevi niet in FG, littekencorrectie niet FG met transpositie of transplantatie \u003c 1%"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2007-07-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "509",
+      "display": "Maligne tumor niet in FG",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "mal. tumor niet in FG"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2007-07-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "510",
+      "display": "Excisie 1-3 ben. tumoren / naevi w.o. in FG of 4-10 niet in FG",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "excisie 1-3 ben. tumoren / naevi w.o. in FG of 4-10 niet in FG"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2007-07-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "511",
+      "display": "Maligne tumor in FG waarvoor transp. of transpl. \u003c1%",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "maligne tumor in FG waarvoor transp. of transpl. \u003c1%"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2007-07-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "512",
+      "display": "Excisie benigne tumor / PW en transpositie of transplantatie 1-3% niet in FG, of, 4-10 naevi w.o. in FG",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "excisie benigne tumor / PW en transpositie of transplantatie 1-3% niet in FG, of, 4-10 naevi w.o. in FG"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2007-07-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "513",
+      "display": "Excisie maligne tumoren / PW waarvoor transpositie of transplantatie in FG 1-3% of niet in FG \u003e3%, 2-5 maligne tumoren",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "excisie maligne tumoren / PW waarvoor transpositie of transplantatie in FG 1-3% of niet in FG \u003e3%, 2-5 maligne tumoren"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2007-07-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "514",
+      "display": "Excisie benigne tumoren / PW waarvoor transpositie of transplantatie \u003e3% niet in FG, meer dan 10 benigne tumoren / naevi",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "excisie benigne tumoren / PW waarvoor transpositie of transplantatie \u003e3% niet in FG, meer dan 10 benigne tumoren / naevi"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2007-07-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "515",
+      "display": "Embolisatie bij vaataandoening",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2018-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    }
+  ]
+}

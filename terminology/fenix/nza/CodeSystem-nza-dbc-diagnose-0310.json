@@ -1,0 +1,515 @@
+{
+  "resourceType": "CodeSystem",
+  "id": "nza-dbc-diagnose-0310",
+  "url": "urn:oid:2.16.840.1.113883.2.4.3.27.15.4.310",
+  "version": "20250501",
+  "name": "NzaDbcDiagnose0310",
+  "title": "DBC-diagnosen specialisme 0310 (NZa)",
+  "status": "active",
+  "experimental": false,
+  "publisher": "Nederlandse Zorgautoriteit (NZa)",
+  "description": "DBC-diagnosen specialisme 0310 uit het NZa dbc-pakket, bestand '20260101 Elektronische Typeringslijst v20250501.csv' (PUC_789350_22). Omgezet door FENIX (queries/nza/conformance/codesystem.sql). De OID is een aanname.",
+  "caseSensitive": true,
+  "content": "complete",
+  "count": 33,
+  "property": [
+    {
+      "code": "effectiveDate",
+      "uri": "http://hl7.org/fhir/concept-properties#effectiveDate",
+      "description": "Eerste ingangsdatum van de code in de NZa-tabel",
+      "type": "dateTime"
+    },
+    {
+      "code": "retirementDate",
+      "uri": "http://hl7.org/fhir/concept-properties#retirementDate",
+      "description": "Laatste afloopdatum van de code in de NZa-tabel (ontbreekt: nog geldig)",
+      "type": "dateTime"
+    },
+    {
+      "code": "status",
+      "uri": "http://hl7.org/fhir/concept-properties#status",
+      "description": "active of retired, op de dag van omzetten",
+      "type": "code"
+    }
+  ],
+  "concept": [
+    {
+      "code": "00",
+      "display": "Traject",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2008-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "01",
+      "display": "Acneïforme dermatosen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "02",
+      "display": "Allergologisch probleem",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "03",
+      "display": "Benigne tumoren",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "04",
+      "display": "Dermatosen door micro-organismen",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Dermatosen door microorganismen"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "05",
+      "display": "Eczeem, constitutioneel",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "06",
+      "display": "Eczeem contactallergisch",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "07",
+      "display": "Eczeem, seborrhoisch",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "08",
+      "display": "Eczeem, overig",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "09",
+      "display": "Flebologie overig en lymfologie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "10",
+      "display": "Geneesmiddeleneruptie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "11",
+      "display": "Genodermatosen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "12",
+      "display": "Haar- en nagelafwijkingen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "13",
+      "display": "Inflammatoire dermatosen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "14",
+      "display": "Maligne dermatosen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "15",
+      "display": "Naevi (alle vormen)",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "16",
+      "display": "Pigmentstoornissen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "17",
+      "display": "Premaligne dermatosen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "18",
+      "display": "Proctologische dermatosen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "19",
+      "display": "Pruritus/Prurigo",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "20",
+      "display": "Psoriatiforme dermatosen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "21",
+      "display": "SOA",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "22",
+      "display": "Ulcus cruris",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "23",
+      "display": "Urticaria",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "24",
+      "display": "Varices",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2015-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "25",
+      "display": "Vasculaire dermatosen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "26",
+      "display": "Verrucae",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "27",
+      "display": "Diagnose niet nader omschreven",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "28",
+      "display": "Geen dermatologische diagnose",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "29",
+      "display": "ICC",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2007-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "30",
+      "display": "Chronische oppervlakkige veneuze pathologie / varices",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2016-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "31",
+      "display": "Complexe leeftijdsgerelateerde AYA-zorgvraag bij kanker",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2024-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "99",
+      "display": "Niet benoembaar",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2003-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    }
+  ]
+}

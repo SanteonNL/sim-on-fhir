@@ -1,0 +1,5619 @@
+{
+  "resourceType": "CodeSystem",
+  "id": "nza-dbc-diagnose-0303",
+  "url": "urn:oid:2.16.840.1.113883.2.4.3.27.15.4.303",
+  "version": "20250501",
+  "name": "NzaDbcDiagnose0303",
+  "title": "DBC-diagnosen specialisme 0303 (NZa)",
+  "status": "active",
+  "experimental": false,
+  "publisher": "Nederlandse Zorgautoriteit (NZa)",
+  "description": "DBC-diagnosen specialisme 0303 uit het NZa dbc-pakket, bestand '20260101 Elektronische Typeringslijst v20250501.csv' (PUC_789350_22). Omgezet door FENIX (queries/nza/conformance/codesystem.sql). De OID is een aanname.",
+  "caseSensitive": true,
+  "content": "complete",
+  "count": 289,
+  "property": [
+    {
+      "code": "effectiveDate",
+      "uri": "http://hl7.org/fhir/concept-properties#effectiveDate",
+      "description": "Eerste ingangsdatum van de code in de NZa-tabel",
+      "type": "dateTime"
+    },
+    {
+      "code": "retirementDate",
+      "uri": "http://hl7.org/fhir/concept-properties#retirementDate",
+      "description": "Laatste afloopdatum van de code in de NZa-tabel (ontbreekt: nog geldig)",
+      "type": "dateTime"
+    },
+    {
+      "code": "status",
+      "uri": "http://hl7.org/fhir/concept-properties#status",
+      "description": "active of retired, op de dag van omzetten",
+      "type": "code"
+    }
+  ],
+  "concept": [
+    {
+      "code": "000",
+      "display": "Traject",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "traject"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2007-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "101",
+      "display": "Halscyste laterale / mediane",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "halscyste lat. / med."
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "111",
+      "display": "Acute buik (peritonitis)",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "acute buik (peritonitis)"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "113",
+      "display": "Appendicitis",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "appendicitis"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "115",
+      "display": "Abces perianaal",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "abces perianaal"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "116",
+      "display": "Fissuur en fistel ano-rectaal gebied",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "fissuur en fistel ano-rectaal gebied"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "117",
+      "display": "Hemorroïden",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "hemorroïden"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "120",
+      "display": "Hernia diaphragmatica",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "hernia diaphragmatica"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "121",
+      "display": "Hernia femoralis / inguinalis",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "hernia femoralis/inguinalis"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "123",
+      "display": "Hernia umbilicalis / epigastrica",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "hernia umbilicalis / epigastrica"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "124",
+      "display": "Hernia cicatricialis",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "hernia cicatricalis"
+        },
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Hernia cicatricalis"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "125",
+      "display": "Pylorus hypertrofie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2016-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "126",
+      "display": "Pylorospasme",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "pylorospasme"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "127",
+      "display": "Sinus pilonidalis",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "sinus pilonidalis"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "128",
+      "display": "Oesofageale reflux",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2016-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "129",
+      "display": "Overige (buik)klachten algemeen",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "overige (buik)klachten algemeen"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "131",
+      "display": "Bursitis olecrani",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "bursitis olecrani"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "132",
+      "display": "Carpaal tunnel syndroom",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "carpaal tunnel syndroom"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "133",
+      "display": "Epicondylitis medialis / lateralis",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "epicondylitis medialis / lateralis"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "134",
+      "display": "Tendovaginitis stenosans, Morbus Quervain",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "tendovaginitis stenosans, M. Quervain"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "135",
+      "display": "Dupuytren",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "140",
+      "display": "Kniekuil- Bakerse cyste",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "kniekuil- Bakerse cyste"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "141",
+      "display": "Bursitis prepatellaris",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "bursitis prepatellaris"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "142",
+      "display": "Meniscuslesie (geen vers letsel)",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2013-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "143",
+      "display": "Voorste kruisbandlesie (geen vers letsel)",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2013-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "150",
+      "display": "Decubitus ulcus",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "decubitus ulcus"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "151",
+      "display": "Osteoporose",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "osteoporose"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2008-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "159",
+      "display": "Klachten bewegingsapparaat n.n.o. (surmenage, PHS etc.)",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "klachten bew. app. n.n.o. (surmenage, PHS etc.)"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "160",
+      "display": "Lokale infecties van huid en subcutis, hidradenitis",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "lokale infecties van huid en subcutis, hidradenitis"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "161",
+      "display": "Panaritium",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "panaritium"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "163",
+      "display": "Abces weke delen",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "abces weke delen"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "164",
+      "display": "Fasciitis necroticans",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2016-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "170",
+      "display": "Ganglion, groot lipoom, unguis incarnatus",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "ganglion, groot lipoom, unguis incarn."
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "171",
+      "display": "Naevus, klein lipoom, atheroom (melanoom zie 350)",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "naevus, klein lipoom, atheroom. (melanoom zie 350)"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "172",
+      "display": "Hydrokèle en spermatokèle",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "hydrokèle en spermatokèle"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "173",
+      "display": "phimosis, preputium afw.",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2006-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "174",
+      "display": "Retentio testis / torsio testis (orchidopexie)",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "retentio testis / torsio testis (orchidopexie)"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "175",
+      "display": "Vasectomie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "vasectomie"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "176",
+      "display": "Phimosis, preputium afwijking",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "phimosis, preputium afwijking"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2007-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "177",
+      "display": "Circumcisie op verzoek",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "circumcisie op verzoek"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2007-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "178",
+      "display": "Pulmonale hypertensie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "179",
+      "display": "Overige algemene diagnosen",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "overige algemene diagnoses"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "180",
+      "display": "Varicocele",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "181",
+      "display": "Retentio testis",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "182",
+      "display": "Torsio testis",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "201",
+      "display": "Schedel",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "schedel"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "202",
+      "display": "Aangezichtsbeenderen / kaak",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "aangezichtsbeenderen / kaak"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "203",
+      "display": "Wervelkolom",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "wervelkolom"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "204",
+      "display": "Wervelkolom met ruggenmerglaesie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "wervelkolom met ruggenmerglaesie"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "205",
+      "display": "Clavicula",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "clavicula"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "206",
+      "display": "Scapula",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "scapula"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "207",
+      "display": "Humerus proximaal en schacht",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "humerus proximaal en schacht"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "208",
+      "display": "Distale humerus / (epi)condyl(en)",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "distale humerus / (epi)condyl(en)"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "209",
+      "display": "Olecranon",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "olecranon"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "210",
+      "display": "Radiuskop",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "radiuskop"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "211",
+      "display": "Onderarm n.n.o.",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "onderarm n.n.o."
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "212",
+      "display": "Pols",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "pols"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "213",
+      "display": "Carpus",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "carpus"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "214",
+      "display": "Metacarpalia",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "metacarpalia"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "215",
+      "display": "Falangen van de hand",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "falangen van de hand"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "216",
+      "display": "Ribben, sternum",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "ribben, sternum"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "217",
+      "display": "Bekken / sacrum",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "bekken / sacrum"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "218",
+      "display": "Femur, proximaal (+ collum)",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "femur, proximaal (+ collum)"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "219",
+      "display": "Femur overig",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "femur overig"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "220",
+      "display": "Patella",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "patella"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "221",
+      "display": "Tibiaplateau",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "tibiaplateau"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "222",
+      "display": "Tibia (± fibula) n.n.o. (exclusief enkel)",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "tibia (± fibula) n.n.o. (excl. enkel)"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "224",
+      "display": "Enkel",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "enkel"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "236",
+      "display": "Calcaneus",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "calcaneus"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "237",
+      "display": "Tarsus",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "tarsus"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "238",
+      "display": "Metatarsalia",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "metatarsalia"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "239",
+      "display": "Falangen van de voet",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "falangen van de voet"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "240",
+      "display": "Acetabulum",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "acetabulum"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2004-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "241",
+      "display": "Talus",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "talus"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2004-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "249",
+      "display": "Overige fracturen",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "overige fracturen"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "250",
+      "display": "Hals",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "hals"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "251",
+      "display": "Bovenste extremiteit",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "bovenste extremiteit"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "252",
+      "display": "Knie (inclusief meniscusletsel)",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "knie (incl. meniscusletsel)"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "253",
+      "display": "Enkel / voet",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "enkel / voet"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "254",
+      "display": "Artrose n.n.o. (schouder, knie, enkel)",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "artrose n.n.o. (schouder, knie, enkel)"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "255",
+      "display": "Schouder (humerus)",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "schouder (humerus)"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "256",
+      "display": "Elleboog",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "elleboog"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "257",
+      "display": "Vinger, inclusief MCP",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "vinger, incl. MCP"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "258",
+      "display": "Heup / knie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "heup / knie"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "261",
+      "display": "Mallet pees, biceps",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "262",
+      "display": "Achillespees",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "achillespees"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "263",
+      "display": "Knieband(en)",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "knieband(en)"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "269",
+      "display": "Overige rupturen",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "overige rupturen"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "270",
+      "display": "Enkelvoudig",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "enkelvoudig"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "271",
+      "display": "Multiple",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "multiple"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "272",
+      "display": "Licht schedelhersenletsel (commotio)",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "licht schedelhersenletsel (commotio)"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "273",
+      "display": "Matig ernstig schedelhersenletsel (contusio)",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "matig ernstig schedelhersenletsel (contusio)"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "274",
+      "display": "Pneumo- en/of hemothorax (niet traumatisch zie 311)",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "pneumo- en/of hemothorax (zie 311)"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "275",
+      "display": "Letsel intrathoracale organen",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "letsel intrathoracale organen"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "279",
+      "display": "Letsel organen buik en bekken",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "letsel organen buik en bekken"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "280",
+      "display": "Open wond eenvoudig, bijvoorbeeld snijwonden",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "open wond eenvoudig, bijv. snijwonden"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "281",
+      "display": "Open wond multipel of uitgebreid",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "open wond multipel of uitgebreid"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "282",
+      "display": "Open wond gecompliceerd, bijvoorbeeld met peesletsel",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "open wond gecompliceerd, bv. + peesletsel"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "283",
+      "display": "Brandwond eenvoudig",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "brandwond eenvoudig"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "284",
+      "display": "Brandwond ernstig",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "brandwond ernstig"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "285",
+      "display": "Bevriezing",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "bevriezing"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "286",
+      "display": "Schaafwond, blaar, insectenbeet",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "schaafwond, blaar, insectenbeet"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "287",
+      "display": "Stand- en lengte-afwijking onderste extremiteiten",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "stand-en lengte-afwijking onderste extremiteiten"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2004-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "288",
+      "display": "Stand- en lengte-afwijking bovenste extremiteiten",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "stand-en lengte-afwijking bovenste extremiteiten"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2004-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "290",
+      "display": "Corpus alienum via natuurlijke opening",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "corpus alienum via natuurlijke opening"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "291",
+      "display": "Corpus alienum perforerend",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "corpus alienum perforerend"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "292",
+      "display": "Verwijderen osteosynthese materiaal",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "verwijderen osteosynthese materiaal"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "293",
+      "display": "Osteïtis / osteomyelitis",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "osteïtis / osteomyelitis"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "294",
+      "display": "Traumascreening n.n.o.",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "traumascreening n.n.o."
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2014-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "295",
+      "display": "multitrauma n.n.o.",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2011-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "296",
+      "display": "Posttraumatische dystrofie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "posttraumatische dystrofie"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "297",
+      "display": "Posttraumatische afwijking onderste extremiteiten",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "posttraumatische afwijking onderste extremiteiten"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2004-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "298",
+      "display": "Posttraumatische afwijking bovenste extremiteiten",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "posttraumatische afwijking bovenste extremiteiten"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2004-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "299",
+      "display": "Overige trauma / SEH diagnosen",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "overige trauma / SEH diagnoses"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "301",
+      "display": "Neoplasma bijschildklier",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "neoplasma bijschildklier"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "302",
+      "display": "Benigne neoplasma schildklier (struma, nodus)",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "benigne neoplasma schildklier (struma, nodus)"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "303",
+      "display": "Maligne neoplasma schildklier",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "maligne neoplasma schildklier"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "304",
+      "display": "Benigne neoplasma parotis",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "benigne neoplasma parotis"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "305",
+      "display": "Benigne neoplasma overige speekselklieren",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "benigne neoplasma overige speekselklieren"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "306",
+      "display": "Maligne neoplasma speekselklieren",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "maligne neoplasma speekselklieren"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "307",
+      "display": "Torticollis",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "309",
+      "display": "COPD",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2017-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "310",
+      "display": "Mediastinoscopie / -tomie of thoracoscopie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "mediastinoscopie /-tomie of thoracoscopie"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "311",
+      "display": "Pneumothorax (niet traumatisch) (traumatisch zie 274)",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "pneumothorax (niet traumatisch) (zie 274)"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "312",
+      "display": "Thoraxempyeem",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "thoraxempyeem"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "313",
+      "display": "Neoplasma bronchus, long",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "neoplasma bronchus, long"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "314",
+      "display": "Neoplasma mediastinaal / pleura (mesothelioom)",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "neoplasma mediastinaal / pleura (mesothelioom)"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "315",
+      "display": "maligne neoplasma oesophagus",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2011-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "316",
+      "display": "Gynaecomastie, hypertrofie van mamma",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "gynaecomastie, hypertrofie van mamma"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "317",
+      "display": "Benigne neoplasma mamma / mastopathie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "benigne neoplasma mamma / mastopathie"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "318",
+      "display": "Maligne neoplasma mamma",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "maligne neoplasma mamma"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "319",
+      "display": "Maligne neoplasma oesofagus/cardia",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2012-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "320",
+      "display": "Abces intra-abdominaal",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "abces intra-abdominaal"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "321",
+      "display": "Ulcus duodeni / ventriculi (ook perforatie)",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "ulcus duodeni / ventriculi (ook perforatie)"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "322",
+      "display": "Benigne neoplasma intestinum",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "benigne neoplasma intestinum"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "323",
+      "display": "Cholecystitis / cholelithiasis",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "cholecystitis / cholelithiasis"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "324",
+      "display": "Invaginatie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "325",
+      "display": "Colitis ulcerosa",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "colitis ulcerosa"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "326",
+      "display": "Crohn (enteritis regionalis)",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "327",
+      "display": "Diverticulosis / -itis",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "diverticulosis / -itis"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "328",
+      "display": "Ileus: paralytisch, obstructief zonder hernia",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "ileus: paralytisch, obstructief zonder hernia"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "329",
+      "display": "Overige niet maligne gastrointestinale aandoeningen",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "overige niet maligne gastrointestinale aandoeningen"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "330",
+      "display": "maligne neoplasma maag",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2011-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "331",
+      "display": "Maligne neoplasma galblaas",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "maligne neoplasma galblaas"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "332",
+      "display": "Maligne neoplasma pancreas / galwegen",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "maligne neoplasma pancreas / galwegen"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "333",
+      "display": "Maligne neoplasma colon (exclusief sigmoïd / rectum)",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "maligne neoplasma colon (excl. sigmoïd / rectum)"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "334",
+      "display": "Maligne neoplasma recto-sigmoïd overgang",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "maligne neoplasma recto-sigmoïd overgang"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "335",
+      "display": "Maligne neoplasma rectum",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "maligne neoplasma rectum"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "336",
+      "display": "Mesenteriaal trombose",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "mesenteriaal trombose"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "337",
+      "display": "Pancreatitis",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "pancreatitis"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "338",
+      "display": "Rectum prolaps",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "rectum prolaps"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "339",
+      "display": "Incontinentie voor faeces",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "incontinentie voor faeces"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "340",
+      "display": "Obstipatie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "obstipatie"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "341",
+      "display": "Morbide obesitas BMI \u003c45",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "morbide obesitas BMI \u003c45"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2008-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "342",
+      "display": "Morbide obesitas BMI \u003e45",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "morbide obesitas BMI \u003e45"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2008-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "343",
+      "display": "Benigne neoplasma intestinum (exclusief FAP)",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "344",
+      "display": "Familiaire Adenomateuze Polyposis (FAP)",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "345",
+      "display": "Benigne neoplasma bijnier",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "346",
+      "display": "Maligne neoplasma maag, exclusief cardia",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2012-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "347",
+      "display": "Peritonitis carcinomatosa van colorectaal carcinoom zonder uitzaaiingen elders (HIPEC)",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2008-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "348",
+      "display": "Neoplasma lever (inclusief metastase)",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "neoplasma lever (incl. metastase)"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "349",
+      "display": "Overige maligne neoplasmata abdomen",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "overige maligne neoplasmata abdomen"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "350",
+      "display": "Maligne melanoom van huid",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "maligne melanoom van huid"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "351",
+      "display": "Lymfadenopathie e.c.i., n.n.o.",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "lymphadenopathie e.c.i., n.n.o."
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "352",
+      "display": "Maligne neoplasma weke delen",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "maligne neoplasma weke delen"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "353",
+      "display": "Ziekte van Hodgkin, non-Hodgkin",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "ziekte van Hodgkin, non-Hodgkin"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "354",
+      "display": "Ganglioneuroom",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "355",
+      "display": "Neurofibromatose",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "356",
+      "display": "Glomustumor",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "357",
+      "display": "Kiemceltumor",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "358",
+      "display": "Neuroblastoom",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "359",
+      "display": "Overige oncologische diagnosen",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "overige oncologische diagnoses"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "360",
+      "display": "Metastase bot",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2013-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "361",
+      "display": "Benigne neoplasma skelet",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2013-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "362",
+      "display": "Benigne neoplasma weke delen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2013-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "363",
+      "display": "Maligne neoplasma skelet (exclusief metastase)",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2013-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "364",
+      "display": "Sacrococcygeaal teratoom (SCT)",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "366",
+      "display": "Volvulus darm",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "367",
+      "display": "Maligne neoplasma lever (inclusief metastase)",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "368",
+      "display": "Benigne neoplasma lever",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "369",
+      "display": "Ontwikkelingscyste ovarium",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "370",
+      "display": "Wilm's tumor",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "371",
+      "display": "Complexe leeftijdsgerelateerde AYA-zorgvraag bij kanker",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2024-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "401",
+      "display": "Arteritis temporalis",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "arteritis temporalis"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2003-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "402",
+      "display": "Carotispathologie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "carotispathologie"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "403",
+      "display": "Aneurysma aorta thoracalis (inclusief ruptuur)",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "aneurysma aorta thoracalis (incl. ruptuur)"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "404",
+      "display": "Thoracic outlet syndroom",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "thoracic outlet syndroom"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "405",
+      "display": "Aneurysma aorta iliacaal",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "aneurysma aorta iliacaal"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "406",
+      "display": "Aneurysma aorta abdominalis, ruptuur",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "aneurysma aorta abdominalis, ruptuur"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "408",
+      "display": "Nierarteriestenose",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "nierarteriestenose"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "409",
+      "display": "Vaat afwijkingen abdominaal / bekken",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "vaat afwijkingen abdominaal / bekken"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "410",
+      "display": "Vaatletsel bovenste extremiteiten",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "vaatletsel bovenste extremiteiten"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "412",
+      "display": "P.A.O.D. arm",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "413",
+      "display": "Lymfoedeem primair en secundair bovenste extremiteiten",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "lymphoedema primair en secundair bovenste extremiteiten"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "416",
+      "display": "Aneurysma onderste extremiteit",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "aneurysma onderste extremiteit"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "417",
+      "display": "Arteriële embolie en trombose (zie ook 336)",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "arteriële embolie en trombose (zie ook 336)"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "418",
+      "display": "P.A.O.D. 2, claudicatio intermittens",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "419",
+      "display": "P.A.O.D. 3, rustpijn",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "420",
+      "display": "P.A.O.D. 4, gangreen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "421",
+      "display": "Vaatletsel lies / bovenbeen",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "vaatletsel lies / bovenbeen"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "422",
+      "display": "Vaatletsel knie / onderbeen",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "vaatletsel knie / onderbeen"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "423",
+      "display": "Varices van onderste extremiteiten",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "varices van onderste extremiteiten"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2015-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "424",
+      "display": "Chronische veneuze insufficiëntie / post-trombotisch syndroom",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "chron. veneuze insuff. / post trombotisch syndr."
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2015-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "425",
+      "display": "Diepe veneuze trombose (eventueel met longembolie)",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "diepe veneuze trombose (evt.+ longembolie)"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2015-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "426",
+      "display": "Lymfoedeem primair en secundair onderste extremiteiten",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "lymphoedema primair en secundair onderste extremiteiten"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "427",
+      "display": "Ulcus cruris",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "ulcus cruris"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2015-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "428",
+      "display": "Chronische oppervlakkige veneuze pathologie / varices",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2016-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "429",
+      "display": "Chronische diepe veneuze pathologie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2016-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "430",
+      "display": "Acute diepe veneuze pathologie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2016-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "431",
+      "display": "Buerger",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "432",
+      "display": "Diabetische voet (diabetes n.n.o.)",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "diabetische voet (diabetes n.n.o.)"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "433",
+      "display": "Flebitis en tromboflebitis",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "flebitis en tromboflebitis"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2015-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "434",
+      "display": "Raynaud",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "435",
+      "display": "Shuntchirurgie inclusief revisie t.b.v. nierlijden",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "shuntchirurgie incl. revisie t.b.v. nierlijden"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "439",
+      "display": "Overige perifere vaatziekten",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "overige perifere vaatziekten"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "441",
+      "display": "Uitsluiten chronische veneuze ziekte",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "uitsluiten C.V.I."
+        },
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Uitsluiten C.V.I."
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "442",
+      "display": "Uitsluiten P.A.O.D.",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "uitsluiten P.A.O.D."
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "449",
+      "display": "Overige vaat-diagnosen",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "overige vaat-diagnoses"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "501",
+      "display": "niertransplantatie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2004-01-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2011-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "511",
+      "display": "levertransplantie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2004-01-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2011-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "512",
+      "display": "partiële levertransplantatie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2004-01-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2011-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "521",
+      "display": "pancreastransplantatie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2004-01-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2011-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "522",
+      "display": "eilandjestransplantatie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2004-01-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2011-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "531",
+      "display": "nier- en pancreastransplantatie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2004-01-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2011-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "541",
+      "display": "darmtransplantatie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2004-01-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2011-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "551",
+      "display": "Darmtransplantatietraject ontvanger",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Darmtransplantatie ontvanger"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2012-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "552",
+      "display": "Darmtransplantatietraject donor",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Darmtransplantatie donor"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2012-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "553",
+      "display": "Eilandjestransplantatietraject ontvanger",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Eilandjestransplantatie ontvanger"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2012-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "554",
+      "display": "Levertransplantatietraject ontvanger",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Levertransplantatie ontvanger"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2012-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "555",
+      "display": "Partiële levertransplantatietraject ontvanger",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Partiële levertransplantatie ontvanger"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2012-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "556",
+      "display": "Partiële levertransplantatietraject donor",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Partiële levertransplantatie donor"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2012-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "557",
+      "display": "Niertransplantatietraject ontvanger",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Niertransplantatie ontvanger"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2012-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "558",
+      "display": "Niertransplantatietraject donor",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Niertransplantatie donor"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2012-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "559",
+      "display": "Nier- en pancreastransplantatietraject ontvanger",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Nier- en pancreastransplantatie ontvanger"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2012-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "560",
+      "display": "Pancreastransplantatietraject ontvanger",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Pancreastransplantatie ontvanger"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2012-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "561",
+      "display": "Lever- en niertransplantatietraject ontvanger",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Lever- en niertransplantatie ontvanger"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2013-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "562",
+      "display": "Lever- en pancreastransplantatietraject ontvanger",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2016-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "563",
+      "display": "Lever-, pancreas- en darmtransplantatietraject ontvanger",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2016-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "564",
+      "display": "Lever- en darmtransplantatietraject ontvanger",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2019-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "601",
+      "display": "ICC",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2007-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "602",
+      "display": "Multitrauma ISS \u003e= 16",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2012-01-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2014-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "603",
+      "display": "Screening colorectaal carcinoom (bevolkingsonderzoek)",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2013-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "605",
+      "display": "Incongruentie genderidentiteit",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "610",
+      "display": "ATLS-opvang trauma ISS \u003c16",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2015-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "611",
+      "display": "ATLS-opvang multitrauma ISS \u003e=16",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2015-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "701",
+      "display": "Brandwonden in gespecialiseerd brandwondencentrum met \u003c 10% lichaamsoppervlak aangedaan",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2011-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "702",
+      "display": "Brandwonden in gespecialiseerd brandwondencentrum met 10-19 % lichaamsoppervlak aangedaan",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2011-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "703",
+      "display": "Brandwonden in gespecialiseerd brandwondencentrum met 20-29 % lichaamsoppervlak aangedaan",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2011-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "704",
+      "display": "Brandwonden in gespecialiseerd brandwondencentrum met 30-39 % lichaamsoppervlak aangedaan",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2011-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "705",
+      "display": "Brandwonden in gespecialiseerd brandwondencentrum met 40-49 % lichaamsoppervlak aangedaan",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2011-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "706",
+      "display": "Brandwonden in gespecialiseerd brandwondencentrum met 50-59 % lichaamsoppervlak aangedaan",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2011-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "707",
+      "display": "Brandwonden in gespecialiseerd brandwondencentrum met 60-69 % lichaamsoppervlak aangedaan",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2011-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "708",
+      "display": "Brandwonden in gespecialiseerd brandwondencentrum met 70-79 % lichaamsoppervlak aangedaan",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2011-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "709",
+      "display": "Brandwonden in gespecialiseerd brandwondencentrum met 80-89 % lichaamsoppervlak aangedaan",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2011-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "710",
+      "display": "Brandwonden in gespecialiseerd brandwondencentrum met \u003e= 90 % lichaamsoppervlak aangedaan",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Brandwonden in gespecialiseerd brandwondencentrum met \u003e 90 % lichaamsoppervlak aangedaan"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2011-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "711",
+      "display": "Overige wonden in gespecialiseerd brandwondencentrum",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "801",
+      "display": "Congenitale AV malformatie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "802",
+      "display": "Congenitale capillaire vaatmalformatie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "803",
+      "display": "Lymfatische malformatie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "805",
+      "display": "Bijoortje",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "806",
+      "display": "Pre-auriculaire fistel/sinus",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "810",
+      "display": "Korte tongriem",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "815",
+      "display": "Oesofagusatresie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "820",
+      "display": "Dunnedarmatresie (niet duodenum)",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "821",
+      "display": "Dunnedarm duplicatuur",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "823",
+      "display": "Duodenumatresie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "825",
+      "display": "Colonatresie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "826",
+      "display": "Anorectale malformatie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "827",
+      "display": "Malrotatie darm",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "828",
+      "display": "Congenitaal Short Bowel syndroom",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "829",
+      "display": "Ziekte van Hirschsprung",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "835",
+      "display": "Congenitale pancreasafwijking",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "836",
+      "display": "Congenitale pathologie van de milt",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "837",
+      "display": "Congenitale galgang afwijking",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "838",
+      "display": "Gastroschisis",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "839",
+      "display": "Meckel's divertikel",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "840",
+      "display": "Omfalocele",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "841",
+      "display": "Giant omfalocele",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "845",
+      "display": "Pectus excavatum / carinatum",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "846",
+      "display": "Congenitale misvormingen van de long",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "850",
+      "display": "Urachusfistel",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "851",
+      "display": "Persisterend Mullerian Duct Syndroom (PMDS)",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "855",
+      "display": "Hymen imperforatus",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "856",
+      "display": "Overige congenitale vagina afwijking",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "857",
+      "display": "Intra-uteriene synechiae",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "858",
+      "display": "Overige congenitale uterus afwijking",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "860",
+      "display": "(Pseudo)hermafroditisme",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "861",
+      "display": "Adreno Genitaal Syndroom",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "870",
+      "display": "Overige congenitale aandoeningen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    }
+  ]
+}

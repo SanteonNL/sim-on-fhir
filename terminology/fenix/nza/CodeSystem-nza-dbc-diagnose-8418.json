@@ -1,0 +1,443 @@
+{
+  "resourceType": "CodeSystem",
+  "id": "nza-dbc-diagnose-8418",
+  "url": "urn:oid:2.16.840.1.113883.2.4.3.27.15.4.8418",
+  "version": "20250501",
+  "name": "NzaDbcDiagnose8418",
+  "title": "DBC-diagnosen specialisme 8418 (NZa)",
+  "status": "active",
+  "experimental": false,
+  "publisher": "Nederlandse Zorgautoriteit (NZa)",
+  "description": "DBC-diagnosen specialisme 8418 uit het NZa dbc-pakket, bestand '20260101 Elektronische Typeringslijst v20250501.csv' (PUC_789350_22). Omgezet door FENIX (queries/nza/conformance/codesystem.sql). De OID is een aanname.",
+  "caseSensitive": true,
+  "content": "complete",
+  "count": 29,
+  "property": [
+    {
+      "code": "effectiveDate",
+      "uri": "http://hl7.org/fhir/concept-properties#effectiveDate",
+      "description": "Eerste ingangsdatum van de code in de NZa-tabel",
+      "type": "dateTime"
+    },
+    {
+      "code": "retirementDate",
+      "uri": "http://hl7.org/fhir/concept-properties#retirementDate",
+      "description": "Laatste afloopdatum van de code in de NZa-tabel (ontbreekt: nog geldig)",
+      "type": "dateTime"
+    },
+    {
+      "code": "status",
+      "uri": "http://hl7.org/fhir/concept-properties#status",
+      "description": "active of retired, op de dag van omzetten",
+      "type": "code"
+    }
+  ],
+  "concept": [
+    {
+      "code": "000",
+      "display": "Traject",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2013-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "101",
+      "display": "CVA",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2013-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "201",
+      "display": "Heup nieuwe prothese",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2013-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "202",
+      "display": "Heup revisie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2013-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "203",
+      "display": "Knie nieuwe prothese",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2013-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "204",
+      "display": "Knie revisie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2013-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "209",
+      "display": "Overige electieve orthopedie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2013-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "301",
+      "display": "Trauma bovenste extremiteit",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2013-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "302",
+      "display": "Trauma onderste extremiteit (exclusief heupfractuur)",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2013-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "303",
+      "display": "Heupfractuur",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2013-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "304",
+      "display": "Traumatische wervelfractuur",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2013-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "305",
+      "display": "Intracranieel trauma",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2013-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "309",
+      "display": "Overig trauma",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2013-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "401",
+      "display": "Amputaties bovenbeen (en hoger)",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2013-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "402",
+      "display": "Amputaties onderbeen en/of voet en/of tenen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2013-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "403",
+      "display": "Amputaties bovenste extremiteit",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2013-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "501",
+      "display": "Hartaandoening",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2013-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "502",
+      "display": "Bloedvaten",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2013-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "503",
+      "display": "Respiratoire aandoeningen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2013-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "504",
+      "display": "Overige orgaan aandoeningen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2013-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "505",
+      "display": "Overige aandoeningen bovenste extremiteit",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2013-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "506",
+      "display": "Overige aandoeningen onderste extremiteit",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2013-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "507",
+      "display": "Aandoening wervelkolom",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2013-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "508",
+      "display": "Reumatische aandoeningen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2013-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "509",
+      "display": "Overige aandoeningen bewegingsapparaat",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2013-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "510",
+      "display": "Overige hersenaandoeningen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2013-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "511",
+      "display": "Neuromusculaire aandoeningen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2013-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "512",
+      "display": "Overige neurologische aandoeningen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2013-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "513",
+      "display": "Oncologische aandoeningen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2013-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    }
+  ]
+}

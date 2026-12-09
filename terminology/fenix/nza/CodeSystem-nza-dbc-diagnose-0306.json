@@ -1,0 +1,3215 @@
+{
+  "resourceType": "CodeSystem",
+  "id": "nza-dbc-diagnose-0306",
+  "url": "urn:oid:2.16.840.1.113883.2.4.3.27.15.4.306",
+  "version": "20250501",
+  "name": "NzaDbcDiagnose0306",
+  "title": "DBC-diagnosen specialisme 0306 (NZa)",
+  "status": "active",
+  "experimental": false,
+  "publisher": "Nederlandse Zorgautoriteit (NZa)",
+  "description": "DBC-diagnosen specialisme 0306 uit het NZa dbc-pakket, bestand '20260101 Elektronische Typeringslijst v20250501.csv' (PUC_789350_22). Omgezet door FENIX (queries/nza/conformance/codesystem.sql). De OID is een aanname.",
+  "caseSensitive": true,
+  "content": "complete",
+  "count": 165,
+  "property": [
+    {
+      "code": "effectiveDate",
+      "uri": "http://hl7.org/fhir/concept-properties#effectiveDate",
+      "description": "Eerste ingangsdatum van de code in de NZa-tabel",
+      "type": "dateTime"
+    },
+    {
+      "code": "retirementDate",
+      "uri": "http://hl7.org/fhir/concept-properties#retirementDate",
+      "description": "Laatste afloopdatum van de code in de NZa-tabel (ontbreekt: nog geldig)",
+      "type": "dateTime"
+    },
+    {
+      "code": "status",
+      "uri": "http://hl7.org/fhir/concept-properties#status",
+      "description": "active of retired, op de dag van omzetten",
+      "type": "code"
+    }
+  ],
+  "concept": [
+    {
+      "code": "00",
+      "display": "Traject",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2008-01-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "000",
+      "display": "Traject",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "009",
+      "display": "ICC",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "010",
+      "display": "(bij)Niertumor",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "011",
+      "display": "Niersteen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "012",
+      "display": "Nierontsteking/abces",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "013",
+      "display": "Niertrauma",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "014",
+      "display": "UPJ stenose",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "015",
+      "display": "Overige (niet congenitale) nierpathologie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "016",
+      "display": "Lymfnodi niertumor",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "018",
+      "display": "Hydronefrose overig",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "019",
+      "display": "Congenitale nierpathologie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "020",
+      "display": "Uretertumor",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "021",
+      "display": "Uretersteen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "022",
+      "display": "Non-refluerende mega-ureter",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "023",
+      "display": "Vesico-ureterale reflux",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "025",
+      "display": "Lymfnodi uretertumor",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "026",
+      "display": "UVJ (UreteroVesical Junction) stenose",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "027",
+      "display": "Duplicatuur-anomalie ureter",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "028",
+      "display": "Overige (niet congenitale) ureterpathologie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "030",
+      "display": "Blaastumor",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "031",
+      "display": "Blaassteen/corpus alienum",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "032",
+      "display": "Blaasinfectie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "033",
+      "display": "A-(hypo-)contractiele blaas",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "034",
+      "display": "Stress-incontinentie/prolaps",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "035",
+      "display": "Urge-incontinentie/OAB",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "036",
+      "display": "Enuresis nocturna",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "037",
+      "display": "Neurogene blaas",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "038",
+      "display": "Dysfunctional voiding",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "040",
+      "display": "Prostaatcarcinoom",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "041",
+      "display": "BPH/BH obstructie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "042",
+      "display": "Prostaatontsteking/abces",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "043",
+      "display": "Prostatodynie/CPPS",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "044",
+      "display": "Overige prostaatpathologie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "045",
+      "display": "Lymfnodi prostaatcarcinoom",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "048",
+      "display": "Prostaatcarcinoom (orchidectomie)",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "050",
+      "display": "Peniscarcinoom",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "052",
+      "display": "Balanitis",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "053",
+      "display": "Peyronie/kromstand",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "054",
+      "display": "Impotentie/seksuele dysfunctie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Impotentie/sexuele dysfunctie"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "056",
+      "display": "Hypospadie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "058",
+      "display": "Overige (niet congenitale) penispathologie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "060",
+      "display": "Testistumor",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "061",
+      "display": "Torsio testis",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "062",
+      "display": "Ontsteking testis/epididymis",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "063",
+      "display": "Maldescensus/retractiele testis",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "064",
+      "display": "Varicocele",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "065",
+      "display": "Hydro/spermatocele",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "066",
+      "display": "Vasectomieverzoek",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "067",
+      "display": "Liesbreuk/hydrocele communicans",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "068",
+      "display": "Overige (intra)scrotumpathologie (inclusief testis bij prostaatcarcinoom)",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "069",
+      "display": "Lymfnodi testistumor",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "070",
+      "display": "Urethratumor",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "071",
+      "display": "Urethrastrictuur",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "072",
+      "display": "Urethraruptuur/trauma",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "073",
+      "display": "Urethrakleppen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "074",
+      "display": "Urethrasteen/corpus alienum",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "075",
+      "display": "Urethra(meatus) stenose/caruncula",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "076",
+      "display": "Overige (niet congenitale) urethrapathologie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "077",
+      "display": "Urethradivertikel",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "078",
+      "display": "Lymfnodi urethratumor",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "082",
+      "display": "Interstitiële cystitis",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "083",
+      "display": "Overige (niet congenitale) blaaspathologie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "084",
+      "display": "Lymfnodi blaastumor",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "085",
+      "display": "Blaasexstrofie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "086",
+      "display": "Cloacale exstrofie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "09",
+      "display": "ICC",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2007-01-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "090",
+      "display": "Overige congenitale blaaspathologie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "091",
+      "display": "Incongruentie genderidentiteit",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "092",
+      "display": "Lymfnodi peniscarcinoom",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "093",
+      "display": "Infertiliteit",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "094",
+      "display": "Phimosis/phrenulum",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "095",
+      "display": "Circumcisieverzoek",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "096",
+      "display": "Spijtoptant na sterilisatie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "097",
+      "display": "Hernia cicatricialis",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "098",
+      "display": "Diverse urologische diagnose(n)",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "099",
+      "display": "Geen urologische diagnose",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "10",
+      "display": "(bij)Niertumor",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "(bij)niertumor"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "101",
+      "display": "Epispadie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "102",
+      "display": "Overige congenitale penispathologie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "103",
+      "display": "Disorder of Sex Development (DSD), Hypovirilisatie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "104",
+      "display": "Disorder of Sex Development (DSD), Hypervirilisatie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "105",
+      "display": "Disorder of Sex Development (DSD), Müllerse rest",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "106",
+      "display": "Congenitale uterus pathologie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "107",
+      "display": "Congenitale vagina pathologie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "108",
+      "display": "Congenitale vulva pathologie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "11",
+      "display": "Niersteen",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "niersteen"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "115",
+      "display": "Overige congenitale pathologie vrouwelijke geslachtsorganen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "12",
+      "display": "Nierontsteking/abces",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "nierontsteking/abces"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "120",
+      "display": "Ureterobstructie overig (niet UVJ)",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "121",
+      "display": "Overige congenitale ureterpathologie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "13",
+      "display": "Niertrauma",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "nier trauma"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "14",
+      "display": "UPJ stenose",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "15",
+      "display": "Overige nierpathologie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "overige nierpathologie"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "16",
+      "display": "Lymfnodi niertumor",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "lymfnodi niertumor"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2007-01-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "170",
+      "display": "Overige congenitale urethrapathologie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "18",
+      "display": "Hydronefrose overig",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "hydronefrose overig"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "19",
+      "display": "Congenitale nierpathologie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "congenitale nierpathologie"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "190",
+      "display": "Complexe leeftijdsgerelateerde AYA-zorgvraag bij kanker",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2024-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "20",
+      "display": "Uretertumor",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "uretertumor"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "21",
+      "display": "Uretersteen",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "uretersteen"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "22",
+      "display": "Non-refluerende mega-ureter",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "non-refluerende mega-ureter"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "23",
+      "display": "Vesico-ureterale reflux",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "vesico-ureterale reflux"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "24",
+      "display": "Ureterobstructie overig",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "ureterobstructie overig"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "25",
+      "display": "Lymfnodi uretertumor",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "lymfnodi uretertumor"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2007-01-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "28",
+      "display": "Overige ureterpathologie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "overige ureterpathologie"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "29",
+      "display": "Congenitale ureterpathologie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "congenitale ureterpathologie"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "30",
+      "display": "Blaastumor",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "blaastumor"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "31",
+      "display": "Blaassteen/corpus alienum",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "blaassteen/corp.alienum"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "32",
+      "display": "Blaasinfectie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "blaasinfectie"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "33",
+      "display": "A-(hypo-)contractiele blaas",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "a-(hypo-)contractiele blaas"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "34",
+      "display": "Stress-incontinentie/prolaps",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "stress-incontinentie/prolaps"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "35",
+      "display": "Urge-incontinentie/OAB",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "urge-incontinentie/OAB"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "36",
+      "display": "Enuresis nocturna",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "enuresis nocturna"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "37",
+      "display": "Neurogene blaas",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "neurogene blaas"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "38",
+      "display": "Dysfunctional voiding",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "dysfunctional voiding"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "39",
+      "display": "Congenitale blaaspathologie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "congenitale blaaspathologie"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "40",
+      "display": "Prostaatcarcinoom",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "prostaatcarcinoom"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "41",
+      "display": "BPH/BH obstructie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "42",
+      "display": "Prostaatontsteking/abces",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "prostaatontsteking/abces"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "43",
+      "display": "Prostatodynie/CPPS",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "prostatodynie/CPPS"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "44",
+      "display": "Overige prostaatpathologie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "overige prostaatpathologie"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "45",
+      "display": "Lymfnodi prostaatcarcinoom",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "lymfnodi prostaat carcinoom"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2007-01-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "48",
+      "display": "Prostaatcarcinoom (orchidectomie)",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "prostaatcarcinoom (orchidectomie)"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2004-01-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "50",
+      "display": "Peniscarcinoom",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "peniscarcinoom"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "51",
+      "display": "phimosis/phrenulum/circumcisieverzoek",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2006-01-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "52",
+      "display": "Balanitis",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "balanitis"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "53",
+      "display": "Peyronie/kromstand",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "54",
+      "display": "Impotentie/sexuele dysfunctie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "impotentie/sexuele dysfunctie"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "55",
+      "display": "infertiliteit",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2006-01-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "56",
+      "display": "Hypospadie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "hypospadie"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "57",
+      "display": "circumcisieverzoek",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2006-01-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "58",
+      "display": "Overige penispathologie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "overige penispathologie"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "59",
+      "display": "Congenitale penispathologie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "congenitale penispathologie"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "60",
+      "display": "Testistumor",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "testistumor"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "61",
+      "display": "Torsio testis",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "torsio testis"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "62",
+      "display": "Ontsteking testis/epididymis",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "ontsteking testis/epididymis"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "63",
+      "display": "Maldescensus/retractiele testis",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "maldescensus/retractiele testis"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "64",
+      "display": "Varicocele",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "varicocele"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "65",
+      "display": "Hydro/spermatocele",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "hydro/spermatocele"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "66",
+      "display": "Vasectomieverzoek",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "vasectomieverzoek"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "67",
+      "display": "Liesbreuk/hydrocele communicans",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "liesbreuk/hydrocele communicans"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "68",
+      "display": "Overige (intra)scrotumpathologie (inclusief testis bij prostaatcarcinoom)",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "overige (intra)scrotumpathologie (incl. testis bij prostca)"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "69",
+      "display": "Lymfnodi testistumor",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "lymfnodi testistumor"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2007-01-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "70",
+      "display": "Urethratumor",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "urethratumor"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "71",
+      "display": "Urethrastrictuur",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "urethrastrictuur"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "72",
+      "display": "Urethraruptuur/trauma",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "urethraruptuur/trauma"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "73",
+      "display": "Urethrakleppen",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "urethrakleppen"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "74",
+      "display": "Urethrasteen/corpus alienum",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "urethrasteen/corp.alienum"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "75",
+      "display": "Urethra(meatus) stenose/caruncula",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "urethra(meatus) stenose/caruncula"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "76",
+      "display": "Overige urethrapathologie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "overige urethrapathologie"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "77",
+      "display": "Urethradivertikel",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "urethradivertikel"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "78",
+      "display": "Lymfnodi urethratumor",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "lymfnodi urethratumor"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2007-01-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "79",
+      "display": "Congenitale urethrapathologie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "congenitale urethrapathologie"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "82",
+      "display": "Interstitiële cystitis",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "interstitiele cystitis"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2003-01-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "83",
+      "display": "Overige blaaspathologie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "overige blaaspathologie"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "84",
+      "display": "Lymfnodi blaastumor",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "lymfnodi blaastumor"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2007-01-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "92",
+      "display": "Lymfnodi peniscarcinoom",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "lymfnodi peniscarcinoom"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2007-01-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "93",
+      "display": "Infertiliteit",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "infertiliteit"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2006-02-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "94",
+      "display": "Phimosis/phrenulum",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "phimosis/phrenulum"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2006-02-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "95",
+      "display": "Circumcisieverzoek",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "circumcisieverzoek"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2006-02-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "96",
+      "display": "Spijtoptant na sterilisatie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "spijtoptant na sterilisatie"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2006-02-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "97",
+      "display": "Hernia cicatricialis",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "hernia cicatricialis"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2003-01-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "98",
+      "display": "Diverse urologische diagnose(n)",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "diverse urologische diagnose(n)"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "99",
+      "display": "Geen urologische diagnose",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "geen urologische diagnose"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    }
+  ]
+}

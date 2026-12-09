@@ -1,0 +1,5187 @@
+{
+  "resourceType": "CodeSystem",
+  "id": "nza-dbc-diagnose-0305",
+  "url": "urn:oid:2.16.840.1.113883.2.4.3.27.15.4.305",
+  "version": "20250501",
+  "name": "NzaDbcDiagnose0305",
+  "title": "DBC-diagnosen specialisme 0305 (NZa)",
+  "status": "active",
+  "experimental": false,
+  "publisher": "Nederlandse Zorgautoriteit (NZa)",
+  "description": "DBC-diagnosen specialisme 0305 uit het NZa dbc-pakket, bestand '20260101 Elektronische Typeringslijst v20250501.csv' (PUC_789350_22). Omgezet door FENIX (queries/nza/conformance/codesystem.sql). De OID is een aanname.",
+  "caseSensitive": true,
+  "content": "complete",
+  "count": 311,
+  "property": [
+    {
+      "code": "effectiveDate",
+      "uri": "http://hl7.org/fhir/concept-properties#effectiveDate",
+      "description": "Eerste ingangsdatum van de code in de NZa-tabel",
+      "type": "dateTime"
+    },
+    {
+      "code": "retirementDate",
+      "uri": "http://hl7.org/fhir/concept-properties#retirementDate",
+      "description": "Laatste afloopdatum van de code in de NZa-tabel (ontbreekt: nog geldig)",
+      "type": "dateTime"
+    },
+    {
+      "code": "status",
+      "uri": "http://hl7.org/fhir/concept-properties#status",
+      "description": "active of retired, op de dag van omzetten",
+      "type": "code"
+    }
+  ],
+  "concept": [
+    {
+      "code": "0000",
+      "display": "Traject",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2008-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1010",
+      "display": "Infantiele encefalopathie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Infantiele encephalopathie"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1020",
+      "display": "Spina bifida",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1030",
+      "display": "Gegen. afwijking van bot, spier, zenuw, collageen, gewricht",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Gegen. afw. van bot, spier, zenuw, collageen, gewricht"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "1031",
+      "display": "Overige gegeneraliseerde afwijking van bot, spier, zenuw, collageen, gewricht",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1040",
+      "display": "Stofwisselingsstoornissen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1050",
+      "display": "Osteoporose",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2008-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1051",
+      "display": "Osteogenesis imperfecta",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1052",
+      "display": "Juveniele idiopathische arthritis (JIA)",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1053",
+      "display": "Hereditaire multipele exostosen (HME)",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1054",
+      "display": "Neuromusculaire aandoeningen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1056",
+      "display": "Syndroom van Larsen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1057",
+      "display": "Arthrogryposis multiplex congenita",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1058",
+      "display": "Multipele epifysaire congenitale dysplasie, spondyloepifysaire dysplasie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1059",
+      "display": "Ehlers Danlos",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1062",
+      "display": "Rachitis en/of vitamine D resistente osteomalacie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1063",
+      "display": "Cleidocraniale dysostosis",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1065",
+      "display": "Osteopetrosen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1066",
+      "display": "Psychosomatische afwijkingen steun- en bewegingsstelsel",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1089",
+      "display": "ICC",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2007-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1099",
+      "display": "Geen orthopedische afwijking aangetoond",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Geen orthopaedische afwijking aangetoond"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1110",
+      "display": "Metastase in bot",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1120",
+      "display": "Benigne skelet",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1130",
+      "display": "Benigne weke delen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1140",
+      "display": "Maligne skelet",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1150",
+      "display": "Maligne weke delen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1160",
+      "display": "Complexe leeftijdsgerelateerde AYA-zorgvraag bij kanker",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2024-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1199",
+      "display": "Nno: Bot en weke delen tumoren",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1201",
+      "display": "Arthrosis/spondylosis cervicale wervelkolom",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Arthrosis/spondylosis: Cervicale wervelkolom"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1202",
+      "display": "Spondylodiscitis/osteomyelitis cervicale wervelkolom",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Spondylodiscitis/osteomyelitis: Cervicale wervelkolom"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1203",
+      "display": "Cervicobrachialgie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Cervico-brachialgie"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1210",
+      "display": "Posttraumatisch cervicaal syndroom",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Post-traumatisch cervicaal syndroom"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1220",
+      "display": "H.N.P. cervicale wervelkolom",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "H.N.P.: Cervicale wervelkolom"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1240",
+      "display": "Cervicale stenose met myelopathie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1250",
+      "display": "Cervicale Instabiliteit",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1255",
+      "display": "Syndroom van Grisel (C1-C2 luxatie)",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1260",
+      "display": "Torticollis",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1295",
+      "display": "Overige congenitale afwijking cervicale wervelkolom",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1296",
+      "display": "Posttraumatische afwijking cervicale wervelkolom",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Post-traumatische afwijking: Cervicale wervelkolom"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1297",
+      "display": "Aangeboren afwijking cervicale wervelkolom",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Aangeboren afwijking: Cervicale wervelkolom"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "1298",
+      "display": "Pijn e.c.i. cervicale wervelkolom",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Pijn e.c.i: Cervicale wervelkolom"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1299",
+      "display": "N.n.o. cervicale wervelkolom",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "N.n.o.: Cervicale wervelkolom"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1301",
+      "display": "Arthrosis/spondylosis thoracale/lumbale wervelkolom",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Arthrosis/spondylosis: Thoracale / lumbale wervelkolom"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1302",
+      "display": "Spondylodiscitis/osteomyelitis thoracale/lumbale wervelkolom",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Spondylodiscitis/osteomyelitis: Thoracale / lumbale wervelkolom"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1330",
+      "display": "Acute lumbago",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1340",
+      "display": "Chronische aspecifieke lage rugklachten",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1350",
+      "display": "Kanaal stenose",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1360",
+      "display": "H.N.P. thoracale/lumbale wervelkolom",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "H.N.P.: Thoracale / lumbale wervelkolom"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1365",
+      "display": "Failed back surgery syndroom",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1370",
+      "display": "Spondylolysis/listhesis",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1380",
+      "display": "Kyfose",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1381",
+      "display": "Congenitale scoliose",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1382",
+      "display": "Secundaire scoliose",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1383",
+      "display": "Idiopatische scoliose",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1390",
+      "display": "Morbus Scheuermann",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1391",
+      "display": "Overige congenitale afwijking thoracale/lumbale wervelkolom",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1392",
+      "display": "Scoliose",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "1394",
+      "display": "Morbus Bechterew",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1395",
+      "display": "Osteoporotische inzakking",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1396",
+      "display": "Posttraumatische afwijking thoracale/lumbale wervelkolom",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Post-traumatische afwijking: Thoracale / lumbale wervelkolom"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1397",
+      "display": "Aangeboren afwijking thoracale/lumbale wervelkolom",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Aangeboren afwijking: Thoracale / lumbale wervelkolom"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "1398",
+      "display": "Pijn e.c.i. thoracale/lumbale wervelkolom",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Pijn e.c.i: Thoracale / lumbale wervelkolom"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1399",
+      "display": "N.n.o. thoracale/lumbale wervelkolom",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Nno: Thoracale / lumbale wervelkolom"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1401",
+      "display": "Arthrosis schoudergordel/bovenarm",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Arthrosis: Schoudergordel/bovenarm"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1402",
+      "display": "Arthritis/osteomyelitis schoudergordel/bovenarm",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Arthritis/osteomyelitis: Schoudergordel/bovenarm"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1403",
+      "display": "Loslating/infectie/malpositie prothese schoudergordel/bovenarm",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Loslating/infectie/malpositie prothese: Schoudergordel/bovenarm"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1404",
+      "display": "Avasculaire necrose schoudergordel/bovenarm",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Avasculaire necrose: Schoudergordel/bovenarm"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1450",
+      "display": "Tendinitis supraspinatus/biceps, cq. impingement",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1460",
+      "display": "Ruptuur rotator cuff /bicepspees",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1470",
+      "display": "Frozen shoulder",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1480",
+      "display": "AC en SC afwijking",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1481",
+      "display": "Sprengelse deformiteit",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1482",
+      "display": "Congenitale claviculaire pseudartrose",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1483",
+      "display": "Congenitale synostosis humerus-radius/ulna",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1484",
+      "display": "Congenitale stand- en lengteafwijking schoudergordel/bovenarm",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1485",
+      "display": "Verworven stand- en lengteafwijking schoudergordel/bovenarm",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1486",
+      "display": "Groeischijflesie verworven schoudergordel/bovenarm",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1487",
+      "display": "Overige enthesopathie schouder/bovenarm",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1490",
+      "display": "Overige posttraumatische afwijking schoudergordel/bovenarm",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1491",
+      "display": "Overige congenitale afwijking schoudergordel/bovenarm",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1495",
+      "display": "Instabiliteit schoudergordel/bovenarm",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Instabiliteit: Schoudergordel/bovenarm"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1496",
+      "display": "Posttraumatische afwijking schoudergordel/bovenarm",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Post-traumatische afwijking: Schoudergordel/bovenarm"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "1497",
+      "display": "Aangeboren afwijking schoudergordel/bovenarm",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Aangeboren afwijking: Schoudergordel/bovenarm"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "1498",
+      "display": "Pijn e.c.i. schoudergordel/bovenarm",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Pijn e.c.i.: Schoudergordel/bovenarm"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1499",
+      "display": "N.n.o. schoudergordel/bovenarm",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Nno: Schoudergordel/bovenarm"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1501",
+      "display": "Arthrosis elleboog/onderarm",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Arthrosis: Elleboog/onderarm"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1502",
+      "display": "Arthritis/osteomyelitis elleboog/onderarm",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Arthritis/osteomyelitis: Elleboog/onderarm"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1503",
+      "display": "Loslating/infectie/malpositie prothese elleboog/onderarm",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Loslating/infectie/malpositie prothese: Elleboog/onderarm"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1504",
+      "display": "Corpus liberum/osteochondrosis elleboog/onderarm",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Corpus liberum/osteochondrosis"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1550",
+      "display": "Bursitis olecrani",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1560",
+      "display": "Epicondylitis lateralis/medialis",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1561",
+      "display": "Congenitale radiusdysplasie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1562",
+      "display": "Congenitale ulnadysplasie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1563",
+      "display": "Congenitale synostosis radio-ulnair",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1564",
+      "display": "Congenitale stand- en lengteafwijking elleboog/onderarm",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1565",
+      "display": "Verworven stand- en lengteafwijking elleboog/onderarm",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1566",
+      "display": "Groeischijflesie verworven elleboog/onderarm",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1567",
+      "display": "Overige enthesopathie elleboog/onderarm",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1568",
+      "display": "Overige posttraumatische afwijking elleboog/onderarm (excl. groeischijfletsel)",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1569",
+      "display": "Overige congenitale afwijking elleboog/onderarm",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1596",
+      "display": "Posttraumatische afwijking elleboog/onderarm",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Post-traumatische afwijking: Elleboog/onderarm"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "1597",
+      "display": "Aangeboren afwijking elleboog/onderarm",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Aangeboren afwijking: Elleboog/onderarm"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "1598",
+      "display": "Pijn e.c.i. elleboog/onderarm",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Pijn e.c.i: Elleboog/onderarm"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1599",
+      "display": "N.n.o. elleboog/onderarm",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "N.n.o.: Elleboog/onderarm"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1601",
+      "display": "Arthrosis hand/pols",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Arthrosis: Hand/pols"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1602",
+      "display": "Arthritis/osteomyelitis hand/pols",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Arthritis/osteomyelitis: Hand/pols"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1603",
+      "display": "Loslating/infectie/malpositie prothese hand/pols",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Loslating/infectie/malpositie prothese: Hand/pols"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1604",
+      "display": "Lunatomalacie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1620",
+      "display": "Ganglion pols",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1630",
+      "display": "Carpaal tunnel syndroom",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1640",
+      "display": "Pseudarthrosis scafoïd",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Pseudarthrosis scaphoid"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1650",
+      "display": "Tendovaginitis",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1660",
+      "display": "Boutonniere/swanneck",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1665",
+      "display": "Groeischijflesie verworven hand/pols",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1670",
+      "display": "Contractuur Dupuytren",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1680",
+      "display": "Multipele reumatische afwijkingen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1685",
+      "display": "Overige enthesopathie hand/pols",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1690",
+      "display": "Congenitale straal defect hand",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1691",
+      "display": "Polydactylie/syndactylie/macrodactylie hand",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1692",
+      "display": "Overige posttraumatische afwijking hand/pols",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1693",
+      "display": "Overige congenitale afwijking hand/pols",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1695",
+      "display": "Instabiliteit hand/pols",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Instabiliteit: Hand/pols"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1696",
+      "display": "Posttraumatische afwijking hand/pols",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Post-traumatische afwijking: Hand/pols"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "1697",
+      "display": "Aangeboren afwijking hand/pols",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Aangeboren afwijking: Hand/pols"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "1698",
+      "display": "Pijn e.c.i. hand/pols",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Pijn e.c.i.: Hand/pols"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1699",
+      "display": "N.n.o. hand/pols",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "N.n.o.: Hand/pols"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1701",
+      "display": "Arthrosis bekken/heup/bovenbeen",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Arthrosis: Bekken/heup/bovenbeen"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1702",
+      "display": "Arthritis/osteomyelitis bekken/heup/bovenbeen",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Arthritis/osteomyelitis: Bekken/heup/bovenbeen"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1703",
+      "display": "Loslating/infectie/malpositie prothese bekken/heup/bovenbeen",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Loslating/infectie/malpositie prothese: Bekken/heup/bovenbeen"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1704",
+      "display": "Avasculaire necrose bekken/heup/bovenbeen",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Avasculaire necrose: Bekken/heup/bovenbeen"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1710",
+      "display": "Chronische bursitis",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1720",
+      "display": "Coxitis fugax",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1730",
+      "display": "Morbus Perthes",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "M. Perthes"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1740",
+      "display": "Epifysiolysis",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "1741",
+      "display": "Idiopathische epifysiolyse",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1742",
+      "display": "Groeischijflesie verworven bekken/heup/bovenbeen (excl. idiopatische epifysiolyse)",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1745",
+      "display": "Congenitale proximale femorale focale dysplasie (PFFD)",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1750",
+      "display": "Congenitale dysplasie/luxatie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "1751",
+      "display": "Congenitale heupdysplasie/luxatie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1752",
+      "display": "Congenitale dysplasie os pubis",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1753",
+      "display": "Congenitale stand- en lengteafwijking bekken/heup/bovenbeen (excl. congenitale heupdysplasie/luxatie)",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1754",
+      "display": "Verworven stand- en lengteafwijking bekken/heup/bovenbeen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1760",
+      "display": "Stand en lengte afwijking bekken/heup/bovenbeen",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Stand en lengte afwijking: Bekken/heup/bovenbeen"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "1765",
+      "display": "Enthesopathie bekken/heup/bovenbeen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1770",
+      "display": "Verworven luxatie-migratie van de heup",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1771",
+      "display": "Overige posttraumatische afwijking bekken/heup/bovenbeen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1772",
+      "display": "Overige congenitale afwijking bekken/heup/bovenbeen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1796",
+      "display": "Posttraumatische afwijking bekken/heup/bovenbeen",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Post-traumatische afwijking: Bekken/heup/bovenbeen"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "1797",
+      "display": "Aangeboren afwijking bekken/heup/bovenbeen",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Aangeboren afwijking: Bekken/heup/bovenbeen"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "1798",
+      "display": "Pijn e.c.i. bekken/heup/bovenbeen",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Pijn e.c.i.: Bekken/heup/bovenbeen"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1799",
+      "display": "N.n.o. bekken/heup/bovenbeen",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "N.n.o.: Bekken/heup/bovenbeen"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1801",
+      "display": "Arthrosis knie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Arthrosis"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1802",
+      "display": "Arthritis knie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Arthritis"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1803",
+      "display": "Loslating/infectie/malpositie prothese knie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Loslating/infectie/malpositie prothese: Knie"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1804",
+      "display": "Corpus liberum knie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Corpus librum"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1805",
+      "display": "Meniscuslaesie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1806",
+      "display": "Discoïde meniscus",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1807",
+      "display": "Kniekuilcyste",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1810",
+      "display": "Collateraal bandlesie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1820",
+      "display": "Voorste kruisbandlesie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1830",
+      "display": "Achterste kruisbandlesie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1840",
+      "display": "Gecombineerd meniscus/bandlesie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1850",
+      "display": "Patellofemoraal pijnsyndroom",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1860",
+      "display": "Recidiverende patella luxatie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1870",
+      "display": "Tendinitis patellae",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1875",
+      "display": "Flexiecontractuur knie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1876",
+      "display": "Congenitale patelladysplasie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1880",
+      "display": "Osteochondritis dissecans",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1890",
+      "display": "Osgood Schlatter",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1891",
+      "display": "Overige enthesopathie knie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1892",
+      "display": "Overige posttraumatische afwijking knie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1895",
+      "display": "Overige congenitale afwijking knie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1896",
+      "display": "Posttraumatische afwijking knie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Post-traumatische afwijking: Knie"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "1897",
+      "display": "Aangeboren afwijking knie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Aangeboren afwijking: Knie"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "1898",
+      "display": "Pijn e.c.i. knie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Pijn e.c.i: Knie"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1899",
+      "display": "N.n.o. knie",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "N.n.o.: Knie"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1910",
+      "display": "Compartimentsyndroom",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1920",
+      "display": "Osteomyelitis onderbeen",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Osteomyelitis"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1925",
+      "display": "Congenitale fibuladysplasie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1926",
+      "display": "Congenitale tibiadysplasie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1927",
+      "display": "Congenitale tibia pseudarthrose",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1930",
+      "display": "Congenitale stand- en lengteafwijking onderbeen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1931",
+      "display": "Verworven stand- en lengteafwijking onderbeen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1960",
+      "display": "Stand en lengte afwijking onderbeen",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Stand en lengte afwijking: Onderbeen"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "1965",
+      "display": "Afwijkend niet fysiologisch looppatroon (o.a. habituele tenengang)",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1966",
+      "display": "Groeischijflesie verworven onderbeen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1967",
+      "display": "Enthesopathie onderbeen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1970",
+      "display": "Overige posttraumatische afwijking onderbeen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1971",
+      "display": "Overige congenitale afwijking onderbeen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1996",
+      "display": "Posttraumatische afwijking onderbeen",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Post-traumatische afwijking: Onderbeen"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "1997",
+      "display": "Aangeboren afwijking onderbeen",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Aangeboren afwijking: Onderbeen"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "1998",
+      "display": "Pijn e.c.i. onderbeen",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Pijn e.c.i: Onderbeen"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1999",
+      "display": "N.n.o. onderbeen",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "N.n.o.: Onderbeen"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "2001",
+      "display": "Arthrosis enkel en voet",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Arthrosis: Enkel en voet"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "2002",
+      "display": "Arthritis/osteomyelitis enkel en voet",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Arthritis/osteomyelitis: Enkel en voet"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "2003",
+      "display": "Loslating/infectie/malpositie prothese enkel en voet",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Loslating/infectie/malpositie prothese: Enkel en voet"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "2004",
+      "display": "Corpus liberum enkel",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "2006",
+      "display": "Achillespees verkorting",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "2010",
+      "display": "Exostose voet",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "2015",
+      "display": "Impingement enkel",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "2020",
+      "display": "OD talus",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "2021",
+      "display": "Avasculaire necrose enkel/voet",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "2025",
+      "display": "Enthesiopathie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "2026",
+      "display": "Overige enthesopathie (inclusief metatarsalgie)",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "2030",
+      "display": "Platvoet/spreidvoet/metatarsalgie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "2031",
+      "display": "Platvoet/spreidvoet",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "2035",
+      "display": "Holvoet",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "2040",
+      "display": "Klompvoet",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "2045",
+      "display": "Mortonse neuralgie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "2050",
+      "display": "Hallux valgus",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "2051",
+      "display": "Hallux varus",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "2055",
+      "display": "Hallux rigidus",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "2056",
+      "display": "Hallux varus/valgus interphalangeus",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "2057",
+      "display": "Metatarsus primus varus",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "2060",
+      "display": "Standafwijking overige tenen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "2065",
+      "display": "Diabetische voet",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "2070",
+      "display": "Reumatische voet",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Rheumatische voet"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "2075",
+      "display": "Neuropatische voet",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "2076",
+      "display": "Congenitale coalitio tarsi",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "2077",
+      "display": "Talus verticalis",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "2078",
+      "display": "Congenitale straal defect voet",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "2079",
+      "display": "Pes valgus primair of secundair",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "2080",
+      "display": "Pes calcaneus primair of secundair",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "2081",
+      "display": "Polydactylie/syndactylie/macrodactylie voet",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "2082",
+      "display": "Osteochondrose voet",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "2083",
+      "display": "Groeischijflesie verworven voet",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "2090",
+      "display": "Overige posttraumatische afwijking enkel en voet",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "2092",
+      "display": "Overige congenitale afwijking enkel en voet",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "2095",
+      "display": "Instabiliteit enkel",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "2096",
+      "display": "Posttraumatische afwijking enkel en voet",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Post-traumatische afwijking: Enkel en voet"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "2097",
+      "display": "Aangeboren afwijking enkel en voet",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Aangeboren afwijking: Enkel en voet"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "2098",
+      "display": "Pijn e.c.i. enkel en voet",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Pijn e.c.i: Enkel en voet"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "2099",
+      "display": "N.n.o. enkel en voet",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "N.n.o.: Enkel en voet"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "2110",
+      "display": "Sudeckse dystrofie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "2120",
+      "display": "Entrapment perifere zenuw",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "2130",
+      "display": "Bursitiden, overig",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "2135",
+      "display": "Contracturen (excl. flexiecontractuur knie)",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2014-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "2140",
+      "display": "Contracturen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2013-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "2150",
+      "display": "Endoprothese controle",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3001",
+      "display": "Schedel",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3002",
+      "display": "Aangezichtsbeenderen/kaak",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3003",
+      "display": "Sternum/ribben",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3004",
+      "display": "Wervelkolom",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3005",
+      "display": "Wervelkolom met ruggenmergletsel",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Wervelkolom met ruggemergletsel"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3006",
+      "display": "Clavicula",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3007",
+      "display": "Scapula",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3008",
+      "display": "Humerus proximaal en schacht",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3009",
+      "display": "Humerus distaal/(epi)condyl(len)",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3010",
+      "display": "Olecranon",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3011",
+      "display": "Radiuskopje",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3012",
+      "display": "Onderarm",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3013",
+      "display": "Pols",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3014",
+      "display": "Carpus",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3015",
+      "display": "Metacarpalia",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3016",
+      "display": "Falangen van de hand",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3017",
+      "display": "Bekken",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3018",
+      "display": "Acetabulum",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3019",
+      "display": "Femur proximaal (+ collum)",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Femur proximaal (+collum)"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3020",
+      "display": "Femur overig",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3021",
+      "display": "Patella",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Patella: Fracturen"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3022",
+      "display": "Fibula",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3023",
+      "display": "Tibiaplateau",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3024",
+      "display": "Tibia (met of zonder fibula) n.n.o.(exclusief enkel)",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Tibia (met of zonder fibula) n.n.o.(excl. enkel)"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3025",
+      "display": "Enkel",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3026",
+      "display": "Calcaneus",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3027",
+      "display": "Talus",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3028",
+      "display": "Tarsus",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3029",
+      "display": "Metatarsalia",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3030",
+      "display": "Falangen van de voet",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3101",
+      "display": "Axiaal skelet/romp",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3102",
+      "display": "Bovenste extremiteit",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3103",
+      "display": "Onderste extremiteit",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3201",
+      "display": "AC + SC",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3202",
+      "display": "Schouder",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3203",
+      "display": "Elleboog",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3204",
+      "display": "Pols, inclusief radio-ulnair en carpalia",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Pols, incl. radio-ulnair en carpalia"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3205",
+      "display": "Vinger, inclusief M.C.P.",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Vinger, incl. M.C.P."
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3206",
+      "display": "Heup, traumatisch",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3207",
+      "display": "Heup, prothese",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3208",
+      "display": "Knie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3209",
+      "display": "Patella",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Patella: Luxaties"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3210",
+      "display": "Enkel, voetwortel",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3211",
+      "display": "Tenen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3301",
+      "display": "Enkelvoudig",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3302",
+      "display": "Multiple",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3401",
+      "display": "Bicepspees",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3402",
+      "display": "Malletvinger",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3403",
+      "display": "Achillespees",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3404",
+      "display": "Kniebanden",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3409",
+      "display": "Overige rupturen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3501",
+      "display": "Commotio cerebri",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3502",
+      "display": "Contusio cerebri",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3601",
+      "display": "Pneumo- en/of haemothorax",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3602",
+      "display": "Letsel intrathoracale organen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3603",
+      "display": "Letsel organen buik en bekken",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3701",
+      "display": "Open wond eenvoudig bijvoorbeeld snijwonden",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Open wond eenvoudig bijv. snijwonden"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3702",
+      "display": "Open wond multipel of uitgebreid",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3703",
+      "display": "Open wond gecompliceerd, bijvoorbeeld met peesletsel",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Open wond gecompliceerd, bijv. + peesletsel"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3801",
+      "display": "Brandwond eenvoudig",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3802",
+      "display": "Brandwond ernstig",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3803",
+      "display": "Bevriezingen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3901",
+      "display": "Schaafwond/blaar/insectenbeet",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "4001",
+      "display": "Corpus alienum via natuurlijke opening",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "4002",
+      "display": "Corpus alienum perforerend",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "4101",
+      "display": "Trauma screening n.n.o.",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2014-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "4102",
+      "display": "Multitrauma n.n.o.",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2002-04-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "4103",
+      "display": "Te verwijderen osteosynthesemateriaal",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2004-01-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2010-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "4104",
+      "display": "Te verwijderen osteosynthesemateriaal wervelkolom",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2011-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "4105",
+      "display": "Te verwijderen overig osteosynthesemateriaal (exclusief wervelkolom)",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2011-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "4110",
+      "display": "ATLS-opvang trauma ISS \u003c16",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2015-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "4111",
+      "display": "ATLS-opvang multitrauma ISS \u003e=16",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2015-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    }
+  ]
+}

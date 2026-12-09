@@ -1,0 +1,2851 @@
+{
+  "resourceType": "CodeSystem",
+  "id": "nza-dbc-diagnose-8416",
+  "url": "urn:oid:2.16.840.1.113883.2.4.3.27.15.4.8416",
+  "version": "20250501",
+  "name": "NzaDbcDiagnose8416",
+  "title": "DBC-diagnosen specialisme 8416 (NZa)",
+  "status": "active",
+  "experimental": false,
+  "publisher": "Nederlandse Zorgautoriteit (NZa)",
+  "description": "DBC-diagnosen specialisme 8416 uit het NZa dbc-pakket, bestand '20260101 Elektronische Typeringslijst v20250501.csv' (PUC_789350_22). Omgezet door FENIX (queries/nza/conformance/codesystem.sql). De OID is een aanname.",
+  "caseSensitive": true,
+  "content": "complete",
+  "count": 201,
+  "property": [
+    {
+      "code": "effectiveDate",
+      "uri": "http://hl7.org/fhir/concept-properties#effectiveDate",
+      "description": "Eerste ingangsdatum van de code in de NZa-tabel",
+      "type": "dateTime"
+    },
+    {
+      "code": "retirementDate",
+      "uri": "http://hl7.org/fhir/concept-properties#retirementDate",
+      "description": "Laatste afloopdatum van de code in de NZa-tabel (ontbreekt: nog geldig)",
+      "type": "dateTime"
+    },
+    {
+      "code": "status",
+      "uri": "http://hl7.org/fhir/concept-properties#status",
+      "description": "active of retired, op de dag van omzetten",
+      "type": "code"
+    }
+  ],
+  "concept": [
+    {
+      "code": "0000",
+      "display": "Traject",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "0001",
+      "display": "Anemie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "0002",
+      "display": "Bindweefselziekte",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "0003",
+      "display": "Diabetes mellitus",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "0004",
+      "display": "Vitamine D deficiëntie / osteoporose",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "0005",
+      "display": "Stemmingsstoornis",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "0006",
+      "display": "Eetstoornis",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "0007",
+      "display": "Relative energy deficiency syndrome [RED-S] / Female Athlete Triad [FAD]",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "0008",
+      "display": "Overreaching / overtraining",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "0009",
+      "display": "Irritable bowel syndrome",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "0010",
+      "display": "Runners diarrhea",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "0011",
+      "display": "Reumatoïde aandoening",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "0012",
+      "display": "Endocrinologische aandoening",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "0013",
+      "display": "Systeemziekte",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "0014",
+      "display": "Deconditionering bij chronische aandoening",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "0015",
+      "display": "Hoogteziekte",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "0016",
+      "display": "Hypermobiliteit",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "0017",
+      "display": "Heat stroke",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "0018",
+      "display": "Fibromyalgie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "0019",
+      "display": "Screening cardiovasculaire risicofactoren",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "0099",
+      "display": "Overig algemeen en/of systemisch",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "0101",
+      "display": "Thoracale pijnklachten e.c.i.",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "0102",
+      "display": "Angina pectoris / ischemische hartziekte",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "0103",
+      "display": "Aandoening van hartklep",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "0104",
+      "display": "Ritmestoornis en/of geleidingsstoornis",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "0105",
+      "display": "Hartfalen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "0106",
+      "display": "Hypertensie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "0107",
+      "display": "Inspanningsgebonden hypertensie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "0108",
+      "display": "Structurele afwijking van hart",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "0109",
+      "display": "Arteriële vaatafwijking",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "0110",
+      "display": "Veneuze vaatafwijking",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "0111",
+      "display": "Pericarditis / myocarditis",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "0199",
+      "display": "Overige cardiovasculaire aandoeningen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "0201",
+      "display": "Commotionele syndromen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "0202",
+      "display": "Inspanningsgebonden hoofdpijn",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "0203",
+      "display": "Neuropathie perifeer (drukneuropathie / entrapment)",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "0204",
+      "display": "Lumbosacraal (pseudo)radiculair syndroom",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "0205",
+      "display": "Wervelkanaalstenose",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "0206",
+      "display": "Cervicaal radiculair syndroom",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "0207",
+      "display": "Niet aangeboren hersenletsel (NAH)",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "0208",
+      "display": "Critical illness neuropathie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "0299",
+      "display": "Neurologie overig",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "0301",
+      "display": "Astma",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "0302",
+      "display": "COPD",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "0303",
+      "display": "Inspanningsgebonden dyspneu",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "0304",
+      "display": "Hyperventilatiesyndroom",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "0399",
+      "display": "Pulmonologie overig",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1001",
+      "display": "Tendinopathie / degeneratief cuffletsel schouder/bovenarm",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1002",
+      "display": "Bursitis schouder/bovenarm",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1003",
+      "display": "Habituele luxatie schouder/bovenarm",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1004",
+      "display": "Artrose schouder/bovenarm",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1005",
+      "display": "Posttraumatische artrose schouder/bovenarm",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1006",
+      "display": "Artritis schouder/bovenarm",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1007",
+      "display": "Labrumletsel schouder/bovenarm",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1008",
+      "display": "Status na ligamentaire plastiek schouder/bovenarm",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1009",
+      "display": "Status na gewrichtsprothese schouder/bovenarm",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1010",
+      "display": "Frozen shoulder",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1011",
+      "display": "AC- en/of SC-afwijking",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1012",
+      "display": "Subacromiaal impingement",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1013",
+      "display": "Cervicobrachialgie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1014",
+      "display": "Fractuur / epifysair letsel schouder/bovenarm",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1015",
+      "display": "Traumatische luxatie schouder/bovenarm",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1016",
+      "display": "Ligamentair letsel schouder/bovenarm",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1017",
+      "display": "Chondraal letsel schouder/bovenarm",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1018",
+      "display": "Osteochondraal letsel schouder/bovenarm",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1019",
+      "display": "Spier-/peesletsel / traumatisch cuffletsel schouder/bovenarm",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1020",
+      "display": "Weke delen letsel / contusie schouder/bovenarm",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "1099",
+      "display": "Overig schouder/bovenarm",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "2001",
+      "display": "Tendinopathie / epicondylitiden elleboog/onderarm",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "2002",
+      "display": "Apofysitis elleboog/onderarm",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "2003",
+      "display": "Bursitis elleboog/onderarm",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "2004",
+      "display": "Chronische instabiliteit elleboog/onderarm",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "2005",
+      "display": "Stressfractuur elleboog/onderarm",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "2006",
+      "display": "Artrose elleboog/onderarm",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "2007",
+      "display": "Posttraumatische artrose elleboog/onderarm",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "2008",
+      "display": "Artritis elleboog/onderarm",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "2009",
+      "display": "Compartimentsyndroom (acuut/chronisch) elleboog/onderarm",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "2010",
+      "display": "Osteochondritis dissecans elleboog/onderarm",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "2011",
+      "display": "Ganglioncyste elleboog/onderarm",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "2012",
+      "display": "Impingement elleboog/onderarm",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "2013",
+      "display": "Fractuur / epifysair letsel elleboog/onderarm",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "2014",
+      "display": "Luxatie elleboog/onderarm",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "2015",
+      "display": "Ligamentair letsel elleboog/onderarm",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "2016",
+      "display": "Chondraal letsel elleboog/onderarm",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "2017",
+      "display": "Osteochondraal letsel elleboog/onderarm",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "2018",
+      "display": "Spier-/peesletsel elleboog/onderarm",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "2019",
+      "display": "Weke delen letsel / contusie elleboog/onderarm",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "2099",
+      "display": "Overig elleboog/onderarm",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3001",
+      "display": "Tendinopathie hand/pols/vingers",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3002",
+      "display": "Chronische instabiliteit hand/pols/vingers",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3003",
+      "display": "Stressfractuur hand/pols/vingers",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3004",
+      "display": "Artrose hand/pols/vingers",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3005",
+      "display": "Posttraumatische artrose hand/pols/vingers",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3006",
+      "display": "Artritis hand/pols/vingers",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3007",
+      "display": "TFCC letsel",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3008",
+      "display": "Trigger finger",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3009",
+      "display": "Ganglioncyste hand/pols/vingers",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3010",
+      "display": "Impingement hand/pols/vingers",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3011",
+      "display": "Complex regionaal pijnsyndroom hand/pols/vingers",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3012",
+      "display": "Lunatomalacie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3013",
+      "display": "Fractuur / epifysair letsel hand/pols/vingers",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3014",
+      "display": "Luxatie hand/pols/vingers",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3015",
+      "display": "Ligamentair letsel hand/pols/vingers",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3016",
+      "display": "Chondraal letsel hand/pols/vingers",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3017",
+      "display": "Osteochondraal letsel hand/pols/vingers",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3018",
+      "display": "Spier-/peesletsel hand/pols/vingers",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3019",
+      "display": "Weke delen letsel / contusie hand/pols/vingers",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "3099",
+      "display": "Overig hand/pols/vingers",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "4001",
+      "display": "Stressfractuur thorax/wervelkolom",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "4002",
+      "display": "Artrose thorax/wervelkolom",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "4003",
+      "display": "Posttraumatische artrose thorax/wervelkolom",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "4004",
+      "display": "Artritis thorax/wervelkolom",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "4005",
+      "display": "Morbus Tietze",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "4006",
+      "display": "Posttraumatisch cervicaal syndroom",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "4007",
+      "display": "Thoracic outlet syndroom",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "4008",
+      "display": "Aspecifieke lage rugklachten",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "4009",
+      "display": "Spondylolisthesis",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "4010",
+      "display": "Fractuur thorax/wervelkolom",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "4011",
+      "display": "Spier-/ peesletsel thorax/wervelkolom",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "4012",
+      "display": "Ligamentair letsel thorax/wervelkolom",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "4013",
+      "display": "Weke delen letsel / contusie thorax/wervelkolom",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "4099",
+      "display": "Overig thorax/wervelkolom",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "5001",
+      "display": "Tendinopathie bekken/heup/bovenbeen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "5002",
+      "display": "Apofysitis bekken/heup/bovenbeen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "5003",
+      "display": "Bursitis bekken/heup/bovenbeen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "5004",
+      "display": "Stressfractuur bekken/heup/bovenbeen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "5005",
+      "display": "Artrose bekken/heup/bovenbeen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "5006",
+      "display": "Posttraumatische artrose bekken/heup/bovenbeen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "5007",
+      "display": "Artritis bekken/heup/bovenbeen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "5008",
+      "display": "Status na gewrichtsprothese heup",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "5009",
+      "display": "Labrumletsel bekken/heup/bovenbeen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "5010",
+      "display": "Femoro-acetubulair impingement",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "5011",
+      "display": "Abdominale hernia (inguinalis/femoralis/sportsmen)",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "5012",
+      "display": "Myositis ossificans bekken/heup/bovenbeen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "5013",
+      "display": "Fasciedefect bekken/heup/bovenbeen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "5014",
+      "display": "Fractuur / epifysair letsel bekken/heup/bovenbeen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "5015",
+      "display": "Luxatie heup",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "5016",
+      "display": "Chondraal letsel bekken/heup/bovenbeen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "5017",
+      "display": "Osteochondraal letsel bekken/heup/bovenbeen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "5018",
+      "display": "Spier-/ peesletsel bekken/heup/bovenbeen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "5019",
+      "display": "Weke delen letsel / contusie bekken/heup/bovenbeen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "5099",
+      "display": "Overig bekken/heup/bovenbeen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "6001",
+      "display": "Tendinopathie knie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "6002",
+      "display": "Apofysitis knie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "6003",
+      "display": "Bursitis knie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "6004",
+      "display": "Artrose knie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "6005",
+      "display": "Posttraumatische artrose knie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "6006",
+      "display": "Artritis knie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "6007",
+      "display": "Kruisbandletsel",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "6008",
+      "display": "Meniscusletsel",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "6009",
+      "display": "Collaterale bandletsel",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "6010",
+      "display": "Patellofemoraal pijnsyndroom",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "6011",
+      "display": "Status na ligamentaire plastiek knie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "6012",
+      "display": "Status na gewrichtsprothese knie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "6013",
+      "display": "Bakerse cyste",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "6014",
+      "display": "Osteochondritis dissecans knie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "6015",
+      "display": "Impingement knie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "6016",
+      "display": "Fractuur knie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "6017",
+      "display": "Luxatie knie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "6018",
+      "display": "Chondraal letsel knie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "6019",
+      "display": "Osteochondraal letsel knie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "6020",
+      "display": "Spier-/ peesletsel knie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "6021",
+      "display": "Weke delen letsel / contusie knie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "6099",
+      "display": "Overig knie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "7001",
+      "display": "Tendinopathie onderbeen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "7002",
+      "display": "Stressfractuur onderbeen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "7003",
+      "display": "Compartimentsyndroom (acuut/chronisch) onderbeen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "7004",
+      "display": "Myositis ossificans onderbeen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "7005",
+      "display": "Mediaal tibiaal stress-syndroom",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "7006",
+      "display": "Fasciedefect onderbeen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "7007",
+      "display": "Fractuur onderbeen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "7008",
+      "display": "Spier-/ peesletsel onderbeen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "7009",
+      "display": "Weke delen letsel / contusie onderbeen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "7099",
+      "display": "Overig onderbeen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "8001",
+      "display": "Tendinopathie enkel/voet",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "8002",
+      "display": "Apofysitis enkel/voet",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "8003",
+      "display": "Bursitis enkel/voet",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "8004",
+      "display": "Chronische enkelinstabiliteit",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "8005",
+      "display": "Stressfractuur enkel/voet",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "8006",
+      "display": "Artrose enkel/voet",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "8007",
+      "display": "Posttraumatische artrose enkel/voet",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "8008",
+      "display": "Artritis enkel/voet",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "8009",
+      "display": "Syndesmose letsel enkel",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "8010",
+      "display": "Ganglioncyste enkel/voet",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "8011",
+      "display": "Metatarsalgie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "8012",
+      "display": "Standafwijking voet",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "8013",
+      "display": "Hallux rigidus",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "8014",
+      "display": "Sinus tarsi syndroom",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "8015",
+      "display": "Aandoening van os sesamoides voet",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "8016",
+      "display": "Complex regionaal pijnsyndroom enkel/voet",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "8017",
+      "display": "Impingement enkel/voet",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "8018",
+      "display": "Status na ligamentaire plastiek enkel/voet",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "8019",
+      "display": "Fractuur enkel/voet",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "8020",
+      "display": "Luxatie enkel/voet",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "8021",
+      "display": "Chondraal letsel enkel/voet",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "8022",
+      "display": "Osteochondraal letsel enkel/voet",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "8023",
+      "display": "Spier-/ peesletsel enkel/voet",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "8024",
+      "display": "Ligamentair letsel enkel/voet / enkelbandletsel",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "8025",
+      "display": "Weke delen letsel / contusie enkel/voet",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "8099",
+      "display": "Overig enkel/voet",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "9998",
+      "display": "ICC",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2022-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    }
+  ]
+}

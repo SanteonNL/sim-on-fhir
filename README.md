@@ -125,7 +125,7 @@ input/fsh/
 ├── fhir/              FHIR profiles (ObservationSan, ProcedureSan, ...), extensions, concept maps
 ├── valuesets/         value sets
 ├── datasets/          one folder per dataset (sb-ibd/): the dataset, its Group requirement and the definitions only it uses
-├── definitions/       generic ObservationDefinitions and data requirements, aliases, the definition models, nza-tables.yaml
+├── definitions/       generic ObservationDefinitions and data requirements, aliases, the definition models
 ├── deidentification/  de-identification ruleset model and standard ruleset
 └── generated/         written by _generateFromDefinitions.py, never edited
 ```
@@ -169,10 +169,11 @@ The profiles per dataset (sb-ibd, sb-copd, ...) are derived from definitions, no
 
 A dataset may use a definition from another dataset's folder, but the generator then warns that it is shared and must move to `input/fsh/definitions/`. The generator finds definitions by their resource type, not by their file, so moving one changes no output.
 
-ValueSets, CodeSystems and Questionnaires maintained elsewhere are referenced by their canonical URL, without version, and need no registration. The generator looks for each one locally (FSH, FHIR packages), then on ART-DECOR (the canonical is the download address), then on the NTS (UCUM: tx.fhir.org), and pins the version it finds in `terminology-lock.json`, which is committed. Only the NZa code tables, which no FHIR server offers, are listed by hand in `input/fsh/definitions/nza-tables.yaml`.
+ValueSets, CodeSystems and Questionnaires maintained elsewhere are referenced by their canonical URL, without version, and need no registration. The generator looks for each one locally (FSH, FHIR packages), then on ART-DECOR (the canonical is the download address), then on the NTS (UCUM: tx.fhir.org), and pins the version it finds in `terminology-lock.json`, which is committed. Code systems that no FHIR server offers (NZa: DBC-diagnoses per specialism, zorgtypen, zorgactiviteiten; CIBG) are made by FENIX; a copy is committed in `terminology/fenix/` and refreshed with `py -3 _syncDefinitions.py fenix` after a FENIX conformance run.
 
 ```powershell
-py -3 _syncDefinitions.py fetch            # download everything in the lock and the NZa tables (the build does this)
+py -3 _syncDefinitions.py fetch            # download everything in the lock, copy the FENIX CodeSystems for the IG (the build does this)
+py -3 _syncDefinitions.py fenix            # copy the CodeSystems of the latest FENIX run into terminology/fenix/
 py -3 _syncDefinitions.py check            # is every pin still the latest? exit 1 when not
 py -3 _syncDefinitions.py update [url]     # move outdated pins, then regenerate
 ```

@@ -1,0 +1,349 @@
+{
+  "resourceType": "CodeSystem",
+  "id": "nza-dbc-diagnose-0329",
+  "url": "urn:oid:2.16.840.1.113883.2.4.3.27.15.4.329",
+  "version": "20250501",
+  "name": "NzaDbcDiagnose0329",
+  "title": "DBC-diagnosen specialisme 0329 (NZa)",
+  "status": "active",
+  "experimental": false,
+  "publisher": "Nederlandse Zorgautoriteit (NZa)",
+  "description": "DBC-diagnosen specialisme 0329 uit het NZa dbc-pakket, bestand '20260101 Elektronische Typeringslijst v20250501.csv' (PUC_789350_22). Omgezet door FENIX (queries/nza/conformance/codesystem.sql). De OID is een aanname.",
+  "caseSensitive": true,
+  "content": "complete",
+  "count": 22,
+  "property": [
+    {
+      "code": "effectiveDate",
+      "uri": "http://hl7.org/fhir/concept-properties#effectiveDate",
+      "description": "Eerste ingangsdatum van de code in de NZa-tabel",
+      "type": "dateTime"
+    },
+    {
+      "code": "retirementDate",
+      "uri": "http://hl7.org/fhir/concept-properties#retirementDate",
+      "description": "Laatste afloopdatum van de code in de NZa-tabel (ontbreekt: nog geldig)",
+      "type": "dateTime"
+    },
+    {
+      "code": "status",
+      "uri": "http://hl7.org/fhir/concept-properties#status",
+      "description": "active of retired, op de dag van omzetten",
+      "type": "code"
+    }
+  ],
+  "concept": [
+    {
+      "code": "00",
+      "display": "Traject",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2008-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "01",
+      "display": "Stoornissen die meestal voor het eerst op de zuigelingenleeftijd, kinderleeftijd of in de adolescentie gediagnosticeerd worden",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2004-10-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "02",
+      "display": "Delirium, dementie en amnestische en andere cognitieve stoornissen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2004-10-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "03",
+      "display": "Psychische stoornissen door een somatische aandoening",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2004-10-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "04",
+      "display": "Aan een middel gebonden stoornissen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2004-10-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "05",
+      "display": "Schizofrenie en andere psychotische stoornissen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2004-10-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "06",
+      "display": "Stemmingsstoornissen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2004-10-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "07",
+      "display": "Angststoornissen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2004-10-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "08",
+      "display": "Somatoforme stoornissen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2004-10-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "09",
+      "display": "Nagebootste stoornissen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2004-10-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "10",
+      "display": "Dissociatieve stoornissen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2004-10-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "11",
+      "display": "Seksuele stoornissen en genderidentiteitsstoornissen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2004-10-01"
+        },
+        {
+          "code": "retirementDate",
+          "valueDateTime": "2016-12-31"
+        },
+        {
+          "code": "status",
+          "valueCode": "retired"
+        }
+      ]
+    },
+    {
+      "code": "12",
+      "display": "Eetstoornissen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2004-10-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "13",
+      "display": "Slaapstoornissen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2004-10-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "14",
+      "display": "Stoornissen in de impulsbeheersing, niet elders geclassificeerd",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2004-10-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "15",
+      "display": "Aanpassingsstoornissen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2004-10-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "16",
+      "display": "Persoonlijkheidsstoornissen (As II)",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2004-10-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "17",
+      "display": "Andere aandoeningen en problemen die een reden voor zorg kunnen zijn (o.a. V-code)",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2004-10-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "18",
+      "display": "V71.09 Geen Diagnose",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2004-10-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "19",
+      "display": "Incongruentie genderidentiteit",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2017-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "20",
+      "display": "Seksuele stoornissen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2017-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "99",
+      "display": "ICC",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2007-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    }
+  ]
+}

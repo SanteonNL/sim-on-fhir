@@ -1,0 +1,261 @@
+{
+  "resourceType": "CodeSystem",
+  "id": "nza-dbc-diagnose-0361",
+  "url": "urn:oid:2.16.840.1.113883.2.4.3.27.15.4.361",
+  "version": "20250501",
+  "name": "NzaDbcDiagnose0361",
+  "title": "DBC-diagnosen specialisme 0361 (NZa)",
+  "status": "active",
+  "experimental": false,
+  "publisher": "Nederlandse Zorgautoriteit (NZa)",
+  "description": "DBC-diagnosen specialisme 0361 uit het NZa dbc-pakket, bestand '20260101 Elektronische Typeringslijst v20250501.csv' (PUC_789350_22). Omgezet door FENIX (queries/nza/conformance/codesystem.sql). De OID is een aanname.",
+  "caseSensitive": true,
+  "content": "complete",
+  "count": 16,
+  "property": [
+    {
+      "code": "effectiveDate",
+      "uri": "http://hl7.org/fhir/concept-properties#effectiveDate",
+      "description": "Eerste ingangsdatum van de code in de NZa-tabel",
+      "type": "dateTime"
+    },
+    {
+      "code": "retirementDate",
+      "uri": "http://hl7.org/fhir/concept-properties#retirementDate",
+      "description": "Laatste afloopdatum van de code in de NZa-tabel (ontbreekt: nog geldig)",
+      "type": "dateTime"
+    },
+    {
+      "code": "status",
+      "uri": "http://hl7.org/fhir/concept-properties#status",
+      "description": "active of retired, op de dag van omzetten",
+      "type": "code"
+    }
+  ],
+  "concept": [
+    {
+      "code": "000",
+      "display": "Traject",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2008-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "101",
+      "display": "Hoofdhalstumoren en schildkliertumoren",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2003-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "102",
+      "display": "Gastro-enterologische tumoren",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2003-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "103",
+      "display": "Long en overige intrathoracale tumoren",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2003-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "104",
+      "display": "Bot en weke delen tumoren",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2003-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "105",
+      "display": "Mamma tumoren",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2003-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "106",
+      "display": "Gynaecologische tumoren",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2003-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "107",
+      "display": "Urologische tumoren",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2003-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "108",
+      "display": "Tumoren in het centraal zenuwstelsel",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2003-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "109",
+      "display": "Overige maligne aandoeningen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2003-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "110",
+      "display": "Haematologische maligniteiten",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2003-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "111",
+      "display": "Onbekende primaire tumoren",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2003-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "112",
+      "display": "Diagnostiek nog in gang",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2003-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "201",
+      "display": "Benigne afwijkingen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2003-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "301",
+      "display": "ICC",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2007-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "302",
+      "display": "Screening late effecten van de behandeling van kanker",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2016-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    }
+  ]
+}

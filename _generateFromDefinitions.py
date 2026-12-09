@@ -2011,12 +2011,12 @@ def derive_bindings(defs, res, ds, model, config, bounds):
 def check_terminology(defs, res, offline=False, strict=False):
     """Validate every code of the definitions against its code system (_terminology.py) and every code
     of a search filter against the required binding of its element (upper bound).
-    Returns (the fragment CodeSystems of the table code systems (NZa) as FSH or None, Bounds).
+    Returns the Bounds.
 
     A code that could not be checked (a server that did not answer, offline) is a warning; with strict
     (CI) an error. A code or code system that no source has is always an error."""
     import _terminology as T
-    from _syncDefinitions import cache_file, lookup, load_nza, CACHE_DIR
+    from _syncDefinitions import lookup, load_fenix, CACHE_DIR
     pkgs = fhir_package_dirs()
     local = list(defs["vs"].values()) + [observation_codes_vs(defs, res.canonical)]
     vsets = T.ValueSets(local, pkgs, res.reg, CACHE_DIR / VALIDATE_CODE_CACHE, offline)
@@ -2024,12 +2024,11 @@ def check_terminology(defs, res, offline=False, strict=False):
     fcodes, errors = filter_codes(defs, bounds)
     items = T.collect(defs, fcodes)
     try:
-        sources = T.load_sources(load_nza(), cache_file, CACHE_DIR, lookup, defs["cs"].values(), offline,
-                                 pkgs, {i[1] for i in items}, lambda system: res.reg.get(system, "CodeSystem"),
-                                 res.reg.resource)
+        sources = T.load_sources(CACHE_DIR, lookup, defs["cs"].values(), offline, pkgs, {i[1] for i in items},
+                                 lambda system: res.reg.get(system, "CodeSystem"), res.reg.resource, load_fenix())
     except T.TerminologyError as e:
         raise DefinitionError(str(e))
-    errs, warnings, used, bad = T.validate(items, sources, defs["display"], why=res.reg.why, strict=strict)
+    errs, warnings, bad = T.validate(items, sources, defs["display"], why=res.reg.why, strict=strict)
     errors += errs
     bound_errors, unable, missing = check_upper_bounds(fcodes, bounds, vsets, sources, bad,
                                                        lambda url: editable_vs(defs, res, url))
@@ -2053,7 +2052,7 @@ def check_terminology(defs, res, offline=False, strict=False):
         print(f"  WARNING  {w}")
     if errors:
         raise DefinitionError(f"{len(errors)} code error(s); nothing was written")
-    return (T.gen_fragments(sources, used, HEADER) if used else None), bounds
+    return bounds
 
 
 # ---------------------------------------------------------------------------
@@ -2227,7 +2226,7 @@ def run():
 def generate(defs, reg, offline, strict, today):
     res = Resolver(defs, reg, fhir_package_dirs())
     # before the models: fills in missing displays
-    code_systems, bounds = check_terminology(defs, res, offline, strict)
+    bounds = check_terminology(defs, res, offline, strict)
     config = load_binding_config()
     models = {ds["id"]: derive_model(defs, res, ds) for ds in defs["dataset"].values()}
     for ds in defs["dataset"].values():
@@ -2261,10 +2260,6 @@ def generate(defs, reg, offline, strict, today):
         write(d / "Model.fsh", gen_model_fsh(defs, res, ds["id"], models[ds["id"]]))
         write(d / "Exports.fsh", gen_exports_fsh(defs, res, ds))
         keep |= {d / "Model.fsh", d / "Exports.fsh"}
-    if code_systems:
-        f = GEN_DIR / "terminology" / "NzaCodeSystems.fsh"
-        write(f, code_systems)
-        keep.add(f)
     for f in sorted(GEN_DIR.rglob("*.fsh")):
         if f not in keep:
             f.unlink()

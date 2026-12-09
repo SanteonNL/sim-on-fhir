@@ -13,8 +13,8 @@ system the first source that has it, in this order:
   FHIR packages                  every complete CodeSystem in hl7.fhir.r4.core and the
                                  dependencies of sushi-config.yaml (e.g. hl7.terminology.r4),
                                  exactly the versions SUSHI uses
-  NZa table (nza-tables.yaml)    complete CodeSystems converted by
-                                 `_syncDefinitions.py fetch` (Bundle in terminology-cache/)
+  FENIX (terminology/fenix/)     complete CodeSystems of the NZa (dbc-pakket) and CIBG,
+                                 made by FENIX and committed here (_syncDefinitions.py fenix)
   ART-DECOR (lock mode download) the pinned CodeSystem, downloaded like a ValueSet
   NTS, UCUM on tx.fhir.org       a fragment CodeSystem in terminology-cache/, grown from
   (lock mode lookup)             the $lookup answers; a code not in it yet is looked up
@@ -52,8 +52,8 @@ member: locally from the compose (concepts, is-a / descendent-of on a CodeSystem
 hierarchy, included value sets, value sets downloaded from ART-DECOR), else with
 ValueSet/$validate-code on the NTS (cached in terminology-cache/validate-code.json).
 
-For the NZa code systems a fragment CodeSystem with the codes in use is generated
-(FSH), so the IG Publisher can validate against it too; no FHIR server offers them.
+The FENIX CodeSystems are copied into input/resources/ by _syncDefinitions.py fetch, so the
+IG Publisher renders and validates against the complete code systems; no FHIR server offers them.
 
 Standard library only.
 """
@@ -64,7 +64,7 @@ import re
 from pathlib import Path
 
 DATE_LOWER = re.compile(r"^ge(\d{4}-\d{2}-\d{2})")
-PREVIOUS_DESCRIPTION = "eerdere NZa-omschrijving"
+PREVIOUS_DESCRIPTION = "eerdere "  # designation.use.display of an older description ("eerdere NZa-omschrijving")
 
 
 class TerminologyError(Exception):
@@ -112,9 +112,6 @@ class CodeSystemSource:
     def name(self):
         return self.cs.get("id") or self.entry["key"]
 
-    def fragment(self):
-        return self.entry.get("source") == "nza"
-
     def get(self, code):
         c = self.concepts.get(code)
         if c is None and self.lookup:
@@ -139,7 +136,7 @@ class CodeSystemSource:
             return dict(found=False, message=f"not in {self.where}")
         older, other = [], []
         for d in c.get("designation", []):
-            (older if d.get("use", {}).get("display") == PREVIOUS_DESCRIPTION else other).append(d.get("value"))
+            (older if str(d.get("use", {}).get("display", "")).startswith(PREVIOUS_DESCRIPTION) else other).append(d.get("value"))
         start, end = _prop(c, "effectiveDate"), _prop(c, "retirementDate") or _prop(c, "expirationDate")
         status = str(_prop(c, "status") or "").lower()
         return dict(found=True, display=c.get("display"), older=set(older), designations=other,
@@ -215,12 +212,30 @@ def family_pattern(canonical):
     return "^" + re.sub(r"\\\{[^}]*\\\}", "[^/|]+", re.escape(canonical)) + "$"
 
 
-def load_sources(tables, cache_file, cache_dir, lookup, local=(), offline=False,
-                 package_dirs=(), needed=(), resolve=None, resource=None):
+def fenix_entries(codesystems):
+    """{url: lock-like entry} for the FENIX CodeSystems. CodeSystems whose urls differ only in a numeric
+    last segment (the DBC-diagnoses per specialism: urn:oid:...27.15.4.<specialisme>) form a family: their
+    entry's canonical has {n} there, so a system of the family that FENIX does not have is an error."""
+    groups = {}
+    for cs in codesystems:
+        m = re.match(r"^(.*[.:/])\d+$", cs["url"])
+        groups.setdefault(m.group(1) if m else cs["url"], []).append(cs)
+    out = {}
+    for prefix, g in groups.items():
+        family = len(g) > 1
+        key = re.sub(r"-\d+$", "", g[0]["id"]) if family else g[0]["id"]
+        for cs in g:
+            out[cs["url"]] = dict(key=key, version=cs.get("version", ""), display="error", source="fenix",
+                                  canonical=prefix + "{n}" if family else cs["url"])
+    return out
+
+
+def load_sources(cache_dir, lookup, local=(), offline=False, package_dirs=(), needed=(), resolve=None,
+                 resource=None, fenix=()):
     """{system: CodeSystemSource} for the systems in `needed`, from the first source that has it:
 
       1. this repository (every complete CodeSystem in the FSH) and the FHIR packages;
-      2. the NZa tables (nza-tables.yaml, converted by _syncDefinitions.py fetch);
+      2. FENIX (`fenix`: the committed CodeSystems of the NZa and CIBG in terminology/fenix/);
       3. resolve(system): the lock entry of ART-DECOR (downloaded: resource(entry)) or the NTS / a
          fallback server ($lookup per code, kept as a fragment in cache_dir).
     A system that none has gets no source; validate() reports it."""
@@ -231,20 +246,14 @@ def load_sources(tables, cache_file, cache_dir, lookup, local=(), offline=False,
         if cs.get("url") and cs.get("content", "complete") == "complete":
             sources[cs["url"]] = CodeSystemSource(cs, dict(key=cs["id"], display="error"),
                                                   f"local CodeSystem {cs['id']}")
-    families = []
-    for e in tables:  # the Bundle of CodeSystems converted from an NZa table
-        f = cache_file(e)
-        if not f.exists():
-            raise TerminologyError(f"NZa table '{e['key']}' (v{e['version']}) is not downloaded: "
-                                   f"run py -3 _syncDefinitions.py fetch")
-        for be in json.loads(f.read_text(encoding="utf-8")).get("entry", []):
-            cs = be["resource"]
-            sources.setdefault(cs["url"], CodeSystemSource(cs, e, f"NZa v{e['version']}"))
-        if family_pattern(e["canonical"]):
-            families.append(family_pattern(e["canonical"]))
+    fenix = list(fenix)
+    entries = fenix_entries(fenix)
+    for cs in fenix:
+        sources.setdefault(cs["url"], CodeSystemSource(cs, entries[cs["url"]], f"FENIX v{cs.get('version', '?')}"))
+    families = {family_pattern(e["canonical"]) for e in entries.values()} - {None}
     for system in sorted(set(needed) - set(sources)):
         if resolve is None or any(re.match(p, system) for p in families):
-            continue  # a specialism that is not in the table: reported by validate()
+            continue  # a specialism that FENIX does not have: reported by validate()
         e = resolve(system)
         if e is None:
             continue
@@ -314,17 +323,16 @@ def collect(defs, filter_codes):
 # Validating
 # ---------------------------------------------------------------------------
 def validate(items, sources, display, today=None, why=None, strict=False):
-    """Returns (errors, warnings, used, bad): used = {system: set of codes} of the NZa code systems,
-    bad = {(system, code)} that failed or could not be checked here.
+    """Returns (errors, warnings, bad): bad = {(system, code)} that failed or could not be checked here.
 
     A system that no source has is an error. A code that could not be checked (a server that did not
     answer, offline) is a warning; with strict an error. why(system) gives (definitive, reason) for a
     system without source."""
     today = (today or datetime.date.today()).isoformat()
-    errors, warnings, used, seen, bad = [], [], {}, set(), set()
+    errors, warnings, seen, bad = [], [], set(), set()
     unvalidated, unchecked = {}, {}
-    # registered families of code systems, e.g. urn:oid:...27.15.4.{specialisme}: a system that fits the
-    # pattern but is not in the table (a specialism that does not exist) is an error, not "not validated"
+    # families of code systems, e.g. urn:oid:...27.15.4.{n}: a system that fits the pattern but FENIX
+    # does not have (a specialism that does not exist) is an error, not "not validated"
     families = {}
     for s in sources.values():
         pat = family_pattern(s.entry.get("canonical", ""))
@@ -351,8 +359,6 @@ def validate(items, sources, display, today=None, why=None, strict=False):
             errors.append(f"{where} does not exist, {info['message']}")
             bad.add((system, code))
             continue
-        if src.fragment():
-            used.setdefault(system, set()).add(code)
         # Secondary use of historical data: a code that ever existed is valid, expired or inactive.
         # Only a code that was valid at no moment in the period of the filter is reported: such a
         # filter selects nothing unless the source still records the code.
@@ -381,7 +387,7 @@ def validate(items, sources, display, today=None, why=None, strict=False):
             f"{', ...' if len(codes) > 5 else ''}): {reason}")
     for reason, codes in unchecked.items():
         unable.append(f"not validated: {len(codes)} codes, {reason}")
-    return errors, warnings, used, bad
+    return errors, warnings, bad
 
 
 # ---------------------------------------------------------------------------
@@ -535,48 +541,3 @@ class ValueSets:
             Path(self.cache_path).parent.mkdir(parents=True, exist_ok=True)
             Path(self.cache_path).write_text(json.dumps(self.cache, indent=1, sort_keys=True) + "\n",
                                              encoding="utf-8", newline="\n")
-
-
-# ---------------------------------------------------------------------------
-# Fragment CodeSystems (FSH) for the NZa code systems
-# ---------------------------------------------------------------------------
-def _q(s):
-    return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
-
-
-def gen_fragments(sources, used, header):
-    """FSH with one fragment of each used NZa CodeSystem: the codes in use, as converted."""
-    L = [f"// {header}", "",
-         "// " + "=" * 69,
-         "// Code systems maintained by the NZa (dbc-pakket), as far as the definitions use them.",
-         "// content = fragment: the complete CodeSystem is converted from the pinned NZa file",
-         "// (nza-tables.yaml) by _syncDefinitions.py fetch.",
-         "// " + "=" * 69, ""]
-    for system in sorted(used):
-        cs = sources[system].cs
-        L += [f"CodeSystem: {cs['name']}", f"Id: {cs['id']}",
-              f"Title: {_q(cs['title'] + ', fragment')}",
-              f"Description: {_q(cs['description'] + ' Alleen de codes die de definities gebruiken.')}",
-              f"* ^url = {_q(cs['url'])}",
-              f"* ^version = {_q(cs['version'])}",
-              f"* ^status = #{cs['status']}",
-              "* ^experimental = false",
-              f"* ^publisher = {_q(cs['publisher'])}",
-              "* ^caseSensitive = true",
-              "* ^content = #fragment",
-              f"* ^count = {len(used[system])}"]
-        for i, p in enumerate(cs.get("property", [])):
-            L += [f"* ^property[{i}].code = #{p['code']}", f"* ^property[{i}].uri = {_q(p['uri'])}",
-                  f"* ^property[{i}].description = {_q(p['description'])}", f"* ^property[{i}].type = #{p['type']}"]
-        for code in sorted(used[system]):
-            c = sources[system].concepts[code]
-            L.append(f"* #{code} {_q(c['display'])}")
-            for i, d in enumerate(c.get("designation", [])):
-                L += [f"* #{code} ^designation[{i}].use.display = {_q(d['use']['display'])}",
-                      f"* #{code} ^designation[{i}].value = {_q(d['value'])}"]
-            for i, p in enumerate(c.get("property", [])):
-                key = next(k for k in p if k.startswith("value"))
-                val = f"#{p[key]}" if key == "valueCode" else _q(p[key])
-                L += [f"* #{code} ^property[{i}].code = #{p['code']}", f"* #{code} ^property[{i}].{key} = {val}"]
-        L.append("")
-    return "\n".join(L)

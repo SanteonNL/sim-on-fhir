@@ -19,27 +19,34 @@ Resolution, per canonical (ValueSet, CodeSystem, Questionnaire), in this order:
                 NTS_PASSWORD (.env or environment), never stored in this repository.
   4. fallback   a few code systems the NTS does not serve (FALLBACK below: UCUM on
                 tx.fhir.org)
-The NZa code tables are on no FHIR server; they are listed in
-input/fsh/definitions/nza-tables.yaml and converted into FHIR CodeSystems.
+Code systems that no FHIR server offers (the NZa dbc-pakket, CIBG Farmatec) are made by
+FENIX (the separate fenix repository) as complete FHIR CodeSystems. A copy of them is
+committed in terminology/fenix/<source>/; `fenix` refreshes that copy from FENIX's latest
+conformance output. They are never locked: the committed copy is the pin.
 
 The pinned version of every resolved canonical is kept in terminology-lock.json
 (committed, like a package-lock): the first run that meets a canonical pins the version
 the source has then; after that it stays until `update`. The downloaded copies live in
 input/resources/ (what the IG renders) and terminology-cache/ (validation input); both
-are rebuilt from the lock by `fetch` and not committed.
+are rebuilt from the lock and terminology/fenix/ by `fetch` and not committed.
 
   py -3 _syncDefinitions.py fetch     download every locked definition marked "download"
-                                    into input/resources/ and every NZa table into
-                                    terminology-cache/; --force downloads again
+                                    into input/resources/ and copy the FENIX CodeSystems
+                                    there (for the IG); --force downloads again
   py -3 _syncDefinitions.py check     ask the source for the latest version of every
                                     locked definition; exit 1 when one has moved on
   py -3 _syncDefinitions.py update [canonical ...]
                                     move locked definitions to the latest version and
                                     download them; then regenerate
-  py -3 _syncDefinitions.py show <nza key | canonical> [text]
-                                    list the codes of an NZa table or of a locked
-                                    CodeSystem as the generator validates against
-                                    them; `text` filters on code, display or system
+  py -3 _syncDefinitions.py show <FENIX id | canonical> [text]
+                                    list the codes of a FENIX CodeSystem (id, url, or
+                                    an id prefix such as nza-dbc-diagnose) or of a
+                                    locked CodeSystem as the generator validates
+                                    against them; `text` filters on code, display or system
+  py -3 _syncDefinitions.py fenix [conformance folder]
+                                    copy the CodeSystems of FENIX (default: the latest
+                                    ../fenix/output/<run>/conformance/) into
+                                    terminology/fenix/; then commit and regenerate
 
 Lock entry (terminology-lock.json, keyed by the canonical without version):
   type       ValueSet | Questionnaire | CodeSystem
@@ -56,35 +63,30 @@ Lock entry (terminology-lock.json, keyed by the canonical without version):
                         answers are kept in terminology-cache/ as a fragment
   key        file name stem of the copies (derived from the canonical)
 
-NZa tables (nza-tables.yaml), one block per table:
-  table      typeringslijst-diagnose | typeringslijst-zorgtype | zorgactiviteiten
-  puc        the document identifier on puc.overheid.nl, e.g. PUC_789350_22
-  canonical  the code system URL; for DBC-diagnoses it contains {specialisme}, which
-             becomes the specialism code without leading zeros (one code system per
-             specialism)
-  version    the file version, e.g. 20250501, as in "... v20250501.zip"
-fetch converts a table into complete FHIR CodeSystems, with the validity of every code,
-kept as a Bundle in terminology-cache/. The NZa has no version API: compare by hand with
-the current dbc-pakket and change puc and version.
+FENIX (run in the fenix repository first):
+  go run ./cmd/fenix -config config/sim-on-fhir-package.yaml -cmd load nza
+  go run ./cmd/fenix -config config/sim-on-fhir-package.yaml -cmd load cibg
+  go run ./cmd/fenix -config config/sim-on-fhir-package.yaml -cmd conformance nza cibg
+Every code carries its validity (effectiveDate, retirementDate, status) and older
+descriptions as designations ("eerdere NZa-omschrijving", "eerdere CIBG-omschrijving").
 
 Standard library only.
 """
 
 import argparse
-import csv
-import io
 import json
 import os
 import re
 import sys
-import zipfile
 import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-NZA_FILE = ROOT / "input" / "fsh" / "definitions" / "nza-tables.yaml"
+FENIX_DIR = ROOT / "terminology" / "fenix"  # committed: <source>/CodeSystem-<id>.json
+FENIX_OUTPUT = ROOT.parent / "fenix" / "output"
+FENIX_SOURCES = ("nza", "cibg")
 LOCK_FILE = ROOT / "terminology-lock.json"
 OUT_DIR = ROOT / "input" / "resources"
 DECOR_HOSTS = ("decor.nictiz.nl",)
@@ -93,9 +95,6 @@ NTS_BASE = "https://terminologieserver.nl/fhir"
 # Code systems the NTS does not serve, with the server that checks them per code ($lookup)
 FALLBACK = {"http://unitsofmeasure.org": "https://tx.fhir.org/r4"}
 TYPES = ("ValueSet", "Questionnaire", "CodeSystem")
-PUC_BASE = "https://puc.overheid.nl/PUC/Handlers/DownloadDocument.ashx"
-NZA_TABLES = ("typeringslijst-diagnose", "typeringslijst-zorgtype", "zorgactiviteiten")
-TYPERING_AS = {"typeringslijst-zorgtype": "1", "typeringslijst-diagnose": "3"}  # As code in the typeringslijst
 CACHE_DIR = ROOT / "terminology-cache"
 NTS_TOKEN_URL = "https://terminologieserver.nl/authorisation/auth/realms/nictiz/protocol/openid-connect/token"
 TIMEOUT = 30
@@ -124,48 +123,6 @@ def load_dotenv(path=ROOT / ".env"):
 
 
 load_dotenv()
-
-
-# ---------------------------------------------------------------------------
-# nza-tables.yaml: a small YAML subset, one top-level key per table with flat
-# `field: value` lines (optionally quoted) and # comments.
-BLOCK = re.compile(r"^([A-Za-z0-9._-]+):\s*(#.*)?$")
-FIELD = re.compile(r"^  ([A-Za-z0-9_]+):\s*(.*?)\s*$")
-
-
-def _value(raw):
-    if raw[:1] in ("'", '"') and raw[-1:] == raw[:1] and len(raw) >= 2:
-        return raw[1:-1]
-    return re.sub(r"\s+#.*$", "", raw)
-
-
-def parse_nza(text):
-    out, cur = [], None
-    for line in text.splitlines():
-        if not line.strip() or line.lstrip().startswith("#"):
-            continue
-        m = BLOCK.match(line)
-        if m:
-            cur = {"key": m.group(1)}
-            out.append(cur)
-            continue
-        m = FIELD.match(line)
-        if m and cur is not None:
-            cur[m.group(1)] = _value(m.group(2))
-            continue
-        raise SyncError(f"{NZA_FILE.name}: cannot read line {line!r}")
-    for e in out:
-        e.update(type="CodeSystem", source="nza", mode="table", base=PUC_BASE)
-        e.setdefault("display", "error")
-        if e.get("table") not in NZA_TABLES or not e.get("puc"):
-            raise SyncError(f"{NZA_FILE.name}: '{e['key']}' needs a puc and a table ({' | '.join(NZA_TABLES)})")
-        if not e.get("canonical") or not e.get("version"):
-            raise SyncError(f"{NZA_FILE.name}: '{e['key']}' needs a canonical and a version")
-    return out
-
-
-def load_nza():
-    return parse_nza(NZA_FILE.read_text(encoding="utf-8")) if NZA_FILE.exists() else []
 
 
 # ---------------------------------------------------------------------------
@@ -406,149 +363,21 @@ def write_vs(entry, r):
 
 
 # ---------------------------------------------------------------------------
-# NZa code tables (source nza): DBC-diagnoses and zorgactiviteiten with their validity periods
-def cache_file(entry):
-    """The FHIR CodeSystems converted from an NZa table, as one Bundle: terminology-cache/<key>-<version>.json
-    (not committed; the full tables are only validation input)."""
-    return CACHE_DIR / f"{entry['key']}-{entry['version']}.json"
+# FENIX CodeSystems (NZa, CIBG): committed in terminology/fenix/, made by the fenix repository
+def fenix_files():
+    return sorted(FENIX_DIR.glob("*/CodeSystem-*.json"))
 
 
-def _nza_date(s):
-    s = (s or "").strip()
-    if not s:
-        return None
-    if not re.fullmatch(r"\d{8}", s):
-        raise SyncError(f"unexpected date {s!r} in the NZa table")
-    return f"{s[0:4]}-{s[4:6]}-{s[6:8]}"
+def load_fenix():
+    """The committed FENIX CodeSystems, as dicts."""
+    return [json.loads(f.read_text(encoding="utf-8")) for f in fenix_files()]
 
 
-def get_bytes(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "sim-on-fhir-sync/1.0"})
-    for attempt in (1, 2):
-        try:
-            with urllib.request.urlopen(req, timeout=TIMEOUT * 4) as r:
-                return r.headers.get("Content-Disposition", ""), r.read()
-        except urllib.error.HTTPError as e:
-            raise SyncError(f"HTTP {e.code} for {url}")
-        except (urllib.error.URLError, TimeoutError, OSError) as e:
-            if attempt == 2:
-                raise SyncError(f"cannot reach {url}: {e}")
-
-
-def nza_rows(entry):
-    """(file name, rows) of the csv in the pinned NZa zip; fails when the zip holds another version than pinned."""
-    disposition, data = get_bytes(f"{entry['base']}?identifier={entry['puc']}&versienummer=1")
-    try:
-        z = zipfile.ZipFile(io.BytesIO(data))
-    except zipfile.BadZipFile:
-        raise SyncError(f"{entry['puc']} is not a zip file ({disposition or 'no file name'})")
-    names = [n for n in z.namelist() if n.lower().endswith(".csv")]
-    if len(names) != 1:
-        raise SyncError(f"{entry['puc']}: expected one csv in the zip, found {names}")
-    name = names[0]
-    if f"v{entry['version']}" not in name:
-        raise SyncError(f"{entry['puc']} holds '{name}', not version v{entry['version']}")
-    raw = z.read(name)
-    try:
-        text = raw.decode("utf-8-sig")
-    except UnicodeDecodeError:
-        text = raw.decode("cp1252", errors="replace")  # the NZa writes Windows-1252
-    return name, list(csv.DictReader(io.StringIO(text), delimiter=";"))
-
-
-def _column(row, *names):
-    for n in names:
-        if n in row:
-            return (row[n] or "").strip()
-    raise SyncError(f"column {names[0]!r} not found in the NZa table (columns: {', '.join(row)})")
-
-
-def nza_fetch(entry):
-    """Convert a pinned NZa table into FHIR CodeSystems (one per specialism for DBC-diagnoses), kept as a Bundle."""
-    name, rows = nza_rows(entry)
-    systems = {}
-    for row in rows:
-        if entry["table"].startswith("typeringslijst-"):
-            # As 1 = zorgtype, 2 zorgvraag, 3 diagnose, 4 behandeling
-            if _column(row, "As code") != TYPERING_AS[entry["table"]]:
-                continue
-            spec = _column(row, "Specialisme code AGB")
-            if "{specialisme}" in entry["canonical"]:  # one code system per specialism (diagnoses)
-                system, label = entry["canonical"].replace("{specialisme}", str(int(spec))), spec
-            else:  # the same codes in every specialism (zorgtype): one code system, rows merged
-                system, label = entry["canonical"], ""
-            code = _column(row, "Component Code")
-            display = _column(row, "Component omschrijving lang") or _column(row, "Component omschrijving kort")
-            start, end = _column(row, "Ingangsdatum"), _column(row, "Afloopdatum")
-        else:
-            system, label = entry["canonical"], ""
-            code = _column(row, "Zorgactiviteit_code")
-            display = _column(row, "Zorgactiviteit_omschrijving")
-            start, end = _column(row, "Ingangsdatum"), _column(row, "Einddatum")
-        if not code:
-            continue
-        s = systems.setdefault(system, {"label": label, "concepts": {}})
-        period = [_nza_date(start), _nza_date(end), display]
-        if period not in s["concepts"].setdefault(code, []):  # merged specialisms repeat the same rows
-            s["concepts"][code].append(period)
-    if not systems:
-        raise SyncError(f"no codes found in '{name}'")
-    bundle = {"resourceType": "Bundle", "type": "collection",
-              "entry": [{"resource": nza_codesystem(entry, system, s["label"], s["concepts"], name)}
-                        for system, s in sorted(systems.items())]}
-    CACHE_DIR.mkdir(parents=True, exist_ok=True)
-    f = cache_file(entry)
-    f.write_text(json.dumps(bundle, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
-    return f, sum(len(s["concepts"]) for s in systems.values())
-
-
-CONCEPT_PROPERTIES = "http://hl7.org/fhir/concept-properties"
-PREVIOUS_DESCRIPTION = "eerdere NZa-omschrijving"  # designation.use.display of an older description
-
-
-def nza_codesystem(entry, system, label, concepts, file_name):
-    """One complete FHIR CodeSystem from the rows of an NZa table. Per concept: the current description
-    as display, older descriptions as designations, the first start date (effectiveDate), the last end
-    date (retirementDate) and the status on the day of conversion."""
-    import datetime
-    today = datetime.date.today().isoformat()
-    what = {"typeringslijst-diagnose": f"DBC-diagnosen specialisme {label}",
-            "typeringslijst-zorgtype": "Zorgtypen", "zorgactiviteiten": "Zorgactiviteiten"}[entry["table"]]
-    cid = entry["key"] + (f"-{label}" if label else "")
-    out = []
-    for code, periods in sorted(concepts.items()):
-        periods.sort(key=lambda p: (p[0] or "", p[1] or "9999"))
-        start, display = periods[0][0], periods[-1][2]
-        end = None if any(p[1] is None for p in periods) else max(p[1] for p in periods)
-        c = {"code": code, "display": display}
-        older = []
-        for _, _, d in periods[:-1]:
-            if d and d != display and d not in older:
-                older.append(d)
-        if older:
-            c["designation"] = [{"use": {"display": PREVIOUS_DESCRIPTION}, "value": d} for d in older]
-        props = [{"code": "effectiveDate", "valueDateTime": start}] if start else []
-        if end:
-            props.append({"code": "retirementDate", "valueDateTime": end})
-        props.append({"code": "status", "valueCode": "retired" if end and end < today else "active"})
-        c["property"] = props
-        out.append(c)
-    return {
-        "resourceType": "CodeSystem", "id": cid, "url": system, "version": entry["version"],
-        "name": "".join(w[:1].upper() + w[1:] for w in re.split(r"[^A-Za-z0-9]+", cid) if w),
-        "title": f"{what} (NZa)", "status": "active", "experimental": False,
-        "publisher": "Nederlandse Zorgautoriteit (NZa)",
-        "description": f"{what} uit het NZa dbc-pakket, bestand '{file_name}' ({entry['puc']}). "
-                       f"Omgezet door _syncDefinitions.py. De OID is een aanname.",
-        "caseSensitive": True, "content": "complete", "count": len(out),
-        "property": [
-            {"code": "effectiveDate", "uri": f"{CONCEPT_PROPERTIES}#effectiveDate", "type": "dateTime",
-             "description": "Eerste ingangsdatum van de code in de NZa-tabel"},
-            {"code": "retirementDate", "uri": f"{CONCEPT_PROPERTIES}#retirementDate", "type": "dateTime",
-             "description": "Laatste afloopdatum van de code in de NZa-tabel (ontbreekt: nog geldig)"},
-            {"code": "status", "uri": f"{CONCEPT_PROPERTIES}#status", "type": "code",
-             "description": "active of retired, op de dag van omzetten"}],
-        "concept": out}
+def latest_fenix_run():
+    runs = sorted(d for d in FENIX_OUTPUT.glob("*/conformance") if d.is_dir()) if FENIX_OUTPUT.exists() else []
+    if not runs:
+        raise SyncError(f"no FENIX output in {FENIX_OUTPUT}: run FENIX conformance first (see the docstring)")
+    return runs[-1]
 
 
 def lookup(entry, code):
@@ -787,16 +616,12 @@ class Registry:
 def cmd_fetch(args):
     failed = 0
     force = getattr(args, "force", False)
-    for e in load_nza():
-        if not force and cache_file(e).exists():
-            print(f"  {e['key']}: already downloaded ({e['version']})")
-            continue
-        try:
-            f, n = nza_fetch(e)
-            print(f"  {e['key']}: {f.relative_to(ROOT)} ({n} codes)")
-        except SyncError as ex:
-            failed += 1
-            print(f"  {e['key']}: FAILED - {ex}")
+    files = fenix_files()
+    if files:  # the IG renders the complete FENIX CodeSystems from input/resources/
+        OUT_DIR.mkdir(parents=True, exist_ok=True)
+        for f in files:
+            (OUT_DIR / f.name).write_bytes(f.read_bytes())
+        print(f"  FENIX: {len(files)} CodeSystem(s) copied from {FENIX_DIR.relative_to(ROOT)} to {OUT_DIR.relative_to(ROOT)}")
     for k, e in sorted(load_lock().items()):
         if e["mode"] != "download":
             continue
@@ -813,18 +638,16 @@ def cmd_fetch(args):
 
 
 def _codesystems_of(target):
-    """(label, [CodeSystem]) for `show`: an NZa table by key, or a locked CodeSystem by canonical."""
-    nza = {e["key"]: e for e in load_nza()}
-    if target in nza:
-        f = cache_file(nza[target])
-        if not f.exists():
-            raise SyncError(f"'{target}' is not downloaded: run py -3 _syncDefinitions.py fetch")
-        return "", [x["resource"] for x in json.loads(f.read_text(encoding="utf-8"))["entry"]]
+    """(label, [CodeSystem]) for `show`: FENIX CodeSystems by id, id prefix or url, or a locked CodeSystem."""
+    fenix = load_fenix()
+    hits = [cs for cs in fenix if target in (cs.get("id"), cs.get("url")) or cs.get("id", "").startswith(target)]
+    if hits:
+        return "", hits
     lock = load_lock()
     e = lock.get(unversioned(target))
     if not e or e["type"] != "CodeSystem":
-        known = list(nza) + [k for k, v in lock.items() if v["type"] == "CodeSystem"]
-        raise SyncError(f"'{target}' is neither an NZa table nor a locked CodeSystem (known: {', '.join(known) or 'none'})")
+        known = sorted({re.sub(r"-\d+$", "", cs["id"]) for cs in fenix}) + [k for k, v in lock.items() if v["type"] == "CodeSystem"]
+        raise SyncError(f"'{target}' is neither a FENIX nor a locked CodeSystem (known: {', '.join(known) or 'none'})")
     if e["mode"] == "download":
         f = out_file(e)
         if not f.exists():
@@ -837,7 +660,7 @@ def _codesystems_of(target):
 
 
 def cmd_show(args):
-    """List the codes of an NZa table or a locked CodeSystem, as the generator validates against them."""
+    """List the codes of a FENIX or a locked CodeSystem, as the generator validates against them."""
     note, systems = _codesystems_of(args.target)
     if note:
         print(note)
@@ -873,9 +696,12 @@ def _pinnable(e):
 
 def cmd_check(args):
     drift = err = 0
-    for e in load_nza():
-        print(f"  {e['key']}: NZa has no version API; pinned v{e['version']} ({e['puc']}), "
-              f"compare by hand with the current dbc-pakket on puc.overheid.nl")
+    versions = {}
+    for cs in load_fenix():
+        versions.setdefault(f"{cs.get('publisher') or cs['id']}", set()).add(cs.get("version", "?"))
+    for who, vs in sorted(versions.items()):
+        print(f"  FENIX {who}: committed version {', '.join(sorted(vs))}; FENIX checks the source "
+              f"(run FENIX load, then py -3 _syncDefinitions.py fenix)")
     for k, e in sorted(load_lock().items()):
         if not _pinnable(e):
             print(f"  {k}: {'checked per code' if e['mode'] == 'lookup' else 'implicit value set'}, nothing to check")
@@ -925,23 +751,59 @@ def cmd_update(args):
     return 0
 
 
+def cmd_fenix(args):
+    """Replace terminology/fenix/<source>/ by the CodeSystems of a FENIX conformance run."""
+    run = Path(args.folder) if args.folder else latest_fenix_run()
+    if not run.is_dir():
+        raise SyncError(f"{run} is not a folder")
+    found = {src: sorted((run / src).glob("CodeSystem-*.json")) for src in FENIX_SOURCES}
+    if not any(found.values()):
+        raise SyncError(f"no CodeSystem-*.json under {run}/{{{','.join(FENIX_SOURCES)}}}")
+    print(f"FENIX run: {run}")
+    for src, files in found.items():
+        if not files:
+            print(f"  {src}: none in this run, kept as it is")
+            continue
+        for f in files:  # check before replacing anything
+            cs = json.loads(f.read_text(encoding="utf-8"))
+            if cs.get("resourceType") != "CodeSystem" or not cs.get("url") or cs.get("content") != "complete":
+                raise SyncError(f"{f}: not a complete CodeSystem with a url")
+        dest = FENIX_DIR / src
+        old = {f.name: f.read_bytes() for f in dest.glob("CodeSystem-*.json")} if dest.exists() else {}
+        dest.mkdir(parents=True, exist_ok=True)
+        new = {f.name: f.read_bytes() for f in files}
+        for name in set(old) - set(new):
+            (dest / name).unlink()
+        for name, data in new.items():
+            (dest / name).write_bytes(data)
+        changed = sum(1 for n in new if old.get(n) != new[n])
+        versions = sorted({json.loads(d).get("version", "?") for d in new.values()})
+        print(f"  {src}: {len(new)} CodeSystem(s), version {', '.join(versions)}; "
+              f"{changed} changed, {len(set(old) - set(new))} removed")
+    print("Now: py -3 _syncDefinitions.py fetch, py -3 _generateFromDefinitions.py, and commit terminology/fenix/")
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     f = sub.add_parser("fetch")
     f.add_argument("--strict", action="store_true", help="exit 1 when a download fails")
     f.add_argument("--force", action="store_true", help="download again even when the pinned version is already present")
-    sh = sub.add_parser("show", help="list the codes of an NZa table or a locked CodeSystem")
-    sh.add_argument("target", help="key in nza-tables.yaml (e.g. nza-zorgtype) or the canonical of a locked CodeSystem")
+    sh = sub.add_parser("show", help="list the codes of a FENIX or a locked CodeSystem")
+    sh.add_argument("target", help="FENIX CodeSystem id, id prefix or url (e.g. nza-zorgtype, nza-dbc-diagnose-0318) "
+                                   "or the canonical of a locked CodeSystem")
     sh.add_argument("text", nargs="?", help="only codes whose code, display or system contains this text")
     sub.add_parser("check")
+    fx = sub.add_parser("fenix", help="copy the CodeSystems of FENIX into terminology/fenix/")
+    fx.add_argument("folder", nargs="?", help="a FENIX conformance folder (default: the latest ../fenix/output/<run>/conformance)")
     u = sub.add_parser("update")
     u.add_argument("canonical", nargs="*", help="only these locked definitions (default: all)")
     args = ap.parse_args()
     import _log
     _log.install()
     try:
-        sys.exit({"fetch": cmd_fetch, "show": cmd_show, "check": cmd_check, "update": cmd_update}[args.cmd](args))
+        sys.exit({"fetch": cmd_fetch, "show": cmd_show, "check": cmd_check, "update": cmd_update, "fenix": cmd_fenix}[args.cmd](args))
     except SyncError as e:
         sys.exit(f"ERROR: {e}")
 

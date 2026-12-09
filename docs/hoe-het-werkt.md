@@ -15,7 +15,7 @@ Je beschrijft **wat je wilt weten** (een indicator, een dataset, een meting) in 
 | **Dataset** | Eén export per ziektebeeld: wie in de Group zit, welke data requirements erbij horen | `input/fsh/datasets/<dataset>/<dataset>.fsh` (één map per dataset) |
 | **ValueSet** (lijst van codes) | Welke codes bij een Group, meting of antwoord horen | lokaal in `input/fsh/valuesets/`, of extern in ART-DECOR of op de NTS (zie hieronder) |
 | **Lockfile externe definities** | Op welke versie elke externe ValueSet, vragenlijst en elk extern codestelsel is vastgepind. Het script vult hem zelf | `terminology-lock.json` (hoofdmap) |
-| **NZa-tabellen** | Welke NZa-codetabellen (dbc-pakket) we gebruiken, in welke versie. De enige terminologie die je met de hand opgeeft | `input/fsh/definitions/nza-tables.yaml` |
+| **FENIX-codestelsels** | De codestelsels die geen FHIR-server aanbiedt: NZa (dbc-pakket: DBC-diagnosen per specialisme, zorgtypen, zorgactiviteiten) en CIBG. FENIX maakt ze; deze repository bewaart een kopie | `terminology/fenix/<bron>/` (in git) |
 
 De structuur van een indicator en een dataset (welke velden ze mogen hebben) staat in `input/fsh/definitions/DefinitionModels.fsh`. Daar hoef je normaal niets aan te veranderen.
 
@@ -95,7 +95,7 @@ Een externe lijst hoef je nergens te registreren. De canonical URL is genoeg. He
 3. **NTS**: ValueSets en codestelsels op de Nationale Terminologieserver.
 4. **Vaste uitzondering**: UCUM wordt gecontroleerd op tx.fhir.org.
 
-De eerste keer dat het script een URL tegenkomt, legt het de versie van dat moment vast in `terminology-lock.json`. Commit dat bestand. Daarna blijft die versie staan tot je `update` draait. Wat te downloaden is, komt in `input/resources/` (voor de IG) en `terminology-cache/`. Die staan niet in git: `fetch` haalt ze opnieuw op uit de lock.
+De eerste keer dat het script een URL tegenkomt, legt het de versie van dat moment vast in `terminology-lock.json`. Commit dat bestand. Daarna blijft die versie staan tot je `update` draait. Wat te downloaden is, komt in `input/resources/` (voor de IG) en `terminology-cache/`. Die staan niet in git: `fetch` haalt ze opnieuw op uit de lock, en kopieert de FENIX-codestelsels uit `terminology/fenix/` naar `input/resources/`.
 
 **Antwoorden bij een meting** kunnen op twee manieren: als lijst bij de meting zelf (bijvoorbeeld uit ART-DECOR) of als `value-concept` in een indicator. Het script voegt beide samen tot één antwoordenlijst per meting.
 
@@ -117,20 +117,27 @@ Alles wordt eerst omgezet naar een **FHIR CodeSystem**. Daarna wordt alleen daar
 |---|---|---|
 | Deze repository | een CodeSystem in de FSH telt automatisch mee | |
 | FHIR-packages uit `sushi-config.yaml` | het script leest ze uit de lokale package-cache van SUSHI, in precies de versie die SUSHI gebruikt | `episode-of-care-status`, `v3-NullFlavor`, `observation-category` |
-| NZa dbc-pakket (`nza-tables.yaml`) | `fetch` haalt de tabel op en zet hem om naar een volledig CodeSystem, met ingangs- en afloopdatum per code | DBC-diagnosen, zorgactiviteiten |
+| FENIX (`terminology/fenix/`) | FENIX zet de bron om naar volledige CodeSystems, met ingangs- en afloopdatum per code en eerdere omschrijvingen. Een kopie staat in git, zodat CI ertegen controleert | NZa: DBC-diagnosen (één codestelsel per specialisme), zorgtypen, zorgactiviteiten; CIBG |
 | ART-DECOR | het vastgepinde CodeSystem wordt gedownload, net als een ValueSet. ART-DECOR kan geen losse codes opzoeken | eigen Santeon-codelijsten |
 | NTS (UCUM: tx.fhir.org) | het script zoekt elke nieuwe code één keer op (`$lookup`) en bewaart het antwoord als CodeSystem-fragment in `terminology-cache/` | SNOMED, LOINC, ICD-10, UCUM |
 
-Een code of codestelsel dat geen enkele bron heeft, is altijd een fout. Kon het script een code niet controleren omdat de server niet antwoordde (of met `--offline`), dan is dat lokaal een waarschuwing ("not validated"). In CI (`--strict`, of de omgevingsvariabele `CI`) is ook dat een fout, en moet elke externe definitie al in `terminology-lock.json` staan. Voor de NZa-codestelsels zet het script een CodeSystem met alleen de gebruikte codes in de IG (`input/fsh/generated/terminology/`). De OID's van de NZa-codestelsels zijn een aanname.
+Een code of codestelsel dat geen enkele bron heeft, is altijd een fout. Kon het script een code niet controleren omdat de server niet antwoordde (of met `--offline`), dan is dat lokaal een waarschuwing ("not validated"). In CI (`--strict`, of de omgevingsvariabele `CI`) is ook dat een fout, en moet elke externe definitie al in `terminology-lock.json` staan. De IG toont de FENIX-codestelsels volledig (via `input/resources/`). Een DBC-specialisme in de URL dat FENIX niet kent (`urn:oid:...27.15.4.999`), is een fout; het script zoekt dat niet op de NTS. De OID's van de NZa-codestelsels zijn een aanname.
 
 ```
-py -3 _syncDefinitions.py fetch               # NZa-tabellen en alles uit terminology-lock.json ophalen
+py -3 _syncDefinitions.py fetch               # alles uit terminology-lock.json ophalen, FENIX-codestelsels klaarzetten voor de IG
 py -3 _generateFromDefinitions.py             # controleert de codes, pint nieuwe externe definities, genereert
 py -3 _generateFromDefinitions.py --offline   # geen server vragen; alleen wat al gepind en gecachet is
 py -3 _generateFromDefinitions.py --strict    # zoals CI: niet gecontroleerd = fout, de lock mag niet groeien
 ```
 
-De NZa heeft geen API voor nieuwe releases. Bij een nieuw dbc-pakket pas je `puc` en `version` in `nza-tables.yaml` met de hand aan.
+**Een nieuwe versie van NZa of CIBG** haal je via FENIX (in de map `fenix` naast deze repository):
+
+```
+go run ./cmd/fenix -config config/sim-on-fhir-package.yaml -cmd load nza       # en: load cibg
+go run ./cmd/fenix -config config/sim-on-fhir-package.yaml -cmd conformance nza cibg
+```
+
+Draai daarna in deze repository `py -3 _syncDefinitions.py fenix`. Die kopieert de CodeSystems uit de laatste FENIX-run naar `terminology/fenix/`. Genereer opnieuw en commit `terminology/fenix/`. `py -3 _syncDefinitions.py show nza-dbc-diagnose-0318 colitis` toont de codes zoals het script ze controleert.
 
 ## Valuesetbeheer: codes in filters en gegenereerde bindingen
 

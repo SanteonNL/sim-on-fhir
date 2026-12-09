@@ -1,0 +1,393 @@
+{
+  "resourceType": "CodeSystem",
+  "id": "nza-dbc-diagnose-0390",
+  "url": "urn:oid:2.16.840.1.113883.2.4.3.27.15.4.390",
+  "version": "20250501",
+  "name": "NzaDbcDiagnose0390",
+  "title": "DBC-diagnosen specialisme 0390 (NZa)",
+  "status": "active",
+  "experimental": false,
+  "publisher": "Nederlandse Zorgautoriteit (NZa)",
+  "description": "DBC-diagnosen specialisme 0390 uit het NZa dbc-pakket, bestand '20260101 Elektronische Typeringslijst v20250501.csv' (PUC_789350_22). Omgezet door FENIX (queries/nza/conformance/codesystem.sql). De OID is een aanname.",
+  "caseSensitive": true,
+  "content": "complete",
+  "count": 22,
+  "property": [
+    {
+      "code": "effectiveDate",
+      "uri": "http://hl7.org/fhir/concept-properties#effectiveDate",
+      "description": "Eerste ingangsdatum van de code in de NZa-tabel",
+      "type": "dateTime"
+    },
+    {
+      "code": "retirementDate",
+      "uri": "http://hl7.org/fhir/concept-properties#retirementDate",
+      "description": "Laatste afloopdatum van de code in de NZa-tabel (ontbreekt: nog geldig)",
+      "type": "dateTime"
+    },
+    {
+      "code": "status",
+      "uri": "http://hl7.org/fhir/concept-properties#status",
+      "description": "active of retired, op de dag van omzetten",
+      "type": "code"
+    }
+  ],
+  "concept": [
+    {
+      "code": "00",
+      "display": "Traject",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2008-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "02",
+      "display": "Neoplasmata",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2004-10-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "03",
+      "display": "Endocrien/metabool/immunologisch",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2004-10-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "04",
+      "display": "Bloedziekten",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2004-10-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "05",
+      "display": "Mentale ziekten, retardatie",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2004-10-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "06",
+      "display": "Ziekten aan het zenuwstelsel",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Ziekten aan het zenuwenstelsel"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2004-10-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "07",
+      "display": "Aangeboren afwijkingen zenuwstelsel",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2004-10-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "08",
+      "display": "Oogziekten en aangeboren oogafwijkingen",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Oogziekten + aangeboren oogafwijkingen"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2004-10-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "09",
+      "display": "Oor, gehoor en aangeboren afwijkingen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2004-10-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "10",
+      "display": "Tractus circulatorius en aangeboren afwijkingen",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Tractus circulatorius + aangeboren afwijkingen"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2004-10-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "11",
+      "display": "Tractus respiratorius en aangeboren afwijkingen",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Tractus respiratorius + aangeboren afwijkingen"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2004-10-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "12",
+      "display": "Tractus digestivus en aangeboren afwijkingen",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Tractus digestivus + aangeboren afwijkingen"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2004-10-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "13",
+      "display": "Tractus urogenitalis en aangeboren afwijkingen",
+      "designation": [
+        {
+          "use": {
+            "display": "eerdere NZa-omschrijving"
+          },
+          "value": "Tractus urogenitalis + aangeboren afwijkingen"
+        }
+      ],
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2004-10-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "14",
+      "display": "Huid en subcutaan weefsel",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2004-10-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "15",
+      "display": "Skelet en bindweefsel",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2004-10-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "16",
+      "display": "Chromosomale afwijkingen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2004-10-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "17",
+      "display": "Niet gespecificeerde aandoeningen (syndromen)",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2004-10-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "18",
+      "display": "Aandoeningen perinatale periode",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2004-10-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "19",
+      "display": "Symptomen, niet specifieke bevindingen",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2004-10-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "20",
+      "display": "Intoxicaties",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2004-10-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "21",
+      "display": "Consanguiniteit",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2004-10-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    },
+    {
+      "code": "22",
+      "display": "ICC",
+      "property": [
+        {
+          "code": "effectiveDate",
+          "valueDateTime": "2007-01-01"
+        },
+        {
+          "code": "status",
+          "valueCode": "active"
+        }
+      ]
+    }
+  ]
+}
