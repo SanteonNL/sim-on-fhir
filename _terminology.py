@@ -63,6 +63,14 @@ import json
 import re
 from pathlib import Path
 
+SERVER_NAMES = {"https://terminologieserver.nl/fhir": "the NTS",
+                "https://tx.fhir.org/r4": "tx.fhir.org"}
+
+
+def urllib_host(url):
+    return re.sub(r"^https?://([^/]+).*$", r"", url)
+
+
 DATE_LOWER = re.compile(r"^ge(\d{4}-\d{2}-\d{2})")
 PREVIOUS_DESCRIPTION = "eerdere "  # designation.use.display of an older description ("eerdere NZa-omschrijving")
 
@@ -112,18 +120,29 @@ class CodeSystemSource:
     def name(self):
         return self.cs.get("id") or self.entry["key"]
 
+    def _not_found(self, server_message):
+        """Why a $lookup code is invalid, for people: which server answered, and which version it used
+        (the server's own text holds request ids and is left out)."""
+        base = self.entry["base"]
+        server = SERVER_NAMES.get(base) or urllib_host(base)
+        m = re.search(r"/version/(\d+)", server_message)
+        edition = f", version {m.group(1)}" if m else ""
+        return f"checked on {server} ({base}{edition}) with $lookup: the code does not exist there"
+
     def get(self, code):
         c = self.concepts.get(code)
         if c is None and self.lookup:
             if self.offline or self.failure:
                 return dict(unchecked=self.failure or "offline, not looked up yet")
+            print(f"  asking {SERVER_NAMES.get(self.entry['base']) or urllib_host(self.entry['base'])}: "
+                  f"{self.entry.get('canonical', '')}|{code} ($lookup)", flush=True)
             try:
                 r = self.lookup(self.entry, code)
             except Exception as e:  # SyncError from _syncDefinitions: unreachable, no sign-in, no $lookup
                 self.failure = f"{self.entry['base']}: {e}"
                 return dict(unchecked=self.failure)
             if not r["found"]:
-                return dict(found=False, message=r.get("message") or f"not found on {self.entry['base']}")
+                return dict(found=False, message=self._not_found(r.get("message") or ""))
             c = {"code": code, "display": r.get("display") or ""}
             if r.get("designations"):
                 c["designation"] = [{"value": d} for d in r["designations"] if d]
@@ -133,7 +152,8 @@ class CodeSystemSource:
             self.concepts[code] = c
             self.dirty = True
         if c is None:
-            return dict(found=False, message=f"not in {self.where}")
+            return dict(found=False, message=f"checked against the complete code system ({self.where}): "
+                                             f"the code is not in it")
         older, other = [], []
         for d in c.get("designation", []):
             (older if str(d.get("use", {}).get("display", "")).startswith(PREVIOUS_DESCRIPTION) else other).append(d.get("value"))
@@ -349,14 +369,14 @@ def validate(items, sources, display, today=None, why=None, strict=False):
                 unvalidated.setdefault(system, set()).add(code)
             bad.add((system, code))
             continue
-        where = f"{owner} > {system}|{code} ({src.name()}):"
+        where = f"{owner} > {system}|{code}" + ("" if src.lookup else f" ({src.name()})") + ":"
         info = src.get(code)
         if "unchecked" in info:
             unchecked.setdefault(info["unchecked"], set()).add(f"{system}|{code}")
             bad.add((system, code))
             continue
         if not info["found"]:
-            errors.append(f"{where} does not exist, {info['message']}")
+            errors.append(f"{where} not a valid code: {info['message']}")
             bad.add((system, code))
             continue
         # Secondary use of historical data: a code that ever existed is valid, expired or inactive.
@@ -529,6 +549,7 @@ class ValueSets:
             return None, why[1] if why else "the ValueSet cannot be expanded here"
         if self.offline:
             return None, "offline, not asked from the server yet"
+        print(f"  asking the server whether {system}|{code} is in {_unversioned(url)} ($validate-code)", flush=True)
         try:
             ok = self.reg.validate_code(e, system, code)
         except Exception as ex:  # SyncError: unreachable, no sign-in

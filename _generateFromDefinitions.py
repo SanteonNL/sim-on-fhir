@@ -1347,10 +1347,54 @@ def gen_overview_page(defs, res, models):
 
 
 # ---------------------------------------------------------------------------
+# Progress: numbered steps with their duration, and the files that changed
+# ---------------------------------------------------------------------------
+class Progress:
+    STEPS = ["Compiling the definitions with SUSHI", "Reading the definitions and the FHIR packages", "Checking codes",
+             "Deriving datasets and value sets", "Writing files"]
+
+    def __init__(self):
+        import time
+        self.time = time.monotonic
+        self.start = self.t = self.time()
+        self.n = 0
+        self.files = dict(changed=0, unchanged=0, removed=0)
+
+    def step(self, detail=""):
+        self.done()
+        self.n += 1
+        self.t = self.time()
+        print(f"\n[{self.n}/{len(self.STEPS)}] {self.STEPS[self.n - 1]}" + (f" {detail}" if detail else ""), flush=True)
+
+    def done(self):
+        if self.n:
+            print(f"  ({self.time() - self.t:.1f} s)", flush=True)
+
+    def current(self):
+        return self.STEPS[self.n - 1] if self.n else "starting"
+
+    def elapsed(self):
+        return self.time() - self.start
+
+
+PROGRESS = Progress()
+
+
 def write(path, text):
+    """Write a generated file; reported only when its content changed."""
+    text = text.rstrip("\n") + "\n"
+    if path.exists() and path.read_text(encoding="utf-8") == text:
+        PROGRESS.files["unchanged"] += 1
+        return
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(text.rstrip("\n") + "\n", encoding="utf-8", newline="\n")
+    path.write_text(text, encoding="utf-8", newline="\n")
+    PROGRESS.files["changed"] += 1
     print(f"  wrote {path.relative_to(ROOT)}")
+
+
+def removed(path):
+    PROGRESS.files["removed"] += 1
+    print(f"  removed {path.relative_to(ROOT)}")
 
 
 def replace_marked(page, marker, body):
@@ -1366,6 +1410,7 @@ def replace_marked(page, marker, body):
     updated = text[:i] + newline.join([start, ""] + body + [end]) + text[j + len(end):]
     if updated != text:
         f.write_bytes(updated.encode("utf-8"))
+        PROGRESS.files["changed"] += 1
         print(f"  wrote {f.relative_to(ROOT)}")
 
 
@@ -1518,7 +1563,7 @@ def fsh_status(defs, sd_id):
         if status:
             found.append((n, status))
             if not in_section:
-                print(f"  WARNING  {f}:{n} '// Status:' is outside the section 'Status en openstaande controles'")
+                print(f"WARNING  {f}:{n} '// Status:' is outside the section 'Status en openstaande controles'")
         elif in_section:  # elsewhere, '// Status: ...' may be an ordinary comment on a Status element
             raise DefinitionError(f"{f}:{n} '// Status: {m.group(1)}' is not one of: {', '.join(STATUSES)}")
     if len(found) > 1:
@@ -1659,7 +1704,7 @@ def update_menu(defs):
     start, end = "<!-- datasets:start", "<!-- datasets:end -->"
     i, j = text.find(start), text.find(end)
     if i < 0 or j < 0:
-        print("  WARNING  menu.xml has no datasets:start / datasets:end markers; menu not updated")
+        print("WARNING  menu.xml has no datasets:start / datasets:end markers; menu not updated")
         return
     indent = "      "
     items = [f'{indent}<li>\n{indent}  <a href="{d["id"]}.html">{d["title"]}</a>\n{indent}</li>' for d in defs["dataset"].values()]
@@ -1669,6 +1714,7 @@ def update_menu(defs):
     new_text = text[:i] + block + text[j:]
     if new_text != text:
         f.write_text(new_text, encoding="utf-8", newline="\n")
+        PROGRESS.files["changed"] += 1
         print(f"  wrote {f.relative_to(ROOT)}")
 
 
@@ -1700,7 +1746,7 @@ def fhir_package_dirs():
     dirs = [home / f"{p}#{v}" / "package" for p, v in pkgs]
     for d in dirs:
         if not d.exists():
-            print(f"  WARNING  FHIR package {d.parent.name} not in {home}; run sushi once to download it")
+            print(f"WARNING  FHIR package {d.parent.name} not in {home}; run sushi once to download it")
     return [d for d in dirs if d.exists()]
 
 
@@ -2163,12 +2209,12 @@ def check_terminology(defs, res, offline=False, strict=False, totals=()):
         else:
             (errors if strict else warnings).extend(missing_text(m) + "; run the generator in a terminal to add it"
                                                     for m in missing)
-    print(f"Checking codes ({len(items)} codings, {len(sources)} code systems; "
-          f"{len(fcodes)} filter codes against their binding)" + (" offline" if offline else ""))
+    print(f"  {len(items)} codings in {len(sources)} code systems; {len(fcodes)} filter codes against "
+          f"their binding" + (" (offline: no server asked)" if offline else ""))
     for e in errors:
-        print(f"  ERROR    {e}")
+        print(f"ERROR    {e}")
     for w in warnings:
-        print(f"  WARNING  {w}")
+        print(f"WARNING  {w}")
     if errors:
         raise DefinitionError(f"{len(errors)} code error(s); nothing was written")
     return bounds
@@ -2304,9 +2350,9 @@ def report_unresolved(reg, strict):
         if definitive or strict:
             errors.append(why)
         else:
-            print(f"  WARNING  not resolved: {why}")
+            print(f"WARNING  not resolved: {why}")
     for e in errors:
-        print(f"  ERROR    {e}")
+        print(f"ERROR    {e}")
     if errors:
         raise DefinitionError(f"{len(errors)} definition(s) could not be resolved; nothing was written")
 
@@ -2326,11 +2372,17 @@ def run():
     if "--today" in sys.argv:
         i = sys.argv.index("--today")
         today = datetime.date.fromisoformat(sys.argv[i + 1]) if len(sys.argv) > i + 1 else datetime.date.today()
+    PROGRESS.n = 0
+    PROGRESS.step()
     tmp = compile_definitions()
+    PROGRESS.step()
     try:
         defs = load(tmp)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
+    print(f"  {len(defs['od'])} ObservationDefinitions, {len(defs['vs'])} ValueSets, "
+          f"{len(defs['req'])} data requirements, {len(defs['dataset'])} datasets "
+          f"({', '.join(defs['dataset'])})")
     from _syncDefinitions import Registry
     offline = "--offline" in sys.argv
     strict = "--strict" in sys.argv or bool(os.environ.get("CI"))  # CI: nothing may stay unchecked
@@ -2344,14 +2396,19 @@ def run():
 
 
 def generate(defs, reg, offline, strict, today):
-    res = Resolver(defs, reg, fhir_package_dirs())
+    pkgs = fhir_package_dirs()
+    print(f"  reading the value sets of {len(pkgs)} FHIR package(s): "
+          f"{', '.join(d.parent.name for d in pkgs)}", flush=True)
+    res = Resolver(defs, reg, pkgs)
     config = load_binding_config()
     totals = total_elements(defs, config, res.canonical)
     # before the models: fills in missing displays
+    PROGRESS.step()
     bounds = check_terminology(defs, res, offline, strict, totals)
+    PROGRESS.step()
     total_specs, warns = derive_totals(defs, res, totals, bounds)
     for w in warns:
-        print(f"  WARNING  {w}")
+        print(f"WARNING  {w}")
     total_files = {k: FSH_DIR / "valuesets" / f"{t['name']}.fsh" for k, t in totals.items() if any(total_specs[k].values())}
     unbound = [t for k, t in totals.items() if k in total_files and not t["bound"]]
     empty = [t for k, t in totals.items() if k not in total_files and t["bound"]]
@@ -2368,26 +2425,27 @@ def generate(defs, reg, offline, strict, today):
     models = {ds["id"]: derive_model(defs, res, ds) for ds in defs["dataset"].values()}
     for ds in defs["dataset"].values():
         for w in derive_bindings(defs, res, ds, models[ds["id"]], config, bounds):
-            print(f"  WARNING  {w}")
+            print(f"WARNING  {w}")
     for ds in defs["dataset"].values():
         for w in check_against_base(defs, ds, resources_of(models[ds["id"]])):
-            print(f"  WARNING  {w}")
+            print(f"WARNING  {w}")
     for w in check_placement(defs):
-        print(f"  WARNING  {w}")
+        print(f"WARNING  {w}")
     for od_id, od in sorted(defs["od"].items()):
         if not od.get("permittedDataType") and not component_ods(defs, od) and "[INVULLEN]" in od.get("description", ""):
-            print(f"  WARNING  {od_id} ({defs['src'].get(('od', od_id))}) still has [INVULLEN]: "
+            print(f"WARNING  {od_id} ({defs['src'].get(('od', od_id))}) still has [INVULLEN]: "
                   f"set permittedDataType (and a unit or answers)")
     for od in defs["od"].values():  # every answer set is resolved (and pinned) in this run
         if vs_ref_id(od):
             res.vs_url(vs_ref_id(od))
     report_unresolved(reg, strict)
     if today:
+        PROGRESS.done()
+        print()
         show_resolved(defs, res, today)
         return True
 
-    print(f"{len(defs['od'])} ObservationDefinitions, {len(defs['vs'])} ValueSets, "
-          f"{len(defs['req'])} data requirements, {len(defs['dataset'])} datasets")
+    PROGRESS.step()
     # One folder per dataset: generated/<dataset-id>/Model.fsh and Exports.fsh. Everything under
     # generated/ belongs to the generator, so files of datasets that no longer exist are removed.
     keep = set()
@@ -2400,11 +2458,11 @@ def generate(defs, reg, offline, strict, today):
         if f not in total_files.values() and is_generated_file(f.relative_to(FSH_DIR)):
             url = f"{res.canonical}/ValueSet/" + re.search(r"^Id:\s*(\S+)", f.read_text(encoding="utf-8"), re.M).group(1)
             if url in bound_urls:  # removing it would break the profile that still binds it
-                print(f"  WARNING  {f.relative_to(ROOT)} is no longer in {BINDINGS_FILE.name}, but {bound_urls[url]} "
+                print(f"WARNING  {f.relative_to(ROOT)} is no longer in {BINDINGS_FILE.name}, but {bound_urls[url]} "
                       f"still binds it: remove that binding line, then the file is removed")
                 continue
             f.unlink()
-            print(f"  removed {f.relative_to(ROOT)}")
+            removed(f)
     for ds in defs["dataset"].values():
         d = GEN_DIR / ds["id"]
         write(d / "Model.fsh", gen_model_fsh(defs, res, ds["id"], models[ds["id"]]))
@@ -2413,7 +2471,7 @@ def generate(defs, reg, offline, strict, today):
     for f in sorted(GEN_DIR.rglob("*.fsh")):
         if f not in keep:
             f.unlink()
-            print(f"  removed {f.relative_to(ROOT)}")
+            removed(f)
     for d in sorted(GEN_DIR.iterdir()):
         if d.is_dir() and not any(d.iterdir()):
             d.rmdir()
@@ -2426,8 +2484,24 @@ def generate(defs, reg, offline, strict, today):
     for ds in defs["dataset"].values():
         write(PAGE_DIR / f"{ds['id']}.md", gen_dataset_page(defs, res, ds, exports(defs, res, ds), models[ds["id"]]))
         if f"{ds['id']}.md" not in cfg:
-            print(f"  WARNING  add {ds['id']}.md under 'datasets.md' in the pages of sushi-config.yaml")
+            print(f"WARNING  add {ds['id']}.md under 'datasets.md' in the pages of sushi-config.yaml")
+    f = PROGRESS.files
+    if not f["changed"] and not f["removed"]:
+        print(f"  nothing changed ({f['unchanged']} files up to date)")
     return True
+
+
+def summary(ok):
+    import _log
+    w, e = _log.COUNTS["WARNING"], _log.COUNTS["ERROR"]
+    f = PROGRESS.files
+    notes = f"{w} warning(s)" + (f", {e} error(s)" if e else "")
+    if ok:
+        print(f"\nDone in {PROGRESS.elapsed():.0f} s: {f['changed']} file(s) written, {f['removed']} removed, "
+              f"{f['unchanged']} unchanged; {notes}.")
+    else:
+        print(f"\nStopped in step {PROGRESS.n}/{len(Progress.STEPS)} ({PROGRESS.current()}) after "
+              f"{PROGRESS.elapsed():.0f} s; {notes}.")
 
 
 if __name__ == "__main__":
@@ -2435,6 +2509,10 @@ if __name__ == "__main__":
     _log.install()
     try:
         main()
+        PROGRESS.done()
+        summary(True)
     except DefinitionError as e:
+        print(f"\nERROR: {e}")
+        summary(False)
         sys.stdout.flush()
-        sys.exit(f"\nERROR: {e}")
+        sys.exit(1)
