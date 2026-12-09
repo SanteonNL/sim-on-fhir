@@ -20,11 +20,13 @@ Everything is translated to FHIR first; validation only reads FHIR CodeSystems:
                                  dependencies of sushi-config.yaml (e.g. hl7.terminology.r4),
                                  exactly the versions SUSHI uses; no entry needed
 
-  A system with none of these is reported as not validated (one warning per system).
+  A code that cannot be checked (a system with none of these, a server that does not answer)
+  is an error; with --offline a warning ("not validated").
 
 Which codes
-  - the codes in the search parameters of data requirements and datasets, with the
-    criterion's lower date bound (a `ge<date>` parameter) when it has one;
+  - the codes in the token search parameters of data requirements and datasets, with the
+    criterion's lower date bound (a `ge<date>` parameter) when it has one; the generator
+    derives the system of a code written without one from the element's binding;
   - every coding in the ObservationDefinitions (code, unit, components);
   - the codes listed in the local ValueSets.
 
@@ -36,8 +38,14 @@ Outcome per code
            when the entry has `display: error` (default, except for lookups: warning)
   warning  the display is an older description (designation "eerdere NZa-omschrijving")
   warning  the code has expired, or is retired / inactive
-  warning  the code could not be checked (server unreachable, no sign-in)
+  error    the code could not be checked (no source, server unreachable, no sign-in);
+           a warning with --offline
 A coding without display in a data requirement gets the code system's display.
+
+ValueSets (class ValueSets) tells which code systems a binding allows and whether a code is a
+member: locally from the compose (concepts, is-a / descendent-of on a CodeSystem with its
+hierarchy, included value sets), else with ValueSet/$validate-code on the server of a
+registered entry (cached in terminology-cache/validate-code.json).
 
 For the NZa code systems a fragment CodeSystem with the codes in use is generated
 (FSH), so the IG Publisher can validate against it too; no FHIR server offers them.
@@ -68,12 +76,20 @@ def _prop(concept, name):
     return None
 
 
-def _index(concepts, out=None):
-    """{code: concept}, nested concepts included."""
+def _index(concepts, out=None, parents=None, parent=None):
+    """{code: concept}, nested concepts included; `parents` collects {code: set of parent codes}
+    from the nesting and from the properties parent / subsumedBy."""
     out = {} if out is None else out
     for c in concepts:
         out[c["code"]] = c
-        _index(c.get("concept", []), out)
+        if parents is not None:
+            ps = parents.setdefault(c["code"], set())
+            if parent:
+                ps.add(parent)
+            for p in c.get("property", []):
+                if p.get("code") in ("parent", "subsumedBy") and p.get("valueCode"):
+                    ps.add(p["valueCode"])
+        _index(c.get("concept", []), out, parents, c["code"])
     return out
 
 
@@ -83,7 +99,8 @@ class CodeSystemSource:
 
     def __init__(self, cs, entry, where, lookup=None, cache_path=None, offline=False):
         self.cs, self.entry, self.where = cs, entry, where
-        self.concepts = _index(cs.get("concept", []))
+        self.parents = {}
+        self.concepts = _index(cs.get("concept", []), parents=self.parents)
         self.lookup, self.cache_path, self.offline = lookup, cache_path, offline
         self.failure, self.dirty = None, False
 
@@ -123,6 +140,23 @@ class CodeSystemSource:
         return dict(found=True, display=c.get("display"), older=set(older), designations=other,
                     start=(start or "")[:10] or None, end=(end or "")[:10] or None,
                     inactive=_prop(c, "inactive") is True or status in ("retired", "deprecated", "inactive"))
+
+    def subsumes(self, ancestor, code):
+        """True when code is ancestor or below it, False when not, None when the hierarchy is not
+        known here (a fragment of $lookup answers has no hierarchy)."""
+        if self.lookup:
+            return None
+        if code == ancestor:
+            return True
+        seen, todo = set(), [code]
+        while todo:
+            for p in self.parents.get(todo.pop(), ()):
+                if p == ancestor:
+                    return True
+                if p not in seen:
+                    seen.add(p)
+                    todo.append(p)
+        return False
 
     def save(self):
         if self.dirty and self.cache_path:
@@ -231,24 +265,18 @@ def _codings(x):
             yield from _codings(v)
 
 
-def collect(defs, split_token, ref):
+def collect(defs, filter_codes):
     """[(owner, system, code, display or None, lower date bound or None, display key or None)].
 
-    The display key is set for the codes of search parameters: their display lives in
-    defs['display'] and is filled in there when missing."""
+    filter_codes are the codes of the token search parameters of data requirements and datasets, as
+    the generator reads them (dicts with owner, system, code, criterion): with the code system written
+    out (system|code) or derived from the binding of the element the parameter searches. The display
+    key is set for them: their display lives in defs['display'] and is filled in there when missing."""
     items = []
-    owners = [(f"requirement {i}", r.get("criteria", [])) for i, r in defs["req"].items()] + \
-             [(f"dataset {i}", d.get("include", [])) for i, d in defs["dataset"].items()]
-    for owner, criteria in owners:
-        for c in criteria:
-            lower = _lower_bound(c)
-            for p in c.get("param", []):
-                for tok in ref.sub("", p.get("value", "")).split(","):
-                    tok = tok.strip()
-                    system, code = split_token(tok) if tok else (None, None)
-                    if system and ("://" in system or system.startswith("urn:")):
-                        items.append((f"{owner} > {c['resource']}.{p['name']}", system, code,
-                                      defs["display"].get((system, code)), lower, (system, code)))
+    for f in filter_codes:
+        system, code = f["system"], f["code"]
+        items.append((f["owner"], system, code, defs["display"].get((system, code)),
+                      _lower_bound(f["criterion"]), (system, code)))
     for od_id, od in defs["od"].items():
         for c in _codings(od):
             items.append((f"ObservationDefinition {od_id}", c["system"], c["code"], c.get("display"), None, None))
@@ -263,10 +291,14 @@ def collect(defs, split_token, ref):
 # ---------------------------------------------------------------------------
 # Validating
 # ---------------------------------------------------------------------------
-def validate(items, sources, display, today=None):
-    """Returns (errors, warnings, used) where used = {system: set of codes} of the NZa code systems."""
+def validate(items, sources, display, today=None, offline=False):
+    """Returns (errors, warnings, used, bad): used = {system: set of codes} of the NZa code systems,
+    bad = {(system, code)} that failed or could not be checked here.
+
+    A code that cannot be checked (no source for its system, server unreachable) is an error;
+    with offline a warning, because then no server is asked."""
     today = (today or datetime.date.today()).isoformat()
-    errors, warnings, used, seen = [], [], {}, set()
+    errors, warnings, used, seen, bad = [], [], {}, set(), set()
     unvalidated, unchecked = {}, {}
     # registered families of code systems, e.g. urn:oid:...27.15.4.{specialisme}: a system that fits the
     # pattern but is not in the table (a specialism that does not exist) is an error, not "not validated"
@@ -285,19 +317,23 @@ def validate(items, sources, display, today=None):
                               f"v{fam['version']}; check the specialism in the system URL")
             else:
                 unvalidated.setdefault(system, set()).add(code)
+            bad.add((system, code))
             continue
         where = f"{owner} > {system}|{code} ({src.name()}):"
         info = src.get(code)
         if "unchecked" in info:
             unchecked.setdefault(info["unchecked"], set()).add(f"{system}|{code}")
+            bad.add((system, code))
             continue
         if not info["found"]:
             errors.append(f"{where} does not exist, {info['message']}")
+            bad.add((system, code))
             continue
         if src.fragment():
             used.setdefault(system, set()).add(code)
         start, end = info["start"], info["end"]
         if (end and lower and end < lower) or (start and start > today):
+            bad.add((system, code))
             errors.append(f"{where} not valid between {lower or 'ever'} and today (valid {start or '?'} to {end or 'now'})")
         if (owner, system, code) in seen:
             continue
@@ -318,12 +354,162 @@ def validate(items, sources, display, today=None):
             warnings.append(f"{where} expired on {end}")
         elif info["inactive"]:
             warnings.append(f"{where} inactive in the code system")
+    unable = warnings if offline else errors
     for system, codes in sorted(unvalidated.items()):
-        warnings.append(f"not validated: {system} ({len(codes)} codes), no source; register it in "
-                        f"external-definitions.yaml")
+        unable.append(f"not validated: {system} ({len(codes)} codes: {', '.join(sorted(codes)[:5])}"
+                      f"{', ...' if len(codes) > 5 else ''}), no source; register it in external-definitions.yaml")
     for reason, codes in unchecked.items():
-        warnings.append(f"not validated: {len(codes)} codes, {reason}")
-    return errors, warnings, used
+        unable.append(f"not validated: {len(codes)} codes, {reason}"
+                      + ("" if offline else " (run with --offline to continue without a server)"))
+    return errors, warnings, used, bad
+
+
+# ---------------------------------------------------------------------------
+# ValueSets: which code systems a binding allows, and whether a code is a member
+# ---------------------------------------------------------------------------
+def _unversioned(url):
+    return (url or "").split("|")[0]
+
+
+def package_resources(package_dirs, rtype):
+    """{url: (path of the JSON file, package)} of one resource type in the FHIR packages; first wins."""
+    out = {}
+    for d in package_dirs:
+        try:
+            index = json.loads((Path(d) / ".index.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        for f in index.get("files", []):
+            if f.get("resourceType") == rtype and f.get("url") and f["url"] not in out:
+                out[f["url"]] = (Path(d) / f["filename"], Path(d).parent.name)
+    return out
+
+
+class ValueSets:
+    """Finds a ValueSet by canonical: first the given ones (the definitions, downloaded external ones,
+    generated ones that are not compiled yet), then the FHIR packages. Checks membership locally where
+    the compose allows it, else with ValueSet/$validate-code on the server of a registered entry."""
+
+    def __init__(self, local, package_dirs, entries=(), remote=None, cache_path=None, offline=False):
+        self.local = {_unversioned(vs["url"]): vs for vs in local if vs.get("url")}
+        self.packages = package_resources(package_dirs, "ValueSet")
+        self.entries = {_unversioned(e["canonical"]): e for e in entries}
+        self.remote, self.cache_path, self.offline = remote, cache_path, offline
+        self.cache, self.dirty = {}, False
+        if cache_path:
+            try:
+                self.cache = json.loads(Path(cache_path).read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                pass
+
+    def get(self, url):
+        u = _unversioned(url)
+        if u in self.local:
+            return self.local[u]
+        hit = self.packages.get(u) or next((v for k, v in self.packages.items() if _unversioned(k) == u), None)
+        if hit:
+            vs = json.loads(hit[0].read_text(encoding="utf-8"))
+            self.local[u] = vs
+            return vs
+        return None
+
+    def systems(self, url, _seen=()):
+        """The code systems a ValueSet draws its codes from, or None when that is not known here."""
+        if url in _seen:
+            return set()
+        vs = self.get(url)
+        if vs is None:
+            return None
+        out = set()
+        for inc in vs.get("compose", {}).get("include", []):
+            if inc.get("system"):
+                out.add(inc["system"])
+            else:
+                for v in inc.get("valueSet", []):
+                    s = self.systems(v, _seen + (url,))
+                    if s is None:
+                        return None
+                    out |= s
+        if not vs.get("compose"):  # no definition, only an expansion
+            out |= {c["system"] for c in vs.get("expansion", {}).get("contains", []) if c.get("system")}
+        return out or None
+
+    def _filter(self, f, system, code, sources):
+        op, prop, value = f.get("op"), f.get("property"), f.get("value")
+        if prop == "concept" and op in ("is-a", "descendent-of", "="):
+            if op == "=":
+                return code == value
+            src = sources.get(system)
+            hit = src.subsumes(value, code) if src else None
+            if hit is None:
+                return None
+            return hit and (op == "is-a" or code != value)
+        if prop == "concept" and op == "in":
+            return code in value.split(",")
+        return None  # other filters (ECL, properties): not evaluated here
+
+    def _part(self, part, system, code, sources, seen):
+        """Whether one include/exclude matches: True, False or None (not known here)."""
+        results = []
+        if part.get("system"):
+            if part["system"] != system:
+                return False
+            if part.get("concept"):
+                results.append(code in {c["code"] for c in part["concept"]})
+            for f in part.get("filter", []):
+                results.append(self._filter(f, system, code, sources))
+        for v in part.get("valueSet", []):
+            results.append(self.member_local(v, system, code, sources, seen))
+        if False in results:
+            return False
+        return None if None in results else True
+
+    def member_local(self, url, system, code, sources, _seen=()):
+        if url in _seen:
+            return False
+        vs = self.get(url)
+        if vs is None:
+            return None
+        compose = vs.get("compose")
+        if not compose:
+            contains = vs.get("expansion", {}).get("contains")
+            if contains is None:
+                return None
+            return any(c.get("system") == system and c.get("code") == code for c in contains)
+        seen = _seen + (url,)
+        inc = [self._part(p, system, code, sources, seen) for p in compose.get("include", [])]
+        exc = [self._part(p, system, code, sources, seen) for p in compose.get("exclude", [])]
+        if True in exc:
+            return False
+        if True in inc:
+            return None if None in exc else True
+        return None if None in inc else False
+
+    def member(self, url, system, code, sources):
+        """(True | False | None, how): None when neither here nor on a server it can be decided."""
+        hit = self.member_local(url, system, code, sources)
+        if hit is not None:
+            return hit, "local"
+        key = f"{_unversioned(url)}|{system}|{code}"
+        if key in self.cache:
+            return self.cache[key], "cache"
+        e = self.entries.get(_unversioned(url))
+        if not e or not self.remote:
+            return None, "the ValueSet cannot be expanded here and is not registered in external-definitions.yaml"
+        if self.offline:
+            return None, "offline, not asked from the server yet"
+        try:
+            ok = self.remote(e, system, code)
+        except Exception as ex:  # SyncError: unreachable, no sign-in
+            return None, f"{e['base']}: {ex}"
+        self.cache[key], self.dirty = ok, True
+        return ok, e["base"]
+
+    def save(self):
+        if self.dirty and self.cache_path:
+            Path(self.cache_path).parent.mkdir(parents=True, exist_ok=True)
+            Path(self.cache_path).write_text(json.dumps(self.cache, indent=1, sort_keys=True) + "\n",
+                                             encoding="utf-8", newline="\n")
 
 
 # ---------------------------------------------------------------------------

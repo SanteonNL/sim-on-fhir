@@ -634,6 +634,33 @@ def lookup(entry, code):
     return out
 
 
+def validate_code(entry, system, code):
+    """ValueSet/$validate-code of one code against a registered ValueSet on the entry's server.
+
+    Returns True or False (the result parameter). Raises SyncError when the server cannot answer."""
+    params = {"url": entry["canonical"], "system": system, "code": code}
+    if entry.get("version") and entry.get("source") != "decor":
+        params["valueSetVersion"] = entry["version"]
+    url = f"{entry['base']}/ValueSet/$validate-code?" + urllib.parse.urlencode(params)
+    req = urllib.request.Request(url, headers={"Accept": "application/fhir+json, application/json",
+                                               "User-Agent": "sim-on-fhir-sync/1.0"})
+    token = bearer(entry)
+    if token:
+        req.add_header("Authorization", f"Bearer {token}")
+    try:
+        with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+            body = json.loads(r.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        raise SyncError(f"HTTP {e.code} for {url}")
+    except (urllib.error.URLError, TimeoutError, OSError, ValueError) as e:
+        raise SyncError(f"cannot reach {entry['base']}: {e}")
+    result = next((p.get("valueBoolean") for p in body.get("parameter", []) if p.get("name") == "result"), None)
+    if body.get("resourceType") != "Parameters" or result is None:
+        raise SyncError(f"{entry['base']} does not support ValueSet/$validate-code "
+                        f"(answered with {body.get('resourceType')})")
+    return result
+
+
 # ---------------------------------------------------------------------------
 def cmd_fetch(args):
     failed = 0

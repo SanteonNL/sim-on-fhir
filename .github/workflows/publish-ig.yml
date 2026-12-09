@@ -74,8 +74,10 @@ jobs:
         run: python3 _syncDefinitions.py fetch
 
       - name: Check generated definitions are up to date
+        # --offline: CI has no NTS sign-in, so codes that need a server are a warning here
+        # (they are checked in the local run); a code that is wrong is still an error.
         run: |
-          python3 _generateFromDefinitions.py
+          python3 _generateFromDefinitions.py --offline
           git diff --exit-code -- input/fsh/generated input/pagecontent || {
             echo "::error::Generated files are out of date. Run '_generateFromDefinitions.py' and commit the result."
             exit 1

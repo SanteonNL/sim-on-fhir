@@ -111,7 +111,7 @@ Alles wordt eerst omgezet naar een **FHIR CodeSystem**. Daarna wordt alleen daar
 | Deze repository | een CodeSystem in de FSH telt automatisch mee | |
 | FHIR-packages uit `sushi-config.yaml` | het script leest ze uit de lokale package-cache van SUSHI, in precies de versie die SUSHI gebruikt. Geen entry nodig | `episode-of-care-status`, `v3-NullFlavor`, `observation-category` |
 
-Een codestelsel zonder bron meldt het script als "not validated". Voor de NZa-codestelsels zet het script een CodeSystem met alleen de gebruikte codes in de IG (`input/fsh/generated/terminology/`). De OID's van de NZa-codestelsels zijn een aanname.
+Een code die het script niet kan controleren, omdat het codestelsel geen bron heeft of de server niet antwoordt, is een fout. Met `--offline` wordt dat een waarschuwing ("not validated"). Voor de NZa-codestelsels zet het script een CodeSystem met alleen de gebruikte codes in de IG (`input/fsh/generated/terminology/`). De OID's van de NZa-codestelsels zijn een aanname.
 
 ```
 py -3 _syncDefinitions.py fetch               # NZa-tabellen en ART-DECOR-CodeSystems ophalen en omzetten
@@ -120,6 +120,35 @@ py -3 _generateFromDefinitions.py --offline   # geen server vragen; alleen wat a
 ```
 
 De NZa heeft geen API voor nieuwe releases. Bij een nieuw dbc-pakket pas je `puc` en `version` in `external-definitions.yaml` met de hand aan.
+
+## Valuesetbeheer: codes in filters en gegenereerde bindingen
+
+Elke code in een zoekfilter (data requirement, Group-requirement of `include` van een dataset) gaat langs drie niveaus.
+
+| Niveau | Wat het script controleert | Voorbeeld van een fout |
+|---|---|---|
+| 1. Codestelsel | Bestaat de code? Staat er geen systeem bij (`gender=male`), dan leidt het script het systeem af uit de required binding van het element waarop de zoekparameter filtert. Kan dat niet, schrijf dan `systeem\|code` | `gender=maaale` |
+| 2. Bovengrens | Valt de code binnen de required binding van het element in het SAN-profiel (`input/fsh/fhir/`), of anders in nl-core of FHIR R4? Een geketend filter (`condition:Condition.code`) telt voor het doelelement. Een ValueSet die niet lokaal uit te klappen is, wordt gevraagd met `$validate-code` (cache: `terminology-cache/validate-code.json`) | EpisodeOfCare `status=planned`: bestaat, maar zit niet in `SanEpisodeOfCareStatus` |
+| 3. Dataset | Alleen voor de elementen in `input/fsh/definitions/valueset-bindings.yaml`: per dataset een ValueSet met alle codes waarop de dataset filtert, met een required binding in het datasetprofiel | |
+
+Een binding kan alleen smaller worden dan die van het profiel erboven. Een datasetprofiel kan dus geen codes toevoegen aan `Patient.gender`, maar wel beperken tot `male` en `female`.
+
+**Welke codes in de gegenereerde ValueSet komen.** De codes uit de data requirements van de dataset (ook de geërfde), uit de eigen `include`s en uit de Group-requirement. `code:below` wordt "deze code en alles eronder" (`is-a`), `code:in` en `{vs:...}` worden de hele ValueSet en `{od:...code}` de code van de meting.
+
+**Wanneer er geen ValueSet komt.** Het element houdt dan de binding van het SAN-profiel:
+
+- de dataset filtert niet op het element;
+- een criterium exporteert de resource zonder op het element te filteren, of filtert met `:not`, `:not-in` of `:above` (waarschuwing). Dan mag elke code mee;
+- de dataset exporteert het element niet (waarschuwing).
+
+Een Group-code telt dus alleen mee als de dataset die resource ook exporteert, en alleen als elk exporterend criterium op het element filtert. Een selectiefilter bepaalt dan ook mede wat de export mag bevatten.
+
+Een element toevoegen aan het beheer:
+
+```yaml
+Patient:
+  - gender
+```
 
 ## Wat je doet bij...
 
