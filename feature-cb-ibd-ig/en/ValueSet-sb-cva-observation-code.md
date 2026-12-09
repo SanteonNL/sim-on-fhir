@@ -1,4 +1,4 @@
-# Observation code (sb-cva) - SIM on FHIR v0.1.0-snapshot-e8e894c
+# Observation code (sb-cva) - SIM on FHIR v0.1.0-snapshot-03c1ce9
 
 ## ValueSet: Observation code (sb-cva) 
 
@@ -25,12 +25,12 @@
   "resourceType" : "ValueSet",
   "id" : "sb-cva-observation-code",
   "url" : "https://ig.santeon.nl/sim-on-fhir/ValueSet/sb-cva-observation-code",
-  "version" : "0.1.0-snapshot-e8e894c",
+  "version" : "0.1.0-snapshot-03c1ce9",
   "name" : "SbCvaObservationCode",
   "title" : "Observation code (sb-cva)",
   "status" : "draft",
   "experimental" : false,
-  "date" : "2026-12-04T12:01:34+00:00",
+  "date" : "2026-12-09T10:38:17+00:00",
   "publisher" : "Santeon",
   "contact" : [{
     "name" : "Santeon",

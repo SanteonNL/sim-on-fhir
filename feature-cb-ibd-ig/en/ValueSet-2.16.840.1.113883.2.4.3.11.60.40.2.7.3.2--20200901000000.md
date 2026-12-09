@@ -1,4 +1,4 @@
-# AlcoholGebruikStatusCodelijst - SIM on FHIR v0.1.0-snapshot-e8e894c
+# AlcoholGebruikStatusCodelijst - SIM on FHIR v0.1.0-snapshot-03c1ce9
 
 ## ValueSet: AlcoholGebruikStatusCodelijst 
 
@@ -47,12 +47,12 @@ This value set is not used here; it may be used elsewhere (e.g. specifications a
     "system" : "urn:ietf:rfc:3986",
     "value" : "urn:oid:2.16.840.1.113883.2.4.3.11.60.40.2.7.3.2"
   }],
-  "version" : "0.1.0-snapshot-e8e894c",
+  "version" : "0.1.0-snapshot-03c1ce9",
   "name" : "AlcoholGebruikStatusCodelijst",
   "title" : "AlcoholGebruikStatusCodelijst",
   "status" : "active",
   "experimental" : false,
-  "date" : "2026-12-04T12:01:34+00:00",
+  "date" : "2026-12-09T10:38:17+00:00",
   "publisher" : "Santeon",
   "contact" : [{
     "name" : "Santeon",

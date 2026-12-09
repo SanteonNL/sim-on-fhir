@@ -1,4 +1,4 @@
-# Condition (SAN) - SIM on FHIR v0.1.0-snapshot-e8e894c
+# Condition (SAN) - SIM on FHIR v0.1.0-snapshot-03c1ce9
 
 ## Resource Profile: Condition (SAN) 
 
@@ -29,11 +29,11 @@ Other representations of profile: [CSV](../StructureDefinition-condition-san.csv
     "valueCanonical" : "http://hl7.eu/fhir/base/StructureDefinition/condition-eu-core"
   }],
   "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/condition-san",
-  "version" : "0.1.0-snapshot-e8e894c",
+  "version" : "0.1.0-snapshot-03c1ce9",
   "name" : "ConditionSan",
   "title" : "Condition (SAN)",
   "status" : "draft",
-  "date" : "2026-12-04T12:01:34+00:00",
+  "date" : "2026-12-09T10:38:17+00:00",
   "publisher" : "Santeon",
   "contact" : [{
     "name" : "Santeon",
