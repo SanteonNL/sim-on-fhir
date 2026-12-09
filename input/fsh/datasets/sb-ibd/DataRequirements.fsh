@@ -89,7 +89,7 @@ Description: "Number of adult IBD patients with a scopie since 2018."
 Instance: req-k363-calprotectin-before-scopie
 InstanceOf: DataRequirementDefinition
 Usage: #definition
-Title: "K3.6.3 Calprotectine voor scopie per bmi"
+Title: "K3.6.3 Calprotectine voor scopie"
 Description: "Share of scopies preceded by a faecal calprotectin measurement."
 * id = "k363-calprotectin-before-scopie"
 * version = "0.1.0"
