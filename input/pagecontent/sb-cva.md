@@ -20,7 +20,7 @@ A patient is in the Group when **all** filters apply.
 | Resource | Field | Parameter | Condition |
 |---|---|---|---|
 | **Patient** | `birthDate` | `birthdate` | 18 years or older at delivery |
-| **Condition** | `code` | `code:below` | ICD-10:<br>I61 Intracerebrale bloeding<br>I62 Overige niet-traumatische intracraniële bloeding<br>I63 Herseninfarct (incl. subcodes) |
+| **Condition** | `code` | `code:below` | ICD-10:<br>I61 Intracerebrale bloeding<br>I62 Overige niet-traumatische intracraniale bloeding<br>I63 Cerebraal infarct (incl. subcodes) |
 |  | `onset[x]` | `onset-date` | ≥ 2018-01-01 |
 
 ### Export
@@ -33,7 +33,7 @@ The fields requested for the patients in the Group; a field with a filter shows 
 |  | `value[x]` |  |  |  |
 |  | `effective[x]` | `date` | ≥ 2018-01-01 |  |
 |  | `subject` |  |  |  |
-| **Procedure** | `code` | `code` | SNOMED CT 410024004, 582101000119108, 433111008, 417986000, 417936006, 77381000146102, 397046001, 43748006 | [Acute CVA-verrichtingen](Binary-cva-acute-procedures.html) |
+| **Procedure** | `code` | `code` | SNOMED CT:<br>410024004 inbrengen van blaaskatheter<br>582101000119108 CT-angiografie van hoofd<br>433111008 CT-perfusie van hersenen<br>417986000 CT-angiografie van arteria carotis met contrast<br>417936006 MR-angiografie van hoofd<br>77381000146102 intraveneuze trombolyse<br>397046001 arteriële trombectomie<br>43748006 verwijderen van blaaskatheter | [Acute CVA-verrichtingen](Binary-cva-acute-procedures.html) |
 |  | `performed[x]` | `date` | ≥ 2018-01-01 |  |
 |  | `subject` |  |  |  |
 | **QuestionnaireResponse** | `questionnaire` | `questionnaire` | [Luscii_PREMs](Questionnaire-2.16.840.1.113883.2.4.3.11.60.124.27.62--20250714064425.html) | [Luscii PREMs](Binary-luscii-prems.html) |

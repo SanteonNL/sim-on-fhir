@@ -11,7 +11,7 @@ Usage: #definition
 Title: "Calprotectine (feces)"
 Description: "Faecal calprotectin, numeric result in microgram per gram."
 * category = $ObsCategory#laboratory
-* code = $LOINC#38445-3 "Calprotectin [Mass/volume] in Stool"
+* code = $LOINC#38445-3 "Calprotectin [Mass/mass] in Stool"
 * preferredReportName = "Calprotectine (feces)"
 * permittedDataType = #Quantity
 * quantitativeDetails.unit = $UCUM#ug/g "microgram per gram"

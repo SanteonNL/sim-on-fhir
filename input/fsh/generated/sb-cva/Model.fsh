@@ -14,7 +14,7 @@ Title: "Observation code (sb-cva)"
 Description: "Every code the data requirements of dataset sb-cva ask for on Observation: the ObservationDefinition codes and the value sets referenced by its Observation criteria."
 * ^status = #draft
 * ^experimental = false
-* http://loinc.org#72089-6 "Total score NIH Stroke Scale"
+* http://loinc.org#72089-6 "Total score [NIH Stroke Scale]"
 
 Invariant: sb-cva-observation-od-nihss-total
 Description: "NIHSS totaalscore: value[x] is a Quantity in {score}"
@@ -61,14 +61,14 @@ Title: "Procedure code (sb-cva)"
 Description: "Every code the data requirements of dataset sb-cva ask for on Procedure: the ObservationDefinition codes and the value sets referenced by its Procedure criteria."
 * ^status = #draft
 * ^experimental = false
-* http://snomed.info/sct#410024004
-* http://snomed.info/sct#582101000119108
-* http://snomed.info/sct#433111008
-* http://snomed.info/sct#417986000
-* http://snomed.info/sct#417936006
-* http://snomed.info/sct#77381000146102
-* http://snomed.info/sct#397046001
-* http://snomed.info/sct#43748006
+* http://snomed.info/sct#410024004 "inbrengen van blaaskatheter"
+* http://snomed.info/sct#582101000119108 "CT-angiografie van hoofd"
+* http://snomed.info/sct#433111008 "CT-perfusie van hersenen"
+* http://snomed.info/sct#417986000 "CT-angiografie van arteria carotis met contrast"
+* http://snomed.info/sct#417936006 "MR-angiografie van hoofd"
+* http://snomed.info/sct#77381000146102 "intraveneuze trombolyse"
+* http://snomed.info/sct#397046001 "arteriële trombectomie"
+* http://snomed.info/sct#43748006 "verwijderen van blaaskatheter"
 
 Profile: SbCvaProcedure
 Parent: ProcedureSan

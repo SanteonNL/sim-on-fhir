@@ -32,8 +32,8 @@ in dit voorbeeld weggelaten.
 * criteria[+].resource = #Condition
 * criteria[=].param[+].name = "code:below"
 * criteria[=].param[=].coding[+] = $ICD10NL#I61 "Intracerebrale bloeding"
-* criteria[=].param[=].coding[+] = $ICD10NL#I62 "Overige niet-traumatische intracraniële bloeding"
-* criteria[=].param[=].coding[+] = $ICD10NL#I63 "Herseninfarct"
+* criteria[=].param[=].coding[+] = $ICD10NL#I62 "Overige niet-traumatische intracraniale bloeding"
+* criteria[=].param[=].coding[+] = $ICD10NL#I63 "Cerebraal infarct"
 * criteria[=].param[+].name = "onset-date"
 * criteria[=].param[=].value = "ge2018-01-01"
 

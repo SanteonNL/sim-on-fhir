@@ -11,7 +11,7 @@ Usage: #definition
 Title: "NIHSS totaalscore"
 Description: "Total score of the NIH Stroke Scale (0-42), a score without unit."
 * category = $ObsCategory#survey
-* code = $LOINC#72089-6 "Total score NIH Stroke Scale"
+* code = $LOINC#72089-6 "Total score [NIH Stroke Scale]"
 * preferredReportName = "NIHSS totaalscore"
 * permittedDataType = #Quantity
-* quantitativeDetails.unit = $UCUM#{score} "score"
+* quantitativeDetails.unit = $UCUM#{score} "{score}"
