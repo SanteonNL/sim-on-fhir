@@ -104,10 +104,12 @@ De eerste keer dat het script een URL tegenkomt, legt het de versie van dat mome
 Het script controleert elke code die je in een definitie gebruikt. Het gaat om de codes in zoekvragen, in metingen en in eigen ValueSets. Per code controleert het:
 
 - of de code bestaat in het codestelsel;
-- of de omschrijving (display) klopt;
-- of de code geldig was in de periode van de zoekvraag (bijvoorbeeld `date=ge2018-01-01`).
+- of de omschrijving (display) klopt. Een eerdere omschrijving van dezelfde code mag ook;
+- of de code ergens in de periode van de zoekvraag geldig was (bijvoorbeeld `date=ge2018-01-01`). Is dat niet zo, dan geeft het script een waarschuwing: het filter vindt de code dan alleen als de bron hem nog gebruikt.
 
 Een fout stopt het script. Laat je de display weg, dan vult het script de officiële omschrijving in.
+
+**Vervallen codes zijn gewoon geldig.** We gebruiken de data secundair, en dus ook historisch. Een DOT uit 2019 kan een diagnosecode hebben die in 2021 is vervallen, en een oude SNOMED-meting een concept dat nu inactief is. Een code die ooit in het codestelsel heeft bestaan, is daarom geldig: vervallen of inactief geeft geen melding, en zo'n code blijft in de gegenereerde ValueSets staan. De FENIX-codestelsels (NZa, CIBG) bevatten daarvoor alle codes met hun ingangs- en einddatum, niet alleen de codes die nu geldig zijn.
 
 Alles wordt eerst omgezet naar een **FHIR CodeSystem**. Daarna wordt alleen daartegen gecontroleerd. Het script zoekt per codestelsel de eerste bron die het heeft:
 

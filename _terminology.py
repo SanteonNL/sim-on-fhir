@@ -34,12 +34,14 @@ Which codes
 
 Outcome per code
   error    the code is not in the code system (for a fragment: the server said so)
-  error    the code is valid at no moment between the lower date bound and today
-           (effectiveDate / retirementDate of the concept)
-  error    the display is neither the concept's display nor one of its designations,
-           when the entry has `display: error` (default, except for lookups: warning)
-  warning  the display is an older description (designation "eerdere NZa-omschrijving")
-  warning  the code has expired, or is retired / inactive
+  error    the display is neither the concept's display, one of its designations nor an
+           older description, when the entry has `display: error` (default, except for
+           lookups: warning)
+  warning  the code is valid at no moment between the lower date bound and today
+           (effectiveDate / retirementDate of the concept): the filter selects it only
+           if the source still uses it
+  -        an expired, retired or inactive code is fine: the data is historical
+           (secondary use), so a code that ever existed may occur
   error    no source has the code system
   warning  the code could not be checked (server unreachable, no sign-in, offline);
            an error with strict (CI)
@@ -351,10 +353,13 @@ def validate(items, sources, display, today=None, why=None, strict=False):
             continue
         if src.fragment():
             used.setdefault(system, set()).add(code)
+        # Secondary use of historical data: a code that ever existed is valid, expired or inactive.
+        # Only a code that was valid at no moment in the period of the filter is reported: such a
+        # filter selects nothing unless the source still records the code.
         start, end = info["start"], info["end"]
         if (end and lower and end < lower) or (start and start > today):
-            bad.add((system, code))
-            errors.append(f"{where} not valid between {lower or 'ever'} and today (valid {start or '?'} to {end or 'now'})")
+            warnings.append(f"{where} valid {start or '?'} to {end or 'now'}, so at no moment between "
+                            f"{lower or 'ever'} and today: the filter selects it only if the source still uses it")
         if (owner, system, code) in seen:
             continue
         seen.add((owner, system, code))
@@ -362,18 +367,12 @@ def validate(items, sources, display, today=None, why=None, strict=False):
         if not given:
             if dkey and current:
                 display[dkey] = current
-        elif current and given != current and given not in info["designations"]:
-            if given in info["older"]:
-                warnings.append(f"{where} display is an older description; current: \"{current}\"")
-            elif given.casefold() in {d.casefold() for d in [current, *info["designations"]] if d}:
+        elif current and given != current and given not in info["designations"] and given not in info["older"]:
+            if given.casefold() in {d.casefold() for d in [current, *info["designations"]] if d}:
                 warnings.append(f"{where} display \"{given}\" differs only in case from \"{current}\"")
             else:
                 msg = f"{where} display \"{given}\" does not match \"{current}\""
                 (errors if src.entry.get("display", "error") == "error" else warnings).append(msg)
-        if end and end < today:
-            warnings.append(f"{where} expired on {end}")
-        elif info["inactive"]:
-            warnings.append(f"{where} inactive in the code system")
     unable = errors if strict else warnings
     for system, codes in sorted(unvalidated.items()):
         definitive, reason = (why(system) if why else None) or (True, "no source")
