@@ -99,7 +99,7 @@ Description: "Share of scopies preceded by a faecal calprotectin measurement."
 * requirement[+] = "k312-scopie"
 * criteria[+].resource = #Observation
 * criteria[=].param[+].name = "code"
-* criteria[=].param[=].value = "{od:od-calprotectin.code}"  // Reference to the observation definition.
+* criteria[=].param[=].coding[+] = $LOINC#38445-3 "Calprotectin [Mass/mass] in Stool"
 * criteria[=].param[+].name = "date"
 * criteria[=].param[=].value = "ge2018-01-01"
 * criteria[=].element[+] = "code"

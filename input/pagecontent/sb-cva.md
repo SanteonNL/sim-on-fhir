@@ -29,7 +29,7 @@ The fields requested for the patients in the Group; a field with a filter shows 
 
 | Resource | Field | Parameter | Condition | Needed for |
 |---|---|---|---|---|
-| **Observation** | `code` | `code` | NIHSS totaalscore (LOINC 72089-6) | [NIHSS bij CVA](Binary-cva-nihss.html) |
+| **Observation** | `code` | `code` | LOINC:<br>72089-6 Total score [NIH Stroke Scale] | [NIHSS bij CVA](Binary-cva-nihss.html) |
 |  | `value[x]` |  |  |  |
 |  | `effective[x]` | `date` | ≥ 2018-01-01 |  |
 |  | `subject` |  |  |  |

@@ -163,7 +163,7 @@ Patient:
 
 **Een nieuwe indicator.** Voeg in `datasets/<naam>/DataRequirements.fsh` een data requirement toe met zijn zoekvragen. Noem hem in `datasets/<naam>/<naam>.fsh` onder `requirement`. Draai het script.
 
-**Een nieuwe meting.** Voeg in `datasets/<naam>/ObservationDefinitions.fsh` een meting toe (code, soort uitslag, eenheid of antwoordenlijst). Gebruik hem in een indicator met `{od:<meting>.code}`. Een meting die in geen enkele indicator staat, komt niet in het model.
+**Een nieuwe meting.** Voeg in `datasets/<naam>/ObservationDefinitions.fsh` een meting toe (code, soort uitslag, eenheid of antwoordenlijst). Gebruik hem in een indicator met zijn code en omschrijving (`coding[+] = $LOINC#... "..."`): de generator herkent de meting aan die code. Een meting die in geen enkele indicator staat, komt niet in het model.
 
 **Een nieuwe dataset.** Maak een map `input/fsh/datasets/<naam>/` met `<naam>.fsh` (Group en data requirements) en zo nodig `DataRequirements.fsh` en `ObservationDefinitions.fsh`. Zet de nieuwe pagina onder `datasets.md` in `sushi-config.yaml`. Het menu vult het script zelf.
 

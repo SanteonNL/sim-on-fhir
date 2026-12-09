@@ -22,7 +22,7 @@ Description: "Alcohol use status recorded, with a coded answer."
 * description = "Is de alcoholgebruikstatus vastgelegd met een gecodeerde uitslag?"
 * criteria[+].resource = #Observation
 * criteria[=].param[+].name = "code"
-* criteria[=].param[=].value = "{od:od-alcohol-use.code}"  // Reference to the observation definition.
+* criteria[=].param[=].coding[+] = $SCT#228273003 "Finding relating to alcohol drinking behavior (finding)"
 * criteria[=].param[+].name = "date"
 * criteria[=].param[=].value = "ge2018-01-01"
 * criteria[=].element[+] = "code"

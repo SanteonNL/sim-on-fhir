@@ -52,7 +52,7 @@ Description: "NIH Stroke Scale total score, for the severity of a stroke."
 * description = "NIHSS-totaalscore (ernst van het CVA) vanaf 2018. Bron: HipsETL dataset_sb-cva.yaml, AlgemeneMeting (LOINC 72089-6)."
 * criteria[+].resource = #Observation
 * criteria[=].param[+].name = "code"
-* criteria[=].param[=].value = "{od:od-nihss-total.code}"  // Reference to the observation definition.
+* criteria[=].param[=].coding[+] = $LOINC#72089-6 "Total score [NIH Stroke Scale]"
 * criteria[=].param[+].name = "date"
 * criteria[=].param[=].value = "ge2018-01-01"
 * criteria[=].element[+] = "code"

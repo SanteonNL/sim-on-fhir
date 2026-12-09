@@ -368,11 +368,19 @@ class Resolver:
         return criterion["resource"] + ("?" + "&".join(params) if params else "")
 
 
-def code_sources(criterion):
+def od_index(defs):
+    """(system, code) -> id of the ObservationDefinition with that code."""
+    return {(c["system"], c["code"]): od_id for od_id, od in defs["od"].items()
+            for c in od.get("code", {}).get("coding", [])}
+
+
+def code_sources(criterion, ods_by_code=None):
     """(od ids, vs ids or URLs, literal (system, code) pairs) behind a criterion's code parameter(s).
 
     A code parameter may reference a definition ({od:..}, {vs:..}), name an external
-    value set by URL (code:in=http://...), or list literal system|code tokens.
+    value set by URL (code:in=http://...), or list literal system|code tokens. A literal
+    code on an Observation that is the code of an ObservationDefinition (ods_by_code)
+    counts as that measurement.
     """
     ods, vss, codes = [], [], []
     for p in criterion.get("param", []):
@@ -388,6 +396,9 @@ def code_sources(criterion):
                 elif "|" in tok:
                     system, _, code = tok.partition("|")
                     codes.append((system, code))
+                    od_id = (ods_by_code or {}).get((system, code))
+                    if p["name"] == "code" and criterion.get("resource") == "Observation" and od_id:
+                        ods.append(od_id)
     return ods, vss, codes
 
 
@@ -541,22 +552,29 @@ def owner(defs, kind, item_id):
     return parts[1] if len(parts) > 2 and parts[0] == "datasets" else None
 
 
-def od_refs(criteria):
-    """The ObservationDefinitions that criteria refer to with {od:<id>.<attr>}."""
-    return [m.group(2).partition(".")[0] for c in criteria for p in c.get("param", [])
-            for m in REF.finditer(p.get("value", "")) if m.group(1) == "od"]
+def od_refs(criteria, ods_by_code=None):
+    """The ObservationDefinitions that criteria refer to: with {od:<id>.<attr>}, or with the
+    literal code of an ObservationDefinition on an Observation (ods_by_code)."""
+    out = [m.group(2).partition(".")[0] for c in criteria for p in c.get("param", [])
+           for m in REF.finditer(p.get("value", "")) if m.group(1) == "od"]
+    for c in criteria:
+        for o in code_sources(c, ods_by_code)[0]:
+            if o not in out:
+                out.append(o)
+    return out
 
 
 def check_placement(defs):
     """A definition in datasets/<id>/ belongs to that dataset. Another dataset, or a definition of
     another dataset or a generic one, may use it, but then it is shared and must move to definitions/."""
     uses = []  # (user kind, user id, kind, id) — each direct reference once
+    by_code = od_index(defs)
     for ds_id, ds in defs["dataset"].items():
         uses += [("dataset", ds_id, "req", r) for r in [ds.get("group")] + ds.get("requirement", []) if r]
-        uses += [("dataset", ds_id, "od", o) for o in od_refs(ds.get("include", []))]
+        uses += [("dataset", ds_id, "od", o) for o in od_refs(ds.get("include", []), by_code)]
     for r_id, r in defs["req"].items():
         uses += [("req", r_id, "req", b) for b in r.get("requirement", [])]
-        uses += [("req", r_id, "od", o) for o in od_refs(r.get("criteria", []))]
+        uses += [("req", r_id, "od", o) for o in od_refs(r.get("criteria", []), by_code)]
     for od_id, od in defs["od"].items():
         uses += [("od", od_id, "od", o) for o in component_ods(defs, od)]
     out = []
@@ -583,6 +601,7 @@ def derive_model(defs, res, ds):
     model = {}
     res.answers = {}
     res.ds = ds["id"]
+    ods_by_code = od_index(defs)
 
     def absorb(c, owner, owner_id):
         rt = c["resource"]
@@ -593,7 +612,7 @@ def derive_model(defs, res, ds):
             res.q_url(qid)  # fails early when the questionnaire is not defined
             if qid not in m["qs"]:
                 m["qs"].append(qid)
-        ods, vss, _codes = code_sources(c)  # the codes go into the value sets of derive_bindings
+        ods, vss, _codes = code_sources(c, ods_by_code)  # the codes go into the value sets of derive_bindings
         a_vss, a_codes = answer_sources(c)
         for o in ods:
             res.od(o)
