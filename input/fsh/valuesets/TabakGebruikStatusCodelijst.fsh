@@ -6,12 +6,12 @@ Title: "TabakGebruikStatusCodelijst"
 Description: "Codelijst voor de rookstatus van een patiënt, zoals gebruikt in het Santeon Informatiemodel (SIM-versie 2024-04-24)."
 
 * $NullFlavor#OTH "other"
-* $SCT#449868002 "Rookt dagelijks tabak"
-* $SCT#428041000124106 "Rookt soms tabak"
-* $SCT#43381005 "Rookt passief tabak"
-* $SCT#8517006 "Rookte vroeger"
-* $SCT#405746006 "Niet-roker, maar rookgedrag in verleden onbekend"
-* $SCT#266919005 "Heeft nooit gerookt"
+* $SCT#449868002 "rookt dagelijks tabak"
+* $SCT#428041000124106 "rookt soms tabak"
+* $SCT#43381005 "rookt passief tabak"
+* $SCT#8517006 "rookte vroeger"
+* $SCT#405746006 "niet-roker, maar rookgedrag in verleden onbekend"
+* $SCT#266919005 "heeft nooit gerookt"
 
 // Afwijking van Nictiz zib TabakGebruik v3.2 (2020):
 // "rookt soms" is daar 230059006 (Rookt soms sigaretten);
