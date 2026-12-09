@@ -32,8 +32,12 @@ and must move to definitions/):
                                      own `// Status:` of each LM and profile
 
 Every code of a search filter is checked against its code system and against the required
-binding of its element (see "Value set management"); a code that cannot be checked is an
-error unless --offline.
+binding of its element (see "Value set management"). External definitions are referred to by
+canonical and pinned in terminology-lock.json (_syncDefinitions.py).
+
+  --offline   ask no server: only what is pinned and cached
+  --strict    (implied by the environment variable CI) a code that could not be checked is an
+              error, and every external definition must already be in terminology-lock.json
 
 Run it before SUSHI. The generated files are committed, so a plain `sushi .`
 keeps working; regenerate whenever a definition changes.
@@ -46,11 +50,13 @@ feature is supported without a second parser). Standard library only.
 """
 
 import json
+import os
 import re
 import shutil
 import subprocess
 import sys
 import tempfile
+import urllib.parse
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -133,20 +139,6 @@ def is_url(s):
 
 def unpinned(canonical):
     return canonical.split("|")[0].split("--")[0]
-
-
-def load_external(rtype="ValueSet"):
-    """Resources of one type maintained outside the repo (see _syncDefinitions.py), by key."""
-    sys.path.insert(0, str(ROOT))
-    from _syncDefinitions import load  # the manifest reader lives with the sync script
-    return {e["key"]: e for e in load()["valuesets"] if e["type"] == rtype}
-
-
-def downloaded(entry):
-    """The pinned resource _syncDefinitions.py fetched for an entry, or None when it is not there."""
-    from _syncDefinitions import out_file
-    f = out_file(entry)
-    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else None
 
 
 def pinned_ref(entry):
@@ -257,29 +249,49 @@ def vs_ref_id(od):
 
 
 class Resolver:
-    def __init__(self, defs):
-        self.defs = defs
+    """Resolves the references of the definitions. A ValueSet or Questionnaire is found by id or canonical:
+    first in the definitions and the FHIR packages, else on ART-DECOR or the NTS, pinned in
+    terminology-lock.json (_syncDefinitions.Registry)."""
+
+    def __init__(self, defs, registry, package_dirs=()):
+        import _terminology as T
+        self.defs, self.reg = defs, registry
         self.canonical = sushi_config_value("canonical")
-        self.external = load_external()
-        self.external_q = load_external("Questionnaire")
+        self.pkg_vs = {unpinned(u) for u in T.package_resources(package_dirs, "ValueSet")}
         self.answers = {}  # od id -> answers added by the criteria of one dataset (filled by derive_model)
         self.ds = None  # id of the dataset whose profiles are being generated
 
+    def local_vs(self, url):
+        """The ValueSet of the definitions with this canonical, or True when a FHIR package has it."""
+        u = unpinned(url)
+        hit = next((vs for vs in self.defs["vs"].values() if unpinned(vs.get("url", "")) == u), None)
+        return hit or (u in self.pkg_vs)
+
+    def external(self, url, rtype="ValueSet"):
+        """The lock entry of a canonical that is neither in the definitions nor in a FHIR package."""
+        return self.reg.get(url, rtype)
+
     def vs_url(self, vs_id):
-        ext = self.external
-        if vs_id in self.defs["vs"]:
-            pass
-        elif vs_id in ext:  # maintained elsewhere (ART-DECOR, NTS): resolved to its pinned version
-            return pinned_ref(ext[vs_id])
-        elif is_url(vs_id):  # unregistered canonical: used as written
-            for e in ext.values():
-                if unpinned(e["canonical"]) == unpinned(vs_id):
-                    return pinned_ref(e)
-            return vs_id
+        if is_url(vs_id):
+            if self.local_vs(vs_id):
+                return vs_id
+            e = self.external(vs_id)  # ART-DECOR or NTS: its pinned version
+            return pinned_ref(e) if e else vs_id  # unresolved: reported at the end of the run
         vs = self.defs["vs"].get(vs_id)
         if not vs:
-            raise DefinitionError(f"ValueSet '{vs_id}' is not defined in the definitions")
+            raise DefinitionError(f"ValueSet '{vs_id}' is not defined in the definitions "
+                                  f"(an external value set is referred to by its canonical URL)")
         return vs.get("url") or f"{self.canonical}/ValueSet/{vs_id}"
+
+    def vs_resource(self, vs_id):
+        """The ValueSet resource behind an id or canonical, when it is known here."""
+        if not is_url(vs_id):
+            return self.defs["vs"].get(vs_id)
+        hit = self.local_vs(vs_id)
+        if isinstance(hit, dict):
+            return hit
+        e = None if hit else self.external(vs_id)
+        return self.reg.resource(e) if e else None
 
     def od(self, od_id):
         od = self.defs["od"].get(od_id)
@@ -288,32 +300,40 @@ class Resolver:
         return od
 
     def questionnaire(self, q_id):
-        """A Questionnaire defined as FSH in the definitions, or registered in external-definitions.yaml
-        (type: Questionnaire) and downloaded by _syncDefinitions.py fetch."""
+        """A Questionnaire defined in the definitions (by id or canonical), or found by its canonical on
+        ART-DECOR and downloaded; None when a canonical could not be resolved (reported at the end)."""
         if q_id in self.defs["q"]:
             return self.defs["q"][q_id]
-        e = self.external_q.get(q_id)
-        if not e:
-            raise DefinitionError(f"Questionnaire '{q_id}' is neither defined in the definitions nor registered "
-                                  f"in external-definitions.yaml (py -3 _syncDefinitions.py add <url> --type Questionnaire --key {q_id})")
-        q = downloaded(e)
-        if q is None:
-            raise DefinitionError(f"Questionnaire '{q_id}' is registered but not downloaded: run py -3 _syncDefinitions.py fetch")
-        return q
+        if not is_url(q_id):
+            raise DefinitionError(f"Questionnaire '{q_id}' is not defined in the definitions "
+                                  f"(an external Questionnaire is referred to by its canonical URL)")
+        u = unpinned(q_id)
+        hit = next((q for q in self.defs["q"].values() if unpinned(q.get("url", "")) == u), None)
+        if hit:
+            return hit
+        e = self.external(q_id, "Questionnaire")
+        return self.reg.resource(e) if e else None
 
     def q_url(self, q_id):
-        if is_url(q_id):  # an unregistered canonical: used as written, items unknown
-            return q_id
-        if q_id in self.external_q:
-            return self.external_q[q_id]["canonical"]
+        """The canonical a query or invariant uses: the pinned one for an external Questionnaire."""
+        if is_url(q_id):
+            e = None if self.questionnaire(q_id) in self.defs["q"].values() else self.external(q_id, "Questionnaire")
+            return e["canonical"] if e else q_id
         q = self.questionnaire(q_id)
         return q.get("url") or f"{self.canonical}/Questionnaire/{q_id}"
 
+    def q_slug(self, q_id):
+        """A short name for invariants: the id of a local Questionnaire, else its name as kebab-case."""
+        if not is_url(q_id):
+            return q_id
+        q = self.questionnaire(q_id) or {}
+        name = q.get("name") or q_id.rstrip("/").split("/")[-1]
+        return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+
     def q_page(self, q_id):
         """The IG page of a Questionnaire (its resource id), or its canonical when it is not in the IG."""
-        if is_url(q_id):
-            return q_id
-        return f"Questionnaire-{self.questionnaire(q_id)['id']}.html"
+        q = self.questionnaire(q_id)
+        return f"Questionnaire-{q['id']}.html" if q else q_id
 
     def one(self, kind, body):
         if kind == "vs":
@@ -333,11 +353,18 @@ class Resolver:
             return self.vs_url(vs_id)
         raise DefinitionError(f"Unknown reference {{od:{body}}} (use .code, .unit or .valid)")
 
-    def value(self, value):
-        return REF.sub(lambda m: self.one(m.group(1), m.group(2)), value)
+    def value(self, value, name=""):
+        """A search value with its references resolved; a canonical written in a questionnaire or :in
+        parameter becomes the pinned canonical."""
+        out = REF.sub(lambda m: self.one(m.group(1), m.group(2)), value)
+        base = name.split(":")[0]
+        if base == "questionnaire" or name.endswith(":in"):
+            pin = self.q_url if base == "questionnaire" else self.vs_url
+            out = ",".join(pin(t) if is_url(t) and t in value else t for t in out.split(","))
+        return out
 
     def query(self, criterion):
-        params = [f"{p['name']}={self.value(p['value'])}" for p in criterion.get("param", [])]
+        params = [f"{p['name']}={self.value(p['value'], p['name'])}" for p in criterion.get("param", [])]
         return criterion["resource"] + ("?" + "&".join(params) if params else "")
 
 
@@ -375,7 +402,8 @@ def questionnaire_sources(criterion):
 
 
 def q_title(res, q_id):
-    return q_id if is_url(q_id) else (res.questionnaire(q_id).get("title") or q_id)
+    q = res.questionnaire(q_id)
+    return (q.get("title") or q.get("name") or q_id) if q else q_id
 
 
 def q_link_ids(q):
@@ -650,11 +678,11 @@ def check_against_base(defs, ds, model):
 
 
 def vs_label(res, vs_id):
-    """Short display name for a ValueSet reference: the registry key when there is one."""
+    """Short display name for a ValueSet reference: its title or name when it is known here."""
     if is_url(vs_id):
-        for k, e in res.external.items():
-            if unpinned(e["canonical"]) == unpinned(vs_id):
-                return k
+        vs = res.vs_resource(vs_id)
+        if vs:
+            return vs.get("title") or vs.get("name") or vs_id
     return vs_id
 
 
@@ -822,10 +850,10 @@ def gen_dataset_model(defs, res, ds, model):
                            " or ".join(f"questionnaire = '{u}'" for u in urls),
                            "questionnaire is one of: " + ", ".join(q_title(res, x) for x in m["qs"])))
             for x in m["qs"]:
-                if is_url(x):  # maintained elsewhere: the items are not known here
+                if res.questionnaire(x) is None:  # could not be resolved: the items are not known here
                     continue
                 ids = q_link_ids(res.questionnaire(x))
-                q_invs.append((f"{pid}-{x}", x,
+                q_invs.append((f"{pid}-{res.q_slug(x)}", x,
                                f"questionnaire = '{res.q_url(x)}' implies repeat(item | answer.item).linkId.all($this in ("
                                + " | ".join(f"'{i}'" for i in ids) + "))",
                                f"every item linkId is an item of {q_title(res, x)}"))
@@ -877,7 +905,7 @@ def rolled_up_filters(res, criteria):
     parameter become one filter with the codes as a comma-separated list (FHIR search: OR)."""
     groups = {}
     for c in criteria:
-        params = [(p["name"], res.value(p["value"])) for p in c.get("param", [])]
+        params = [(p["name"], res.value(p["value"], p["name"])) for p in c.get("param", [])]
         codes = [(n, v) for n, v in params if is_code_param(n)]
         if len(codes) == 1:
             name, value = codes[0]
@@ -1007,6 +1035,9 @@ def codes_text(res, value):
         if not tok:
             continue
         system, code = split_token(tok)
+        if system is None and is_url(tok) and "/Questionnaire/" in tok:  # questionnaire=<canonical>
+            parts.append(f"[{q_title(res, tok)}]({res.q_page(tok)})")
+            continue
         if system is None and is_url(tok):  # a value set by URL (code:in=http://...), not a system|code token
             parts.append(f"[{vs_label(res, tok)}]({tok})")
             continue
@@ -1220,18 +1251,34 @@ def ext_link(res, v):
     return f"[{vs_label(res, v) if is_url(v) else v}]({url})"
 
 
+SOURCE_LABEL = {"decor": "ART-DECOR", "nts": "NTS"}
+MODE_LABEL = {"download": "downloaded in the build", "reference": "checked on the NTS ($validate-code)",
+              "lookup": "checked per code on the server ($lookup)"}
+
+
 def gen_external_section(res):
-    entries = {**res.external, **res.external_q}
+    """The definitions the IG uses but does not define, as pinned in terminology-lock.json."""
+    entries = sorted((res.reg.lock[k] for k in res.reg.used), key=lambda e: (TYPE_ORDER.get(e["type"], 9), e["canonical"]))
     if not entries:
         return []
     L = ["---", "", "### External definitions", "",
-         "ValueSets and Questionnaires maintained outside this repository and pinned in `external-definitions.yaml`. "
+         "Terminology and Questionnaires the definitions use but do not define. Each is found by its canonical "
+         "(ART-DECOR, then the Nationale Terminologieserver) and pinned in `terminology-lock.json`; "
          "`_syncDefinitions.py check` compares each pin with its source.", "",
-         "| Key | Type | Source | Pinned version | Mode |", "|---|---|---|---|---|"]
-    for k, e in entries.items():
-        mode = "downloaded in the build" if e["mode"] == "download" else "reference only (not downloadable)"
-        L.append(f"| [{k}]({e['canonical']}) | {e['type']} | {e['source']} | {e.get('version') or 'not versioned (implicit)'} | {mode} |")
+         "| Definition | Type | Source | Pinned version | Use |", "|---|---|---|---|---|"]
+    for e in entries:
+        r = res.reg.resource(e) if e["mode"] == "download" else None
+        name = (r or {}).get("title") or (r or {}).get("name") or SYSTEM_LABEL.get(e["canonical"])
+        if not name and "fhir_vs=ecl/" in e["canonical"]:
+            name = "SNOMED CT ECL: " + urllib.parse.unquote(e["canonical"].split("fhir_vs=ecl/", 1)[1])
+        name = name or unpinned(e["canonical"])
+        source = SOURCE_LABEL.get(e["source"], e["base"])
+        L.append(f"| [{md_cell(name)}]({e['canonical']}) | {e['type']} | {source} | "
+                 f"{e.get('version') or 'not versioned'} | {MODE_LABEL[e['mode']]} |")
     return L + [""]
+
+
+TYPE_ORDER = {"Questionnaire": 0, "ValueSet": 1, "CodeSystem": 2}
 
 
 def gen_overview_page(defs, res, models):
@@ -1917,36 +1964,32 @@ def derive_bindings(defs, res, ds, model, config, bounds):
     return warnings
 
 
-def check_terminology(defs, res, offline=False):
+def check_terminology(defs, res, offline=False, strict=False):
     """Validate every code of the definitions against its code system (_terminology.py) and every code
     of a search filter against the required binding of its element (upper bound).
-    Returns (the fragment CodeSystems of the table code systems (NZa) as FSH or None, Bounds)."""
+    Returns (the fragment CodeSystems of the table code systems (NZa) as FSH or None, Bounds).
+
+    A code that could not be checked (a server that did not answer, offline) is a warning; with strict
+    (CI) an error. A code or code system that no source has is always an error."""
     import _terminology as T
-    from _syncDefinitions import cache_file, lookup, validate_code, CACHE_DIR
+    from _syncDefinitions import cache_file, lookup, load_nza, CACHE_DIR
     pkgs = fhir_package_dirs()
-    local = list(defs["vs"].values())
-    for e in res.external.values():  # the pinned external value sets that were downloaded
-        vs = downloaded(e) if e.get("mode") == "download" else None
-        if vs:
-            local.append(dict(vs, url=vs.get("url") or e["canonical"]))
-            if unpinned(vs.get("url", "")) != unpinned(e["canonical"]):
-                local.append(dict(vs, url=e["canonical"]))
-    local.append(observation_codes_vs(defs, res.canonical))
-    vsets = T.ValueSets(local, pkgs, res.external.values(), validate_code, CACHE_DIR / VALIDATE_CODE_CACHE, offline)
+    local = list(defs["vs"].values()) + [observation_codes_vs(defs, res.canonical)]
+    vsets = T.ValueSets(local, pkgs, res.reg, CACHE_DIR / VALIDATE_CODE_CACHE, offline)
     bounds = Bounds(defs, vsets, pkgs)
     fcodes, errors = filter_codes(defs, bounds)
     items = T.collect(defs, fcodes)
     try:
-        sources = T.load_sources(load_external("CodeSystem").values(), cache_file, CACHE_DIR, lookup,
-                                 downloaded, defs["cs"].values(), offline,
-                                 pkgs, {i[1] for i in items})
+        sources = T.load_sources(load_nza(), cache_file, CACHE_DIR, lookup, defs["cs"].values(), offline,
+                                 pkgs, {i[1] for i in items}, lambda system: res.reg.get(system, "CodeSystem"),
+                                 res.reg.resource)
     except T.TerminologyError as e:
         raise DefinitionError(str(e))
-    errs, warnings, used, bad = T.validate(items, sources, defs["display"], offline=offline)
+    errs, warnings, used, bad = T.validate(items, sources, defs["display"], why=res.reg.why, strict=strict)
     errors += errs
     bound_errors, unable = check_upper_bounds(fcodes, bounds, vsets, sources, bad)
     errors += bound_errors
-    (warnings if offline else errors).extend(unable)
+    (errors if strict else warnings).extend(unable)
     T.save_sources(sources)
     vsets.save()
     print(f"Checking codes ({len(items)} codings, {len(sources)} code systems; "
@@ -1956,9 +1999,23 @@ def check_terminology(defs, res, offline=False):
     for w in warnings:
         print(f"  WARNING  {w}")
     if errors:
-        raise DefinitionError(f"{len(errors)} code error(s); nothing was written"
-                              + ("" if offline else " (--offline turns 'not validated' into a warning)"))
+        raise DefinitionError(f"{len(errors)} code error(s); nothing was written")
     return (T.gen_fragments(sources, used, HEADER) if used else None), bounds
+
+
+def report_unresolved(reg, strict):
+    """Definitions referred to by canonical that no source could give: an error when no source has it
+    (or strict), else a warning (a server that did not answer)."""
+    errors = []
+    for k, (definitive, why) in sorted(reg.failed.items()):
+        if definitive or strict:
+            errors.append(why)
+        else:
+            print(f"  WARNING  not resolved: {why}")
+    for e in errors:
+        print(f"  ERROR    {e}")
+    if errors:
+        raise DefinitionError(f"{len(errors)} definition(s) could not be resolved; nothing was written")
 
 
 def main():
@@ -1972,9 +2029,22 @@ def main():
         defs = load(tmp)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
-    res = Resolver(defs)
+    from _syncDefinitions import Registry
+    offline = "--offline" in sys.argv
+    strict = "--strict" in sys.argv or bool(os.environ.get("CI"))  # CI: nothing may stay unchecked
+    reg = Registry(offline=offline, frozen=strict)
+    done = False
+    try:
+        done = generate(defs, reg, offline, strict, today)
+    finally:
+        if reg.save(prune=done):  # after a complete run the lock holds exactly what the definitions use
+            print(f"  updated terminology-lock.json ({len(reg.added)} new pin(s)); commit it")
+
+
+def generate(defs, reg, offline, strict, today):
+    res = Resolver(defs, reg, fhir_package_dirs())
     # before the models: fills in missing displays
-    code_systems, bounds = check_terminology(defs, res, "--offline" in sys.argv)
+    code_systems, bounds = check_terminology(defs, res, offline, strict)
     config = load_binding_config()
     models = {ds["id"]: derive_model(defs, res, ds) for ds in defs["dataset"].values()}
     for ds in defs["dataset"].values():
@@ -1985,13 +2055,13 @@ def main():
             print(f"  WARNING  {w}")
     for w in check_placement(defs):
         print(f"  WARNING  {w}")
-    for od_id, od in defs["od"].items():  # every referenced answer set must be local or registered
-        ref = vs_ref_id(od)
-        if ref and is_url(ref) and not any(unpinned(e["canonical"]) == unpinned(ref) for e in res.external.values()):
-            print(f"  WARNING  {od_id} refers to {ref}, which is not registered in external-definitions.yaml")
+    for od in defs["od"].values():  # every answer set is resolved (and pinned) in this run
+        if vs_ref_id(od):
+            res.vs_url(vs_ref_id(od))
+    report_unresolved(reg, strict)
     if today:
         show_resolved(defs, res, today)
-        return
+        return True
 
     print(f"{len(defs['od'])} ObservationDefinitions, {len(defs['vs'])} ValueSets, "
           f"{len(defs['req'])} data requirements, {len(defs['dataset'])} datasets")
@@ -2025,6 +2095,7 @@ def main():
         write(PAGE_DIR / f"{ds['id']}.md", gen_dataset_page(defs, res, ds, exports(defs, res, ds), models[ds["id"]]))
         if f"{ds['id']}.md" not in cfg:
             print(f"  WARNING  add {ds['id']}.md under 'datasets.md' in the pages of sushi-config.yaml")
+    return True
 
 
 if __name__ == "__main__":

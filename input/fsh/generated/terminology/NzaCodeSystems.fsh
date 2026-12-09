@@ -3,7 +3,7 @@
 // =====================================================================
 // Code systems maintained by the NZa (dbc-pakket), as far as the definitions use them.
 // content = fragment: the complete CodeSystem is converted from the pinned NZa file
-// (external-definitions.yaml) by _syncDefinitions.py fetch.
+// (nza-tables.yaml) by _syncDefinitions.py fetch.
 // =====================================================================
 
 CodeSystem: NzaZorgtype

@@ -26,8 +26,8 @@ Description: "Alcohol use status; the answer is a code from the valid coded valu
 * preferredReportName = "Alcoholgebruik"
 * permittedDataType = #CodeableConcept
 // The answers are the zib value set AlcoholGebruikStatusCodelijst, maintained in ART-DECOR.
-// It is referenced by its canonical URL and registered in external-definitions.yaml (key
-// alcohol-use-status), which pins the version that the generated profile uses.
+// It is referenced by its canonical URL (without version); the generator finds it on ART-DECOR and
+// pins the version that the generated profile uses in terminology-lock.json.
 * validCodedValueSet.reference = "http://decor.nictiz.nl/fhir/ValueSet/2.16.840.1.113883.2.4.3.11.60.40.2.7.3.2"
 
 Instance: od-smoking-status
@@ -40,6 +40,6 @@ Description: "Tobacco smoking status (illustrative); the answers come from the N
 * preferredReportName = "Rookstatus"
 * permittedDataType = #CodeableConcept
 // The answers are a SNOMED ECL query on the NTS (smoker, non-smoker, ex-smoker and their
-// descendants). Such a set cannot be downloaded, so it is registered in external-definitions.yaml
-// (key smoking-status-nts) as reference only; the terminology server resolves it.
+// descendants). Such a set cannot be downloaded: it is pinned in terminology-lock.json as reference
+// only, and membership is asked from the NTS ($validate-code).
 * validCodedValueSet.reference = "http://snomed.info/sct?fhir_vs=ecl/%3C%3C%2077176002%20OR%20%3C%3C%208392000%20OR%20%3C%3C%208517006"

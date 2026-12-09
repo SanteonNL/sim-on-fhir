@@ -26,11 +26,14 @@ Each dataset is exported on its own Group and has its own generated profiles, de
 
 ### External definitions
 
-ValueSets and Questionnaires maintained outside this repository and pinned in `external-definitions.yaml`. `_syncDefinitions.py check` compares each pin with its source.
+Terminology and Questionnaires the definitions use but do not define. Each is found by its canonical (ART-DECOR, then the Nationale Terminologieserver) and pinned in `terminology-lock.json`; `_syncDefinitions.py check` compares each pin with its source.
 
-| Key | Type | Source | Pinned version | Mode |
+| Definition | Type | Source | Pinned version | Use |
 |---|---|---|---|---|
-| [careplan-category](http://decor.nictiz.nl/fhir/ValueSet/2.16.840.1.113883.2.4.3.11.60.124.11.140--20240925070229) | ValueSet | decor | 2024-09-25T07:02:29 | downloaded in the build |
-| [alcohol-use-status](http://decor.nictiz.nl/fhir/ValueSet/2.16.840.1.113883.2.4.3.11.60.40.2.7.3.2--20200901000000) | ValueSet | decor | 2020-09-01T00:00:00 | downloaded in the build |
-| [smoking-status-nts](http://snomed.info/sct?fhir_vs=ecl/%3C%3C%2077176002%20OR%20%3C%3C%208392000%20OR%20%3C%3C%208517006) | ValueSet | nts | not versioned (implicit) | reference only (not downloadable) |
-| [luscii-prems](http://decor.nictiz.nl/fhir/Questionnaire/2.16.840.1.113883.2.4.3.11.60.124.27.62--20250714064425) | Questionnaire | decor | 2025-07-14T06:44:25 | downloaded in the build |
+| [Luscii_PREMs](http://decor.nictiz.nl/fhir/Questionnaire/2.16.840.1.113883.2.4.3.11.60.124.27.62--20250714064425) | Questionnaire | ART-DECOR | 2025-07-14T06:44:25 | downloaded in the build |
+| [AlcoholGebruikStatusCodelijst](http://decor.nictiz.nl/fhir/ValueSet/2.16.840.1.113883.2.4.3.11.60.40.2.7.3.2--20200901000000) | ValueSet | ART-DECOR | 2020-09-01T00:00:00 | downloaded in the build |
+| [SNOMED CT ECL: << 77176002 OR << 8392000 OR << 8517006](http://snomed.info/sct?fhir_vs=ecl/%3C%3C%2077176002%20OR%20%3C%3C%208392000%20OR%20%3C%3C%208517006) | ValueSet | NTS | not versioned | checked on the NTS ($validate-code) |
+| [ICD-10](http://hl7.org/fhir/sid/icd-10-nl) | CodeSystem | NTS | not versioned | checked per code on the server ($lookup) |
+| [LOINC](http://loinc.org) | CodeSystem | NTS | not versioned | checked per code on the server ($lookup) |
+| [SNOMED CT](http://snomed.info/sct) | CodeSystem | NTS | not versioned | checked per code on the server ($lookup) |
+| [UCUM](http://unitsofmeasure.org) | CodeSystem | https://tx.fhir.org/r4 | not versioned | checked per code on the server ($lookup) |

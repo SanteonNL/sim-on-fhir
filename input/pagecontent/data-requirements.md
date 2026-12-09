@@ -51,7 +51,7 @@ Parameter values may reference the definition source:
 | `{od:<id>.code}` | `system\|code` of the ObservationDefinition |
 | `{od:<id>.unit}` | `system\|code` of its quantitative unit |
 | `{od:<id>.valid}` | canonical URL of its valid coded value set |
-| `{q:<key>}` | canonical URL of the Questionnaire (see below) |
+| `{q:<id>}` | canonical URL of a Questionnaire defined in this IG |
 
 `{placeholders}` such as `{period.start}` are filled in by the exporter at run time.
 
@@ -63,22 +63,16 @@ Parameter values may reference the definition source:
 
 Not every ValueSet is authored as FSH. Some are maintained in ART-DECOR. A criterion references such a set by its canonical URL and the generator treats it like a local one:
 
-- `{vs:http://decor.nictiz.nl/fhir/ValueSet/<oid>--<effective>}` resolves to that canonical; nothing is copied into this repository.
+- `{vs:http://decor.nictiz.nl/fhir/ValueSet/<oid>}` resolves to that canonical, with the version pinned in `terminology-lock.json`; nothing is registered by hand.
 - `code:in=http://decor.nictiz.nl/fhir/ValueSet/...` (without braces) is read the same way.
 - In a generated code value set it becomes `include codes from valueset <canonical>`, so the generated profile follows the external set; membership is evaluated by the terminology server.
 - A dataset page shows the canonical as a link, not the member codes, because the codes are not known at generation time.
 
-A pinned `<oid>--<effective>` version in the URL fixes the content; an unpinned URL follows the latest.
+Write the canonical without version. The generator finds it locally, on ART-DECOR or on the NTS (in that order) and pins the version it finds then in `terminology-lock.json`; `_syncDefinitions.py update` moves the pin. A `<oid>--<effective>` in the URL pins that version explicitly.
 
 ### Questionnaires
 
-A questionnaire is to a QuestionnaireResponse what an ObservationDefinition is to an Observation. Questionnaires come from ART-DECOR and are registered like an external ValueSet, with `type: Questionnaire`:
-
-```text
-py -3 _syncDefinitions.py add http://decor.nictiz.nl/fhir/Questionnaire/<oid>--<effective> --type Questionnaire --key luscii-prems
-```
-
-The pinned version is downloaded into `input/resources/` (from `https://decor.nictiz.nl/fhir/4.0/san-gen-/Questionnaire/<oid>--<effective>?_format=json`), so the IG renders it, and `check` / `update` follow it like a ValueSet. A data requirement selects the responses with `questionnaire={q:luscii-prems}`, which resolves to the canonical. The dataset profile then requires `questionnaire` to be one of the questionnaires the dataset asks for, and every `item.linkId` of a response to be an item of its questionnaire.
+A questionnaire is to a QuestionnaireResponse what an ObservationDefinition is to an Observation. Questionnaires come from ART-DECOR and are referenced by canonical, like an external ValueSet. A data requirement selects the responses with `questionnaire=http://decor.nictiz.nl/fhir/Questionnaire/<oid>`; the generator pins the version in `terminology-lock.json` and the export query uses the pinned canonical (`...<oid>--<effective>`). The pinned version is downloaded into `input/resources/` (from `https://decor.nictiz.nl/fhir/4.0/public/Questionnaire/<oid>--<effective>`), so the IG renders it, and `check` / `update` follow it like a ValueSet. The dataset profile then requires `questionnaire` to be one of the questionnaires the dataset asks for, and every `item.linkId` of a response to be an item of its questionnaire.
 
 FHIR has no standard search parameter on the questions in a response, so a requirement selects whole questionnaires. When only some questions are needed, state that in a `postFilter` on `item.linkId`.
 
@@ -114,7 +108,7 @@ The permitted answers of a coded measurement come from one of two places, and fr
 
 | Where | How | Typical use |
 |---|---|---|
-| The ObservationDefinition | `validCodedValueSet`: a local ValueSet, or the canonical URL of one in ART-DECOR or on the NTS (registered in `external-definitions.yaml`, so the version is pinned) | answers that belong to the measurement itself and are shared |
+| The ObservationDefinition | `validCodedValueSet`: a local ValueSet, or the canonical URL of one in ART-DECOR or on the NTS (the version is pinned in `terminology-lock.json`) | answers that belong to the measurement itself and are shared |
 | The data requirement | a `value-concept` parameter on the criterion: `value-concept=system\|code,system\|code` inline, or `value-concept:in={vs:..}` | answers that only one use cares about |
 
 The generator folds all answers for one measurement within a dataset into a single generated ValueSet (`<dataset>-answers-<od-id>`) and the profile's invariant for that measurement requires membership of it. The same `value-concept` list is also part of the export filter, so the exported records are the ones with those answers.

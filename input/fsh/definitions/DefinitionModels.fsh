@@ -54,8 +54,11 @@ generator resolves:
 | `{od:<id>.unit}` | `system|code` of the ObservationDefinition's quantitative unit |
 | `{od:<id>.valid}` | canonical URL of the ObservationDefinition's valid coded value set |
 | `{vs:<canonical URL>}` | a ValueSet maintained elsewhere (for example ART-DECOR), referenced by canonical |
+| `{q:<id>}` | canonical URL of the Questionnaire with that id |
 
-A value may also be a literal: `code:in=<canonical URL>` names an external value set, and
+A value may also be a literal: `code:in=<canonical URL>` names an external value set and
+`questionnaire=<canonical URL>` an external Questionnaire (both without version: the generator
+finds them on ART-DECOR or the NTS and pins the version in terminology-lock.json), and
 `type=system|code,system|code` lists codes inline. Literal codes on a `code` parameter of a
 requirement criterion are added to the generated code value set.
 

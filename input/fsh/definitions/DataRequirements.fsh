@@ -41,7 +41,7 @@ Description: "Completed Luscii PREM questionnaires (remote care experience)."
 * description = "Ingevulde Luscii PREM-vragenlijsten (ervaring met zorg op afstand), vragen IC_000253 t/m IC_000257. De vragenlijst komt uit ART-DECOR; het hele formulier wordt opgevraagd."
 * criteria[+].resource = #QuestionnaireResponse
 * criteria[=].param[+].name = "questionnaire"
-* criteria[=].param[=].value = "{q:luscii-prems}"  // Reference to the questionnaire (external-definitions.yaml).
+* criteria[=].param[=].value = "http://decor.nictiz.nl/fhir/Questionnaire/2.16.840.1.113883.2.4.3.11.60.124.27.62"  // ART-DECOR; the version is pinned in terminology-lock.json
 * criteria[=].param[+].name = "authored"
 * criteria[=].param[=].value = "ge2018-01-01"
 * criteria[=].element[+] = "questionnaire"

@@ -2,95 +2,70 @@
 """
 _syncDefinitions.py
 
-Keeps the definitions that are maintained outside this repository (ValueSets and
-Questionnaires in ART-DECOR, on the Nationale Terminologieserver or on another
-FHIR server) in step with the version this repository has pinned.
+Finds the terminology and Questionnaires the definitions use but do not define, pins
+their version and keeps a local copy. Nothing needs registering: a canonical is enough.
 
-The pinned state lives in input/fsh/definitions/external-definitions.yaml and is
-committed. Data requirements and dataset definitions refer to an entry by its key,
-for example {vs:ibd-diagnosis} or {q:luscii-prems}; the generator resolves that to
-the pinned canonical.
+Resolution, per canonical (ValueSet, CodeSystem, Questionnaire), in this order:
+  1. local      defined in the FSH of this repository, or in a FHIR package of
+                sushi-config.yaml (the generator finds these itself; never locked)
+  2. ART-DECOR  a canonical on decor.nictiz.nl is itself the download address,
+                whatever the project: <canonical> gives the latest version,
+                <canonical>--<effectiveDate> a fixed one
+  3. NTS        the Nationale Terminologieserver: a ValueSet is searched by url,
+                a CodeSystem is checked per code with CodeSystem/$lookup and
+                membership of a ValueSet that cannot be expanded here with
+                ValueSet/$validate-code. Signs in the way HipsETL does (OpenID
+                password grant, client cli_client) with NTS_USERNAME and
+                NTS_PASSWORD (.env or environment), never stored in this repository.
+  4. fallback   a few code systems the NTS does not serve (FALLBACK below: UCUM on
+                tx.fhir.org)
+The NZa code tables are on no FHIR server; they are listed in
+input/fsh/definitions/nza-tables.yaml and converted into FHIR CodeSystems.
 
-  py -3 _syncDefinitions.py fetch     download the pinned version of every entry
-                                    marked "download" into input/resources/
-                                    (what the build runs); a version already
-                                    present is skipped, --force downloads again
-  py -3 _syncDefinitions.py show nza-zorgtype [text]
-                                    list what a registered CodeSystem holds (as
-                                    converted to FHIR): code, display, validity;
-                                    `text` filters on code, display or system
-  py -3 _syncDefinitions.py check     ask the source for the latest version of
-                                    every entry; exit 1 when one has moved on
-  py -3 _syncDefinitions.py update    move drifted entries to the latest version
-                                    and download them; then regenerate
-  py -3 _syncDefinitions.py add URL   register a ValueSet (see --help)
-  py -3 _syncDefinitions.py add URL --type Questionnaire --key luscii-prems
-                                    register a Questionnaire (ART-DECOR); data
-                                    requirements refer to it as {q:<key>}
+The pinned version of every resolved canonical is kept in terminology-lock.json
+(committed, like a package-lock): the first run that meets a canonical pins the version
+the source has then; after that it stays until `update`. The downloaded copies live in
+input/resources/ (what the IG renders) and terminology-cache/ (validation input); both
+are rebuilt from the lock by `fetch` and not committed.
 
-Types
-  ValueSet, Questionnaire and CodeSystem; every entry states its `type`. It decides the endpoint
-  (<base>/<type>/<id>) and the file name in input/resources/. A Questionnaire
-  from ART-DECOR is pinned on the effective date in its canonical, because its
-  `version` element is the ART-DECOR release, not the questionnaire's.
+  py -3 _syncDefinitions.py fetch     download every locked definition marked "download"
+                                    into input/resources/ and every NZa table into
+                                    terminology-cache/; --force downloads again
+  py -3 _syncDefinitions.py check     ask the source for the latest version of every
+                                    locked definition; exit 1 when one has moved on
+  py -3 _syncDefinitions.py update [canonical ...]
+                                    move locked definitions to the latest version and
+                                    download them; then regenerate
+  py -3 _syncDefinitions.py show <nza key | canonical> [text]
+                                    list the codes of an NZa table or of a locked
+                                    CodeSystem as the generator validates against
+                                    them; `text` filters on code, display or system
 
-Modes
-  download   the definition has enumerable content (extensional); it is
-             downloaded so the IG renders it and the build needs no server.
-  reference  the content cannot be downloaded (for example a SNOMED ECL
-             query on the terminology server); the canonical is only referenced
-             and resolved by the terminology server at validation time.
-             `add` chooses this automatically when the ValueSet is intensional.
+Lock entry (terminology-lock.json, keyed by the canonical without version):
+  type       ValueSet | Questionnaire | CodeSystem
+  source     decor | nts | fhir
+  base       the server base the definition comes from
+  canonical  the pinned canonical as profiles and queries use it (ART-DECOR:
+             with --<effectiveDate>)
+  version    the pinned version ("" for an implicit value set or a $lookup code system)
+  mode       download   enumerable content: downloaded, so the IG renders it and
+                        codes are checked without a server
+             reference  cannot be downloaded (a SNOMED ECL query, a value set with
+                        filters): membership is asked with ValueSet/$validate-code
+             lookup     a CodeSystem checked per code with CodeSystem/$lookup; the
+                        answers are kept in terminology-cache/ as a fragment
+  key        file name stem of the copies (derived from the canonical)
 
-Sources
-  decor      ART-DECOR FHIR endpoint. ValueSet/<oid> returns the latest
-             version, ValueSet/<oid>--<effectiveDate> a fixed one.
-  nts        The Nationale Terminologieserver (base defaults to
-             https://terminologieserver.nl/fhir). Searched by canonical url and
-             version. Signs in the way HipsETL does (OpenID password grant, client
-             cli_client) with the environment variables NTS_USERNAME and
-             NTS_PASSWORD, which are never stored in this repository.
-  fhir       Any other FHIR server (base required). Searched by canonical url and
-             version. `tokenEnv` names an environment variable that holds a ready
-             bearer token, when the server needs one.
-             An implicit value set (a canonical containing "?fhir_vs=", for example a
-             SNOMED ECL query) has no resource and no version of its own: it is
-             "reference" mode and is skipped by check.
-CodeSystems (validation of the codes the definitions use)
-  An entry of type CodeSystem names where the codes of one code system
-  (`canonical` = the system URL) are checked. _generateFromDefinitions.py checks
-  every coding of the definitions whose system is registered; a system that is
-  not registered is reported as not validated.
-    mode download (default for decor; also for fhir/nts when set) the pinned
-                 CodeSystem is imported into input/resources/, like a ValueSet,
-                 and the codes are checked locally. For servers without
-                 $lookup, such as ART-DECOR.
-    mode lookup  (default for nts and fhir) every code is asked once with
-                 CodeSystem/$lookup on the server; the answers are kept as a
-                 FHIR CodeSystem (content fragment) in terminology-cache/, so
-                 later runs need no server.
-                 `version` is optional.
-    mode table   (source nza) the whole NZa table is downloaded; see below.
-  `display: error` makes a wrong display an error (default for table and
-  download; for lookup a warning, servers often hold other wordings).
-  CodeSystems defined in the FSH of this repository are checked against
-  without an entry.
-
-  nza        A code table of the NZa dbc-pakket (puc.overheid.nl), for code systems
-             that no FHIR server offers: DBC-diagnoses and zorgactiviteiten.
-             Only for type CodeSystem. Fields: `puc` (the document identifier,
-             for example PUC_789350_22), `table` (typeringslijst-diagnose |
-             typeringslijst-zorgtype | zorgactiviteiten) and `version` (the file version, for example
-             20250501, as in "... v20250501.zip"). `canonical` is the code system
-             URL; for DBC-diagnoses it contains {specialisme}, which becomes the
-             specialism code without leading zeros (one code system per specialism).
-             fetch converts the table into complete FHIR CodeSystems, with the
-             validity of every code, kept as a Bundle in terminology-cache/
-             (not committed). _generateFromDefinitions.py
-             validates the codes of the definitions against it and generates a
-             fragment CodeSystem with only the codes in use. check cannot ask the
-             NZa for a newer release (no API): compare by hand with the current
-             dbc-pakket.
+NZa tables (nza-tables.yaml), one block per table:
+  table      typeringslijst-diagnose | typeringslijst-zorgtype | zorgactiviteiten
+  puc        the document identifier on puc.overheid.nl, e.g. PUC_789350_22
+  canonical  the code system URL; for DBC-diagnoses it contains {specialisme}, which
+             becomes the specialism code without leading zeros (one code system per
+             specialism)
+  version    the file version, e.g. 20250501, as in "... v20250501.zip"
+fetch converts a table into complete FHIR CodeSystems, with the validity of every code,
+kept as a Bundle in terminology-cache/. The NZa has no version API: compare by hand with
+the current dbc-pakket and change puc and version.
 
 Standard library only.
 """
@@ -109,12 +84,15 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-MANIFEST = ROOT / "input" / "fsh" / "definitions" / "external-definitions.yaml"
+NZA_FILE = ROOT / "input" / "fsh" / "definitions" / "nza-tables.yaml"
+LOCK_FILE = ROOT / "terminology-lock.json"
 OUT_DIR = ROOT / "input" / "resources"
-DECOR_BASE = "https://decor.nictiz.nl/fhir/4.0/san-gen-"
+DECOR_HOSTS = ("decor.nictiz.nl",)
+DECOR_BASE = "https://decor.nictiz.nl/fhir/4.0/public"  # serves every project's definitions by id, whatever the project
 NTS_BASE = "https://terminologieserver.nl/fhir"
+# Code systems the NTS does not serve, with the server that checks them per code ($lookup)
+FALLBACK = {"http://unitsofmeasure.org": "https://tx.fhir.org/r4"}
 TYPES = ("ValueSet", "Questionnaire", "CodeSystem")
-SOURCES = ("decor", "nts", "fhir", "nza")
 PUC_BASE = "https://puc.overheid.nl/PUC/Handlers/DownloadDocument.ashx"
 NZA_TABLES = ("typeringslijst-diagnose", "typeringslijst-zorgtype", "zorgactiviteiten")
 TYPERING_AS = {"typeringslijst-zorgtype": "1", "typeringslijst-diagnose": "3"}  # As code in the typeringslijst
@@ -149,9 +127,8 @@ load_dotenv()
 
 
 # ---------------------------------------------------------------------------
-# The manifest is a small YAML subset: one top-level key per ValueSet, each with
-# flat `field: value` lines (optionally quoted) and # comments. Writes edit single
-# lines in place, so comments and layout survive an update.
+# nza-tables.yaml: a small YAML subset, one top-level key per table with flat
+# `field: value` lines (optionally quoted) and # comments.
 BLOCK = re.compile(r"^([A-Za-z0-9._-]+):\s*(#.*)?$")
 FIELD = re.compile(r"^  ([A-Za-z0-9_]+):\s*(.*?)\s*$")
 
@@ -162,7 +139,7 @@ def _value(raw):
     return re.sub(r"\s+#.*$", "", raw)
 
 
-def parse_manifest(text):
+def parse_nza(text):
     out, cur = [], None
     for line in text.splitlines():
         if not line.strip() or line.lstrip().startswith("#"):
@@ -176,77 +153,64 @@ def parse_manifest(text):
         if m and cur is not None:
             cur[m.group(1)] = _value(m.group(2))
             continue
-        raise SyncError(f"{MANIFEST.name}: cannot read line {line!r}")
+        raise SyncError(f"{NZA_FILE.name}: cannot read line {line!r}")
     for e in out:
-        explicit = set(e)
-        if e.get("type") not in TYPES:
-            raise SyncError(f"{MANIFEST.name}: '{e['key']}' needs a type ({' | '.join(TYPES)})")
-        e.setdefault("source", "decor")
-        if e["source"] not in SOURCES:
-            raise SyncError(f"{MANIFEST.name}: '{e['key']}' has an unknown source '{e['source']}' ({' | '.join(SOURCES)})")
-        e.setdefault("mode", "download")
-        if e["source"] == "nza" and e["type"] != "CodeSystem":
-            raise SyncError(f"{MANIFEST.name}: '{e['key']}': source nza is only for type CodeSystem")
-        if e["type"] == "CodeSystem":
-            if e["source"] == "nza":
-                e["mode"] = "table"
-            elif "mode" not in explicit:
-                e["mode"] = "download" if e["source"] == "decor" else "lookup"
-            if e["mode"] not in ("table", "download", "lookup"):
-                raise SyncError(f"{MANIFEST.name}: '{e['key']}': a CodeSystem has mode download or lookup")
-            e.setdefault("display", "warning" if e["mode"] == "lookup" else "error")
-        if e["source"] == "nza":
-            e.setdefault("base", PUC_BASE)
-            if e.get("table") not in NZA_TABLES or not e.get("puc"):
-                raise SyncError(f"{MANIFEST.name}: '{e['key']}' needs a puc and a table ({' | '.join(NZA_TABLES)})")
-        elif e["source"] == "decor":
-            e.setdefault("base", DECOR_BASE)
-        elif e["source"] == "nts":
-            e.setdefault("base", NTS_BASE)
-        elif "base" not in e:
-            raise SyncError(f"{MANIFEST.name}: '{e['key']}' has source fhir and needs a base")
-        e.setdefault("version", "")
-        if "canonical" not in e or (not e["version"] and e["mode"] not in ("reference", "lookup")):
-            raise SyncError(f"{MANIFEST.name}: '{e['key']}' needs a canonical and, unless mode is reference, a version")
+        e.update(type="CodeSystem", source="nza", mode="table", base=PUC_BASE)
+        e.setdefault("display", "error")
+        if e.get("table") not in NZA_TABLES or not e.get("puc"):
+            raise SyncError(f"{NZA_FILE.name}: '{e['key']}' needs a puc and a table ({' | '.join(NZA_TABLES)})")
+        if not e.get("canonical") or not e.get("version"):
+            raise SyncError(f"{NZA_FILE.name}: '{e['key']}' needs a canonical and a version")
     return out
 
 
-def load():
-    text = MANIFEST.read_text(encoding="utf-8") if MANIFEST.exists() else ""
-    return {"valuesets": parse_manifest(text)}
+def load_nza():
+    return parse_nza(NZA_FILE.read_text(encoding="utf-8")) if NZA_FILE.exists() else []
 
 
-def _fmt(field, value):
-    return f'  {field}: "{value}"' if field == "version" else f"  {field}: {value}"
+# ---------------------------------------------------------------------------
+# The lock: terminology-lock.json
+# ---------------------------------------------------------------------------
+def unversioned(canonical):
+    """The canonical without |version and without an ART-DECOR --effectiveDate: the lock key."""
+    return canonical.split("|")[0].split("--")[0]
 
 
-def set_fields(key, fields):
-    """Edit one entry's lines in place; a field that is absent is added at the end of its block."""
-    lines = MANIFEST.read_text(encoding="utf-8").splitlines()
-    start = next((i for i, l in enumerate(lines) if (m := BLOCK.match(l)) and m.group(1) == key), None)
-    if start is None:
-        raise SyncError(f"'{key}' not found in {MANIFEST.name}")
-    end = start + 1
-    while end < len(lines) and (lines[end].startswith("  ") or not lines[end].strip()):
-        end += 1
-    while end > start + 1 and not lines[end - 1].strip():
-        end -= 1
-    for field, value in fields.items():
-        for i in range(start + 1, end):
-            if lines[i].startswith(f"  {field}:"):
-                lines[i] = _fmt(field, value)
-                break
-        else:
-            lines.insert(end, _fmt(field, value))
-            end += 1
-    MANIFEST.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+def is_decor(url):
+    return urllib.parse.urlparse(url).hostname in DECOR_HOSTS
 
 
-def append_entry(e):
-    text = MANIFEST.read_text(encoding="utf-8") if MANIFEST.exists() else ""
-    block = [f"{e['key']}:"] + [_fmt(f, e[f]) for f in ("type", "source", "base", "canonical", "version", "mode", "tokenEnv") if f in e]
-    sep = "\n\n" if text.strip() else ""
-    MANIFEST.write_text(text.rstrip("\n") + sep + "\n".join(block) + "\n", encoding="utf-8", newline="\n")
+def key_of(canonical):
+    """A file name stem for the copies of a definition: ART-DECOR its OID, else the URL as a slug."""
+    if is_decor(canonical):
+        return split_decor(canonical)[0]
+    u = re.sub(r"^[a-z]+:/*", "", unversioned(canonical))
+    return re.sub(r"[^A-Za-z0-9._]+", "-", u).strip("-")[:80]
+
+
+def load_lock():
+    try:
+        data = json.loads(LOCK_FILE.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return {}
+    except ValueError as e:
+        raise SyncError(f"{LOCK_FILE.name} is not valid JSON: {e}")
+    return {k: dict(v, key=v.get("key") or key_of(k)) for k, v in data.get("definitions", {}).items()}
+
+
+LOCK_FIELDS = ("type", "source", "base", "canonical", "version", "mode", "key")
+
+
+def save_lock(lock):
+    data = {"_comment": "GENERATED by _syncDefinitions.py / _generateFromDefinitions.py: the pinned version of "
+                        "every external definition the definitions use. Commit it. "
+                        "Change a pin with: py -3 _syncDefinitions.py update [canonical]",
+            "definitions": {k: {f: lock[k][f] for f in LOCK_FIELDS if f in lock[k]} for k in sorted(lock)}}
+    text = json.dumps(data, indent=2, ensure_ascii=False) + "\n"
+    if not LOCK_FILE.exists() or LOCK_FILE.read_text(encoding="utf-8") != text:
+        LOCK_FILE.write_text(text, encoding="utf-8", newline="\n")
+        return True
+    return False
 
 
 _NTS_TOKEN = {}
@@ -309,6 +273,8 @@ def get_json(url, entry=None):
             with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
                 return json.loads(r.read().decode("utf-8"))
         except urllib.error.HTTPError as e:
+            if e.code in (404, 410):
+                raise NotFound(f"HTTP {e.code} for {url}")
             raise SyncError(f"HTTP {e.code} for {url}")
         except (urllib.error.URLError, TimeoutError, OSError) as e:
             if attempt == 2:
@@ -662,61 +628,219 @@ def validate_code(entry, system, code):
 
 
 # ---------------------------------------------------------------------------
+# Resolving a canonical: ART-DECOR, then the NTS, then FALLBACK
+# ---------------------------------------------------------------------------
+class NotFound(SyncError):
+    """The source answered: it does not have the definition (unlike SyncError: could not ask)."""
+
+
+def resolve(url, rtype):
+    """Find a definition that is not in this repository or its packages and pin it.
+
+    Returns (lock entry, the downloaded resource or None). Raises NotFound when no source has it,
+    SyncError when a source could not be asked (unreachable, no sign-in)."""
+    if rtype not in TYPES:
+        raise SyncError(f"unknown type {rtype}")
+    plain = unversioned(url)
+    if is_decor(url):
+        e = dict(type=rtype, source="decor", base=DECOR_BASE, canonical=url, version="")
+        try:
+            r = pinned_fetch(e) if split_decor(url)[1] else latest(e)[2]
+        except NotFound:
+            r = None
+        if r and r.get("resourceType") not in (rtype, "OperationOutcome"):
+            raise NotFound(f"{url} is a {r.get('resourceType')} on ART-DECOR, not a {rtype}")
+        if r and r.get("resourceType") == rtype:
+            e["canonical"] = r.get("url") or url
+            e["version"] = resource_version(e, r)
+            e["mode"] = "reference" if rtype == "ValueSet" and is_intensional(r) else "download"
+            return e, r
+        try:  # not on ART-DECOR: the next source
+            return resolve_nts(plain, rtype)
+        except NotFound:
+            raise NotFound(f"{url} is not on ART-DECOR or the NTS")
+    return resolve_nts(url, rtype)
+
+
+def resolve_nts(url, rtype):
+    """resolve() for a canonical that is not on ART-DECOR: FALLBACK, else the NTS."""
+    plain = unversioned(url)
+    if rtype == "CodeSystem" and plain in FALLBACK:
+        return dict(type=rtype, source="fhir", base=FALLBACK[plain], canonical=plain, version="", mode="lookup"), None
+    e = dict(type=rtype, source="nts", base=NTS_BASE, canonical=plain, version="")
+    if "fhir_vs=" in url:  # an implicit value set (e.g. a SNOMED ECL query): no resource, no version
+        if rtype != "ValueSet":
+            raise NotFound(f"{url} is an implicit value set, not a {rtype}")
+        return dict(e, canonical=url, mode="reference"), None
+    if rtype == "CodeSystem":  # checked per code with $lookup: only make sure the NTS has it
+        q = urllib.parse.urlencode({"url": plain, "_elements": "url,version", "_count": "1"})
+        if not get_json(f"{NTS_BASE}/CodeSystem?{q}", e).get("entry"):
+            raise NotFound(f"{plain} is not on ART-DECOR or the NTS")
+        return dict(e, mode="lookup"), None
+    if "|" in url:
+        e["version"] = url.split("|", 1)[1]
+        try:
+            r = pinned_fetch(e)
+        except SyncError as ex:
+            if "not found" in str(ex):
+                raise NotFound(f"{url} is not on the NTS")
+            raise
+    else:
+        try:
+            _, e["version"], r = latest(e, full=True)
+        except SyncError as ex:
+            if "not found" in str(ex):
+                raise NotFound(f"{plain} is not on ART-DECOR or the NTS")
+            raise
+    e["mode"] = "reference" if rtype == "ValueSet" and is_intensional(r) else "download"
+    return e, r
+
+
+class Registry:
+    """The external definitions of one run: the lock, extended with every canonical that is met for the
+    first time (pinned to the version its source has now), and the downloaded copies.
+
+    offline: no server is asked; a canonical that is not locked stays unresolved.
+    frozen:  the lock may not grow (CI): a canonical that is not locked is an error to fix locally."""
+
+    def __init__(self, offline=False, frozen=False):
+        self.lock = load_lock()
+        self.offline, self.frozen = offline, frozen
+        self.used, self.added, self.failed, self._res = set(), [], {}, {}
+
+    def get(self, url, rtype):
+        """The lock entry of a canonical, resolved and pinned when it is new; None when it could not be
+        resolved (why(url) says why)."""
+        k = unversioned(url)
+        e = self.lock.get(k)
+        if e:
+            if e["type"] != rtype:
+                self.failed[k] = (True, f"{k} is locked as a {e['type']}, not a {rtype}")
+                return None
+            self.used.add(k)
+            return e
+        if k in self.failed:
+            return None
+        if self.offline:
+            self.failed[k] = (False, f"offline, and {k} is not in {LOCK_FILE.name} yet")
+            return None
+        if self.frozen:
+            self.failed[k] = (True, f"{k} is not in {LOCK_FILE.name}; run the generator locally "
+                                    f"(with NTS access) and commit the lock")
+            return None
+        try:
+            e, r = resolve(url, rtype)
+        except NotFound as ex:
+            self.failed[k] = (True, str(ex))
+            return None
+        except SyncError as ex:
+            self.failed[k] = (False, str(ex))
+            return None
+        e["key"] = key_of(k)
+        self.lock[k] = e
+        self.used.add(k)
+        self.added.append(k)
+        if r is not None and e["mode"] == "download":
+            write_vs(e, r)
+            self._res[k] = fix_contained_ids(r)
+        print(f"  pinned {k}: {e['source']}, {e['version'] or 'no version'}, {e['mode']}")
+        return e
+
+    def why(self, url):
+        """(definitive, message) for a canonical that could not be resolved, or None."""
+        return self.failed.get(unversioned(url))
+
+    def resource(self, e):
+        """The downloaded copy of a locked definition (mode download), fetched when it is missing."""
+        k = unversioned(e["canonical"])
+        if k in self._res:
+            return self._res[k]
+        if e.get("mode") != "download":
+            return None
+        f = out_file(e)
+        if not is_current(e, f):
+            if self.offline:
+                return None
+            try:
+                write_vs(e, pinned_fetch(e))
+            except SyncError as ex:
+                self.failed.setdefault(k, (False, f"cannot download {e['canonical']}: {ex}"))
+                return None
+        self._res[k] = json.loads(f.read_text(encoding="utf-8"))
+        return self._res[k]
+
+    def validate_code(self, e, system, code):
+        """ValueSet/$validate-code for a locked value set that cannot be expanded here. ART-DECOR has no
+        $validate-code, so a value set from ART-DECOR is asked from the NTS (the next source)."""
+        if e["source"] == "decor":
+            e = dict(e, source="nts", base=NTS_BASE)
+        return validate_code(e, system, code)
+
+    def save(self, prune=False):
+        """Write the lock; with prune, without the definitions this run did not use. True when it changed."""
+        if prune:
+            self.lock = {k: v for k, v in self.lock.items() if k in self.used}
+        return save_lock(self.lock)
+
+
+# ---------------------------------------------------------------------------
 def cmd_fetch(args):
     failed = 0
-    for e in load()["valuesets"]:
-        if e["mode"] == "lookup":
-            print(f"  {e['key']}: codes are looked up one by one by the generator, nothing to download")
-            continue
-        if e["mode"] == "table":
-            if not getattr(args, "force", False) and cache_file(e).exists():
-                print(f"  {e['key']}: already downloaded ({e['version']})")
-                continue
-            try:
-                f, n = nza_fetch(e)
-                print(f"  {e['key']}: {f.relative_to(ROOT)} ({n} codes)")
-            except SyncError as ex:
-                failed += 1
-                print(f"  {e['key']}: FAILED - {ex}")
-            continue
-        if e["mode"] != "download":
-            print(f"  {e['key']}: reference only, nothing to download")
-            continue
-        if not getattr(args, "force", False) and is_current(e, out_file(e)):
+    force = getattr(args, "force", False)
+    for e in load_nza():
+        if not force and cache_file(e).exists():
             print(f"  {e['key']}: already downloaded ({e['version']})")
             continue
         try:
-            f = write_vs(e, pinned_fetch(e))
-            print(f"  {e['key']}: {f.relative_to(ROOT)}")
+            f, n = nza_fetch(e)
+            print(f"  {e['key']}: {f.relative_to(ROOT)} ({n} codes)")
         except SyncError as ex:
             failed += 1
             print(f"  {e['key']}: FAILED - {ex}")
+    for k, e in sorted(load_lock().items()):
+        if e["mode"] != "download":
+            continue
+        if not force and is_current(e, out_file(e)):
+            print(f"  {k}: already downloaded ({e['version']})")
+            continue
+        try:
+            f = write_vs(e, pinned_fetch(e))
+            print(f"  {k}: {f.relative_to(ROOT)}")
+        except SyncError as ex:
+            failed += 1
+            print(f"  {k}: FAILED - {ex}")
     return 1 if failed and args.strict else 0
 
 
-def cmd_show(args):
-    """List the codes of a registered CodeSystem, as the generator validates against them."""
-    entries = {e["key"]: e for e in load()["valuesets"] if e["type"] == "CodeSystem"}
-    e = entries.get(args.key)
-    if not e:
-        raise SyncError(f"no CodeSystem '{args.key}' in {MANIFEST.name} (registered: {', '.join(entries) or 'none'})")
-    if e["mode"] == "table":
-        f = cache_file(e)
+def _codesystems_of(target):
+    """(label, [CodeSystem]) for `show`: an NZa table by key, or a locked CodeSystem by canonical."""
+    nza = {e["key"]: e for e in load_nza()}
+    if target in nza:
+        f = cache_file(nza[target])
         if not f.exists():
-            raise SyncError(f"'{e['key']}' is not downloaded: run py -3 _syncDefinitions.py fetch")
-        systems = [x["resource"] for x in json.loads(f.read_text(encoding="utf-8"))["entry"]]
-    elif e["mode"] == "download":
+            raise SyncError(f"'{target}' is not downloaded: run py -3 _syncDefinitions.py fetch")
+        return "", [x["resource"] for x in json.loads(f.read_text(encoding="utf-8"))["entry"]]
+    lock = load_lock()
+    e = lock.get(unversioned(target))
+    if not e or e["type"] != "CodeSystem":
+        known = list(nza) + [k for k, v in lock.items() if v["type"] == "CodeSystem"]
+        raise SyncError(f"'{target}' is neither an NZa table nor a locked CodeSystem (known: {', '.join(known) or 'none'})")
+    if e["mode"] == "download":
         f = out_file(e)
         if not f.exists():
-            raise SyncError(f"'{e['key']}' is not downloaded: run py -3 _syncDefinitions.py fetch")
-        systems = [json.loads(f.read_text(encoding="utf-8"))]
-    else:
-        f = CACHE_DIR / f"CodeSystem-lookup-{e['key']}.json"
-        if not f.exists():
-            print(f"  {e['key']}: looked up per code on {e['base']}; nothing looked up yet")
-            return 0
-        systems = [json.loads(f.read_text(encoding="utf-8"))]
-        print(f"  {e['key']}: only the codes looked up so far (fragment)")
+            raise SyncError(f"'{target}' is not downloaded: run py -3 _syncDefinitions.py fetch")
+        return "", [json.loads(f.read_text(encoding="utf-8"))]
+    f = CACHE_DIR / f"CodeSystem-lookup-{e['key']}.json"
+    if not f.exists():
+        return f"  {target}: looked up per code on {e['base']}; nothing looked up yet", []
+    return f"  {target}: only the codes looked up so far (fragment)", [json.loads(f.read_text(encoding="utf-8"))]
+
+
+def cmd_show(args):
+    """List the codes of an NZa table or a locked CodeSystem, as the generator validates against them."""
+    note, systems = _codesystems_of(args.target)
+    if note:
+        print(note)
     text = (args.text or "").lower()
     shown = 0
     for cs in systems:
@@ -737,101 +861,67 @@ def cmd_show(args):
         for code, valid, status, display in rows:
             print(f"  {code:<{w}}  {valid:<26}  {status:<8}  {display}")
         shown += len(rows)
-    if not shown:
+    if systems and not shown:
         print(f"  no codes{' matching ' + repr(args.text) if args.text else ''}")
     return 0
 
 
+def _pinnable(e):
+    """Whether a lock entry has a version that can move on (not a $lookup code system or implicit value set)."""
+    return e["mode"] != "lookup" and "fhir_vs=" not in e["canonical"]
+
+
 def cmd_check(args):
     drift = err = 0
-    for e in load()["valuesets"]:
-        if "fhir_vs=" in e["canonical"]:
-            print(f"  {e['key']}: implicit value set (no version of its own), nothing to check")
-            continue
-        if e["mode"] == "lookup":
-            print(f"  {e['key']}: looked up per code, nothing to check")
-            continue
-        if e["source"] == "nza":
-            print(f"  {e['key']}: NZa has no version API; pinned v{e['version']} ({e['puc']}), "
-                  f"compare by hand with the current dbc-pakket on puc.overheid.nl")
+    for e in load_nza():
+        print(f"  {e['key']}: NZa has no version API; pinned v{e['version']} ({e['puc']}), "
+              f"compare by hand with the current dbc-pakket on puc.overheid.nl")
+    for k, e in sorted(load_lock().items()):
+        if not _pinnable(e):
+            print(f"  {k}: {'checked per code' if e['mode'] == 'lookup' else 'implicit value set'}, nothing to check")
             continue
         try:
             canon, ver, _ = latest(e)
         except SyncError as ex:
             err += 1
-            print(f"  {e['key']}: UNREACHABLE - {ex}")
+            print(f"  {k}: UNREACHABLE - {ex}")
             continue
         if canon == e["canonical"] and ver == e["version"]:
-            print(f"  {e['key']}: up to date ({e['version']})")
+            print(f"  {k}: up to date ({e['version']})")
         else:
             drift += 1
-            print(f"  {e['key']}: OUTDATED  repo {e['version']}  ->  source {ver}")
+            print(f"  {k}: OUTDATED  locked {e['version']}  ->  source {ver}")
     print(f"{drift} outdated, {err} unreachable")
     return 1 if drift or err else 0
 
 
 def cmd_update(args):
-    data = load()
+    lock = load_lock()
+    wanted = {unversioned(c) for c in args.canonical}
+    unknown = wanted - set(lock)
+    if unknown:
+        raise SyncError(f"not in {LOCK_FILE.name}: {', '.join(sorted(unknown))}")
     changed = []
-    for e in data["valuesets"]:
-        if "fhir_vs=" in e["canonical"] or e["mode"] in ("lookup", "table"):
+    for k, e in sorted(lock.items()):
+        if (wanted and k not in wanted) or not _pinnable(e):
             continue
         try:
-            canon, ver, r = latest(e)
+            new, r = resolve(k, e["type"])  # the canonical without version: the latest
         except SyncError as ex:
-            print(f"  {e['key']}: UNREACHABLE - {ex}")
+            print(f"  {k}: UNREACHABLE - {ex}")
             continue
-        if canon == e["canonical"] and ver == e["version"]:
+        if new["canonical"] == e["canonical"] and new["version"] == e["version"]:
             continue
-        if e["type"] == "ValueSet" and e["mode"] == "download" and "compose" not in r:
-            r = latest(e, full=True)[2]  # the light check had no content; classify on the full resource
-        if e["type"] == "ValueSet" and e["mode"] == "download" and is_intensional(r):
-            print(f"  {e['key']}: now intensional, switching to reference")
-            e["mode"] = "reference"
-        print(f"  {e['key']}: {e['version']} -> {ver}")
-        set_fields(e["key"], {"canonical": canon, "version": ver, "mode": e["mode"]})
-        changed.append(e["key"])
+        print(f"  {k}: {e['version']} -> {new['version']}" + (f" (now {new['mode']})" if new["mode"] != e["mode"] else ""))
+        lock[k] = dict(new, key=e["key"])
+        if r is not None and new["mode"] == "download":
+            write_vs(lock[k], r)
+        changed.append(k)
     if changed:
-        cmd_fetch(argparse.Namespace(strict=False))
-        print("Updated: " + ", ".join(changed) + "\nNow run: py -3 _generateFromDefinitions.py   (pins changed)")
+        save_lock(lock)
+        print(f"Updated {len(changed)}.\nNow run: py -3 _generateFromDefinitions.py   (pins changed)")
     else:
         print("Nothing to update.")
-    return 0
-
-
-def cmd_add(args):
-    data = load()
-    canonical = args.url
-    if args.source == "decor":
-        oid, _ = split_decor(canonical)
-        base = args.base or DECOR_BASE
-        entry = dict(key=args.key or oid, type=args.type, source="decor", base=base, canonical=canonical, version="",
-                     mode="download")
-    else:
-        base = args.base or (NTS_BASE if args.source == "nts" else None)
-        if not base:
-            raise SyncError("--base is required for --source fhir")
-        entry = dict(key=args.key or canonical.rstrip("/").split("/")[-1], type=args.type, source=args.source,
-                     base=base.rstrip("/"), canonical=canonical, version="", mode="download")
-    if args.token_env:
-        entry["tokenEnv"] = args.token_env
-    if any(e["key"] == entry["key"] for e in data["valuesets"]):
-        raise SyncError(f"key '{entry['key']}' already exists")
-    if "fhir_vs=" in canonical:  # implicit value set (e.g. a SNOMED ECL query): no resource, no version
-        canon, ver, r = canonical, "", {}
-        args.reference = True
-    else:
-        canon, ver, r = latest(entry, full=True)  # classifying needs the content
-    entry["canonical"], entry["version"] = canon, ver
-    if args.reference or (entry["type"] == "ValueSet" and is_intensional(r)):
-        entry["mode"] = "reference"
-        print(f"  {entry['key']}: intensional or forced, registered as reference only")
-    if (entry["source"], entry["base"]) in (("decor", DECOR_BASE), ("nts", NTS_BASE)):
-        del entry["base"]  # the default; keeps the file short
-    append_entry(entry)
-    if entry["mode"] == "download":
-        write_vs(entry, r)
-    print(f"  added {entry['key']} ({ver}), mode {entry['mode']}")
     return 0
 
 
@@ -841,24 +931,17 @@ def main():
     f = sub.add_parser("fetch")
     f.add_argument("--strict", action="store_true", help="exit 1 when a download fails")
     f.add_argument("--force", action="store_true", help="download again even when the pinned version is already present")
-    sh = sub.add_parser("show", help="list the codes of a registered CodeSystem")
-    sh.add_argument("key", help="key of the CodeSystem in external-definitions.yaml, e.g. nza-zorgtype")
+    sh = sub.add_parser("show", help="list the codes of an NZa table or a locked CodeSystem")
+    sh.add_argument("target", help="key in nza-tables.yaml (e.g. nza-zorgtype) or the canonical of a locked CodeSystem")
     sh.add_argument("text", nargs="?", help="only codes whose code, display or system contains this text")
     sub.add_parser("check")
-    sub.add_parser("update")
-    a = sub.add_parser("add")
-    a.add_argument("url", help="canonical URL of the ValueSet or Questionnaire")
-    a.add_argument("--type", choices=["ValueSet", "Questionnaire"], default="ValueSet")
-    a.add_argument("--source", choices=list(SOURCES), default="decor")
-    a.add_argument("--base", help=f"server base URL (default for decor: {DECOR_BASE}, for nts: {NTS_BASE})")
-    a.add_argument("--key", help="short key used in {vs:<key>} (default: last URL segment)")
-    a.add_argument("--token-env", help="environment variable holding a bearer token")
-    a.add_argument("--reference", action="store_true", help="never download; reference only")
+    u = sub.add_parser("update")
+    u.add_argument("canonical", nargs="*", help="only these locked definitions (default: all)")
     args = ap.parse_args()
     import _log
     _log.install()
     try:
-        sys.exit({"fetch": cmd_fetch, "show": cmd_show, "check": cmd_check, "update": cmd_update, "add": cmd_add}[args.cmd](args))
+        sys.exit({"fetch": cmd_fetch, "show": cmd_show, "check": cmd_check, "update": cmd_update}[args.cmd](args))
     except SyncError as e:
         sys.exit(f"ERROR: {e}")
 

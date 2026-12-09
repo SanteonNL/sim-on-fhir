@@ -1,0 +1,32 @@
+# NZa code tables (dbc-pakket RZ26, puc.overheid.nl). No FHIR server offers these code systems,
+# so they are the only terminology that is listed by hand. Everything else (ART-DECOR, NTS, the
+# FHIR packages) is found from its canonical and pinned in terminology-lock.json.
+#
+# `_syncDefinitions.py fetch` reads each table with the validity period per code into
+# terminology-cache/; the generator validates against it and generates a fragment CodeSystem with
+# the codes in use. The NZa has no version API: for a new dbc-pakket change puc and version by hand.
+#
+#   table      typeringslijst-diagnose | typeringslijst-zorgtype | zorgactiviteiten
+#   puc        the document identifier on puc.overheid.nl
+#   canonical  the code system URL; {specialisme} becomes the specialism code (DBC-diagnoses)
+#   version    the file version, as in "... v20250501.zip"
+#
+# The OIDs are an assumption (not confirmed in a public OID register).
+
+nza-dbc-diagnose:
+  table: typeringslijst-diagnose
+  puc: PUC_789350_22
+  canonical: urn:oid:2.16.840.1.113883.2.4.3.27.15.4.{specialisme}
+  version: "20250501"
+
+nza-zorgtype:
+  table: typeringslijst-zorgtype
+  puc: PUC_789350_22
+  canonical: https://declaratie.nza.nl/zorgtype
+  version: "20250501"
+
+nza-zorgactiviteit:
+  table: zorgactiviteiten
+  puc: PUC_801981_22
+  canonical: urn:oid:2.16.840.1.113883.2.4.3.27.15.5
+  version: "20251001"

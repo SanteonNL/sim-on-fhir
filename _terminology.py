@@ -5,23 +5,25 @@ _terminology.py
 Validates every code the definitions use against the code system it claims to
 come from. Used by _generateFromDefinitions.py.
 
-Everything is translated to FHIR first; validation only reads FHIR CodeSystems:
+Everything is translated to FHIR first; validation only reads FHIR CodeSystems. Per code
+system the first source that has it, in this order:
 
   source                         FHIR CodeSystem it validates against
-  NZa table (source nza)         complete CodeSystems converted by
-                                 `_syncDefinitions.py fetch` (Bundle in terminology-cache/)
-  ART-DECOR / FHIR server        the pinned CodeSystem imported by fetch into
-  (mode download)                input/resources/, like a ValueSet
-  NTS / FHIR server              a fragment CodeSystem in terminology-cache/, grown from
-  (mode lookup)                  the $lookup answers; a code not in it yet is looked up
-                                 once (--offline: never)
   this repository                every complete CodeSystem defined in the FSH
   FHIR packages                  every complete CodeSystem in hl7.fhir.r4.core and the
                                  dependencies of sushi-config.yaml (e.g. hl7.terminology.r4),
-                                 exactly the versions SUSHI uses; no entry needed
+                                 exactly the versions SUSHI uses
+  NZa table (nza-tables.yaml)    complete CodeSystems converted by
+                                 `_syncDefinitions.py fetch` (Bundle in terminology-cache/)
+  ART-DECOR (lock mode download) the pinned CodeSystem, downloaded like a ValueSet
+  NTS, UCUM on tx.fhir.org       a fragment CodeSystem in terminology-cache/, grown from
+  (lock mode lookup)             the $lookup answers; a code not in it yet is looked up
+                                 once (--offline: never)
+  ART-DECOR and the NTS are found by _syncDefinitions.Registry and pinned in
+  terminology-lock.json.
 
-  A code that cannot be checked (a system with none of these, a server that does not answer)
-  is an error; with --offline a warning ("not validated").
+  A system that no source has is an error. A code that could not be checked (a server that
+  did not answer, offline) is a warning; with strict (CI) an error.
 
 Which codes
   - the codes in the token search parameters of data requirements and datasets, with the
@@ -38,14 +40,15 @@ Outcome per code
            when the entry has `display: error` (default, except for lookups: warning)
   warning  the display is an older description (designation "eerdere NZa-omschrijving")
   warning  the code has expired, or is retired / inactive
-  error    the code could not be checked (no source, server unreachable, no sign-in);
-           a warning with --offline
+  error    no source has the code system
+  warning  the code could not be checked (server unreachable, no sign-in, offline);
+           an error with strict (CI)
 A coding without display in a data requirement gets the code system's display.
 
 ValueSets (class ValueSets) tells which code systems a binding allows and whether a code is a
 member: locally from the compose (concepts, is-a / descendent-of on a CodeSystem with its
-hierarchy, included value sets), else with ValueSet/$validate-code on the server of a
-registered entry (cached in terminology-cache/validate-code.json).
+hierarchy, included value sets, value sets downloaded from ART-DECOR), else with
+ValueSet/$validate-code on the NTS (cached in terminology-cache/validate-code.json).
 
 For the NZa code systems a fragment CodeSystem with the codes in use is generated
 (FSH), so the IG Publisher can validate against it too; no FHIR server offers them.
@@ -203,11 +206,22 @@ def package_codesystems(package_dirs, needed):
     return out
 
 
-def load_sources(entries, cache_file, cache_dir, lookup, downloaded, local=(), offline=False,
-                 package_dirs=(), needed=()):
-    """{system: CodeSystemSource} for every registered CodeSystem, every complete CodeSystem defined in
-    this repository and, for the systems in `needed`, every complete CodeSystem in the FHIR packages.
-    A registered entry wins over a package, a package over nothing."""
+def family_pattern(canonical):
+    """A regex for a family of code systems, e.g. urn:oid:...27.15.4.{specialisme}; None for one system."""
+    if "{" not in canonical:
+        return None
+    return "^" + re.sub(r"\\\{[^}]*\\\}", "[^/|]+", re.escape(canonical)) + "$"
+
+
+def load_sources(tables, cache_file, cache_dir, lookup, local=(), offline=False,
+                 package_dirs=(), needed=(), resolve=None, resource=None):
+    """{system: CodeSystemSource} for the systems in `needed`, from the first source that has it:
+
+      1. this repository (every complete CodeSystem in the FSH) and the FHIR packages;
+      2. the NZa tables (nza-tables.yaml, converted by _syncDefinitions.py fetch);
+      3. resolve(system): the lock entry of ART-DECOR (downloaded: resource(entry)) or the NTS / a
+         fallback server ($lookup per code, kept as a fragment in cache_dir).
+    A system that none has gets no source; validate() reports it."""
     sources = {}
     for url, (cs, pkg) in package_codesystems(package_dirs, set(needed)).items():
         sources[url] = CodeSystemSource(cs, dict(key=cs.get("id", url), display="error"), f"package {pkg}")
@@ -215,25 +229,31 @@ def load_sources(entries, cache_file, cache_dir, lookup, downloaded, local=(), o
         if cs.get("url") and cs.get("content", "complete") == "complete":
             sources[cs["url"]] = CodeSystemSource(cs, dict(key=cs["id"], display="error"),
                                                   f"local CodeSystem {cs['id']}")
-    for e in entries:
-        if e["mode"] == "lookup":
+    families = []
+    for e in tables:  # the Bundle of CodeSystems converted from an NZa table
+        f = cache_file(e)
+        if not f.exists():
+            raise TerminologyError(f"NZa table '{e['key']}' (v{e['version']}) is not downloaded: "
+                                   f"run py -3 _syncDefinitions.py fetch")
+        for be in json.loads(f.read_text(encoding="utf-8")).get("entry", []):
+            cs = be["resource"]
+            sources.setdefault(cs["url"], CodeSystemSource(cs, e, f"NZa v{e['version']}"))
+        if family_pattern(e["canonical"]):
+            families.append(family_pattern(e["canonical"]))
+    for system in sorted(set(needed) - set(sources)):
+        if resolve is None or any(re.match(p, system) for p in families):
+            continue  # a specialism that is not in the table: reported by validate()
+        e = resolve(system)
+        if e is None:
+            continue
+        if e["mode"] == "lookup":  # servers often hold other wordings: a different display is a warning
+            e = dict(e, display=e.get("display", "warning"))
             cs, path = _lookup_fragment(e, cache_dir)
-            sources[e["canonical"]] = CodeSystemSource(cs, e, f"{e['base']}", lookup, path, offline)
+            sources[system] = CodeSystemSource(cs, e, f"{e['base']}", lookup, path, offline)
         elif e["mode"] == "download":
-            cs = downloaded(e)
-            if cs is None:
-                raise TerminologyError(f"CodeSystem '{e['key']}' is registered but not downloaded: "
-                                       f"run py -3 _syncDefinitions.py fetch")
-            system = cs.get("url") or e["canonical"]
-            sources[system] = CodeSystemSource(cs, e, f"CodeSystem {system} ({e['source']}, {e['version']})")
-        else:  # table: the Bundle of CodeSystems converted from the NZa table
-            f = cache_file(e)
-            if not f.exists():
-                raise TerminologyError(f"CodeSystem '{e['key']}' (v{e['version']}) is not downloaded: "
-                                       f"run py -3 _syncDefinitions.py fetch")
-            for be in json.loads(f.read_text(encoding="utf-8")).get("entry", []):
-                cs = be["resource"]
-                sources[cs["url"]] = CodeSystemSource(cs, e, f"NZa v{e['version']}")
+            cs = resource(e) if resource else None
+            if cs is not None:
+                sources[system] = CodeSystemSource(cs, e, f"CodeSystem {system} ({e['source']}, {e['version']})")
     return sources
 
 
@@ -291,12 +311,13 @@ def collect(defs, filter_codes):
 # ---------------------------------------------------------------------------
 # Validating
 # ---------------------------------------------------------------------------
-def validate(items, sources, display, today=None, offline=False):
+def validate(items, sources, display, today=None, why=None, strict=False):
     """Returns (errors, warnings, used, bad): used = {system: set of codes} of the NZa code systems,
     bad = {(system, code)} that failed or could not be checked here.
 
-    A code that cannot be checked (no source for its system, server unreachable) is an error;
-    with offline a warning, because then no server is asked."""
+    A system that no source has is an error. A code that could not be checked (a server that did not
+    answer, offline) is a warning; with strict an error. why(system) gives (definitive, reason) for a
+    system without source."""
     today = (today or datetime.date.today()).isoformat()
     errors, warnings, used, seen, bad = [], [], {}, set(), set()
     unvalidated, unchecked = {}, {}
@@ -304,9 +325,8 @@ def validate(items, sources, display, today=None, offline=False):
     # pattern but is not in the table (a specialism that does not exist) is an error, not "not validated"
     families = {}
     for s in sources.values():
-        canon = s.entry.get("canonical", "")
-        if "{" in canon:
-            pat = "^" + re.sub(r"\\\{[^}]*\\\}", "[^/|]+", re.escape(canon)) + "$"
+        pat = family_pattern(s.entry.get("canonical", ""))
+        if pat:
             families[pat] = s.entry
     for owner, system, code, given, lower, dkey in items:
         src = sources.get(system)
@@ -354,13 +374,14 @@ def validate(items, sources, display, today=None, offline=False):
             warnings.append(f"{where} expired on {end}")
         elif info["inactive"]:
             warnings.append(f"{where} inactive in the code system")
-    unable = warnings if offline else errors
+    unable = errors if strict else warnings
     for system, codes in sorted(unvalidated.items()):
-        unable.append(f"not validated: {system} ({len(codes)} codes: {', '.join(sorted(codes)[:5])}"
-                      f"{', ...' if len(codes) > 5 else ''}), no source; register it in external-definitions.yaml")
+        definitive, reason = (why(system) if why else None) or (True, "no source")
+        (errors if definitive else unable).append(
+            f"not validated: {system} ({len(codes)} codes: {', '.join(sorted(codes)[:5])}"
+            f"{', ...' if len(codes) > 5 else ''}): {reason}")
     for reason, codes in unchecked.items():
-        unable.append(f"not validated: {len(codes)} codes, {reason}"
-                      + ("" if offline else " (run with --offline to continue without a server)"))
+        unable.append(f"not validated: {len(codes)} codes, {reason}")
     return errors, warnings, used, bad
 
 
@@ -386,15 +407,15 @@ def package_resources(package_dirs, rtype):
 
 
 class ValueSets:
-    """Finds a ValueSet by canonical: first the given ones (the definitions, downloaded external ones,
-    generated ones that are not compiled yet), then the FHIR packages. Checks membership locally where
-    the compose allows it, else with ValueSet/$validate-code on the server of a registered entry."""
+    """Finds a ValueSet by canonical: first the given ones (the definitions, generated ones that are not
+    compiled yet), then the FHIR packages, then the registry (ART-DECOR or the NTS, pinned in
+    terminology-lock.json). Checks membership locally where the compose allows it, else with
+    ValueSet/$validate-code on the NTS (registry.validate_code), cached in cache_path."""
 
-    def __init__(self, local, package_dirs, entries=(), remote=None, cache_path=None, offline=False):
+    def __init__(self, local, package_dirs, registry=None, cache_path=None, offline=False):
         self.local = {_unversioned(vs["url"]): vs for vs in local if vs.get("url")}
         self.packages = package_resources(package_dirs, "ValueSet")
-        self.entries = {_unversioned(e["canonical"]): e for e in entries}
-        self.remote, self.cache_path, self.offline = remote, cache_path, offline
+        self.reg, self.cache_path, self.offline = registry, cache_path, offline
         self.cache, self.dirty = {}, False
         if cache_path:
             try:
@@ -411,7 +432,11 @@ class ValueSets:
             vs = json.loads(hit[0].read_text(encoding="utf-8"))
             self.local[u] = vs
             return vs
-        return None
+        e = self.reg.get(url, "ValueSet") if self.reg else None
+        vs = self.reg.resource(e) if e else None
+        if vs:
+            self.local[u] = vs
+        return vs
 
     def systems(self, url, _seen=()):
         """The code systems a ValueSet draws its codes from, or None when that is not known here."""
@@ -493,17 +518,18 @@ class ValueSets:
         key = f"{_unversioned(url)}|{system}|{code}"
         if key in self.cache:
             return self.cache[key], "cache"
-        e = self.entries.get(_unversioned(url))
-        if not e or not self.remote:
-            return None, "the ValueSet cannot be expanded here and is not registered in external-definitions.yaml"
+        e = self.reg.get(url, "ValueSet") if self.reg else None
+        if not e:
+            why = self.reg.why(url) if self.reg else None
+            return None, why[1] if why else "the ValueSet cannot be expanded here"
         if self.offline:
             return None, "offline, not asked from the server yet"
         try:
-            ok = self.remote(e, system, code)
+            ok = self.reg.validate_code(e, system, code)
         except Exception as ex:  # SyncError: unreachable, no sign-in
-            return None, f"{e['base']}: {ex}"
+            return None, f"$validate-code: {ex}"
         self.cache[key], self.dirty = ok, True
-        return ok, e["base"]
+        return ok, "$validate-code"
 
     def save(self):
         if self.dirty and self.cache_path:
@@ -525,7 +551,7 @@ def gen_fragments(sources, used, header):
          "// " + "=" * 69,
          "// Code systems maintained by the NZa (dbc-pakket), as far as the definitions use them.",
          "// content = fragment: the complete CodeSystem is converted from the pinned NZa file",
-         "// (external-definitions.yaml) by _syncDefinitions.py fetch.",
+         "// (nza-tables.yaml) by _syncDefinitions.py fetch.",
          "// " + "=" * 69, ""]
     for system in sorted(used):
         cs = sources[system].cs

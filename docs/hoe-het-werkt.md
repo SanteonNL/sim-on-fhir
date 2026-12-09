@@ -14,7 +14,8 @@ Je beschrijft **wat je wilt weten** (een indicator, een dataset, een meting) in 
 | **Data requirement** (bijvoorbeeld een indicator) | Welke gegevens een indicator of vragenlijst nodig heeft, als FHIR-zoekvragen | generiek in `input/fsh/definitions/DataRequirements.fsh`, van één dataset in `input/fsh/datasets/<dataset>/DataRequirements.fsh` |
 | **Dataset** | Eén export per ziektebeeld: wie in de Group zit, welke data requirements erbij horen | `input/fsh/datasets/<dataset>/<dataset>.fsh` (één map per dataset) |
 | **ValueSet** (lijst van codes) | Welke codes bij een Group, meting of antwoord horen | lokaal in `input/fsh/valuesets/`, of extern in ART-DECOR of op de NTS (zie hieronder) |
-| **Configuratie externe definities** | Welke externe ValueSets en vragenlijsten we gebruiken, uit welke bron (ART-DECOR, NTS) en op welke versie ze vastgepind zijn | `input/fsh/definitions/external-definitions.yaml` |
+| **Lockfile externe definities** | Op welke versie elke externe ValueSet, vragenlijst en elk extern codestelsel is vastgepind. Het script vult hem zelf | `terminology-lock.json` (hoofdmap) |
+| **NZa-tabellen** | Welke NZa-codetabellen (dbc-pakket) we gebruiken, in welke versie. De enige terminologie die je met de hand opgeeft | `input/fsh/definitions/nza-tables.yaml` |
 
 De structuur van een indicator en een dataset (welke velden ze mogen hebben) staat in `input/fsh/definitions/DefinitionModels.fsh`. Daar hoef je normaal niets aan te veranderen.
 
@@ -82,12 +83,19 @@ Waar een lijst woont, hangt af van wie hem beheert.
 
 | Soort | Beheer in | Hoe je ernaar verwijst |
 |---|---|---|
-| Landelijke of gedeelde klinische lijsten | ART-DECOR | de URL, in de configuratie met een vastgepinde versie |
-| Lijsten op basis van een SNOMED-zoekvraag, of op de NTS | NTS, als verwijzing | de URL, in de configuratie als `reference` |
+| Landelijke of gedeelde klinische lijsten | ART-DECOR | de canonical URL, zonder versie |
+| Lijsten op basis van een SNOMED-zoekvraag, of op de NTS | NTS | de canonical URL |
 | Twee of drie codes voor één doel | vast in de definitie | `code=systeem\|code,systeem\|code` |
 | Eigen lijsten van dit project | `input/fsh/valuesets/` | `{vs:<naam>}` |
 
-Een externe lijst wordt **niet** gekopieerd. In `external-definitions.yaml` staat per lijst de bron en de versie. Zo kun je later controleren of er een nieuwere versie is.
+Een externe lijst hoef je nergens te registreren. De canonical URL is genoeg. Het script zoekt hem in deze volgorde:
+
+1. **Lokaal**: in de FSH van deze repository of in een FHIR-package uit `sushi-config.yaml`.
+2. **ART-DECOR**: een URL op `decor.nictiz.nl` is zelf het downloadadres, voor elk project.
+3. **NTS**: ValueSets en codestelsels op de Nationale Terminologieserver.
+4. **Vaste uitzondering**: UCUM wordt gecontroleerd op tx.fhir.org.
+
+De eerste keer dat het script een URL tegenkomt, legt het de versie van dat moment vast in `terminology-lock.json`. Commit dat bestand. Daarna blijft die versie staan tot je `update` draait. Wat te downloaden is, komt in `input/resources/` (voor de IG) en `terminology-cache/`. Die staan niet in git: `fetch` haalt ze opnieuw op uit de lock.
 
 **Antwoorden bij een meting** kunnen op twee manieren: als lijst bij de meting zelf (bijvoorbeeld uit ART-DECOR) of als `value-concept` in een indicator. Het script voegt beide samen tot één antwoordenlijst per meting.
 
@@ -101,25 +109,26 @@ Het script controleert elke code die je in een definitie gebruikt. Het gaat om d
 
 Een fout stopt het script. Laat je de display weg, dan vult het script de officiële omschrijving in.
 
-Alles wordt eerst omgezet naar een **FHIR CodeSystem**. Daarna wordt alleen daartegen gecontroleerd. Per codestelsel staat in `external-definitions.yaml` (`type: CodeSystem`) waar dat CodeSystem vandaan komt:
+Alles wordt eerst omgezet naar een **FHIR CodeSystem**. Daarna wordt alleen daartegen gecontroleerd. Het script zoekt per codestelsel de eerste bron die het heeft:
 
 | Bron | Hoe het een FHIR CodeSystem wordt | Voorbeeld |
 |---|---|---|
-| NZa dbc-pakket (`source: nza`) | `fetch` haalt de tabel op en zet hem om naar een volledig CodeSystem, met ingangs- en afloopdatum per code | DBC-diagnosen, zorgactiviteiten |
-| ART-DECOR (`source: decor`) | `fetch` importeert het vastgepinde CodeSystem, net als een ValueSet. ART-DECOR kan geen losse codes opzoeken | eigen Santeon-codelijsten |
-| NTS of een andere FHIR-server (`mode: lookup`) | het script zoekt elke nieuwe code één keer op en bewaart het antwoord als CodeSystem-fragment in `terminology-cache/` | SNOMED, LOINC, UCUM |
 | Deze repository | een CodeSystem in de FSH telt automatisch mee | |
-| FHIR-packages uit `sushi-config.yaml` | het script leest ze uit de lokale package-cache van SUSHI, in precies de versie die SUSHI gebruikt. Geen entry nodig | `episode-of-care-status`, `v3-NullFlavor`, `observation-category` |
+| FHIR-packages uit `sushi-config.yaml` | het script leest ze uit de lokale package-cache van SUSHI, in precies de versie die SUSHI gebruikt | `episode-of-care-status`, `v3-NullFlavor`, `observation-category` |
+| NZa dbc-pakket (`nza-tables.yaml`) | `fetch` haalt de tabel op en zet hem om naar een volledig CodeSystem, met ingangs- en afloopdatum per code | DBC-diagnosen, zorgactiviteiten |
+| ART-DECOR | het vastgepinde CodeSystem wordt gedownload, net als een ValueSet. ART-DECOR kan geen losse codes opzoeken | eigen Santeon-codelijsten |
+| NTS (UCUM: tx.fhir.org) | het script zoekt elke nieuwe code één keer op (`$lookup`) en bewaart het antwoord als CodeSystem-fragment in `terminology-cache/` | SNOMED, LOINC, ICD-10, UCUM |
 
-Een code die het script niet kan controleren, omdat het codestelsel geen bron heeft of de server niet antwoordt, is een fout. Met `--offline` wordt dat een waarschuwing ("not validated"). Voor de NZa-codestelsels zet het script een CodeSystem met alleen de gebruikte codes in de IG (`input/fsh/generated/terminology/`). De OID's van de NZa-codestelsels zijn een aanname.
+Een code of codestelsel dat geen enkele bron heeft, is altijd een fout. Kon het script een code niet controleren omdat de server niet antwoordde (of met `--offline`), dan is dat lokaal een waarschuwing ("not validated"). In CI (`--strict`, of de omgevingsvariabele `CI`) is ook dat een fout, en moet elke externe definitie al in `terminology-lock.json` staan. Voor de NZa-codestelsels zet het script een CodeSystem met alleen de gebruikte codes in de IG (`input/fsh/generated/terminology/`). De OID's van de NZa-codestelsels zijn een aanname.
 
 ```
-py -3 _syncDefinitions.py fetch               # NZa-tabellen en ART-DECOR-CodeSystems ophalen en omzetten
-py -3 _generateFromDefinitions.py             # controleert de codes en genereert
-py -3 _generateFromDefinitions.py --offline   # geen server vragen; alleen wat al in terminology-cache/ staat
+py -3 _syncDefinitions.py fetch               # NZa-tabellen en alles uit terminology-lock.json ophalen
+py -3 _generateFromDefinitions.py             # controleert de codes, pint nieuwe externe definities, genereert
+py -3 _generateFromDefinitions.py --offline   # geen server vragen; alleen wat al gepind en gecachet is
+py -3 _generateFromDefinitions.py --strict    # zoals CI: niet gecontroleerd = fout, de lock mag niet groeien
 ```
 
-De NZa heeft geen API voor nieuwe releases. Bij een nieuw dbc-pakket pas je `puc` en `version` in `external-definitions.yaml` met de hand aan.
+De NZa heeft geen API voor nieuwe releases. Bij een nieuw dbc-pakket pas je `puc` en `version` in `nza-tables.yaml` met de hand aan.
 
 ## Valuesetbeheer: codes in filters en gegenereerde bindingen
 
@@ -158,20 +167,16 @@ Patient:
 
 **Een nieuwe dataset.** Maak een map `input/fsh/datasets/<naam>/` met `<naam>.fsh` (Group en data requirements) en zo nodig `DataRequirements.fsh` en `ObservationDefinitions.fsh`. Zet de nieuwe pagina onder `datasets.md` in `sushi-config.yaml`. Het menu vult het script zelf.
 
-**Een externe ValueSet.** Registreer hem eenmalig:
-
-```
-py -3 _syncDefinitions.py add <url> --key <naam>
-```
+**Een externe ValueSet of vragenlijst.** Schrijf de canonical URL in de definitie, zonder versie (bijvoorbeeld `code:in=http://decor.nictiz.nl/fhir/ValueSet/<oid>` of `questionnaire=http://decor.nictiz.nl/fhir/Questionnaire/<oid>`). Draai het script: het pint de versie in `terminology-lock.json`. Commit de lock.
 
 Controleer later of de versie nog klopt:
 
 ```
 py -3 _syncDefinitions.py check      # meldt wat verouderd is
-py -3 _syncDefinitions.py update     # zet verouderde lijsten op de nieuwste versie
+py -3 _syncDefinitions.py update     # zet verouderde lijsten op de nieuwste versie (of: update <url>)
 ```
 
-Voor de NTS zijn `NTS_USERNAME` en `NTS_PASSWORD` nodig, als omgevingsvariabele of in een lokaal `.env`-bestand in de hoofdmap. Dat bestand staat in `.gitignore` en komt dus niet in de repository.
+Voor de NTS zijn `NTS_USERNAME` en `NTS_PASSWORD` nodig, als omgevingsvariabele of in een lokaal `.env`-bestand in de hoofdmap. Dat bestand staat in `.gitignore` en komt dus niet in de repository. In GitHub Actions komen ze uit de repository-secrets met dezelfde namen.
 
 **Alles opnieuw genereren en bouwen:**
 

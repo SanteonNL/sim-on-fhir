@@ -70,15 +70,19 @@ jobs:
       - name: Install SUSHI
         run: npm install -g fsh-sushi
 
-      - name: Download pinned external ValueSets
+      - name: Download the definitions pinned in terminology-lock.json and the NZa tables
         run: python3 _syncDefinitions.py fetch
 
       - name: Check generated definitions are up to date
-        # --offline: CI has no NTS sign-in, so codes that need a server are a warning here
-        # (they are checked in the local run); a code that is wrong is still an error.
+        # --strict (also implied by CI=true): a code that could not be checked is an error here,
+        # and every external definition must already be in terminology-lock.json.
+        # The NTS sign-in comes from the repository secrets NTS_USERNAME and NTS_PASSWORD.
+        env:
+          NTS_USERNAME: ${{ secrets.NTS_USERNAME }}
+          NTS_PASSWORD: ${{ secrets.NTS_PASSWORD }}
         run: |
-          python3 _generateFromDefinitions.py --offline
-          git diff --exit-code -- input/fsh/generated input/pagecontent || {
+          python3 _generateFromDefinitions.py --strict
+          git diff --exit-code -- input/fsh/generated input/pagecontent terminology-lock.json || {
             echo "::error::Generated files are out of date. Run '_generateFromDefinitions.py' and commit the result."
             exit 1
           }
