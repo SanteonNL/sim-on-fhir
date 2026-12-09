@@ -1,4 +1,4 @@
-# Zorgactiviteiten (NZa), fragment - SIM on FHIR v0.1.0-snapshot-f0eafeb
+# Zorgactiviteiten (NZa), fragment - SIM on FHIR v0.1.0-snapshot-a762a49
 
 ## CodeSystem: Zorgactiviteiten (NZa), fragment 
 
@@ -19,12 +19,12 @@ This Code system is referenced in the definition of the following value sets:
   "resourceType" : "CodeSystem",
   "id" : "nza-zorgactiviteit",
   "url" : "urn:oid:2.16.840.1.113883.2.4.3.27.15.5",
-  "version" : "0.1.0-snapshot-f0eafeb",
+  "version" : "0.1.0-snapshot-a762a49",
   "name" : "NzaZorgactiviteit",
   "title" : "Zorgactiviteiten (NZa), fragment",
   "status" : "active",
   "experimental" : false,
-  "date" : "2026-12-04T12:01:32+00:00",
+  "date" : "2026-12-09T10:22:14+00:00",
   "publisher" : "Santeon",
   "contact" : [{
     "name" : "Santeon",

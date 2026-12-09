@@ -1,4 +1,4 @@
-# Medicatieafspraak (model) - SIM on FHIR v0.1.0-snapshot-f0eafeb
+# Medicatieafspraak (model) - SIM on FHIR v0.1.0-snapshot-a762a49
 
 ## Logical Model: Medicatieafspraak (model) 
 
@@ -25,11 +25,11 @@ Other representations of profile: [CSV](../StructureDefinition-SIMMedicatieAfspr
   "resourceType" : "StructureDefinition",
   "id" : "SIMMedicatieAfspraak",
   "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/SIMMedicatieAfspraak",
-  "version" : "0.1.0-snapshot-f0eafeb",
+  "version" : "0.1.0-snapshot-a762a49",
   "name" : "SIMMedicatieAfspraak",
   "title" : "Medicatieafspraak (model)",
   "status" : "draft",
-  "date" : "2026-12-04T12:01:32+00:00",
+  "date" : "2026-12-09T10:22:14+00:00",
   "publisher" : "Santeon",
   "contact" : [{
     "name" : "Santeon",

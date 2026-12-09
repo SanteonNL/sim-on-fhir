@@ -1,4 +1,4 @@
-# NIHSS bij CVA - SIM on FHIR v0.1.0-snapshot-f0eafeb
+# NIHSS bij CVA - SIM on FHIR v0.1.0-snapshot-a762a49
 
 ## Binary: NIHSS bij CVA
 

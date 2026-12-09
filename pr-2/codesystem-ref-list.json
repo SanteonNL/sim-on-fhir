@@ -9,9 +9,9 @@
     "oids" : ["2.16.840.1.113883.6.1"],
     "uses" : {
     },
-    "ValueSet-sb-ibd-observation-code.html" : "Observation code (sb-ibd)",
     "ValueSet-sb-cva-observation-code.html" : "Observation code (sb-cva)",
-    "ValueSet-observation-codes-san.html" : "Observation codes (SAN)"
+    "ValueSet-observation-codes-san.html" : "Observation codes (SAN)",
+    "ValueSet-sb-ibd-observation-code.html" : "Observation code (sb-ibd)"
   },
   {
     "url" : "http://snomed.info/sct",
@@ -23,10 +23,10 @@
     "oids" : ["2.16.840.1.113883.6.96"],
     "uses" : {
     },
-    "ValueSet-TabakGebruikStatusCodelijst.html" : "TabakGebruikStatusCodelijst",
     "ValueSet-observation-codes-san.html" : "Observation codes (SAN)",
+    "ValueSet-sb-cva-procedure-code.html" : "Procedure code (sb-cva)",
     "ValueSet-2.16.840.1.113883.2.4.3.11.60.40.2.7.3.2--20200901000000.html" : "AlcoholGebruikStatusCodelijst",
-    "ValueSet-sb-cva-procedure-code.html" : "Procedure code (sb-cva)"
+    "ValueSet-TabakGebruikStatusCodelijst.html" : "TabakGebruikStatusCodelijst"
   },
   {
     "url" : "http://terminology.hl7.org/CodeSystem/v3-ActPriority",
@@ -50,12 +50,12 @@
     "oids" : ["2.16.840.1.113883.5.1008"],
     "uses" : {
     },
-    "ValueSet-TabakGebruikStatusCodelijst.html" : "TabakGebruikStatusCodelijst",
-    "ValueSet-2.16.840.1.113883.2.4.3.11.60.40.2.7.3.2--20200901000000.html" : "AlcoholGebruikStatusCodelijst"
+    "ValueSet-2.16.840.1.113883.2.4.3.11.60.40.2.7.3.2--20200901000000.html" : "AlcoholGebruikStatusCodelijst",
+    "ValueSet-TabakGebruikStatusCodelijst.html" : "TabakGebruikStatusCodelijst"
   },
   {
     "url" : "https://ig.santeon.nl/sim-on-fhir/CodeSystem/deidentification-action-cs",
-    "version" : "0.1.0-snapshot-f0eafeb",
+    "version" : "0.1.0-snapshot-a762a49",
     "status" : "active",
     "name" : "DeidentificationActionCS",
     "title" : "De-identification Action Code System",
@@ -66,7 +66,7 @@
   },
   {
     "url" : "urn:oid:2.16.840.1.113883.2.4.3.27.15.5",
-    "version" : "0.1.0-snapshot-f0eafeb",
+    "version" : "0.1.0-snapshot-a762a49",
     "status" : "active",
     "name" : "NzaZorgactiviteit",
     "title" : "Zorgactiviteiten (NZa), fragment",

@@ -1,4 +1,4 @@
-# Observation code (sb-ibd) - SIM on FHIR v0.1.0-snapshot-f0eafeb
+# Observation code (sb-ibd) - SIM on FHIR v0.1.0-snapshot-a762a49
 
 ## ValueSet: Observation code (sb-ibd) 
 
@@ -25,12 +25,12 @@
   "resourceType" : "ValueSet",
   "id" : "sb-ibd-observation-code",
   "url" : "https://ig.santeon.nl/sim-on-fhir/ValueSet/sb-ibd-observation-code",
-  "version" : "0.1.0-snapshot-f0eafeb",
+  "version" : "0.1.0-snapshot-a762a49",
   "name" : "SbIbdObservationCode",
   "title" : "Observation code (sb-ibd)",
   "status" : "draft",
   "experimental" : false,
-  "date" : "2026-12-04T12:01:32+00:00",
+  "date" : "2026-12-09T10:22:14+00:00",
   "publisher" : "Santeon",
   "contact" : [{
     "name" : "Santeon",

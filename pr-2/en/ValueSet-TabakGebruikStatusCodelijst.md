@@ -1,4 +1,4 @@
-# TabakGebruikStatusCodelijst - SIM on FHIR v0.1.0-snapshot-f0eafeb
+# TabakGebruikStatusCodelijst - SIM on FHIR v0.1.0-snapshot-a762a49
 
 ## ValueSet: TabakGebruikStatusCodelijst 
 
@@ -25,11 +25,11 @@ This value set is not used here; it may be used elsewhere (e.g. specifications a
   "resourceType" : "ValueSet",
   "id" : "TabakGebruikStatusCodelijst",
   "url" : "https://ig.santeon.nl/sim-on-fhir/ValueSet/TabakGebruikStatusCodelijst",
-  "version" : "0.1.0-snapshot-f0eafeb",
+  "version" : "0.1.0-snapshot-a762a49",
   "name" : "TabakGebruikStatusCodelijst",
   "title" : "TabakGebruikStatusCodelijst",
   "status" : "draft",
-  "date" : "2026-12-04T12:01:32+00:00",
+  "date" : "2026-12-09T10:22:14+00:00",
   "publisher" : "Santeon",
   "contact" : [{
     "name" : "Santeon",
