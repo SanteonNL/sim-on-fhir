@@ -2153,7 +2153,9 @@ def check_terminology(defs, res, offline=False, strict=False, totals=()):
     (errors if strict else warnings).extend(unable)
     T.save_sources(sources)
     vsets.save()
-    if missing:
+    if missing and errors:  # errors first: no offer to add codes while the definitions are wrong
+        warnings.extend(missing_text(m) + "; fix the errors first, the next run offers to add it" for m in missing)
+    elif missing:
         if interactive(strict):
             if offer_additions(defs, missing):
                 raise Rerun()
