@@ -8,5 +8,6 @@ Description: "Alle codes van de ObservationDefinitions (input/fsh/definitions/ e
 * ^experimental = false
 * http://snomed.info/sct#228273003 "Finding relating to alcohol drinking behavior (finding)"
 * http://loinc.org#38445-3 "Calprotectin [Mass/mass] in Stool"
+* http://snomed.info/sct#249618009 "consistentie van feces"
 * http://loinc.org#72089-6 "Total score [NIH Stroke Scale]"
 * http://loinc.org#72166-2 "Tobacco smoking status"

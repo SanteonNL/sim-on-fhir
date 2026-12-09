@@ -4,7 +4,7 @@
 
 Gegevensset voor volwassen patiënten met inflammatoire darmziekten (IBD): verrichtingen (waaronder scopieën), calprotectinemetingen en de Luscii PREMs.
 
-Version 0.1.0 · definition [sb-ibd](Binary-sb-ibd.html) · [Group](Group-sb-ibd-group.html) · [Parameters](Parameters-sb-ibd-export.html) · profiles [Procedure](StructureDefinition-sb-ibd-procedure.html), [QuestionnaireResponse](StructureDefinition-sb-ibd-questionnaireresponse.html)
+Version 0.1.0 · definition [sb-ibd](Binary-sb-ibd.html) · [Group](Group-sb-ibd-group.html) · [Parameters](Parameters-sb-ibd-export.html) · profiles [Procedure](StructureDefinition-sb-ibd-procedure.html), [Observation](StructureDefinition-sb-ibd-observation.html), [QuestionnaireResponse](StructureDefinition-sb-ibd-questionnaireresponse.html)
 
 ### Group
 
@@ -49,6 +49,10 @@ The fields requested for the patients in the Group; a field with a filter shows 
 | **Procedure** | `code` | `code` | NZa zorgactiviteit:<br>034620 Diagnostische endoscopie van oesofagus, maag en/of duodenum met behulp van flexibele endoscoop, eventueel inclusief biopten of antroduodenale manometrie.<br>034686 Diagnostische endoscopie van het colon met behulp van flexibele endoscoop, eventueel inclusief biopten, poliepectomie of colonmanometrie.<br>034690 Diagnostische endoscopie alleen van het sigmoïd met behulp van een flexibele endoscoop, inclusief eventuele biopten en poliepectomie.<br>035582 Diagnostische laparoscopie, inclusief eventuele proefexcisie(s) (excl. bij vruchtbaarheidsproblematiek, zie 035583). | [K3.1.2 Scopie](Binary-k312-scopie.html) |
 |  | `performed[x]` | `date` | ≥ 2018-01-01 |  |
 |  | `subject` |  |  |  |
+| **Observation** | `code` | `code` | SNOMED CT:<br>249618009 consistentie van feces | [Consistentie van feces bij IBD](Binary-ibd-feces-consistency.html) |
+|  | `value[x]` |  |  |  |
+|  | `effective[x]` | `date` | ≥ 2018-01-01 |  |
+|  | `subject` |  |  |  |
 | **QuestionnaireResponse** | `questionnaire` | `questionnaire` | [Luscii_PREMs](Questionnaire-2.16.840.1.113883.2.4.3.11.60.124.27.62--20250714064425.html) | [Luscii PREMs](Binary-luscii-prems.html) |
 |  | `authored` | `authored` | ≥ 2018-01-01 |  |
 |  | `item` |  |  |  |
@@ -70,13 +74,16 @@ PUT [base]/Group/sb-ibd-group
 POST [base]/Group/sb-ibd-group/$export
   Prefer: respond-async
 
-  _type       = Procedure,QuestionnaireResponse
+  _type       = Procedure,Observation,QuestionnaireResponse
 
   _typeFilter = Procedure?code=urn:oid:2.16.840.1.113883.2.4.3.27.15.5|034620,urn:oid:2.16.840.1.113883.2.4.3.27.15.5|034686,urn:oid:2.16.840.1.113883.2.4.3.27.15.5|034690,urn:oid:2.16.840.1.113883.2.4.3.27.15.5|035582
                          &date=ge2018-01-01
+  _typeFilter = Observation?code=http://snomed.info/sct|249618009
+                           &date=ge2018-01-01
   _typeFilter = QuestionnaireResponse?questionnaire=http://decor.nictiz.nl/fhir/Questionnaire/2.16.840.1.113883.2.4.3.11.60.124.27.62--20250714064425
                                      &authored=ge2018-01-01
 
   _elements   = Procedure.identifier,Procedure.code,Procedure.performed[x],Procedure.subject,
+                Observation.identifier,Observation.code,Observation.value[x],Observation.effective[x],Observation.subject,
                 QuestionnaireResponse.identifier,QuestionnaireResponse.questionnaire,QuestionnaireResponse.authored,QuestionnaireResponse.item,QuestionnaireResponse.subject
 ```

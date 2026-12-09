@@ -108,3 +108,22 @@ Description: "Share of scopies preceded by a faecal calprotectin measurement."
 * criteria[=].element[+] = "subject"
 * postFilter[+].description = "A calprotectin measurement counts only when it falls within the 90 days up to and including the start of a scopie of the same patient. A date relation between two resources cannot be expressed in a FHIR search."
 * postFilter[=].expression = "Observation.effective >= Procedure.performed.start - 90 days and Observation.effective <= Procedure.performed.start and Observation.subject = Procedure.subject"
+
+Instance: req-ibd-feces-consistency
+InstanceOf: DataRequirementDefinition
+Usage: #definition
+Title: "Consistentie van feces bij IBD"
+Description: "Recorded stool consistency (illustrative example of a local answer value set)."
+* id = "ibd-feces-consistency"
+* version = "0.1.0"
+* title = "Consistentie van feces bij IBD"
+* description = "Vastgelegde consistentie van de ontlasting vanaf 2018, met een gecodeerd antwoord uit de lokale ValueSet FecesConsistentieSan. Voorbeeld."
+* criteria[+].resource = #Observation
+* criteria[=].param[+].name = "code"
+* criteria[=].param[=].coding[+] = $SCT#249618009 "consistentie van feces"
+* criteria[=].param[+].name = "date"
+* criteria[=].param[=].value = "ge2018-01-01"
+* criteria[=].element[+] = "code"
+* criteria[=].element[+] = "value[x]"
+* criteria[=].element[+] = "effective[x]"
+* criteria[=].element[+] = "subject"

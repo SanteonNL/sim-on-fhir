@@ -24,5 +24,6 @@ Description: "Dataset for adult IBD patients."
 
 * requirement[+] = "k312-scopie"
 // * requirement[+] = "k363-calprotectin-before-scopie"
+* requirement[+] = "ibd-feces-consistency"
 * requirement[+] = "luscii-prems"
 

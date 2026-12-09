@@ -7,7 +7,7 @@ Each dataset is exported on its own Group and has its own generated profiles, de
 | Dataset | Version | Data requirements | Group filters | Profiles |
 |---|---|---|---|---|
 | [sb-cva](sb-cva.html) | 0.1.0 | 3 | 2 | [SbCvaObservation](StructureDefinition-sb-cva-observation.html), [SbCvaProcedure](StructureDefinition-sb-cva-procedure.html), [SbCvaQuestionnaireResponse](StructureDefinition-sb-cva-questionnaireresponse.html), [SbCvaPatient](StructureDefinition-sb-cva-patient.html) |
-| [sb-ibd](sb-ibd.html) | 0.1.0 | 2 | 2 | [SbIbdProcedure](StructureDefinition-sb-ibd-procedure.html), [SbIbdQuestionnaireResponse](StructureDefinition-sb-ibd-questionnaireresponse.html) |
+| [sb-ibd](sb-ibd.html) | 0.1.0 | 3 | 2 | [SbIbdProcedure](StructureDefinition-sb-ibd-procedure.html), [SbIbdObservation](StructureDefinition-sb-ibd-observation.html), [SbIbdQuestionnaireResponse](StructureDefinition-sb-ibd-questionnaireresponse.html) |
 
 ### Data requirements in use
 
@@ -16,6 +16,7 @@ Each dataset is exported on its own Group and has its own generated profiles, de
 | [Alcoholgebruik vastgelegd](Binary-alcohol-status-recorded.html) | 0.1.0 | - | _none_ |
 | [Acute CVA-verrichtingen](Binary-cva-acute-procedures.html) | 0.1.0 | - | [sb-cva](sb-cva.html) |
 | [NIHSS bij CVA](Binary-cva-nihss.html) | 0.1.0 | - | [sb-cva](sb-cva.html) |
+| [Consistentie van feces bij IBD](Binary-ibd-feces-consistency.html) | 0.1.0 | - | [sb-ibd](sb-ibd.html) |
 | [K3.1.2 Scopie](Binary-k312-scopie.html) | 0.1.0 | - | [sb-ibd](sb-ibd.html) |
 | [K3.6.3 Calprotectine voor scopie](Binary-k363-calprotectin-before-scopie.html) | 0.1.0 | [K3.1.2 Scopie](Binary-k312-scopie.html) | _none_ |
 | [Luscii PREMs](Binary-luscii-prems.html) | 0.1.0 | - | [sb-cva](sb-cva.html), [sb-ibd](sb-ibd.html) |

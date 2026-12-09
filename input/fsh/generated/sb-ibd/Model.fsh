@@ -52,6 +52,52 @@ Description: "Procedure as exported in dataset sb-ibd: derived from ProcedureSan
 * usedReference 0..0
 
 // ---------------------------------------------------------------------
+// Observation (sb-ibd)
+// ---------------------------------------------------------------------
+
+ValueSet: SbIbdObservationCode
+Id: sb-ibd-observation-code
+Title: "Observation code (sb-ibd)"
+Description: "Every code the data requirements of dataset sb-ibd ask for on Observation: the ObservationDefinition codes and the value sets referenced by its Observation criteria."
+* ^status = #draft
+* ^experimental = false
+* http://snomed.info/sct#249618009 "consistentie van feces"
+
+Invariant: sb-ibd-observation-od-feces-consistency
+Description: "Consistentie van feces: value[x] is a CodeableConcept from feces-consistentie-san"
+Severity: #error
+Expression: "code.coding.where(system='http://snomed.info/sct' and code='249618009').exists() implies (value.ofType(CodeableConcept).exists() and value.ofType(CodeableConcept).memberOf('https://ig.santeon.nl/sim-on-fhir/ValueSet/feces-consistentie-san'))"
+
+Profile: SbIbdObservation
+Parent: ObservationSan
+Id: sb-ibd-observation
+Title: "Observation (sb-ibd)"
+Description: "Observation as exported in dataset sb-ibd: derived from ObservationSan, generated from the data requirements of the dataset. Allowed codes: SbIbdObservationCode. Elements the dataset does not ask for are closed."
+* ^status = #draft
+* code 1..1
+* code from SbIbdObservationCode (required)
+* basedOn 0..0
+* partOf 0..0
+* category 0..0
+* focus 0..0
+* encounter 0..0
+* issued 0..0
+* performer 0..0
+* dataAbsentReason 0..0
+* interpretation 0..0
+* note 0..0
+* bodySite 0..0
+* method 0..0
+* specimen 0..0
+* device 0..0
+* referenceRange 0..0
+* hasMember 0..0
+* derivedFrom 0..0
+* component 0..0
+* value[x] only CodeableConcept
+* obeys sb-ibd-observation-od-feces-consistency
+
+// ---------------------------------------------------------------------
 // QuestionnaireResponse (sb-ibd)
 // ---------------------------------------------------------------------
 

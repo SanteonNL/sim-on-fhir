@@ -15,3 +15,16 @@ Description: "Faecal calprotectin, numeric result in microgram per gram."
 * preferredReportName = "Calprotectine (feces)"
 * permittedDataType = #Quantity
 * quantitativeDetails.unit = $UCUM#ug/g "microgram per gram"
+
+// --- coded result from a local value set (illustrative) ----------------
+Instance: od-feces-consistency
+InstanceOf: ObservationDefinition
+Usage: #definition
+Title: "Consistentie van feces"
+Description: "Consistency of the stool; the answer is a code from the local value set FecesConsistentieSan."
+* category = $ObsCategory#exam
+* code = $SCT#249618009 "consistentie van feces"
+* preferredReportName = "Consistentie van feces"
+* permittedDataType = #CodeableConcept
+// A ValueSet of this repository is referenced by its id (not by a canonical URL).
+* validCodedValueSet.reference = "ValueSet/feces-consistentie-san"
