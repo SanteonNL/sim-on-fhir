@@ -1,6 +1,12 @@
-# Elements that get a value set generated from the definitions, with a required binding
-# in the dataset profiles (input/fsh/generated/<dataset>/Model.fsh). Applies to every dataset.
+# Elements that get value sets generated from the definitions, each with a required binding:
+#   total    one value set over all definitions (input/fsh/valuesets/San<Resource><Element>.fsh),
+#            bound by hand in the SAN profile: `* <element> from San<Resource><Element> (required)`;
+#            the generator stops with that line when it is missing. Not when the SAN profile binds
+#            the element to a list of its own (EpisodeOfCare.status, Observation.code): that list wins.
+#   dataset  one value set per dataset, bound in the dataset profile (generated/<dataset>/Model.fsh);
+#            only for resource types with a dataset profile (not EpisodeOfCare).
 #
+# The total holds every code any definition filters on for the element, used by a dataset or not.
 # Per dataset the value set holds every code that dataset filters on for the element: its
 # data requirements (with the ones they build on), its own includes and its Group
 # requirement, chained filters included (condition:Condition.code counts for Condition.code).
@@ -32,3 +38,6 @@ Condition:
 
 Procedure:
   - code
+
+EpisodeOfCare:
+  - type

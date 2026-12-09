@@ -141,13 +141,14 @@ Draai daarna in deze repository `py -3 _syncDefinitions.py fenix`. Die kopieert 
 
 ## Valuesetbeheer: codes in filters en gegenereerde bindingen
 
-Elke code in een zoekfilter (data requirement, Group-requirement of `include` van een dataset) gaat langs drie niveaus.
+Elke code in een zoekfilter (data requirement, Group-requirement of `include` van een dataset) gaat langs vier niveaus.
 
 | Niveau | Wat het script controleert | Voorbeeld van een fout |
 |---|---|---|
 | 1. Codestelsel | Bestaat de code? Staat er geen systeem bij (`gender=male`), dan leidt het script het systeem af uit de required binding van het element waarop de zoekparameter filtert. Kan dat niet, schrijf dan `systeem\|code` | `gender=maaale` |
-| 2. Bovengrens | Valt de code binnen de required binding van het element in het SAN-profiel (`input/fsh/fhir/`), of anders in nl-core of FHIR R4? Een geketend filter (`condition:Condition.code`) telt voor het doelelement. Een ValueSet die niet lokaal uit te klappen is, wordt gevraagd met `$validate-code` (cache: `terminology-cache/validate-code.json`) | EpisodeOfCare `status=planned`: bestaat, maar zit niet in `SanEpisodeOfCareStatus` |
-| 3. Dataset | Alleen voor de elementen in `input/fsh/definitions/valueset-bindings.yaml`: per dataset een ValueSet met alle codes waarop de dataset filtert, met een required binding in het datasetprofiel | |
+| 2. Bovengrens | Valt de code binnen de required binding van het element in het SAN-profiel (`input/fsh/fhir/`), of anders in nl-core of FHIR R4? Heeft het element een totaal-ValueSet (niveau 3), dan kijkt de toets langs het SAN-profiel naar nl-core of FHIR R4: anders zou de lijst zichzelf toetsen. Een geketend filter (`condition:Condition.code`) telt voor het doelelement. Een ValueSet die niet lokaal uit te klappen is, wordt gevraagd met `$validate-code` (cache: `terminology-cache/validate-code.json`) | EpisodeOfCare `status=planned`: bestaat, maar zit niet in `SanEpisodeOfCareStatus` |
+| 3. Totaal | Alleen voor de elementen in `input/fsh/definitions/valueset-bindings.yaml`: één ValueSet over alle definities heen (`input/fsh/valuesets/San<Resource><Element>.fsh`, bijvoorbeeld `SanEpisodeOfCareType`), met een required binding in het SAN-profiel. Die bindingsregel schrijf je één keer met de hand; ontbreekt hij, dan geeft het script de regel die je moet toevoegen | |
+| 4. Dataset | Voor dezelfde elementen: per dataset een ValueSet met alle codes waarop de dataset filtert, met een required binding in het datasetprofiel. Altijd een deel van de totaal-ValueSet | |
 
 **Een code die ontbreekt.** Valt een filtercode buiten de required binding, dan hangt het gevolg af van wie de ValueSet beheert:
 
@@ -171,12 +172,21 @@ Een binding kan alleen smaller worden dan die van het profiel erboven. Een datas
 
 Een Group-code telt dus alleen mee als de dataset die resource ook exporteert, en alleen als elk exporterend criterium op het element filtert. Een selectiefilter bepaalt dan ook mede wat de export mag bevatten.
 
+**De totaal-ValueSet (niveau 3).** Alle codes waarop een definitie filtert voor het element: data requirements, Group-requirements en `include`s, ook geketende filters (`condition:Condition.code` telt voor `Condition.code`), en ook van definities die (nog) geen dataset gebruikt. Zo komen de DBC-diagnosen uit de Group van sb-ibd en de ICD-10-codes uit de Group van sb-cva samen in `SanConditionCode`. Het Group-filter zelf blijft de codes opsommen: een dataset gebruikt bijna nooit de hele lijst.
+
+- **Een eigen lijst gaat voor.** Bindt het SAN-profiel het element al aan een eigen ValueSet (`EpisodeOfCare.status` aan `SanEpisodeOfCareStatus`, `Observation.code` aan `ObservationCodesSan`), dan komt er geen totaal-ValueSet en geldt de toevoegvraag hierboven.
+- **De binding is required.** Bron-data met een code die geen definitie gebruikt, is ongeldig tegen het SAN-profiel. Exporteert een criterium de resource zonder op het element te filteren, dan waarschuwt het script daarvoor.
+- **Een resource zonder datasetprofiel** (EpisodeOfCare) kan in de yaml; die krijgt alleen de totaal-ValueSet.
+- **Een element uit de yaml halen:** haal ook de bindingsregel uit het SAN-profiel weg. Zolang die er staat, laat het script het bestand staan (met een waarschuwing).
+
 Een element toevoegen aan het beheer:
 
 ```yaml
 Patient:
   - gender
 ```
+
+Bij de eerste run schrijft het script `SanPatientGender.fsh` en stopt het met de regel die in het SAN-profiel moet, hier `* gender from SanPatientGender (required)` in `input/fsh/fhir/PatientSan.fsh`. Zet die erin en draai opnieuw.
 
 ## Wat je doet bij...
 

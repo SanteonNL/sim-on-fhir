@@ -12,6 +12,10 @@ and must move to definitions/):
   input/fsh/valuesets/ObservationCodesSan.fsh
                                      every ObservationDefinition code; the
                                      required binding of ObservationSan.code
+  input/fsh/valuesets/San<Resource><Element>.fsh
+                                     per element in definitions/valueset-bindings.yaml:
+                                     every code any definition filters on; the
+                                     required binding in the SAN profile (by hand)
   input/fsh/generated/<dataset>/Model.fsh
                                      per dataset: one profile per resource type
                                      (parent: the hand-written SAN profile), a value
@@ -1708,8 +1712,13 @@ def fhir_package_dirs():
 #                   a code without system gets the one of the element's required binding
 #   2. upper bound  the code is in the required binding of the element in the SAN profile
 #                   (or, when that does not bind it, in nl-core or FHIR R4)
-#   3. dataset      for the elements in valueset-bindings.yaml: a value set per dataset with
-#                   every code the dataset filters on, bound (required) in its profile
+#   3. total        for the elements in valueset-bindings.yaml: one value set over all definitions
+#                   (input/fsh/valuesets/San<Resource><Element>.fsh), bound by hand (required) in
+#                   the SAN profile; not when the SAN profile binds the element to its own list
+#   4. dataset      for the same elements: a value set per dataset with every code the dataset
+#                   filters on, bound (required) in its profile
+# For an element with a total value set, level 2 looks past the SAN profile (whose binding is
+# the total itself) to its parent: nl-core or FHIR R4.
 # ---------------------------------------------------------------------------
 BINDINGS_FILE = DEF_DIR / "valueset-bindings.yaml"
 VALIDATE_CODE_CACHE = "validate-code.json"  # in terminology-cache/
@@ -1746,7 +1755,9 @@ def core_element_types(rt, path):
 
 def load_binding_config():
     """{resource type: [element, ...]} from valueset-bindings.yaml: the elements that get a value set
-    generated from the filters of each dataset, with a required binding in its profile."""
+    generated from the filters of all definitions (bound in the SAN profile) and of each dataset
+    (bound in its profile). A resource type without a generated dataset profile (EpisodeOfCare)
+    only gets the total value set."""
     if not BINDINGS_FILE.exists():
         return {}
     out, cur = {}, None
@@ -1766,11 +1777,10 @@ def load_binding_config():
                                   f"(expected '<Resource>:' or '  - <element>')")
     _core_search_params()
     for rt, els in out.items():
-        if rt not in RESOURCES:
-            raise DefinitionError(f"{BINDINGS_FILE.name}: {rt} has no generated profile "
-                                  f"(supported: {', '.join(RESOURCES)})")
+        if not (CORE_PACKAGE / f"StructureDefinition-{rt}.json").exists():
+            raise DefinitionError(f"{BINDINGS_FILE.name}: {rt} is not a FHIR R4 resource type")
         for el in els:
-            if el not in RESOURCES[rt]["elements"]:
+            if not core_element_types(rt, el):
                 raise DefinitionError(f"{BINDINGS_FILE.name}: '{el}' is not a top-level element of {rt}")
             if not core_element_types(rt, el) & CODED_TYPES:
                 raise DefinitionError(f"{BINDINGS_FILE.name}: {rt}.{el} is not coded "
@@ -1786,16 +1796,15 @@ class Bounds:
     """The binding of an element as the dataset profiles inherit it: the hand-written SAN profile
     (input/fsh/fhir/), else its parents in the FHIR packages (nl-core, FHIR R4)."""
 
-    def __init__(self, defs, vsets, package_dirs):
+    def __init__(self, defs, vsets, package_dirs, totals=()):
         import _terminology as T
         self.defs, self.vsets = defs, vsets
         self.sds = T.package_resources(package_dirs, "StructureDefinition")
+        self.totals = set(totals)  # (rt, element) whose SAN binding is the generated total: look past it
         self._cache = {}
 
     def san_profile(self, rt):
-        profiles = [p for p in self.defs["profile"].values() if p.get("type") == rt]
-        want = RESOURCES.get(rt, {}).get("base", f"{rt}San")
-        return next((p for p in profiles if p.get("name") == want), profiles[0] if profiles else None)
+        return san_profile(self.defs, rt)
 
     def binding(self, rt, path):
         """(value set canonical, strength, profile name) of the element, or None when it is not bound."""
@@ -1810,7 +1819,7 @@ class Bounds:
         parent = f"http://hl7.org/fhir/StructureDefinition/{rt}"
         if san:
             for e in san.get("differential", {}).get("element", []):
-                if e.get("id") == eid and e.get("binding", {}).get("valueSet"):
+                if e.get("id") == eid and e.get("binding", {}).get("valueSet") and (rt, path) not in self.totals:
                     return e["binding"]["valueSet"], e["binding"]["strength"], san["name"]
             parent = san.get("baseDefinition", parent)
         for _ in range(10):  # up the parents until a snapshot (which is complete) has been read
@@ -1848,6 +1857,13 @@ class Bounds:
         if system is None:
             system, _ = self.derive(t["rt"], t["path"])
         return system, code
+
+
+def san_profile(defs, rt):
+    """The hand-written SAN profile (input/fsh/fhir/) of a resource type, or None."""
+    profiles = [p for p in defs["profile"].values() if p.get("type") == rt]
+    want = RESOURCES.get(rt, {}).get("base", f"{rt}San")
+    return next((p for p in profiles if p.get("name") == want), profiles[0] if profiles else None)
 
 
 def filter_owners(defs):
@@ -1937,6 +1953,123 @@ def observation_codes_vs(defs, canonical):
             "compose": {"include": [{"system": s, "concept": cs} for s, cs in by_system.items()]}}
 
 
+def param_codes(spec, t, p, res, bounds):
+    """Add what one token filter selects on its element to spec (lists ods, codes, isa, vss):
+    {od:x.code} the code of the ObservationDefinition, {vs:..} and :in a value set, :below the code
+    and everything below it (is-a), else the code itself (its system derived when not written)."""
+    def add(lst, x):
+        if x not in lst:
+            lst.append(x)
+    for kind, body in REF.findall(p["value"]):
+        if kind == "od":
+            res.od(body.split(".")[0])
+            add(spec["ods"], body.split(".")[0])
+        elif kind == "vs":
+            res.vs_url(body)
+            add(spec["vss"], body)
+    for tok in REF.sub("", p["value"]).split(","):
+        tok = tok.strip()
+        if not tok:
+            continue
+        if t["modifier"] == "in":
+            if is_url(tok):
+                add(spec["vss"], tok)
+            continue
+        system, code = bounds.split(t, tok)
+        add(spec["isa" if t["modifier"] == "below" else "codes"], (system, code))
+
+
+def total_vs_name(rt, el):
+    return f"San{rt}{pascal(el)}"
+
+
+def total_vs_id(rt, el):
+    return f"san-{rt.lower()}-{el.lower()}"
+
+
+def total_elements(defs, config, canonical):
+    """{(rt, element): dict(name, id, url, profile, file, bound)} for the elements of
+    valueset-bindings.yaml that get a total value set. Not for an element that the SAN profile binds
+    to a list of its own (e.g. EpisodeOfCare.status to SanEpisodeOfCareStatus, Observation.code to
+    ObservationCodesSan): the hand-maintained list wins. bound: the SAN profile already binds it to
+    the total value set."""
+    out = {}
+    for rt, els in config.items():
+        san = san_profile(defs, rt)
+        if san is None:
+            raise DefinitionError(f"{BINDINGS_FILE.name}: {rt} has no SAN profile in input/fsh/fhir/ "
+                                  f"to bind its value sets in")
+        for el in els:
+            url = f"{canonical}/ValueSet/{total_vs_id(rt, el)}"
+            own = next((e["binding"]["valueSet"] for e in san.get("differential", {}).get("element", [])
+                        if e.get("id") == f"{rt}.{el}" and e.get("binding", {}).get("valueSet")), None)
+            if own and unpinned(own) != url:
+                continue
+            out[(rt, el)] = dict(name=total_vs_name(rt, el), id=total_vs_id(rt, el), url=url, profile=san["name"],
+                                 file=defs["fsh_file"].get(san["id"], "input/fsh/fhir/"), bound=bool(own))
+    return out
+
+
+def derive_totals(defs, res, totals, bounds):
+    """What each total value set holds: every code that any definition filters on for the element
+    (data requirements, Group requirements, dataset includes; chained filters included), whether or
+    not a dataset uses the definition. Returns ({(rt, el): spec}, warnings)."""
+    specs = {k: dict(ods=[], codes=[], isa=[], vss=[]) for k in totals}
+    groups = {d.get("group") for d in defs["dataset"].values()}
+    open_ = {k: [] for k in totals}
+    for owner_, criteria in filter_owners(defs):
+        exported = owner_ref(owner_)[1] not in groups  # a Group requirement selects, it does not export
+        for c in criteria:
+            targeted = set()
+            for p in c.get("param", []):
+                t = token_target(c["resource"], p["name"])
+                if not t or (t["rt"], t["path"]) not in specs:
+                    continue
+                if not t["chained"]:
+                    targeted.add(t["path"])
+                if t["modifier"] in UNBOUNDABLE:
+                    continue
+                param_codes(specs[(t["rt"], t["path"])], t, p, res, bounds)
+            for (rt, el) in totals:
+                if exported and c["resource"] == rt and el not in targeted:
+                    open_[(rt, el)].append(owner_)
+    warnings = []
+    for (rt, el), who in open_.items():
+        if who and any(specs[(rt, el)].values()):
+            t = totals[(rt, el)]
+            warnings.append(f"{', '.join(who)} take(s) every {rt}.{el}, but {t['profile']} binds {rt}.{el} to "
+                            f"{t['name']} (required): data with another code is invalid against {t['profile']}")
+    return specs, warnings
+
+
+def gen_total_vs(res, rt, el, t, spec):
+    title = f"{rt} {el} (SAN)"
+    desc = (f"Alle {rt}.{el}-codes waarop de definities filteren, over alle datasets heen: data requirements, "
+            f"Group-requirements en includes. De required binding van {rt}.{el} in {t['profile']}.")
+    L = [f"// {HEADER}", "", f"ValueSet: {t['name']}", f"Id: {t['id']}", f"Title: {q(title)}",
+         f"Description: {q(desc)}", "* ^status = #draft", "* ^experimental = false"]
+    for o in spec["ods"]:
+        for c in res.od(o)["code"]["coding"]:
+            L.append(f"* {c['system']}#{c['code']} {q(c.get('display', c['code']))}")
+    for system, code in spec["codes"]:
+        d = res.defs["display"].get((system, code))
+        L.append(f"* {system}#{code}" + (f" {q(d)}" if d else ""))
+    for system, code in spec["isa"]:
+        L.append(f"* include codes from system {system} where concept is-a #{code}")
+    for v in spec["vss"]:
+        L.append(f"* include codes from valueset {res.vs_url(v)}")
+    return "\n".join(L) + "\n"
+
+
+def is_generated_file(rel):
+    """Whether an FSH file (relative to input/fsh/) is written by this generator."""
+    f = FSH_DIR / rel
+    try:
+        return f.read_text(encoding="utf-8").startswith(f"// {HEADER}")
+    except OSError:
+        return False
+
+
 def derive_bindings(defs, res, ds, model, config, bounds):
     """Per resource of the dataset's model and element of valueset-bindings.yaml: what its generated
     value set holds (m['bindings'][element] = dict(ods, codes, isa, vss)). Returns warnings.
@@ -1969,23 +2102,7 @@ def derive_bindings(defs, res, ds, model, config, bounds):
             if t["modifier"] in UNBOUNDABLE:
                 add(spec["unbound"], f"{who} ({p['name']})")
                 continue
-            for kind, body in REF.findall(p["value"]):
-                if kind == "od":
-                    res.od(body.split(".")[0])
-                    add(spec["ods"], body.split(".")[0])
-                elif kind == "vs":
-                    res.vs_url(body)
-                    add(spec["vss"], body)
-            for tok in REF.sub("", p["value"]).split(","):
-                tok = tok.strip()
-                if not tok:
-                    continue
-                if t["modifier"] == "in":
-                    if is_url(tok):
-                        add(spec["vss"], tok)
-                    continue
-                system, code = bounds.split(t, tok)
-                add(spec["isa" if t["modifier"] == "below" else "codes"], (system, code))
+            param_codes(spec, t, p, res, bounds)
         if exported:
             for el in config.get(c["resource"], []):
                 spec = specs.get((c["resource"], el))
@@ -2008,7 +2125,7 @@ def derive_bindings(defs, res, ds, model, config, bounds):
     return warnings
 
 
-def check_terminology(defs, res, offline=False, strict=False):
+def check_terminology(defs, res, offline=False, strict=False, totals=()):
     """Validate every code of the definitions against its code system (_terminology.py) and every code
     of a search filter against the required binding of its element (upper bound).
     Returns the Bounds.
@@ -2020,7 +2137,7 @@ def check_terminology(defs, res, offline=False, strict=False):
     pkgs = fhir_package_dirs()
     local = list(defs["vs"].values()) + [observation_codes_vs(defs, res.canonical)]
     vsets = T.ValueSets(local, pkgs, res.reg, CACHE_DIR / VALIDATE_CODE_CACHE, offline)
-    bounds = Bounds(defs, vsets, pkgs)
+    bounds = Bounds(defs, vsets, pkgs, totals)
     fcodes, errors = filter_codes(defs, bounds)
     items = T.collect(defs, fcodes)
     try:
@@ -2076,7 +2193,8 @@ def editable_vs(defs, res, url):
         return "od", None
     for vs_id, vs in defs["vs"].items():
         loc = defs["loc"].get(("vs", vs_id))
-        if unpinned(vs.get("url", "")) == u and loc and not loc[0].startswith("generated/") and loc[1]:
+        if (unpinned(vs.get("url", "")) == u and loc and not loc[0].startswith("generated/") and loc[1]
+                and not is_generated_file(loc[0])):  # a total value set is rebuilt from the filters
             return "vs", vs_id
     return None
 
@@ -2225,9 +2343,26 @@ def run():
 
 def generate(defs, reg, offline, strict, today):
     res = Resolver(defs, reg, fhir_package_dirs())
-    # before the models: fills in missing displays
-    bounds = check_terminology(defs, res, offline, strict)
     config = load_binding_config()
+    totals = total_elements(defs, config, res.canonical)
+    # before the models: fills in missing displays
+    bounds = check_terminology(defs, res, offline, strict, totals)
+    total_specs, warns = derive_totals(defs, res, totals, bounds)
+    for w in warns:
+        print(f"  WARNING  {w}")
+    total_files = {k: FSH_DIR / "valuesets" / f"{t['name']}.fsh" for k, t in totals.items() if any(total_specs[k].values())}
+    unbound = [t for k, t in totals.items() if k in total_files and not t["bound"]]
+    empty = [t for k, t in totals.items() if k not in total_files and t["bound"]]
+    if empty:
+        raise DefinitionError("no definition filters on " + ", ".join(
+            f"{t['name']} ({t['profile']})" for t in empty) + ": remove the binding line, or the element "
+            f"from {BINDINGS_FILE.name}")
+    if unbound:
+        if not today:  # write them, so the binding line can refer to them
+            for k, f in total_files.items():
+                write(f, gen_total_vs(res, *k, totals[k], total_specs[k]))
+        lines = [f"  input/fsh/{t['file']}:  * {k[1]} from {t['name']} (required)" for k, t in totals.items() if t in unbound]
+        raise DefinitionError("bind the total value set(s) in the SAN profile, then run again:\n" + "\n".join(lines))
     models = {ds["id"]: derive_model(defs, res, ds) for ds in defs["dataset"].values()}
     for ds in defs["dataset"].values():
         for w in derive_bindings(defs, res, ds, models[ds["id"]], config, bounds):
@@ -2255,6 +2390,19 @@ def generate(defs, reg, offline, strict, today):
     # generated/ belongs to the generator, so files of datasets that no longer exist are removed.
     keep = set()
     write(FSH_DIR / "valuesets" / f"{OBSERVATION_CODES[0]}.fsh", gen_observation_codes(defs))
+    for k, f in total_files.items():
+        write(f, gen_total_vs(res, *k, totals[k], total_specs[k]))
+    bound_urls = {unpinned(e["binding"]["valueSet"]): p["name"] for p in defs["profile"].values()
+                  for e in p.get("differential", {}).get("element", []) if e.get("binding", {}).get("valueSet")}
+    for f in sorted((FSH_DIR / "valuesets").glob("San*.fsh")):  # total value sets no longer configured
+        if f not in total_files.values() and is_generated_file(f.relative_to(FSH_DIR)):
+            url = f"{res.canonical}/ValueSet/" + re.search(r"^Id:\s*(\S+)", f.read_text(encoding="utf-8"), re.M).group(1)
+            if url in bound_urls:  # removing it would break the profile that still binds it
+                print(f"  WARNING  {f.relative_to(ROOT)} is no longer in {BINDINGS_FILE.name}, but {bound_urls[url]} "
+                      f"still binds it: remove that binding line, then the file is removed")
+                continue
+            f.unlink()
+            print(f"  removed {f.relative_to(ROOT)}")
     for ds in defs["dataset"].values():
         d = GEN_DIR / ds["id"]
         write(d / "Model.fsh", gen_model_fsh(defs, res, ds["id"], models[ds["id"]]))

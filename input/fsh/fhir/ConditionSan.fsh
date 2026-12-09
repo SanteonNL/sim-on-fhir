@@ -8,6 +8,7 @@ Description: "Generiek Santeon-profiel voor aandoeningen en diagnoses, gebaseerd
 * identifier 0..* MS
 * identifier.value 1..1
 * code 1..1 MS
+* code from SanConditionCode (required)
 * code.coding 1..*
 * code.coding.system 1..1
 * code.coding.code 1..1

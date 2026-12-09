@@ -12,6 +12,7 @@ Description: "Generiek Santeon-profiel voor zorgepisodes (SIMDBC), gebaseerd op 
 * status ^short = "Afgeleid uit DBCgeldig en DBCSluitingsDatum"
 * status ^comment = "Geldig = false -> entered-in-error; Geldig = true zonder SluitingsDatum -> active; Geldig = true met SluitingsDatum -> finished."
 * type 0..* MS
+* type from SanEpisodeOfCareType (required)
 * patient 1..1 MS
 * patient only Reference(PatientSan)
 * diagnosis 0..* MS
