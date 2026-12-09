@@ -1,14 +1,16 @@
 // =====================================================================
-// sb-cva.fsh
+// datasets/sb-cva/sb-cva.fsh
 // The sb-cva dataset (small example, based on HipsETL dataset_sb-cva.yaml):
-// a reference to its Group requirement (in DataRequirements.fsh) and the data requirements whose data it releases.
+// a reference to its Group requirement and the data requirements whose data
+// it releases.
 //
 // Compared with sb-ibd it shows:
 // - its own Group requirement (stroke diagnoses instead of IBD DBCs);
-// - its own data requirements (NIHSS, acute CVA procedures);
+// - its own data requirements (NIHSS, acute CVA procedures), in
+//   datasets/sb-cva/DataRequirements.fsh;
 // - a shared data requirement (luscii-prems), defined once in
-//   DataRequirements.fsh and used by sb-ibd as well.
-// Generated from this file: the Group sb-cva-cohort, the Parameters
+//   input/fsh/definitions/DataRequirements.fsh and used by sb-ibd as well.
+// Generated from this folder: the Group sb-cva-group, the Parameters
 // sb-cva-export, the profiles SbCvaPatient, SbCvaObservation,
 // SbCvaProcedure and SbCvaQuestionnaireResponse, and the page sb-cva.html.
 // =====================================================================

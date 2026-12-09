@@ -32,10 +32,10 @@ Because the dataset profile derives from the SAN profile, every exported resourc
 
 ## Definition source
 
-ObservationDefinitions and ValueSets describe measurements and terminology. They are managed as FSH files next to each other, separate from the IG model, and referenced from data requirements by id. In this IG they live in `input/fsh/definitions/` as a stand-in for a separate definition package.
+ObservationDefinitions and ValueSets describe measurements and terminology. They are managed as FSH files next to each other, separate from the IG model, and referenced from data requirements by id. In this IG they live in `input/fsh/definitions/` (generic) and `input/fsh/datasets/<id>/` (used by one dataset only) as a stand-in for a separate definition package.
 
 - An **ObservationDefinition** is the single source for a measurement's code, value type, unit and permitted answers. A panel (blood pressure) lists its components through the [ODComponent](StructureDefinition-od-component.html) extension, because R4 has no component element on ObservationDefinition.
-- A **ValueSet** carries the terminology for cohorts and for coded answers.
+- A **ValueSet** carries the terminology for Groups and for coded answers.
 
 R4 ObservationDefinition has no canonical URL or version. It is identified by its `id` within the definition source, and versioned together with it.
 
@@ -55,7 +55,7 @@ Parameter values may reference the definition source:
 
 `{placeholders}` such as `{period.start}` are filled in by the exporter at run time.
 
-**Dates relative to the export day** use `{today}` with an optional offset in days, months or years: `{today}`, `{today-18y}`, `{today-90d}`, `{today+3m}`. A cohort that needs "18 years or older at delivery" is written `birthdate=le{today-18y}`. The exporter replaces the placeholder by a concrete date when it sends the request, so the query on the server is an ordinary FHIR search (`birthdate=le2008-10-06`). `py -3 _generateFromDefinitions.py --today 2026-10-06` prints every request of every dataset with the dates filled in, to check them.
+**Dates relative to the export day** use `{today}` with an optional offset in days, months or years: `{today}`, `{today-18y}`, `{today-90d}`, `{today+3m}`. A Group that needs "18 years or older at delivery" is written `birthdate=le{today-18y}`. The exporter replaces the placeholder by a concrete date when it sends the request, so the query on the server is an ordinary FHIR search (`birthdate=le2008-10-06`). `py -3 _generateFromDefinitions.py --today 2026-10-06` prints every request of every dataset with the dates filled in, to check them.
 
 **Codes roll up.** Criteria on the same resource that differ only in their code become one `_typeFilter` with a comma-separated list of codes, for example `Observation?code=http://loinc.org|38445-3,http://snomed.info/sct|228273003&date=ge2018-01-01`.
 
@@ -82,9 +82,9 @@ The pinned version is downloaded into `input/resources/` (from `https://decor.ni
 
 FHIR has no standard search parameter on the questions in a response, so a requirement selects whole questionnaires. When only some questions are needed, state that in a `postFilter` on `item.linkId`.
 
-### Codes inline in a cohort or criterion
+### Codes inline in a Group or criterion
 
-A cohort that only needs two or three codes does not need a ValueSet. List them as literal tokens, for example `type=https://declaratie.nza.nl/zorgtype|11,https://declaratie.nza.nl/zorgtype|21`. They are passed through unchanged to the Group `member-filter` and shown on the dataset page. Literal codes on a `code` parameter of a requirement criterion are also added to the dataset's generated code value set, so its profile accepts them.
+A Group that only needs two or three codes does not need a ValueSet. List them as literal tokens, for example `type=https://declaratie.nza.nl/zorgtype|11,https://declaratie.nza.nl/zorgtype|21`. They are passed through unchanged to the Group `member-filter` and shown on the dataset page. Literal codes on a `code` parameter of a requirement criterion are also added to the dataset's generated code value set, so its profile accepts them.
 
 For readability, a parameter can list its codes as `coding` instead of `value`, one per line with its display:
 
@@ -125,7 +125,7 @@ Loose codes do not each need a ValueSet. All codes a dataset's requirements defi
 
 ## Datasets
 
-A [DatasetDefinition](StructureDefinition-dataset-definition.html) describes one export: the **cohort** (criteria that become the Group's `member-filter` extensions, plus cohort logic no search can express) and the **data requirements** whose data the export releases. Its `id` (for example `sb-ibd`) prefixes everything generated for it. See [Datasets](datasets.html) for the datasets and their profiles.
+A [DatasetDefinition](StructureDefinition-dataset-definition.html) describes one export: the **Group** (a Group requirement whose criteria become the Group's `member-filter` extensions, plus Group logic no search can express) and the **data requirements** whose data the export releases. Its `id` (for example `sb-ibd`) prefixes everything generated for it. See [Datasets](datasets.html) for the datasets and their profiles.
 
 ## What is generated
 
@@ -134,7 +134,7 @@ A [DatasetDefinition](StructureDefinition-dataset-definition.html) describes one
 | Output | Content |
 |---|---|
 | `Model.fsh` | per dataset, per resource type: a code ValueSet (`SbIbdObservationCode`) and a profile (`SbIbdObservation`) whose parent is the SAN profile, that binds `code` to the value set, closes every element the dataset does not ask for, and carries one invariant per ObservationDefinition |
-| `Exports.fsh` | per dataset: a `Group` with the cohort as `member-filter`s, and a `Parameters` with `_type`, `_typeFilter`, `_elements` |
+| `Exports.fsh` | per dataset: a `Group` with the Group requirement as `member-filter`s, and a `Parameters` with `_type`, `_typeFilter`, `_elements` |
 | `datasets.md`, `<dataset-id>.md` | the readable pages |
 
 It also prints a **warning** for every element a dataset asks for that its SAN profile closes, and for every resource type that has no SAN profile.
@@ -159,11 +159,11 @@ Not everything a dataset releases belongs to a data requirement. The Patient mod
 * include[=].element[+] = "birthDate"
 ```
 
-Included data joins the export request (`_type`, `_typeFilter`, `_elements`) and the dataset's profiles exactly like a requirement criterion, so the generated profile for that resource accepts the elements listed and closes the rest. The age limit that decides who is in the Group stays in the `cohort`; `include` is about what is released.
+Included data joins the export request (`_type`, `_typeFilter`, `_elements`) and the dataset's profiles exactly like a requirement criterion, so the generated profile for that resource accepts the elements listed and closes the rest. The age limit that decides who is in the Group stays in the Group requirement (`group`); `include` is about what is released.
 
 ## Exporting a dataset
 
-A dataset is exported with a sequence of ordinary FHIR requests, not one call: create the cohort Group, wait until it exists, start `$export` on it with the generated Parameters, wait, download. A Bundle cannot carry this, because `$export` is asynchronous. Each dataset page lists the sequence for its own Group and Parameters. A server such as FENIX can run the sequence behind a single call of its own; that is an implementation choice and not part of the IG.
+A dataset is exported with a sequence of ordinary FHIR requests, not one call: create the Group, wait until it exists, start `$export` on it with the generated Parameters, wait, download. A Bundle cannot carry this, because `$export` is asynchronous. Each dataset page lists the sequence for its own Group and Parameters. A server such as FENIX can run the sequence behind a single call of its own; that is an implementation choice and not part of the IG.
 
 ## Relation to the other layers
 

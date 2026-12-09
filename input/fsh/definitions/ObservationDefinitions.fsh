@@ -1,41 +1,18 @@
 // =====================================================================
 // ObservationDefinitions.fsh
-// One ObservationDefinition per measurement. These are the single source
-// for code, value type, unit and permitted answers; the generated
-// observation profile derives one invariant from each of them.
-// Their codes together form the generated ValueSet ObservationCodesSan
-// (input/fsh/valuesets/ObservationCodesSan.fsh), bound to ObservationSan.code.
+// Generic measurements: one ObservationDefinition per measurement, shared by
+// several datasets or not (yet) used by any. These are the single source for
+// code, value type, unit and permitted answers; the generated observation
+// profile derives one invariant from each of them. The codes of all
+// ObservationDefinitions, generic and per dataset, together form the generated
+// ValueSet ObservationCodesSan (input/fsh/ValueSets/ObservationCodesSan.fsh),
+// bound to ObservationSan.code.
+//
+// Measurements that only one dataset uses live in
+// input/fsh/datasets/<dataset>/ObservationDefinitions.fsh. When a second
+// dataset uses one of those, the generator warns that it must move here.
+// Aliases: Aliases.fsh.
 // =====================================================================
-
-Alias: $LOINC = http://loinc.org
-Alias: $SCT = http://snomed.info/sct
-Alias: $UCUM = http://unitsofmeasure.org
-Alias: $ObsCategory = http://terminology.hl7.org/CodeSystem/observation-category
-
-
-// --- quantity result -------------------------------------------------
-Instance: od-calprotectin
-InstanceOf: ObservationDefinition
-Usage: #definition
-Title: "Calprotectine (feces)"
-Description: "Faecal calprotectin, numeric result in microgram per gram."
-* category = $ObsCategory#laboratory
-* code = $LOINC#38445-3 "Calprotectin [Mass/volume] in Stool"
-* preferredReportName = "Calprotectine (feces)"
-* permittedDataType = #Quantity
-* quantitativeDetails.unit = $UCUM#ug/g "microgram per gram"
-
-
-Instance: od-nihss-total
-InstanceOf: ObservationDefinition
-Usage: #definition
-Title: "NIHSS totaalscore"
-Description: "Total score of the NIH Stroke Scale (0-42), a score without unit."
-* category = $ObsCategory#survey
-* code = $LOINC#72089-6 "Total score NIH Stroke Scale"
-* preferredReportName = "NIHSS totaalscore"
-* permittedDataType = #Quantity
-* quantitativeDetails.unit = $UCUM#{score} "score"
 
 
 // --- coded result ----------------------------------------------------

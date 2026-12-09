@@ -98,7 +98,7 @@ Applies to a birth date. Birth dates that imply an age outside the given range a
 | `maxAge` | `1..1` | Upper age bound in years |
 | `exceptionReason` | `0..1` | Required when overriding the standard range for a dataset |
 
-The standard range is 18–85. A dataset that needs a different range must state why, through `exceptionReason` — for example a stroke (CVA) cohort extending the upper bound to 91, or a maternity cohort lowering the minimum to 0.
+The standard range is 18–85. A dataset that needs a different range must state why, through `exceptionReason` — for example a stroke (CVA) Group extending the upper bound to 91, or a maternity Group lowering the minimum to 0.
 
 ```json
 {
@@ -106,7 +106,7 @@ The standard range is 18–85. A dataset that needs a different range must state
   "action": "clamp-age",
   "minAge": 0,
   "maxAge": 91,
-  "exceptionReason": "CVA dataset; stroke cohort requires extended upper age bound"
+  "exceptionReason": "CVA dataset; stroke Group requires extended upper age bound"
 }
 ```
 
@@ -181,7 +181,7 @@ de-identification:
       action: "clamp-age"
       minAge: 0
       maxAge: 45
-      exceptionReason: "Maternity cohort; includes newborns and excludes patients over 45"
+      exceptionReason: "Maternity Group; includes newborns and excludes patients over 45"
 ```
 
 Here the maternity export keeps everything from the standard set — the hash rules, the date shift, the first-of-month flooring — and changes only the age clamp, from 18–85 to 0–45. Every other rule is inherited untouched.
@@ -194,7 +194,7 @@ The base and the overrides are merged, by path and action, into a single **effec
 Standard ruleset (base)            Per-export overrides
 santeon-default v0.1.0             geboortezorg-2024
   Patient.id → hash                  Patient.birthDate → clamp 0–45
-  Patient.identifier → hash            (exceptionReason: maternity cohort)
+  Patient.identifier → hash            (exceptionReason: maternity Group)
   **.ofType(date) → shift 15
   Patient.birthDate → first-of-month
   Patient.birthDate → clamp 18–85
@@ -405,7 +405,7 @@ Only `hash` carries a reversal requirement. For every other transformed field, t
 
 **`shift`.** The per-patient offset is derived deterministically from the seed and a linking identifier (see the construction below) so that, within one export, all of one patient's dates move by the same amount — preserving intervals — while varying across patients and across runs. That determinism exists to make the *forward* shift consistent, not to make the shift invertible; the offset is never exported, stored, or looked up, and this IG does not standardise or require a way to recompute it. Unlike `clamp-age` and `first-of-month`, a shifted date is not inherently lossy — in principle, whoever holds the key and can reconstruct `(seed, linkId)` could recompute the offset and subtract it back out — but the IG places no weight on that possibility: the normative path to a patient's true date is the EPD lookup above, exactly as for every other field.
 
-**`clamp-age` and `first-of-month`.** These are lossy generalisations, not transformations, and here inversion genuinely is impossible, key or no key. `first-of-month` discards the day of the month entirely — `2024-03-22` and `2024-03-09` both become `2024-03-01`, and nothing in the output distinguishes them. `clamp-age` discards precision only for birth dates *outside* the configured range, replacing them with the boundary — every source birth date implying an age above `maxAge` (or below `minAge`) collapses to the same boundary value. No amount of computation recovers a value that was discarded rather than transformed. This is not a gap: the export was never meant to carry enough information to reconstruct itself, only what the stated analytical purpose requires (an age band, a cohort month), while the EPD remains the source of truth for anything more precise.
+**`clamp-age` and `first-of-month`.** These are lossy generalisations, not transformations, and here inversion genuinely is impossible, key or no key. `first-of-month` discards the day of the month entirely — `2024-03-22` and `2024-03-09` both become `2024-03-01`, and nothing in the output distinguishes them. `clamp-age` discards precision only for birth dates *outside* the configured range, replacing them with the boundary — every source birth date implying an age above `maxAge` (or below `minAge`) collapses to the same boundary value. No amount of computation recovers a value that was discarded rather than transformed. This is not a gap: the export was never meant to carry enough information to reconstruct itself, only what the stated analytical purpose requires (an age band, the month of inclusion in the Group), while the EPD remains the source of truth for anything more precise.
 
 `none` needs no reversal at all — the exported value already is the source value.
 

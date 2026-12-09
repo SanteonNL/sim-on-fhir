@@ -121,11 +121,11 @@ Naming follows the HL7 Europe / EHDS conventions: logical models are `<Family><N
 
 ```
 input/fsh/
-├── sim/               SIM logical models (SIMPatient, SIMVerrichting, ...) and the IBD dataset/cohort models
+├── sim/               SIM logical models (SIMPatient, SIMVerrichting, ...) and the IBD dataset/Group models
 ├── fhir/              FHIR profiles (ObservationSan, ProcedureSan, ...), extensions, concept maps
 ├── valuesets/         value sets
-├── datasets/          one file per dataset (sb-ibd.fsh): cohort + the data requirements it releases
-├── definitions/       ObservationDefinitions, data requirements, the definition models, external-definitions.yaml
+├── datasets/          one folder per dataset (sb-ibd/): the dataset, its Group requirement and the definitions only it uses
+├── definitions/       generic ObservationDefinitions and data requirements, aliases, the definition models, external-definitions.yaml
 ├── deidentification/  de-identification ruleset model and standard ruleset
 └── generated/         written by _generateFromDefinitions.py, never edited
 ```
@@ -155,15 +155,19 @@ If the field must also be exported, a dataset must ask for it in a data requirem
 
 ## When you change a data requirement, dataset or measurement definition
 
-The profiles per dataset (sb-ibd, sb-copd, ...) are derived from definitions, not written per measurement. Edit the definitions in [input/fsh/definitions/](input/fsh/definitions/):
+The profiles per dataset (sb-ibd, sb-copd, ...) are derived from definitions, not written per measurement. Definitions are either generic, in [input/fsh/definitions/](input/fsh/definitions/), or belong to one dataset, in [input/fsh/datasets/&lt;id&gt;/](input/fsh/datasets/):
 
 | File | Contains |
 |------|----------|
-| `ObservationDefinitions.fsh` | one ObservationDefinition per measurement (code, value type, unit, answers) |
-| `ValueSets.fsh` | terminology for cohorts and coded answers |
-| `DataRequirements.fsh` | data requirements (for a KPI, a questionnaire, ...): resource + FHIR search parameters + elements, post-query filters |
-| `../datasets/<id>.fsh` | one file per dataset (in `input/fsh/datasets/`): cohort + the data requirements it releases |
-| `DefinitionModels.fsh` | the `DataRequirementDefinition` / `DatasetDefinition` logical models |
+| `definitions/ObservationDefinitions.fsh` | generic measurements: one ObservationDefinition per measurement (code, value type, unit, answers) |
+| `definitions/DataRequirements.fsh` | generic data requirements (for a KPI, a questionnaire, ...): resource + FHIR search parameters + elements, post-query filters |
+| `definitions/Aliases.fsh` | the code system aliases of all definitions |
+| `definitions/DefinitionModels.fsh` | the `DataRequirementDefinition` / `DatasetDefinition` logical models |
+| `datasets/<id>/<id>.fsh` | the dataset: its Group requirement + the data requirements it releases |
+| `datasets/<id>/DataRequirements.fsh` | the Group requirement and the data requirements only this dataset uses |
+| `datasets/<id>/ObservationDefinitions.fsh` | the measurements only this dataset uses |
+
+A dataset may use a definition from another dataset's folder, but the generator then warns that it is shared and must move to `input/fsh/definitions/`. The generator finds definitions by their resource type, not by their file, so moving one changes no output.
 
 ValueSets and Questionnaires maintained in ART-DECOR, on the NTS or on another FHIR server are not copied into the repository. They are registered in `external-definitions.yaml` with their `type`, `source` (`decor`, `nts` or `fhir`) and a pinned version, and referenced as `{vs:<key>}` or `{q:<key>}`:
 

@@ -1,8 +1,11 @@
 // =====================================================================
-// sb-ibd.fsh
-// The sb-ibd dataset: a reference to its Group requirement (in DataRequirements.fsh) and the data requirements whose data it
-// releases. One file per dataset in this folder; each dataset becomes one
-// export on one Group. Generated from this file: the Group <id>-cohort, the
+// datasets/sb-ibd/sb-ibd.fsh
+// The sb-ibd dataset: a reference to its Group requirement and the data
+// requirements whose data it releases. One folder per dataset in
+// input/fsh/datasets/: <id>.fsh (the DatasetDefinition), DataRequirements.fsh
+// and ObservationDefinitions.fsh (what only this dataset uses). Generic
+// definitions live in input/fsh/definitions/. Each dataset becomes one
+// export on one Group. Generated from this folder: the Group <id>-group, the
 // Parameters <id>-export, one profile per resource type (<Id><Resource>,
 // derived from the SAN profile) and the page <id>.html.
 // =====================================================================
@@ -20,6 +23,6 @@ Description: "Dataset for adult IBD patients."
 * group = "sb-ibd-group"
 
 * requirement[+] = "k312-scopie"
-* requirement[+] = "k363-calprotectin-before-scopie"
+// * requirement[+] = "k363-calprotectin-before-scopie"
 * requirement[+] = "luscii-prems"
 

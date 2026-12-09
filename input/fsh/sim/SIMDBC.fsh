@@ -107,7 +107,7 @@ Target: "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/episodeOfCare-san
 * SluitingsDatum -> "EpisodeOfCare.period.end" "Alleen indien de DBC-sluitingsdatum overeenkomt met het einde van de zorgepisode."
 
 // Status: afgeleid uit Geldig en SluitingsDatum (verplicht in FHIR R4).
-// Nodig voor cohorten die alleen geldige DOT's selecteren (bijv. sb-ibd: VERVALLEN = 0).
+// Nodig voor Groups die alleen geldige DOT's selecteren (bijv. sb-ibd: VERVALLEN = 0).
 * Geldig -> "EpisodeOfCare.status" "Afleiding: Geldig = false -> entered-in-error; Geldig = true zonder SluitingsDatum -> active; Geldig = true met SluitingsDatum -> finished."
 
 // Nog uit te werken:

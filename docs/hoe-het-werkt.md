@@ -10,13 +10,15 @@ Je beschrijft **wat je wilt weten** (een indicator, een dataset, een meting) in 
 
 | Bouwsteen | Wat het beschrijft | Waar je het vindt |
 |---|---|---|
-| **Meting** (ObservationDefinition) | Eén meting: de code, wat voor soort uitslag (getal of code), de eenheid, de toegestane antwoorden | `input/fsh/definitions/ObservationDefinitions.fsh` |
-| **Indicator** (KPI-definitie) | Welke gegevens een indicator nodig heeft, als FHIR-zoekvragen | `input/fsh/definitions/Kpis.fsh` |
-| **Dataset** | Eén export per ziektebeeld: wie in het cohort zit, welke indicatoren erbij horen, welke extra gegevens | `input/fsh/datasets/IBD.fsh` (één bestand per dataset) |
-| **ValueSet** (lijst van codes) | Welke codes bij een cohort, meting of antwoord horen | lokaal in `input/fsh/valuesets/`, of extern in ART-DECOR of op de NTS (zie hieronder) |
+| **Meting** (ObservationDefinition) | Eén meting: de code, wat voor soort uitslag (getal of code), de eenheid, de toegestane antwoorden | generiek in `input/fsh/definitions/ObservationDefinitions.fsh`, van één dataset in `input/fsh/datasets/<dataset>/ObservationDefinitions.fsh` |
+| **Data requirement** (bijvoorbeeld een indicator) | Welke gegevens een indicator of vragenlijst nodig heeft, als FHIR-zoekvragen | generiek in `input/fsh/definitions/DataRequirements.fsh`, van één dataset in `input/fsh/datasets/<dataset>/DataRequirements.fsh` |
+| **Dataset** | Eén export per ziektebeeld: wie in de Group zit, welke data requirements erbij horen | `input/fsh/datasets/<dataset>/<dataset>.fsh` (één map per dataset) |
+| **ValueSet** (lijst van codes) | Welke codes bij een Group, meting of antwoord horen | lokaal in `input/fsh/valuesets/`, of extern in ART-DECOR of op de NTS (zie hieronder) |
 | **Configuratie externe definities** | Welke externe ValueSets en vragenlijsten we gebruiken, uit welke bron (ART-DECOR, NTS) en op welke versie ze vastgepind zijn | `input/fsh/definitions/external-definitions.yaml` |
 
 De structuur van een indicator en een dataset (welke velden ze mogen hebben) staat in `input/fsh/definitions/DefinitionModels.fsh`. Daar hoef je normaal niets aan te veranderen.
+
+**Generiek of van één dataset.** Wat maar één dataset gebruikt, staat in de map van die dataset. Wat meerdere datasets delen, staat in `input/fsh/definitions/`. Gebruikt een dataset iets uit de map van een andere dataset, dan werkt dat, maar het script geeft een waarschuwing: verplaats de definitie naar `input/fsh/definitions/`.
 
 ## Een indicator
 
@@ -53,7 +55,7 @@ Wat tussen accolades staat, is een verwijzing die het script oplost:
 
 Een dataset is één export voor één ziektebeeld. Hij bestaat uit drie delen:
 
-1. **Cohort**: wie zit erin. Elk criterium is een zoekvraag; een patiënt moet aan **alle** criteria voldoen. Voor IBD: 18 jaar of ouder, met een actief DBC-zorgtraject van zorgtype 11 of 21 vanaf 2018 en een IBD-specialisme-diagnose.
+1. **Group**: wie zit erin. Elk criterium is een zoekvraag; een patiënt moet aan **alle** criteria voldoen. Voor IBD: 18 jaar of ouder, met een actief DBC-zorgtraject van zorgtype 11 of 21 vanaf 2018 en een IBD-specialisme-diagnose.
 2. **Indicatoren**: de lijst van indicatoren waarvan de gegevens worden vrijgegeven.
 3. **Extra gegevens** (`include`): gegevens die bij geen enkele indicator horen maar wel in de export moeten, zoals het Patient-model met een filter op geslacht.
 
@@ -63,7 +65,7 @@ Uit alle definities samen maakt het script:
 
 ```
 definities  ──►  script  ──►  profielen        één per resourcetype, met alleen de toegestane codes en velden
-                         ──►  Group            het cohort van de dataset
+                         ──►  Group            de patiënten van de dataset
                          ──►  Parameters       het exportverzoek: _type, _typeFilter, _elements
                          ──►  pagina's         overzicht en één pagina per dataset
                          ──►  menu             het uitklapmenu Datasets
@@ -121,11 +123,11 @@ De NZa heeft geen API voor nieuwe releases. Bij een nieuw dbc-pakket pas je `puc
 
 ## Wat je doet bij...
 
-**Een nieuwe indicator.** Voeg in `Kpis.fsh` een indicator toe met zijn zoekvragen. Noem hem in `datasets/<naam>.fsh` onder `kpi`. Draai het script.
+**Een nieuwe indicator.** Voeg in `datasets/<naam>/DataRequirements.fsh` een data requirement toe met zijn zoekvragen. Noem hem in `datasets/<naam>/<naam>.fsh` onder `requirement`. Draai het script.
 
-**Een nieuwe meting.** Voeg in `ObservationDefinitions.fsh` een meting toe (code, soort uitslag, eenheid of antwoordenlijst). Gebruik hem in een indicator met `{od:<meting>.code}`. Een meting die in geen enkele indicator staat, komt niet in het model.
+**Een nieuwe meting.** Voeg in `datasets/<naam>/ObservationDefinitions.fsh` een meting toe (code, soort uitslag, eenheid of antwoordenlijst). Gebruik hem in een indicator met `{od:<meting>.code}`. Een meting die in geen enkele indicator staat, komt niet in het model.
 
-**Een nieuwe dataset.** Maak een bestand in `input/fsh/datasets/` met cohort en indicatoren. Zet de nieuwe pagina onder `datasets.md` in `sushi-config.yaml`. Het menu vult het script zelf.
+**Een nieuwe dataset.** Maak een map `input/fsh/datasets/<naam>/` met `<naam>.fsh` (Group en data requirements) en zo nodig `DataRequirements.fsh` en `ObservationDefinitions.fsh`. Zet de nieuwe pagina onder `datasets.md` in `sushi-config.yaml`. Het menu vult het script zelf.
 
 **Een externe ValueSet.** Registreer hem eenmalig:
 
@@ -156,9 +158,9 @@ Wat het script schrijft (`input/fsh/generated/`, `datasets.md`, `<dataset>.md`) 
 
 De export is een reeks gewone FHIR-aanroepen, na elkaar:
 
-1. Het cohort als Group aanmaken (`PUT [base]/Group/sb-ibd-cohort`).
+1. De Group aanmaken (`PUT [base]/Group/sb-ibd-group`).
 2. Wachten tot de Group bestaat.
-3. De export starten op die Group (`POST [base]/Group/sb-ibd-cohort/$export`), met de gegenereerde Parameters als body.
+3. De export starten op die Group (`POST [base]/Group/sb-ibd-group/$export`), met de gegenereerde Parameters als body.
 4. Wachten tot de export klaar is.
 5. De bestanden ophalen.
 
@@ -177,8 +179,7 @@ Dat kan niet in één Bundle: de export loopt asynchroon. FENIX kan de reeks wel
 |---|---|
 | **Profiel** | Een beperking op een FHIR-resource: welke velden en codes zijn toegestaan |
 | **ValueSet** | Een lijst van toegestane codes |
-| **Cohort** | De groep patiënten waarvoor een dataset wordt opgehaald |
-| **Group** | De FHIR-resource waarin het cohort staat |
+| **Group** | De groep patiënten waarvoor een dataset wordt opgehaald, en de FHIR-resource waarin die staat |
 | **Parameters** | De FHIR-resource met het exportverzoek |
 | **`_typeFilter`** | Een zoekvraag die bepaalt welke records worden opgehaald |
 | **`_elements`** | De lijst van velden die worden vrijgegeven |
