@@ -37,18 +37,18 @@ Leg daarna in hetzelfde bestand de drie mappings vast:
 | Mapping in het Logical Model | Wat leg je vast | Voorbeeld |
 |---|---|---|
 | **1. SIM CSV** | De bronkolom: `"<CSV-model>;<veld>"` | `* MetingDatumTijd -> "AlgemeneMeting;MetingDatumTijd"` |
-| **2. Nictiz GBB** | De vergelijking met het GBB-afsprakenmodel en de referentieversie. Gebruik `Equivalent` als het overeenkomt, of 🟡 met korte uitleg bij een verschil, een open punt of een ontbrekend GBB-element. Ontbreekt een passend GBB-model, licht dat kort toe. | |
-| **3. Santeon FHIR** | Het FHIR-doelpad + een toelichting die begint met een **conversielabel** | `* MetingDatumTijd -> "Observation.effectiveDateTime" "Direct: SIM dateTime wordt overgenomen als FHIR dateTime."` |
+| **2. Nictiz GBB** | Hebben het SIM-element en het GBB-element dezelfde betekenis? De vergelijking met het GBB-afsprakenmodel en de referentieversie. Gebruik `Equivalent` als het overeenkomt, of 🟡 met korte uitleg bij een verschil, een open punt of een ontbrekend GBB-element. Ontbreekt een passend GBB-model, licht dat kort toe. | `* UitvoerderSpecialisme -> "Procedure.participations.performer[x]" "🟡 Verschil in reikwijdte: UitvoerderSpecialisme beschrijft alleen het medisch specialisme van de uitvoerder. Het GBB-element beschrijft de uitvoerder en kan onder meer een PractitionerRole zijn."` |
+| **3. Santeon FHIR** | Welk FHIR-element hoort bij dit SIM-element? Leg het FHIR-doelpad en het toepasselijke conversielabel vast. Licht de weergave toe als die uit het doelpad alleen onvoldoende blijkt. Benoem verschillen tussen de CSV- en FHIR-representatie als die gevolgen hebben voor het vullen of interpreteren van de waarde. | `* MetingDatumTijd -> "Observation.effectiveDateTime" "Direct: SIM dateTime wordt overgenomen als FHIR dateTime."` |
 
 **Conversielabels.** Begin de toelichting in Mapping 3 met het eerste label dat past:
 
 | Label | Gebruik als |
 |---|---|
-| `Afleiding` | De waarde wordt berekend, afgeleid of vast ingevuld. Leg de regel of vaste waarde vast. |
+| `Direct` | Eén SIM-element correspondeert rechtstreeks met één FHIR-element en er is voor deze mapping geen afzonderlijke omzetregel nodig. Licht relevante verschillen in waardelijst of interpretatie toe. |
 | `Structuurconversie` | Velden worden samengevoegd of gesplitst, een ID wordt een `Reference`, of een voorwaarde bepaalt het doelpad. |
-| `Terminologieconversie` | Codes worden vertaald naar een ander codesysteem. Verwijs naar de ConceptMap of transformatiespecificatie. |
+| `Terminologieconversie` | Een broncode wordt volgens een omzetregel vertaald naar een doelcode, binnen hetzelfde codesysteem of tussen verschillende codesystemen. Verwijs naar de ConceptMap of transformatiespecificatie. |
 | `Datatypeconversie` | Alleen het datatype verandert. Vermeld bron- en doeltype en wat er met de precisie gebeurt. |
-| `Direct` | Eén SIM-waarde vult ongewijzigd één FHIR-element (ook bij andere naam of genest pad). |
+| `Afleiding` | Een regel bepaalt welke waarde wordt ingevuld, bijvoorbeeld via een berekening of een afgesproken vaste waarde. Vermeld de regel of de vaste waarde. |
 
 Zet aanvullende omzettingen, voorwaarden, de-identificatie en open punten
 achter de hoofdomzetting, gescheiden door een puntkomma. Bijvoorbeeld:
@@ -56,7 +56,7 @@ achter de hoofdomzetting, gescheiden door een puntkomma. Bijvoorbeeld:
 `Structuurconversie: BeginDatumTijd en EindDatumTijd vormen samen de FHIR Period; dateshift volgens de transformatiespecificatie.`
 
 ## 3. Het FHIR-profiel
-**FHIR-profiel.** De generator neemt Mapping 3 van het Logical Model over tussen `// BEGIN GENERATED SIM MAPPING` en `// END GENERATED SIM MAPPING` in Mapping 1 van het FHIR-profiel `input/fsh/fhir/<Resource>San.fsh`. Voeg alleen een handmatige profielregel toe als de parent een afgesproken eis onvoldoende afdekt. Werk Mapping 2 van het profiel bij als de delta met nl-core verandert. Kies bij een **nieuw profiel** een passende nl-core-parent of anders de FHIR R4-basisresource. Neem de blueprint uit bestaande profielen over inclusief het blok voor de gegenereerde Mapping 1.
+**FHIR-profiel.** Kies bij een nieuw profiel een passende nl-core-parent. Ontbreekt die, gebruik dan de FHIR R4-basisresource en licht de keuze kort toe. Controleer of de parent de afgesproken eisen afdekt. Voeg alleen een handmatige profielregel toe als de parent een afgesproken eis onvoldoende afdekt. Neem de blueprint van een bestaand profiel over, inclusief het gegenereerde mappingblok. De generator gebruikt Mapping 3 van het Logical Model om in `input/fsh/fhir/<Resource>San.fsh` de omgekeerde SIM-herkomstmapping te genereren tussen `// BEGIN GENERATED SIM MAPPING` en `// END GENERATED SIM MAPPING`.
 
 ## 4. Leg de DataRequirements vast
 
