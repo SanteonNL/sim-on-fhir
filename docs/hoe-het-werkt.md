@@ -140,6 +140,16 @@ Elke code in een zoekfilter (data requirement, Group-requirement of `include` va
 | 2. Bovengrens | Valt de code binnen de required binding van het element in het SAN-profiel (`input/fsh/fhir/`), of anders in nl-core of FHIR R4? Een geketend filter (`condition:Condition.code`) telt voor het doelelement. Een ValueSet die niet lokaal uit te klappen is, wordt gevraagd met `$validate-code` (cache: `terminology-cache/validate-code.json`) | EpisodeOfCare `status=planned`: bestaat, maar zit niet in `SanEpisodeOfCareStatus` |
 | 3. Dataset | Alleen voor de elementen in `input/fsh/definitions/valueset-bindings.yaml`: per dataset een ValueSet met alle codes waarop de dataset filtert, met een required binding in het datasetprofiel | |
 
+**Een code die ontbreekt.** Valt een filtercode buiten de required binding, dan hangt het gevolg af van wie de ValueSet beheert:
+
+| De binding is... | Gevolg |
+|---|---|
+| een eigen ValueSet van dit project (bijvoorbeeld `SanEpisodeOfCareStatus`) | het script vraagt: *Add it to ValueSet ...? [j]a / [n]ee / [a]lle / [s]top*. Bij ja schrijft het de code met display in die ValueSet |
+| `ObservationCodesSan` (de codes van alle metingen) | de Observation-code heeft geen meting. Het script vraagt of het een meting moet aanmaken. Bij ja komt er een ObservationDefinition met de code in de map van de dataset die hem gebruikt (bij meer datasets: `input/fsh/definitions/`). Vul daarna de regels met `[INVULLEN]` aan (category, permittedDataType, eenheid of antwoorden) |
+| een externe ValueSet (ART-DECOR, NTS, FHIR-package) | een fout. Die lijst kun je hier niet aanpassen |
+
+Na een toevoeging compileert en genereert het script opnieuw. Zonder terminal of met `--no-input` vraagt het niets en geeft het een waarschuwing. In CI (`--strict`) is het een fout. Zeg je nee, dan blijft het een fout.
+
 Een binding kan alleen smaller worden dan die van het profiel erboven. Een datasetprofiel kan dus geen codes toevoegen aan `Patient.gender`, maar wel beperken tot `male` en `female`.
 
 **Welke codes in de gegenereerde ValueSet komen.** De codes uit de data requirements van de dataset (ook de geërfde), uit de eigen `include`s en uit de Group-requirement. `code:below` wordt "deze code en alles eronder" (`is-a`), `code:in` en `{vs:...}` worden de hele ValueSet en `{od:...code}` de code van de meting.

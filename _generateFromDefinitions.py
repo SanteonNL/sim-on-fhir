@@ -38,6 +38,13 @@ canonical and pinned in terminology-lock.json (_syncDefinitions.py).
   --offline   ask no server: only what is pinned and cached
   --strict    (implied by the environment variable CI) a code that could not be checked is an
               error, and every external definition must already be in terminology-lock.json
+  --no-input  never ask; a filter code outside a value set of this repository is a warning
+
+A filter code outside a value set of this repository (a hand-written ValueSet, or
+ObservationCodesSan: an Observation code without ObservationDefinition) is offered for adding
+when the generator runs in a terminal: to the ValueSet, or as an ObservationDefinition stub in
+the folder of the dataset that uses it; then it compiles and generates again. A code outside
+an external value set (ART-DECOR, NTS, FHIR packages) is an error.
 
 Run it before SUSHI. The generated files are committed, so a plain `sushi .`
 keeps working; regenerate whenever a definition changes.
@@ -180,9 +187,11 @@ def compile_definitions():
 
 def load(tmp):
     out = dict(od={}, vs={}, cs={}, q={}, req={}, dataset={}, logical={}, profile={}, fsh_file={}, display={},
-               src={})  # src: (kind, id) -> FSH file (relative to input/fsh) of an od, req or dataset
+               src={}, loc={})  # src: (kind, id) -> FSH file (relative to input/fsh) of an od, req or dataset
+    # loc: ("vs", id) -> (FSH file, first line, last line) of a ValueSet, used to add codes to it
     index = json.loads((tmp / "fsh-generated" / "data" / "fsh-index.json").read_text(encoding="utf-8"))
     by_output = {e["outputFile"]: e["fshFile"].replace("\\", "/") for e in index}
+    lines_of = {e["outputFile"]: (e.get("startLine"), e.get("endLine")) for e in index}
 
     def in_folder(e, fsh_type, folder):
         path = Path(e["fshFile"].replace("\\", "/"))
@@ -200,6 +209,8 @@ def load(tmp):
             out["cs"][r["id"]] = r
         elif rt == "ValueSet":
             out["vs"][r["id"]] = r
+            if f.name in by_output:
+                out["loc"][("vs", r["id"])] = (by_output[f.name], *lines_of[f.name])
         elif rt == "Questionnaire":
             out["q"][r["id"]] = r
         elif rt.endswith("/data-requirement-definition"):
@@ -1844,6 +1855,12 @@ def filter_owners(defs):
            [(f"dataset {i}", d.get("include", [])) for i, d in defs["dataset"].items()]
 
 
+def owner_ref(label):
+    """'requirement k312' -> ('req', 'k312'); 'dataset sb-ibd' -> ('dataset', 'sb-ibd')."""
+    kind, _, item = label.partition(" ")
+    return ("req" if kind == "requirement" else "dataset"), item
+
+
 def filter_codes(defs, bounds):
     """Every code of every token filter of the data requirements and datasets:
     ([dict(owner, system, code, criterion, rt, path, modifier)], errors)."""
@@ -1869,14 +1886,17 @@ def filter_codes(defs, bounds):
                         errors.append(f"{where} = {tok}: '{system}' is not a code system URL")
                         continue
                     out.append(dict(owner=where, system=system, code=code, criterion=c, rt=t["rt"],
-                                    path=t["path"], modifier=t["modifier"]))
+                                    path=t["path"], modifier=t["modifier"], by=owner_ref(owner_)))
     return out, errors
 
 
-def check_upper_bounds(fcodes, bounds, vsets, sources, bad):
+def check_upper_bounds(fcodes, bounds, vsets, sources, bad, editable=lambda url: None):
     """Level 2: every filter code (that exists) is in the required binding of its element.
-    Returns (errors, not decided): codes outside, and codes whose membership could not be checked."""
-    errors, unable, seen = [], [], set()
+    Returns (errors, not decided, missing): codes outside an external value set, codes whose membership
+    could not be checked, and codes outside a value set of this repository (editable(url) names it:
+    ("vs", id) for a hand-written ValueSet, ("od", None) for ObservationCodesSan, which holds the codes of
+    the ObservationDefinitions); those can be added (offer_additions)."""
+    errors, unable, missing, seen = [], [], [], set()
     for f in fcodes:
         system, code = f["system"], f["code"]
         if (system, code) in bad or f["modifier"] == "not":
@@ -1890,13 +1910,18 @@ def check_upper_bounds(fcodes, bounds, vsets, sources, bad):
             continue
         seen.add(key)
         ok, how = vsets.member(url, system, code, sources)
-        if ok is False:
+        target = editable(url) if ok is False else None
+        if target:
+            info = sources[system].get(code) if system in sources else {}
+            missing.append(dict(f, kind=target[0], vs_id=target[1], url=url, binding=where,
+                                display=info.get("display") or ""))
+        elif ok is False:
             errors.append(f"{f['owner']} > {system}|{code}: not in {url}, the required binding of "
                           f"{f['rt']}.{f['path']} in {where}")
         elif ok is None:
             unable.append(f"{f['owner']} > {system}|{code}: membership of {url} (binding of "
                           f"{f['rt']}.{f['path']} in {where}) not checked: {how}")
-    return errors, unable
+    return errors, unable, missing
 
 
 def observation_codes_vs(defs, canonical):
@@ -2006,11 +2031,20 @@ def check_terminology(defs, res, offline=False, strict=False):
         raise DefinitionError(str(e))
     errs, warnings, used, bad = T.validate(items, sources, defs["display"], why=res.reg.why, strict=strict)
     errors += errs
-    bound_errors, unable = check_upper_bounds(fcodes, bounds, vsets, sources, bad)
+    bound_errors, unable, missing = check_upper_bounds(fcodes, bounds, vsets, sources, bad,
+                                                       lambda url: editable_vs(defs, res, url))
     errors += bound_errors
     (errors if strict else warnings).extend(unable)
     T.save_sources(sources)
     vsets.save()
+    if missing:
+        if interactive(strict):
+            if offer_additions(defs, missing):
+                raise Rerun()
+            errors += [missing_text(m) + " (not added)" for m in missing]
+        else:
+            (errors if strict else warnings).extend(missing_text(m) + "; run the generator in a terminal to add it"
+                                                    for m in missing)
     print(f"Checking codes ({len(items)} codings, {len(sources)} code systems; "
           f"{len(fcodes)} filter codes against their binding)" + (" offline" if offline else ""))
     for e in errors:
@@ -2020,6 +2054,127 @@ def check_terminology(defs, res, offline=False, strict=False):
     if errors:
         raise DefinitionError(f"{len(errors)} code error(s); nothing was written")
     return (T.gen_fragments(sources, used, HEADER) if used else None), bounds
+
+
+# ---------------------------------------------------------------------------
+# Adding a missing code: to a local ValueSet, or as a new ObservationDefinition
+# ---------------------------------------------------------------------------
+class Rerun(Exception):
+    """FSH was changed (codes added): compile and generate again."""
+
+
+def interactive(strict):
+    """Ask before adding codes: only in a terminal, never in CI (strict) or with --no-input."""
+    return not strict and "--no-input" not in sys.argv and sys.stdin.isatty()
+
+
+def editable_vs(defs, res, url):
+    """What a code outside the value set `url` can be added to: ("od", None) for ObservationCodesSan
+    (generated from the ObservationDefinitions), ("vs", id) for a hand-written ValueSet of this
+    repository, None for anything else (external, generated or from a FHIR package)."""
+    u = unpinned(url)
+    if u == f"{res.canonical}/ValueSet/{OBSERVATION_CODES[1]}":
+        return "od", None
+    for vs_id, vs in defs["vs"].items():
+        loc = defs["loc"].get(("vs", vs_id))
+        if unpinned(vs.get("url", "")) == u and loc and not loc[0].startswith("generated/") and loc[1]:
+            return "vs", vs_id
+    return None
+
+
+def missing_text(m):
+    what = (f"no ObservationDefinition has this code ({m['url']} holds the codes of the ObservationDefinitions)"
+            if m["kind"] == "od" else f"not in the local ValueSet {m['vs_id']}")
+    return (f"{m['owner']} > {m['system']}|{m['code']}{' ' + repr(m['display']) if m['display'] else ''}: {what}, "
+            f"the required binding of {m['rt']}.{m['path']} in {m['binding']}")
+
+
+def fsh_aliases():
+    """{system URL: $Alias} of the aliases in the FSH (SUSHI aliases are global)."""
+    out = {}
+    for f in sorted(FSH_DIR.rglob("*.fsh")):
+        if "generated" in f.relative_to(FSH_DIR).parts:
+            continue
+        for m in re.finditer(r"^Alias:\s*(\$\S+)\s*=\s*(\S+)\s*$", f.read_text(encoding="utf-8"), re.M):
+            out.setdefault(m.group(2), m.group(1))
+    return out
+
+
+def fsh_coding(system, code, display, aliases):
+    c = f"#{code}" if re.fullmatch(r'[^\s"]+', code) else f'#"{code}"'
+    return f"{aliases.get(system, system)}{c}" + (f" {q(display)}" if display else "")
+
+
+def od_target(defs, users):
+    """Where a new ObservationDefinition goes: the folder of the one dataset whose definitions use the
+    code, else definitions/ (the rule check_placement enforces)."""
+    folders = {owner(defs, kind, item) if kind == "req" else item for kind, item in users}
+    if len(folders) == 1 and None not in folders:
+        return FSH_DIR / "datasets" / folders.pop() / "ObservationDefinitions.fsh"
+    return DEF_DIR / "ObservationDefinitions.fsh"
+
+
+def od_stub(defs, system, code, display, aliases, users):
+    base = "od-" + (re.sub(r"[^a-z0-9]+", "-", (display or code).lower()).strip("-")[:40].rstrip("-") or "code")
+    od_id, n = base, 2
+    while od_id in defs["od"]:
+        od_id, n = f"{base}-{n}", n + 1
+    defs["od"][od_id] = {}  # reserve the id for a second stub in the same run
+    title = display or f"{system}|{code}"
+    used_by = ", ".join(sorted(f"{'requirement' if k == 'req' else 'dataset'} {i}" for k, i in users))
+    return [f"Instance: {od_id}", "InstanceOf: ObservationDefinition", "Usage: #definition",
+            f"Title: {q(title)}",
+            f"Description: {q('[INVULLEN] Added by _generateFromDefinitions.py for ' + used_by + '.')}",
+            f"* code = {fsh_coding(system, code, display, aliases)}",
+            f"* preferredReportName = {q(title)}",
+            "// [INVULLEN] category, permittedDataType and, for a Quantity, quantitativeDetails.unit", ""]
+
+
+def offer_additions(defs, missing, ask=input):
+    """Ask per missing code whether to add it: to its local ValueSet, or as a new ObservationDefinition
+    (in the folder of the dataset that uses it). Returns the number added."""
+    aliases = fsh_aliases()
+    targets = {}  # (kind, vs id, system, code) -> [missing]
+    for m in missing:
+        targets.setdefault((m["kind"], m["vs_id"], m["system"], m["code"]), []).append(m)
+    print(f"\n{len(targets)} code(s) are not in a value set of this repository:")
+    inserts, stubs, added, all_ = {}, {}, 0, False
+    for (kind, vs_id, system, code), ms in targets.items():
+        m = ms[0]
+        users = {x["by"] for x in ms}
+        where = "as a new ObservationDefinition" if kind == "od" else f"to ValueSet {vs_id}"
+        print(f"  {system}|{code} {m['display'] or '(no display)'}\n    used by: "
+              + ", ".join(sorted({x['owner'] for x in ms})))
+        if not all_:
+            a = ""
+            while a not in ("j", "n", "a", "s"):
+                a = (ask(f"    Add it {where}? [j]a / [n]ee / [a]lle / [s]top: ") or "").strip().lower()[:1]
+            if a == "s":
+                break
+            if a == "n":
+                continue
+            all_ = a == "a"
+        if kind == "vs":
+            file, _, last = defs["loc"][("vs", vs_id)]
+            inserts.setdefault(FSH_DIR / file, []).append((last, f"* {fsh_coding(system, code, m['display'], aliases)}"))
+        else:
+            f = od_target(defs, users)
+            stubs.setdefault(f, []).extend(od_stub(defs, system, code, m["display"], aliases, users))
+        added += 1
+    for f, ins in inserts.items():
+        lines = f.read_text(encoding="utf-8").split("\n")
+        for last, text in sorted(ins, key=lambda x: -x[0]):  # from the bottom, so line numbers stay valid
+            lines.insert(last, text)
+        f.write_text("\n".join(lines), encoding="utf-8", newline="\n")
+        print(f"  added {len(ins)} code(s) to {f.relative_to(ROOT)}")
+    for f, lines in stubs.items():
+        head = "" if f.exists() else ("// ObservationDefinitions of this dataset (see definitions/ObservationDefinitions.fsh)."
+                                       "\n// Aliases: definitions/Aliases.fsh.\n")
+        text = f.read_text(encoding="utf-8").rstrip("\n") + "\n\n" if f.exists() else head + "\n"
+        f.write_text(text + "\n".join(lines), encoding="utf-8", newline="\n")
+        print(f"  added {sum(1 for l in lines if l.startswith('Instance:'))} ObservationDefinition stub(s) to "
+              f"{f.relative_to(ROOT)}; fill in the lines marked [INVULLEN]")
+    return added
 
 
 def report_unresolved(reg, strict):
@@ -2038,6 +2193,15 @@ def report_unresolved(reg, strict):
 
 
 def main():
+    for _ in range(3):  # codes added to the FSH: compile and generate again
+        try:
+            return run()
+        except Rerun:
+            print("\nRegenerating with the added codes ...\n")
+    raise DefinitionError("codes were added three times in a row; run the generator again")
+
+
+def run():
     import datetime
     today = None
     if "--today" in sys.argv:
@@ -2074,6 +2238,10 @@ def generate(defs, reg, offline, strict, today):
             print(f"  WARNING  {w}")
     for w in check_placement(defs):
         print(f"  WARNING  {w}")
+    for od_id, od in sorted(defs["od"].items()):
+        if not od.get("permittedDataType") and not component_ods(defs, od) and "[INVULLEN]" in od.get("description", ""):
+            print(f"  WARNING  {od_id} ({defs['src'].get(('od', od_id))}) still has [INVULLEN]: "
+                  f"set permittedDataType (and a unit or answers)")
     for od in defs["od"].values():  # every answer set is resolved (and pinned) in this run
         if vs_ref_id(od):
             res.vs_url(vs_ref_id(od))
