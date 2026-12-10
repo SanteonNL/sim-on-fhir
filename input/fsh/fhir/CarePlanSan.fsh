@@ -26,12 +26,12 @@ Description: "Herkomst van de CarePlanSan-elementen in Zorgplan (SIMCarePlan), m
 Source: CarePlanSan
 Target: "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/SIMCarePlan"
 
-* identifier -> "SIMCarePlan.CarePlanID" "Direct: samengestelde identifier (system|value); het waardedeel wordt gehasht volgens de ETL-specificatie."
-* subject -> "SIMCarePlan.PatientIdentificatienummer" "Structuurconversie: Patient-reference op basis van identificatienummer."
-* status -> "SIMCarePlan.Status" "Direct: SIM code wordt ongewijzigd overgenomen als FHIR code. De in de IBD-indicatoren gebruikte code active komt voor in FHIR request-status; aansluiting van overige SIM-statuscodes nog te beoordelen."
-* category -> "SIMCarePlan.Categorie" "Direct: SIM CodeableConcept wordt overgenomen als FHIR CodeableConcept."
-* period.start -> "SIMCarePlan.StartDatumTijd" "Structuurconversie: SIM StartDatumTijd en EindDatumTijd vormen samen de FHIR Period."
-* period.end -> "SIMCarePlan.EindDatumTijd" "Structuurconversie: SIM StartDatumTijd en EindDatumTijd vormen samen de FHIR Period."
+* identifier -> "SIMCarePlan.CarePlanID" "Afleiding: de waarde uit de SIM-CSV-kolom CarePlanIdentifier wordt na hashing vastgelegd in Identifier.value."
+* subject -> "SIMCarePlan.Patient" "Structuurconversie: het patiëntidentificatienummer uit de SIM-CSV-kolom Identificatienummer wordt gebruikt voor de verwijzing naar de patiënt op wie het zorgplan betrekking heeft."
+* status -> "SIMCarePlan.Status" "Direct: de voor IBD gebruikte code active uit de SIM-CSV-kolom CarePlanStatus wordt ongewijzigd overgenomen in CarePlan.status. Voor de overige broncodes moet de aansluiting op de FHIR-waardelijst request-status nog worden beoordeeld."
+* category -> "SIMCarePlan.Categorie" "Structuurconversie: de SIM-CSV-kolommen CarePlanCategoryCodingSystem, CarePlanCategoryCodingCode en CarePlanCategoryCodingDisplay vormen samen een Coding binnen CarePlan.category."
+* period.start -> "SIMCarePlan.StartDatumTijd" "Structuurconversie: StartDatumTijd wordt vastgelegd als het begin van de zorgplanperiode in CarePlan.period.start."
+* period.end -> "SIMCarePlan.EindDatumTijd" "Structuurconversie: EindDatumTijd wordt vastgelegd als het einde van de zorgplanperiode in CarePlan.period.end."
 
 // END GENERATED SIM MAPPING
 

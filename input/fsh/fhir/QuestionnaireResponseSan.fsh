@@ -26,12 +26,11 @@ Description: "Herkomst van de QuestionnaireResponseSan-elementen in Vragenlijsta
 Source: QuestionnaireResponseSan
 Target: "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/SIMVragenlijstAntwoord"
 
-* identifier -> "SIMVragenlijstAntwoord.VragenlijstAntwoordID" "Direct: samengestelde identifier (system|value); het waardedeel wordt gehasht volgens de ETL-specificatie."
-* subject -> "SIMVragenlijstAntwoord.PatientIdentificatienummer" "Structuurconversie: Patient-reference op basis van identificatienummer; SIM benoemt daarnaast QuestionnaireResponse.source."
-* authored -> "SIMVragenlijstAntwoord.InvulDatumTijd" "Direct: SIM dateTime wordt overgenomen als FHIR dateTime."
-* item.answer.valueQuantity -> "SIMVragenlijstAntwoord.AntwoordWaarde" "Structuurconversie: één SIM-record wordt één item met één answer; SIM Quantity wordt overgenomen als FHIR Quantity."
-* item.answer.valueCoding -> "SIMVragenlijstAntwoord.AntwoordCode" "Structuurconversie: één SIM-record wordt één item met één answer; SIM Coding wordt overgenomen als FHIR Coding."
-* item.answer.valueDateTime -> "SIMVragenlijstAntwoord.AntwoordDatumTijd" "Structuurconversie: één SIM-record wordt één item met één answer; SIM dateTime wordt overgenomen als FHIR dateTime."
+* subject -> "SIMVragenlijstAntwoord.Patient" "Structuurconversie: het patiëntidentificatienummer uit de SIM-CSV wordt gebruikt voor de verwijzing naar de patiënt over wie de antwoorden gaan."
+* authored -> "SIMVragenlijstAntwoord.InvulDatumTijd" "Direct: SIMVragenlijstAntwoord.InvulDatumTijd wordt overgenomen als dit het tijdstip is waarop de antwoorden van de betreffende vragenlijstrespons voor het laatst zijn gewijzigd."
+* item.answer.valueQuantity -> "SIMVragenlijstAntwoord.AntwoordWaarde" "Structuurconversie: de numerieke antwoordwaarde uit SIMVragenlijstAntwoord wordt als Quantity vastgelegd bij het item van de bijbehorende vraag."
+* item.answer.valueCoding -> "SIMVragenlijstAntwoord.AntwoordCode" "Structuurconversie: het gecodeerde antwoord uit SIMVragenlijstAntwoord wordt als Coding vastgelegd bij het item van de bijbehorende vraag."
+* item.answer.valueDateTime -> "SIMVragenlijstAntwoord.AntwoordDatumTijd" "Structuurconversie: de datum en eventuele tijd uit SIMVragenlijstAntwoord.AntwoordDatumTijd worden als antwoord vastgelegd bij het item van de bijbehorende vraag."
 
 // END GENERATED SIM MAPPING
 

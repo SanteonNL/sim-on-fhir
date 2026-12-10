@@ -26,14 +26,14 @@ Description: "Herkomst van de EncounterSan-elementen in Contact (SIMContact), me
 Source: EncounterSan
 Target: "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/SIMContact"
 
-* identifier -> "SIMContact.ContactID" "Direct: samengestelde identifier (system|value); het waardedeel wordt gehasht volgens de ETL-specificatie."
-* episodeOfCare -> "SIMContact.SubtrajectNummer" "Structuurconversie: EpisodeOfCare-reference op basis van SubtrajectNummer, indien het DBC-subtraject als EpisodeOfCare wordt gerepresenteerd."
-* subject -> "SIMContact.PatientIdentificatienummer" "Structuurconversie: Patient-reference op basis van identificatienummer."
-* class -> "SIMContact.ContactType" "Direct: SIM Coding wordt overgenomen als FHIR Coding; aansluiting van Santeon_ContactTypeCodelijst op de FHIR-binding nog te beoordelen."
-* priority -> "SIMContact.ContactPrioriteit" "Direct: SIM en FHIR gebruiken beide v3-ActPriority (example)."
-* hospitalization.dischargeDisposition -> "SIMContact.Bestemming" "Direct: wanneer het gegeven de ontslagbestemming beschrijft."
-* period.start -> "SIMContact.BeginDatumTijd" "Structuurconversie: SIM BeginDatumTijd en EindDatumTijd vormen samen de FHIR Period; dateshift volgens afzonderlijke transformatiespecificatie."
-* period.end -> "SIMContact.EindDatumTijd" "Structuurconversie: SIM BeginDatumTijd en EindDatumTijd vormen samen de FHIR Period; dateshift volgens afzonderlijke transformatiespecificatie."
+* identifier -> "SIMContact.ContactID" "Afleiding: de waarde uit de SIM-CSV-kolom ContactID wordt na hashing vastgelegd in Identifier.value."
+* episodeOfCare -> "SIMContact.Subtraject" "Structuurconversie: het subtrajectnummer en het patiëntidentificatienummer uit de SIM-CSV worden gebruikt voor de verwijzing naar het bijbehorende DBC-subtraject, als dit als EpisodeOfCare is vastgelegd."
+* subject -> "SIMContact.Patient" "Structuurconversie: het patiëntidentificatienummer uit de SIM-CSV wordt gebruikt voor de verwijzing naar de patiënt op wie het contact betrekking heeft."
+* class -> "SIMContact.ContactType" "Structuurconversie: de SIM-CSV-velden voor het contacttype vormen samen de Coding in Encounter.class. De aansluiting van Santeon_ContactTypeCodelijst op de extensible FHIR R4-binding aan v3.ActEncounterCode moet nog worden beoordeeld."
+* priority -> "SIMContact.ContactPrioriteit" "Structuurconversie: de SIM-CSV-velden voor de contactprioriteit vormen samen een Coding binnen Encounter.priority. FHIR R4 heeft hiervoor een example-binding aan v3.ActPriority."
+* hospitalization.dischargeDisposition -> "SIMContact.Bestemming" "Structuurconversie: als de bestemming in de SIM-CSV beschrijft waar de patiënt na ontslag naartoe gaat, worden de bijbehorende codevelden opgenomen als Coding binnen Encounter.hospitalization.dischargeDisposition."
+* period.start -> "SIMContact.BeginDatumTijd" "Structuurconversie: BeginDatumTijd wordt vastgelegd als het begin van de contactperiode. Dateshift volgens de afzonderlijke transformatiespecificatie."
+* period.end -> "SIMContact.EindDatumTijd" "Structuurconversie: EindDatumTijd wordt vastgelegd als het einde van de contactperiode. Dateshift volgens de afzonderlijke transformatiespecificatie."
 
 // END GENERATED SIM MAPPING
 

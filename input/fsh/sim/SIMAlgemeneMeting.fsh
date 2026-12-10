@@ -6,19 +6,19 @@ Description: "Generiek logisch model voor een algemene meting binnen het Santeon
 
 // IBD-scope
 * MetingID 1..1 Identifier "Uniek ID (key) binnen patiënt per meting"
-* PatientIdentificatienummer 1..1 Identifier "Identificatienummer van de patiënt"
+* Patient 1..1 Reference(SIMPatient) "Patiënt op wie de meting betrekking heeft"
 * MetingNaam 1..1 CodeableConcept "Type of naam van de meting"
 * MetingNaam from ObservationCodesSan (required)
 * MetingDatumTijd 0..1 dateTime "Datum en eventueel tijd die het dichtst ligt bij het daadwerkelijke meetmoment of de observatie"
 * UitslagWaarde 0..1 Quantity "Numerieke uitslag van de meting, met eenheid (UCUM) en eventueel een vergelijkingsoperator"
 * UitslagBereik 0..1 Range "Uitslag als bereik: een ondergrens en/of een bovengrens, beide inclusief"
 * UitslagCode 0..1 CodeableConcept "Gecodeerde uitslag van de meting"
-* UitslagCode ^definition = "Welke ValueSet van toepassing is op UitslagCode wordt bepaald door MetingNaam. De bijbehorende terminologierelaties worden afzonderlijk beheerd."
+* UitslagCode ^definition = "Welke ValueSet van toepassing is op UitslagCode wordt bepaald door MetingNaam. De bijbehorende terminologierelaties worden beheerd in ObservationDefinition."
 * UitslagDatumTijd 0..1 dateTime "Datum en eventueel tijd als antwoord op een vraag, bijvoorbeeld: sinds wanneer rookt u? Een vage datumtijd (alleen jaar of datum) is niet wenselijk maar wel toegestaan."
 * Meetmethode 0..1 CodeableConcept "Methode waarmee de meting is uitgevoerd"
 // Een meting heeft maximaal één uitslagtype. FHIR: Observation.value[x] met Quantity, Range, CodeableConcept of dateTime.
 
-// Validatie van toegestane uitslagtypen en ValueSets per MetingNaam wordt later uitgewerkt met ObservationDefinition en de SIM-terminologierelaties.
+// Validatie van toegestane uitslagtypen en ValueSets per MetingNaam wordt uitgewerkt met ObservationDefinition en de SIM-terminologierelaties.
 
 
 
@@ -34,8 +34,8 @@ Source: SIMAlgemeneMeting
 Target: "urn:santeon:sim:csv"
 
 // IBD-scope
-* MetingID -> "AlgemeneMeting;MetingID"
-* PatientIdentificatienummer -> "AlgemeneMeting;Identificatienummer"
+* MetingID.value -> "AlgemeneMeting;MetingID"
+* Patient -> "AlgemeneMeting;Identificatienummer"
 * MetingNaam.coding.system -> "AlgemeneMeting;MetingNaamCodeSysteem"
 * MetingNaam.coding.code -> "AlgemeneMeting;MetingNaamCode"
 * MetingNaam.coding.display -> "AlgemeneMeting;MetingNaamOmschrijving"
@@ -78,27 +78,26 @@ Target: "urn:santeon:sim:csv"
 Mapping: SIMAlgemeneMetingToFHIR
 Id: SIMAlgemeneMetingToFHIR
 Title: "FHIR-mapping naar ObservationSan"
-Description: "Mapping van SIMAlgemeneMeting-elementen naar het Santeon FHIR-profiel ObservationSan, inclusief harmonisatie met FHIR-standaarden en toelichting op benodigde conversies."
+Description: "Mapping van SIMAlgemeneMeting-elementen naar het Santeon FHIR-profiel ObservationSan, inclusief harmonisatie met FHIR-standaarden en toelichting op benodigde conversies van gegevens uit SIM-CSV."
 Source: SIMAlgemeneMeting
 Target: "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/observation-san"
 
 // IBD-scope
-* MetingID -> "Observation.identifier" "Direct: samengestelde identifier (system|value); het waardedeel wordt gehasht volgens de ETL-specificatie."
-* PatientIdentificatienummer -> "Observation.subject" "Structuurconversie: Patient-reference op basis van identificatienummer."
-* MetingNaam -> "Observation.code" "Direct: SIM CodeableConcept wordt overgenomen als FHIR CodeableConcept."
-* MetingDatumTijd -> "Observation.effectiveDateTime" "Direct: SIM dateTime wordt overgenomen als FHIR dateTime."
-* UitslagWaarde -> "Observation.valueQuantity" "Direct: SIM Quantity wordt overgenomen als FHIR Quantity."
-* UitslagBereik -> "Observation.valueRange" "Direct: SIM Range wordt overgenomen als FHIR Range."
-* UitslagCode -> "Observation.valueCodeableConcept" "Direct: SIM CodeableConcept wordt overgenomen als FHIR CodeableConcept."
-* UitslagDatumTijd -> "Observation.valueDateTime" "Direct: SIM dateTime wordt overgenomen als FHIR dateTime."
-* Meetmethode -> "Observation.method" "Direct: SIM CodeableConcept wordt overgenomen als FHIR CodeableConcept."
-
+* MetingID -> "Observation.identifier" "Afleiding: de waarde uit de SIM-CSV-kolom MetingID wordt na hashing vastgelegd in Identifier.value."
+* Patient -> "Observation.subject" "Structuurconversie: het patiëntidentificatienummer uit de SIM-CSV wordt gebruikt voor de verwijzing naar de patiënt."
+* MetingNaam -> "Observation.code" "Structuurconversie: codesysteem, code en omschrijving uit de SIM-CSV vormen samen een Coding binnen Observation.code."
+* MetingDatumTijd -> "Observation.effectiveDateTime" "Direct: het meetmoment wordt met de beschikbare precisie overgenomen."
+* UitslagWaarde -> "Observation.valueQuantity" "Structuurconversie: de numerieke waarde, eenheidscode, het eenhedensysteem en de eventuele vergelijkingsoperator worden samengevoegd tot een Quantity."
+* UitslagBereik -> "Observation.valueRange" "Structuurconversie: de SIM-CSV velden voor de ondergrens en bovengrens worden ondergebracht in Range.low en Range.high."
+* UitslagCode -> "Observation.valueCodeableConcept" "Structuurconversie: codesysteem, code en omschrijving van de uitslag vormen samen een Coding binnen Observation.valueCodeableConcept."
+* UitslagDatumTijd -> "Observation.valueDateTime" "Direct: de datum en eventuele tijd van de uitslag worden met de beschikbare precisie overgenomen."
+* Meetmethode -> "Observation.method" "Structuurconversie: codesysteem, code en omschrijving van de meetmethode vormen samen een Coding binnen Observation.method."
 
 // ============================================
 // Status en openstaande controles
 // ============================================
 
-// Status: In progress
+// Status: Ready for validation
 // TODO: Observation.status is verplicht in FHIR R4 maar ontbreekt in de SIM-bron; herkomst of gevalideerde afleidingsregel vaststellen.
 // TODO: Selectie van maximaal één Observation.value[x] per meting uitwerken.
 // TODO: Toegestane uitslagtypen en ValueSets per MetingNaam uitwerken met ObservationDefinition en de SIM-terminologierelaties.

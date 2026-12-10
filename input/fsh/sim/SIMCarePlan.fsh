@@ -6,7 +6,7 @@ Description: "Generiek logisch model voor een zorgplan (deelname aan een zorgpad
 
 // IBD-scope
 * CarePlanID 1..1 Identifier "Uniek ID (key) van het zorgplan"
-* PatientIdentificatienummer 1..1 Identifier "Identificatienummer van de patiënt"
+* Patient 1..1 Reference(SIMPatient) "Patiënt op wie het zorgplan betrekking heeft"
 * Status 0..1 code "Status van het zorgplan"
 * Categorie 0..1 CodeableConcept "Zorgpad (programma) of onderliggend protocol waartoe het zorgplan behoort"
 * StartDatumTijd 0..1 dateTime "Datum en eventueel tijd waarop het zorgplan ingaat (inclusiedatum)"
@@ -37,8 +37,8 @@ Source: SIMCarePlan
 Target: "urn:santeon:sim:csv"
 
 // IBD-scope
-* CarePlanID -> "CarePlan;CarePlanIdentifier"
-* PatientIdentificatienummer -> "CarePlan;Identificatienummer"
+* CarePlanID.value -> "CarePlan;CarePlanIdentifier"
+* Patient -> "CarePlan;Identificatienummer"
 * Status -> "CarePlan;CarePlanStatus"
 * Categorie.coding.system -> "CarePlan;CarePlanCategoryCodingSystem"
 * Categorie.coding.code -> "CarePlan;CarePlanCategoryCodingCode"
@@ -70,17 +70,19 @@ Target: "urn:santeon:sim:csv"
 Mapping: SIMCarePlanToFHIR
 Id: SIMCarePlanToFHIR
 Title: "FHIR-mapping naar CarePlanSan"
-Description: "Mapping van SIMCarePlan-elementen naar het Santeon FHIR-profiel CarePlanSan, inclusief harmonisatie met FHIR-standaarden en toelichting op benodigde conversies."
+Description: "Mapping van SIMCarePlan-elementen naar het Santeon FHIR-profiel CarePlanSan, inclusief harmonisatie met FHIR-standaarden en toelichting op benodigde conversies van gegevens uit SIM-CSV."
 Source: SIMCarePlan
 Target: "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/carePlan-san"
 
 // IBD-scope
-* CarePlanID -> "CarePlan.identifier" "Direct: samengestelde identifier (system|value); het waardedeel wordt gehasht volgens de ETL-specificatie."
-* PatientIdentificatienummer -> "CarePlan.subject" "Structuurconversie: Patient-reference op basis van identificatienummer."
-* Status -> "CarePlan.status" "Direct: SIM code wordt ongewijzigd overgenomen als FHIR code. De in de IBD-indicatoren gebruikte code active komt voor in FHIR request-status; aansluiting van overige SIM-statuscodes nog te beoordelen."
-* Categorie -> "CarePlan.category" "Direct: SIM CodeableConcept wordt overgenomen als FHIR CodeableConcept."
-* StartDatumTijd -> "CarePlan.period.start" "Structuurconversie: SIM StartDatumTijd en EindDatumTijd vormen samen de FHIR Period."
-* EindDatumTijd -> "CarePlan.period.end" "Structuurconversie: SIM StartDatumTijd en EindDatumTijd vormen samen de FHIR Period."
+* CarePlanID -> "CarePlan.identifier" "Afleiding: de waarde uit de SIM-CSV-kolom CarePlanIdentifier wordt na hashing vastgelegd in Identifier.value."
+* Patient -> "CarePlan.subject" "Structuurconversie: het patiëntidentificatienummer uit de SIM-CSV-kolom Identificatienummer wordt gebruikt voor de verwijzing naar de patiënt op wie het zorgplan betrekking heeft."
+* Status -> "CarePlan.status" "Direct: de voor IBD gebruikte code active uit de SIM-CSV-kolom CarePlanStatus wordt ongewijzigd overgenomen in CarePlan.status. Voor de overige broncodes moet de aansluiting op de FHIR-waardelijst request-status nog worden beoordeeld."
+* Categorie -> "CarePlan.category" "Structuurconversie: de SIM-CSV-kolommen CarePlanCategoryCodingSystem, CarePlanCategoryCodingCode en CarePlanCategoryCodingDisplay vormen samen een Coding binnen CarePlan.category."
+* StartDatumTijd -> "CarePlan.period.start" "Structuurconversie: StartDatumTijd wordt vastgelegd als het begin van de zorgplanperiode in CarePlan.period.start."
+* EindDatumTijd -> "CarePlan.period.end" "Structuurconversie: EindDatumTijd wordt vastgelegd als het einde van de zorgplanperiode in CarePlan.period.end."
+
+
 
 // Buiten IBD-scope - nog niet meegenomen
 // * Intent -> "CarePlan.intent"

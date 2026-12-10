@@ -4,18 +4,18 @@ The Santeon Information Model (SIM) is the content authority of this guide. Each
 
 ### Overview
 
-9 logical models: 1 ready for validation, 8 in progress.
+9 logical models: 3 ready for validation, 6 in progress.
 
 | Logical Model | FHIR profile | Mappings | Status |
 |---|---|---|---|
-| [Algemene meting (SIMAlgemeneMeting)](StructureDefinition-SIMAlgemeneMeting.html) | [Observation (SAN)](StructureDefinition-observation-san.html) | [SIM CSV](StructureDefinition-SIMAlgemeneMeting-mappings.html) · [Santeon FHIR](StructureDefinition-SIMAlgemeneMeting-mappings.html) | In progress · 6 open checks |
+| [Algemene meting (SIMAlgemeneMeting)](StructureDefinition-SIMAlgemeneMeting.html) | [Observation (SAN)](StructureDefinition-observation-san.html) | [SIM CSV](StructureDefinition-SIMAlgemeneMeting-mappings.html) · [Santeon FHIR](StructureDefinition-SIMAlgemeneMeting-mappings.html) | Ready for validation · 6 open checks |
 | [Contact (SIMContact)](StructureDefinition-SIMContact.html) | [Encounter (SAN)](StructureDefinition-encounter-san.html) | [SIM CSV](StructureDefinition-SIMContact-mappings.html) · [Santeon FHIR](StructureDefinition-SIMContact-mappings.html) | In progress · 8 open checks |
 | [DBC/Zorgtraject (SIMDBC)](StructureDefinition-SIMDBC.html) | [EpisodeOfCare (SAN)](StructureDefinition-episodeOfCare-san.html) | [SIM CSV](StructureDefinition-SIMDBC-mappings.html) · [Santeon FHIR](StructureDefinition-SIMDBC-mappings.html) | In progress · 6 open checks |
 | [Fasering (SIMFasering)](StructureDefinition-SIMFasering.html) | – | [SIM CSV](StructureDefinition-SIMFasering-mappings.html) | In progress · 3 open checks |
 | [Medicatieafspraak (SIMMedicatieAfspraak)](StructureDefinition-SIMMedicatieAfspraak.html) | [MedicationRequest (SAN)](StructureDefinition-medicationRequest-san.html) | [SIM CSV](StructureDefinition-SIMMedicatieAfspraak-mappings.html) · [Santeon FHIR](StructureDefinition-SIMMedicatieAfspraak-mappings.html) | In progress · 5 open checks |
 | [Patiënt (SIMPatient)](StructureDefinition-SIMPatient.html) | [Patient (SAN)](StructureDefinition-patient-san.html) | [SIM CSV](StructureDefinition-SIMPatient-mappings.html) · [Nictiz GBB](StructureDefinition-SIMPatient-mappings.html) · [Santeon FHIR](StructureDefinition-SIMPatient-mappings.html) | Ready for validation · 2 open checks |
-| [Verrichting (SIMVerrichting)](StructureDefinition-SIMVerrichting.html) | [Procedure (SAN)](StructureDefinition-procedure-san.html) | [SIM CSV](StructureDefinition-SIMVerrichting-mappings.html) · [Nictiz GBB](StructureDefinition-SIMVerrichting-mappings.html) · [Santeon FHIR](StructureDefinition-SIMVerrichting-mappings.html) | In progress · 5 open checks |
-| [Vragenlijstantwoord (SIMVragenlijstAntwoord)](StructureDefinition-SIMVragenlijstAntwoord.html) | [QuestionnaireResponse (SAN)](StructureDefinition-questionnaireResponse-san.html) | [SIM CSV](StructureDefinition-SIMVragenlijstAntwoord-mappings.html) · [Santeon FHIR](StructureDefinition-SIMVragenlijstAntwoord-mappings.html) | In progress · 5 open checks |
+| [Verrichting (SIMVerrichting)](StructureDefinition-SIMVerrichting.html) | [Procedure (SAN)](StructureDefinition-procedure-san.html) | [SIM CSV](StructureDefinition-SIMVerrichting-mappings.html) · [Nictiz GBB](StructureDefinition-SIMVerrichting-mappings.html) · [Santeon FHIR](StructureDefinition-SIMVerrichting-mappings.html) | Ready for validation · 6 open checks |
+| [Vragenlijstantwoord (SIMVragenlijstAntwoord)](StructureDefinition-SIMVragenlijstAntwoord.html) | [QuestionnaireResponse (SAN)](StructureDefinition-questionnaireResponse-san.html) | [SIM CSV](StructureDefinition-SIMVragenlijstAntwoord-mappings.html) · [Santeon FHIR](StructureDefinition-SIMVragenlijstAntwoord-mappings.html) | In progress · 6 open checks |
 | [Zorgplan (SIMCarePlan)](StructureDefinition-SIMCarePlan.html) | [CarePlan (SAN)](StructureDefinition-carePlan-san.html) | [SIM CSV](StructureDefinition-SIMCarePlan-mappings.html) · [Santeon FHIR](StructureDefinition-SIMCarePlan-mappings.html) | In progress · 3 open checks |
 
 ### Reading the table

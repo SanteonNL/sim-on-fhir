@@ -26,10 +26,10 @@ Description: "Herkomst van de PatientSan-elementen in Patiënt (SIMPatient), met
 Source: PatientSan
 Target: "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/SIMPatient"
 
-* identifier -> "SIMPatient.Identificatienummer" "Direct: system en value worden behouden conform de afgesproken identificatiesystematiek."
-* gender -> "SIMPatient.Geslacht" "Terminologieconversie: SIM gebruikt nog GeslachtCodelijst ZIB 2020, FHIR gebruikt AdministrativeGender. Er bestaat een Nictiz-ConceptMap GeslachtCodelijst-to-AdministrativeGender (http://nictiz.nl/fhir/ConceptMap/GeslachtCodelijst-to-AdministrativeGender, zib2020, draft) indien nodig: M naar male, F naar female, UN naar other (narrower), UNK naar unknown; toepassing van deze ConceptMap in de ETL nog te bevestigen."
-* birthDate -> "SIMPatient.Geboortedatum" "Direct: SIM date wordt overgenomen als FHIR date."
-* deceasedDateTime -> "SIMPatient.DatumOverlijden" "Datatypeconversie: SIM date naar FHIR dateTime met dagprecisie; deceasedBoolean wordt vanuit dit SIM-element niet gevuld."
+* identifier -> "SIMPatient.Identificatienummer" "Afleiding: de waarde uit de SIM-CSV-kolom Identificatienummer wordt na hashing vastgelegd in Identifier.value."
+* gender -> "SIMPatient.Geslacht" "Terminologieconversie: SIM-CSV gebruikt nog GeslachtCodelijst ZIB 2020, FHIR gebruikt AdministrativeGender. Er bestaat een Nictiz-ConceptMap GeslachtCodelijst-to-AdministrativeGender (http://nictiz.nl/fhir/ConceptMap/GeslachtCodelijst-to-AdministrativeGender, zib2020, draft) indien nodig: M naar male, F naar female, UN naar other (narrower), UNK naar unknown; toepassing van deze ConceptMap in de ETL nog te bevestigen."
+* birthDate -> "SIMPatient.Geboortedatum" "Direct: SIM-CSV date wordt overgenomen als FHIR date."
+* deceasedDateTime -> "SIMPatient.DatumOverlijden" "Datatypeconversie: SIM-CSV levert een date, FHIR gebruikt dateTime de dagprecisie blijft behouden; SIM-CSV bevat geen deceasedBoolean FHIR-profiel wel"
 
 // END GENERATED SIM MAPPING
 

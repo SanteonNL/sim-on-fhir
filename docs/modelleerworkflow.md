@@ -1,6 +1,6 @@
 # Modelleerworkflow SIM-on-FHIR
 
-Begin bij de indicator en zoek de benodigde gegevens op in het huidige SIM. **De betekenis van het gegeven bepaalt het logische bouwblok.** Gebruik het Nictiz GBB-afsprakenmodel als referentie voor die keuze. Leg daarna vast hoe het logische element samenhangt met de huidige SIM CSV, de GBB en FHIR.
+Begin bij de indicator en zoek de benodigde gegevens op in het huidige SIM. **De betekenis van het gegeven bepaalt het logische bouwblok.** Gebruik het [Nictiz GBB-afsprakenmodel](https://ig.nictiz.nl/gbb/nl/index.html) als referentie voor die keuze. Leg daarna vast hoe het logische element samenhangt met de huidige SIM CSV, de GBB en FHIR.
 
 ## 1. Bepaal welke gegevens de indicator nodig heeft
 
@@ -56,7 +56,7 @@ achter de hoofdomzetting, gescheiden door een puntkomma. Bijvoorbeeld:
 `Structuurconversie: BeginDatumTijd en EindDatumTijd vormen samen de FHIR Period; dateshift volgens de transformatiespecificatie.`
 
 ## 3. Het FHIR-profiel
-**FHIR-profiel.** Kies bij een nieuw profiel een passende nl-core-parent. Ontbreekt die, gebruik dan de FHIR R4-basisresource en licht de keuze kort toe. Controleer of de parent de afgesproken eisen afdekt. Voeg alleen een handmatige profielregel toe als de parent een afgesproken eis onvoldoende afdekt. Neem de blueprint van een bestaand profiel over, inclusief het gegenereerde mappingblok. De generator gebruikt Mapping 3 van het Logical Model om in `input/fsh/fhir/<Resource>San.fsh` de omgekeerde SIM-herkomstmapping te genereren tussen `// BEGIN GENERATED SIM MAPPING` en `// END GENERATED SIM MAPPING`.
+**FHIR-profiel.** Kies bij een nieuw profiel een passende nl-core-parent. Is er geen passend nl-core-profiel, kies dan een passend eu-core-profiel. Gebruik de FHIR R4-basisresource als ook eu-core geen passend profiel biedt. Licht je keuze kort toe. Controleer of de parent de afgesproken eisen afdekt. Voeg alleen een handmatige profielregel toe als de parent een afgesproken eis onvoldoende afdekt. Neem de blueprint van een bestaand profiel over, inclusief het gegenereerde mappingblok. De generator gebruikt Mapping 3 van het Logical Model om in `input/fsh/fhir/<Resource>San.fsh` de omgekeerde SIM-herkomstmapping te genereren tussen `// BEGIN GENERATED SIM MAPPING` en `// END GENERATED SIM MAPPING`.
 
 ## 4. Leg de DataRequirements vast
 

@@ -26,12 +26,11 @@ Description: "Herkomst van de MedicationRequestSan-elementen in Medicatieafspraa
 Source: MedicationRequestSan
 Target: "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/SIMMedicatieAfspraak"
 
-* identifier -> "SIMMedicatieAfspraak.MedicatieAfspraakID" "Direct: samengestelde identifier (system|value); het waardedeel wordt gehasht volgens de ETL-specificatie."
-* subject -> "SIMMedicatieAfspraak.PatientIdentificatienummer" "Structuurconversie: Patient-reference op basis van identificatienummer."
-* medicationCodeableConcept -> "SIMMedicatieAfspraak.Product" "Direct: SIM CodeableConcept wordt overgenomen als FHIR CodeableConcept. Het SIM documenteert medicationReference naar een Medication met deze code; keuze nog te maken."
-* dosageInstruction.route -> "SIMMedicatieAfspraak.Toedieningsweg" "Direct: SIM CodeableConcept wordt overgenomen als FHIR CodeableConcept."
-* dosageInstruction.timing.repeat.boundsPeriod.start -> "SIMMedicatieAfspraak.GebruiksperiodeStart" "Direct: SIM dateTime wordt overgenomen als FHIR dateTime."
-* status -> "SIMMedicatieAfspraak.MedicatieAfspraakStatus" "Datatypeconversie: SIM Coding naar FHIR code; de codewaarde wordt ongewijzigd overgenomen. De in de IBD-indicatoren gebruikte codes active, completed, stopped en cancelled komen ongewijzigd voor in FHIR medicationrequest-status; aansluiting van overige codes uit MedicatieAfspraakStatusSysteem nog te beoordelen."
+* identifier -> "SIMMedicatieAfspraak.MedicatieAfspraakID" "MedicatieAfspraakID is de bron voor Identifier.value. Te bevestigen of de hash al in de SIM-CSV staat of tijdens de omzetting naar FHIR wordt berekend."
+* subject -> "SIMMedicatieAfspraak.Patient" "Structuurconversie: het patiëntidentificatienummer uit de SIM-CSV wordt gebruikt voor de verwijzing naar de patiënt op wie de medicatieafspraak betrekking heeft."
+* dosageInstruction.route -> "SIMMedicatieAfspraak.Toedieningsweg" "Structuurconversie: de codevelden voor de toedieningsweg uit de SIM-CSV vormen samen een Coding binnen MedicationRequest.dosageInstruction.route."
+* dosageInstruction.timing.repeat.boundsPeriod.start -> "SIMMedicatieAfspraak.GebruiksperiodeStart" "Structuurconversie: SIMMedicatieAfspraak.GebruiksperiodeStart wordt met behoud van datumprecisie vastgelegd als het begin van de gebruiksperiode waarop de doseerinstructie van toepassing is."
+* status -> "SIMMedicatieAfspraak.MedicatieAfspraakStatus" "Datatypeconversie: de code uit SIMMedicatieAfspraak.MedicatieAfspraakStatus (Coding) wordt vastgelegd als FHIR code. Voor active, completed, stopped en cancelled is rechtstreekse overname mogelijk als de betekenis in het broncodestelsel overeenkomt. De overige broncodes moeten nog worden beoordeeld."
 
 // END GENERATED SIM MAPPING
 

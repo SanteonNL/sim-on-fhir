@@ -6,9 +6,9 @@ Description: "Generiek logisch model voor een medicatieafspraak binnen het Sante
 
 // IBD-scope
 * MedicatieAfspraakID 1..1 Identifier "Uniek ID (key) binnen patiënt per medicatieafspraak"
-* PatientIdentificatienummer 1..1 Identifier "Identificatienummer van de patiënt"
+* Patient 1..1 Reference(SIMPatient) "Patiënt op wie de medicatieafspraak betrekking heeft"
 * Product 0..1 CodeableConcept "Voorgeschreven geneesmiddel"
-* Product ^definition = "Voorgeschreven geneesmiddel, gecodeerd met ATC. De IBD-indicatoren selecteren op ATC-code."
+* Product ^definition = "Gecodeerde aanduiding van het voorgeschreven geneesmiddel. De IBD-indicatoren selecteren op de ATC-codering."
 * Toedieningsweg 0..1 CodeableConcept "Route waarlangs de medicatie wordt toegediend"
 * Doseerduur 0..1 Duration "Duur waarvoor de medicatie is voorgeschreven"
 * GebruiksperiodeStart 0..1 dateTime "Datum en eventueel tijd waarop de gebruiksinstructie van deze medicatieafspraak ingaat"
@@ -45,8 +45,8 @@ Source: SIMMedicatieAfspraak
 Target: "urn:santeon:sim:csv"
 
 // IBD-scope
-* MedicatieAfspraakID -> "MedicatieAfspraak;MedicatieAfspraakID"
-* PatientIdentificatienummer -> "MedicatieAfspraak;Identificatienummer"
+* MedicatieAfspraakID.value -> "MedicatieAfspraak;MedicatieAfspraakID"
+* Patient -> "MedicatieAfspraak;Identificatienummer"
 * Product.coding.system -> "MedicatieAfspraak;ProductCodeSysteem"
 * Product.coding.code -> "MedicatieAfspraak;ProductCode"
 * Product.coding.display -> "MedicatieAfspraak;ProductNaam"
@@ -91,17 +91,20 @@ Target: "urn:santeon:sim:csv"
 Mapping: SIMMedicatieAfspraakToFHIR
 Id: SIMMedicatieAfspraakToFHIR
 Title: "FHIR-mapping naar MedicationRequestSan"
-Description: "Mapping van SIMMedicatieAfspraak-elementen naar het Santeon FHIR-profiel MedicationRequestSan, inclusief harmonisatie met FHIR-standaarden en toelichting op benodigde conversies."
+Description: "Mapping van SIMMedicatieAfspraak-elementen naar het Santeon FHIR-profiel MedicationRequestSan, inclusief harmonisatie met FHIR-standaarden en toelichting op benodigde conversies van gegevens uit SIM-CSV."
 Source: SIMMedicatieAfspraak
 Target: "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/medicationRequest-san"
 
 // IBD-scope
-* MedicatieAfspraakID -> "MedicationRequest.identifier" "Direct: samengestelde identifier (system|value); het waardedeel wordt gehasht volgens de ETL-specificatie."
-* PatientIdentificatienummer -> "MedicationRequest.subject" "Structuurconversie: Patient-reference op basis van identificatienummer."
-* Product -> "MedicationRequest.medicationCodeableConcept" "Direct: SIM CodeableConcept wordt overgenomen als FHIR CodeableConcept. Het SIM documenteert medicationReference naar een Medication met deze code; keuze nog te maken."
-* Toedieningsweg -> "MedicationRequest.dosageInstruction.route" "Direct: SIM CodeableConcept wordt overgenomen als FHIR CodeableConcept."
-* GebruiksperiodeStart -> "MedicationRequest.dosageInstruction.timing.repeat.boundsPeriod.start" "Direct: SIM dateTime wordt overgenomen als FHIR dateTime."
-* MedicatieAfspraakStatus -> "MedicationRequest.status" "Datatypeconversie: SIM Coding naar FHIR code; de codewaarde wordt ongewijzigd overgenomen. De in de IBD-indicatoren gebruikte codes active, completed, stopped en cancelled komen ongewijzigd voor in FHIR medicationrequest-status; aansluiting van overige codes uit MedicatieAfspraakStatusSysteem nog te beoordelen."
+* MedicatieAfspraakID -> "MedicationRequest.identifier" "MedicatieAfspraakID is de bron voor Identifier.value. Te bevestigen of de hash al in de SIM-CSV staat of tijdens de omzetting naar FHIR wordt berekend."
+* Patient -> "MedicationRequest.subject" "Structuurconversie: het patiëntidentificatienummer uit de SIM-CSV wordt gebruikt voor de verwijzing naar de patiënt op wie de medicatieafspraak betrekking heeft."
+// Product: doelpad in MedicationRequestSan nog te bevestigen.
+// Bij medicationCodeableConcept vormen de productvelden uit de SIM-CSV samen een Coding binnen MedicationRequest.medicationCodeableConcept.
+// Bij medicationReference verwijst MedicationRequest.medicationReference naar een Medication met de productcodering in Medication.code.
+* Toedieningsweg -> "MedicationRequest.dosageInstruction.route" "Structuurconversie: de codevelden voor de toedieningsweg uit de SIM-CSV vormen samen een Coding binnen MedicationRequest.dosageInstruction.route."
+* GebruiksperiodeStart -> "MedicationRequest.dosageInstruction.timing.repeat.boundsPeriod.start" "Structuurconversie: SIMMedicatieAfspraak.GebruiksperiodeStart wordt met behoud van datumprecisie vastgelegd als het begin van de gebruiksperiode waarop de doseerinstructie van toepassing is."
+* MedicatieAfspraakStatus -> "MedicationRequest.status" "Datatypeconversie: de code uit SIMMedicatieAfspraak.MedicatieAfspraakStatus (Coding) wordt vastgelegd als FHIR code. Voor active, completed, stopped en cancelled is rechtstreekse overname mogelijk als de betekenis in het broncodestelsel overeenkomt. De overige broncodes moeten nog worden beoordeeld."
+
 
 
 // ============================================

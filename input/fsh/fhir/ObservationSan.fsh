@@ -26,15 +26,15 @@ Description: "Herkomst van de ObservationSan-elementen in Algemene meting (SIMAl
 Source: ObservationSan
 Target: "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/SIMAlgemeneMeting"
 
-* identifier -> "SIMAlgemeneMeting.MetingID" "Direct: samengestelde identifier (system|value); het waardedeel wordt gehasht volgens de ETL-specificatie."
-* subject -> "SIMAlgemeneMeting.PatientIdentificatienummer" "Structuurconversie: Patient-reference op basis van identificatienummer."
-* code -> "SIMAlgemeneMeting.MetingNaam" "Direct: SIM CodeableConcept wordt overgenomen als FHIR CodeableConcept."
-* effectiveDateTime -> "SIMAlgemeneMeting.MetingDatumTijd" "Direct: SIM dateTime wordt overgenomen als FHIR dateTime."
-* valueQuantity -> "SIMAlgemeneMeting.UitslagWaarde" "Direct: SIM Quantity wordt overgenomen als FHIR Quantity."
-* valueRange -> "SIMAlgemeneMeting.UitslagBereik" "Direct: SIM Range wordt overgenomen als FHIR Range."
-* valueCodeableConcept -> "SIMAlgemeneMeting.UitslagCode" "Direct: SIM CodeableConcept wordt overgenomen als FHIR CodeableConcept."
-* valueDateTime -> "SIMAlgemeneMeting.UitslagDatumTijd" "Direct: SIM dateTime wordt overgenomen als FHIR dateTime."
-* method -> "SIMAlgemeneMeting.Meetmethode" "Direct: SIM CodeableConcept wordt overgenomen als FHIR CodeableConcept."
+* identifier -> "SIMAlgemeneMeting.MetingID" "Afleiding: de waarde uit de SIM-CSV-kolom MetingID wordt na hashing vastgelegd in Identifier.value."
+* subject -> "SIMAlgemeneMeting.Patient" "Structuurconversie: het patiëntidentificatienummer uit de SIM-CSV wordt gebruikt voor de verwijzing naar de patiënt."
+* code -> "SIMAlgemeneMeting.MetingNaam" "Structuurconversie: codesysteem, code en omschrijving uit de SIM-CSV vormen samen een Coding binnen Observation.code."
+* effectiveDateTime -> "SIMAlgemeneMeting.MetingDatumTijd" "Direct: het meetmoment wordt met de beschikbare precisie overgenomen."
+* valueQuantity -> "SIMAlgemeneMeting.UitslagWaarde" "Structuurconversie: de numerieke waarde, eenheidscode, het eenhedensysteem en de eventuele vergelijkingsoperator worden samengevoegd tot een Quantity."
+* valueRange -> "SIMAlgemeneMeting.UitslagBereik" "Structuurconversie: de SIM-CSV velden voor de ondergrens en bovengrens worden ondergebracht in Range.low en Range.high."
+* valueCodeableConcept -> "SIMAlgemeneMeting.UitslagCode" "Structuurconversie: codesysteem, code en omschrijving van de uitslag vormen samen een Coding binnen Observation.valueCodeableConcept."
+* valueDateTime -> "SIMAlgemeneMeting.UitslagDatumTijd" "Direct: de datum en eventuele tijd van de uitslag worden met de beschikbare precisie overgenomen."
+* method -> "SIMAlgemeneMeting.Meetmethode" "Structuurconversie: codesysteem, code en omschrijving van de meetmethode vormen samen een Coding binnen Observation.method."
 
 // END GENERATED SIM MAPPING
 
@@ -52,6 +52,6 @@ Target: "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/SIMAlgemeneMeting
 // Status en openstaande controles
 // ============================================
 
-// Status: In progress
+// Status: Ready for validation
 // TODO: Parent en technische delta opnieuw beoordelen zodra Nictiz een generiek nl-core-Observation-profiel publiceert.
 // TODO: Vaststellen hoe Observation.status bij aanlevering wordt gevuld.

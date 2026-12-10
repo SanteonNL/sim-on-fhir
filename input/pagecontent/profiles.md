@@ -4,7 +4,7 @@ The Santeon FHIR profiles describe the standardised FHIR R4 representation of th
 
 ### Overview
 
-9 profiles: 1 ready for validation, 5 in progress, 3 not reviewed.
+9 profiles: 3 ready for validation, 4 in progress, 2 not reviewed.
 
 | FHIR profile | Logical Model | Mappings | Status |
 |---|---|---|---|
@@ -13,9 +13,9 @@ The Santeon FHIR profiles describe the standardised FHIR R4 representation of th
 | [Encounter (SAN)](StructureDefinition-encounter-san.html) | [Contact (SIMContact)](StructureDefinition-SIMContact.html) | [SIM Logical Model](StructureDefinition-encounter-san-mappings.html) | In progress · 4 open checks |
 | [EpisodeOfCare (SAN)](StructureDefinition-episodeOfCare-san.html) | [DBC/Zorgtraject (SIMDBC)](StructureDefinition-SIMDBC.html) | [SIM Logical Model](StructureDefinition-episodeOfCare-san-mappings.html) | In progress · 3 open checks |
 | [MedicationRequest (SAN)](StructureDefinition-medicationRequest-san.html) | [Medicatieafspraak (SIMMedicatieAfspraak)](StructureDefinition-SIMMedicatieAfspraak.html) | [SIM Logical Model](StructureDefinition-medicationRequest-san-mappings.html) | In progress · 4 open checks |
-| [Observation (SAN)](StructureDefinition-observation-san.html) | [Algemene meting (SIMAlgemeneMeting)](StructureDefinition-SIMAlgemeneMeting.html) | [SIM Logical Model](StructureDefinition-observation-san-mappings.html) | In progress · 2 open checks |
+| [Observation (SAN)](StructureDefinition-observation-san.html) | [Algemene meting (SIMAlgemeneMeting)](StructureDefinition-SIMAlgemeneMeting.html) | [SIM Logical Model](StructureDefinition-observation-san-mappings.html) | Ready for validation · 2 open checks |
 | [Patient (SAN)](StructureDefinition-patient-san.html) | [Patiënt (SIMPatient)](StructureDefinition-SIMPatient.html) | [SIM Logical Model](StructureDefinition-patient-san-mappings.html) | Ready for validation · 1 open check |
-| [Procedure (SAN)](StructureDefinition-procedure-san.html) | [Verrichting (SIMVerrichting)](StructureDefinition-SIMVerrichting.html) | [SIM Logical Model](StructureDefinition-procedure-san-mappings.html) · [Nictiz nl-core](StructureDefinition-procedure-san-mappings.html) | Not reviewed · 2 open checks |
+| [Procedure (SAN)](StructureDefinition-procedure-san.html) | [Verrichting (SIMVerrichting)](StructureDefinition-SIMVerrichting.html) | [SIM Logical Model](StructureDefinition-procedure-san-mappings.html) · [Nictiz nl-core](StructureDefinition-procedure-san-mappings.html) | Ready for validation · 2 open checks |
 | [QuestionnaireResponse (SAN)](StructureDefinition-questionnaireResponse-san.html) | [Vragenlijstantwoord (SIMVragenlijstAntwoord)](StructureDefinition-SIMVragenlijstAntwoord.html) | [SIM Logical Model](StructureDefinition-questionnaireResponse-san-mappings.html) | Not reviewed · 3 open checks |
 
 ### Reading the table

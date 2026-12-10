@@ -3,16 +3,17 @@ Parent: Base
 Id: SIMDBC
 Title: "DBC/Zorgtraject (model)"
 Description: "Generiek logisch model voor een DBC binnen het Santeon Informatiemodel."
+Characteristics: #can-be-target
 
 // IBD-scope
-* PatientIdentificatienummer 1..1 Identifier "Identificatienummer van de patiënt"
-* SubtrajectNummer 0..1 Identifier "Uniek identificatienummer van het DBC-subtraject"
+* Patient 1..1 Reference(SIMPatient) "Patiënt op wie de DBC betrekking heeft"
+* SubtrajectNummer 0..1 Identifier "Identificatienummer van het DBC-subtraject, uniek binnen de patiënt"
 * Diagnose 0..1 CodeableConcept "Diagnose behorend bij de DBC"
 * SpecialismeDiagnose 0..1 CodeableConcept "Specialisme en diagnose behorend bij de DBC"
 * ZorgType 0..1 CodeableConcept "Zorgtype van de DBC"
 * ZorgProduct 0..1 CodeableConcept "Zorgproduct van de DBC"
 * Gevuld 0..1 boolean "Geeft aan of de DBC verrichtingen bevat"
-* Geldig 0..1 boolean "Geeft aan of de DBC administratief geldig is (niet vervallen; HIX: VERVALLEN = 0)"
+* Geldig 0..1 boolean "Geeft aan of het DBC-subtraject administratief geldig is."
 
 * OpeningsDatum 0..1 date "Openingsdatum van de DBC"
 * SluitingsDatum 0..1 date "Sluitingsdatum van de DBC"
@@ -24,8 +25,7 @@ Description: "Generiek logisch model voor een DBC binnen het Santeon Informatiem
 
 // Terminologie
 // Nog geen actieve bindingen. Te beoordelen:
-// Diagnose: coderingssysteem uit SIM-bron vaststellen.
-// SpecialismeDiagnose: Specialisme_DiagnoseCodelijst. De bestaande Dummy ValueSet-binding wordt pas toegevoegd wanneer de definitieve ValueSet is gevalideerd.
+// Diagnose: coderingssysteem uit SIM-CSV vaststellen.
 // ZorgType: ZorgTypeCode.
 // ZorgProduct: ZorgProductCode.
 // UitvoerderSpecialisme: SpecialismeAGBCodelijst.
@@ -45,8 +45,8 @@ Source: SIMDBC
 Target: "urn:santeon:sim:csv"
 
 // IBD-scope
-* PatientIdentificatienummer -> "DBC;Identificatienummer"
-* SubtrajectNummer -> "DBC;SubtrajectNr"
+* Patient -> "DBC;Identificatienummer"
+* SubtrajectNummer.value -> "DBC;SubtrajectNr"
 * Diagnose.coding.code -> "DBC;DiagnoseCode"
 * Diagnose.coding.display -> "DBC;DiagnoseOmschrijving"
 * SpecialismeDiagnose.coding.system -> "DBC;SpecialismeDiagnoseSysteem"
@@ -59,14 +59,14 @@ Target: "urn:santeon:sim:csv"
 * ZorgProduct.coding.code -> "DBC;ZorgProductCode"
 * ZorgProduct.coding.display -> "DBC;ZorgProductOmschrijving"
 * Gevuld -> "DBC;DBCgevuld"
-* Geldig -> "DBC;DBCgeldig"
+* Geldig -> "DBC;DBCgeldig" "(niet vervallen; HIX: VERVALLEN = 0)"
 * OpeningsDatum -> "DBC;DBCOpeningsDatum"
 * SluitingsDatum -> "DBC;DBCSluitingsDatum"
 * UitvoerderSpecialisme.system -> "DBC;Uitvoerder_SpecialismeSysteem"
 * UitvoerderSpecialisme.code -> "DBC;Uitvoerder_Specialisme"
 
 // Buiten IBD-scope - nog niet meegenomen
-// * ZorgtrajectNummer -> "DBC;ZorgtrajectNr"
+// * ZorgtrajectNummer.value -> "DBC;ZorgtrajectNr"
 // * Verwijzer.coding.system -> "DBC;DBCverwijzerCodeSysteem"
 // * Verwijzer.coding.code -> "DBC;DBCverwijzerCode"
 // * Verwijzer.coding.display -> "DBC;DBCverwijzerCodeOmschrijving"
@@ -91,19 +91,19 @@ Target: "urn:santeon:sim:csv"
 Mapping: SIMDBCToFHIR
 Id: SIMDBCToFHIR
 Title: "FHIR-mapping naar EpisodeOfCareSan"
-Description: "Mapping van SIMDBC-elementen naar het Santeon FHIR-profiel EpisodeOfCareSan, inclusief harmonisatie met FHIR-standaarden en toelichting op benodigde conversies."
+Description: "Mapping van SIMDBC-elementen naar het Santeon FHIR-profiel EpisodeOfCareSan, inclusief harmonisatie met FHIR-standaarden en toelichting op benodigde conversies van gegevens uit SIM-CSV."
 Source: SIMDBC
 Target: "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/episodeOfCare-san"
 
 // IBD-scope
-* PatientIdentificatienummer -> "EpisodeOfCare.patient" "Structuurconversie: Patient-reference op basis van identificatienummer."
-* SubtrajectNummer -> "EpisodeOfCare.identifier" "Direct: indien één EpisodeOfCare één DBC-subtraject representeert; samengestelde identifier (system|value), waardedeel gehasht volgens de ETL-specificatie."
-* ZorgType -> "EpisodeOfCare.type" "Direct: mits het zorgtype de zorgepisode correct classificeert."
-* OpeningsDatum -> "EpisodeOfCare.period.start" "Structuurconversie: SIM OpeningsDatum en SluitingsDatum vormen samen de FHIR Period; OpeningsDatum vult period.start; SIM date naar FHIR dateTime met behoud van datumprecisie (geen tijdstip toevoegen); alleen indien de DBC-openingsdatum overeenkomt met de start van de zorgepisode."
-* SluitingsDatum -> "EpisodeOfCare.period.end" "Structuurconversie: SIM OpeningsDatum en SluitingsDatum vormen samen de FHIR Period; SluitingsDatum vult period.end; SIM date naar FHIR dateTime met behoud van datumprecisie (geen tijdstip toevoegen); alleen indien de DBC-sluitingsdatum overeenkomt met het einde van de zorgepisode."
+* Patient -> "EpisodeOfCare.patient" "Structuurconversie: het patiëntidentificatienummer uit de SIM-CSV-kolom Identificatienummer wordt gebruikt voor de verwijzing naar de patiënt op wie de DBC betrekking heeft."
+* SubtrajectNummer -> "EpisodeOfCare.identifier" "Als één EpisodeOfCare één DBC-subtraject representeert, is de SIM-CSV-kolom SubtrajectNr de bron voor Identifier.value. De hashing en de samenstelling van de sleutel worden gevalideerd tegen de ETL-specificatie."
+* ZorgType -> "EpisodeOfCare.type" "Structuurconversie: de codevelden voor het zorgtype uit de SIM-CSV vormen samen een Coding binnen EpisodeOfCare.type, mits het DBC-zorgtype de zorgepisode inhoudelijk classificeert."
+* OpeningsDatum -> "EpisodeOfCare.period.start" "Structuurconversie: als de DBC-openingsdatum het begin van de zorgepisode aangeeft, wordt OpeningsDatum (date) vastgelegd in period.start (dateTime) met behoud van datumprecisie."
+* SluitingsDatum -> "EpisodeOfCare.period.end" "Structuurconversie: als de DBC-sluitingsdatum het einde van de zorgepisode aangeeft, wordt SluitingsDatum (date) vastgelegd in period.end (dateTime) met behoud van datumprecisie."
 // Status: afgeleid uit Geldig en SluitingsDatum (verplicht in FHIR R4).
 // Nodig voor cohorten die alleen geldige DOT's selecteren (bijv. sb-ibd: VERVALLEN = 0).
-* Geldig -> "EpisodeOfCare.status" "Afleiding: Geldig = false -> entered-in-error; Geldig = true zonder SluitingsDatum -> active; Geldig = true met SluitingsDatum -> finished."
+* Geldig -> "EpisodeOfCare.status" "Afleiding nog te valideren: Geldig beschrijft de administratieve geldigheid van het DBC-subtraject. Vaststellen of Geldig en SluitingsDatum samen voldoende informatie geven om de status van de zorgepisode te bepalen."
 
 
 // ============================================

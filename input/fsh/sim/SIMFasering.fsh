@@ -6,9 +6,9 @@ Description: "Generiek logisch model voor een procesfasering binnen het Santeon 
 
 // IBD-scope
 * FaseringID 1..1 Identifier "Uniek ID (key) binnen patiënt per fasering"
-* ContactID 0..1 Identifier "Uniek ID (key) binnen patiënt per contact"
+* Contact 0..1 Reference(SIMContact) "Contact waaraan de fasering is gekoppeld"
 * OperatieID 0..1 Identifier "Uniek ID (key) binnen patiënt per OK"
-* PatientIdentificatienummer 1..1 Identifier "Identificatienummer van de patiënt"
+* Patient 1..1 Reference(SIMPatient) "Patiënt op wie de fasering betrekking heeft"
 * FaseringType 0..1 CodeableConcept "Type procesfasering"
 * BeginDatumTijd 0..1 dateTime "Datum en eventueel tijd waarop de fasering begint"
 * EindDatumTijd 0..1 dateTime "Datum en eventueel tijd waarop de fasering eindigt"
@@ -31,10 +31,10 @@ Source: SIMFasering
 Target: "urn:santeon:sim:csv"
 
 // IBD-scope
-* FaseringID -> "Fasering;FaseringID"
-* ContactID -> "Fasering;ContactID"
-* OperatieID -> "Fasering;OperatieID"
-* PatientIdentificatienummer -> "Fasering;Identificatienummer"
+* FaseringID.value -> "Fasering;FaseringID"
+* Contact -> "Fasering;ContactID" "ContactID is uniek binnen de patiënt; het SIMContact wordt gevonden met ContactID en Identificatienummer samen."
+* OperatieID.value -> "Fasering;OperatieID"
+* Patient -> "Fasering;Identificatienummer"
 * FaseringType.coding.system -> "Fasering;FaseringCodeSysteem"
 * FaseringType.coding.code -> "Fasering;FaseringCode"
 * FaseringType.coding.display -> "Fasering;FaseringOmschrijving"
@@ -57,7 +57,7 @@ Target: "urn:santeon:sim:csv"
 
 // Geen mapping: het FHIR-doelprofiel is nog niet vastgesteld. De eerdere
 // mapping naar EncounterSan is semantisch nog niet voldoende onderbouwd.
-// ContactID en OperatieID blijven behouden om de relaties te kunnen reconstrueren.
+// Contact en OperatieID blijven behouden om de relaties te kunnen reconstrueren.
 
 
 // ============================================
