@@ -1,4 +1,4 @@
-# sb-cva Group (generated) - SIM on FHIR v0.1.0-snapshot-03c1ce9
+# sb-cva Group (generated) - SIM on FHIR v0.1.0-snapshot-f2f42d0
 
 ## Group: sb-cva Group (generated)
 
@@ -6,7 +6,7 @@
   * ?: Person
 * Metadata: Actual
   * ?: true
-* Metadata: Generated using version 0.5.6 of the sample-content-ig Liquid templates
+* Metadata: Generated using version 0.5.8 of the sample-content-ig Liquid templates
 
 
 

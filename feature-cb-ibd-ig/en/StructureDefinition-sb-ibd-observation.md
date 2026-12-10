@@ -1,4 +1,4 @@
-# Observation (sb-ibd) - SIM on FHIR v0.1.0-snapshot-03c1ce9
+# Observation (sb-ibd) - SIM on FHIR v0.1.0-snapshot-f2f42d0
 
 ## Resource Profile: Observation (sb-ibd) 
 
@@ -25,11 +25,11 @@ Other representations of profile: [CSV](../StructureDefinition-sb-ibd-observatio
   "resourceType" : "StructureDefinition",
   "id" : "sb-ibd-observation",
   "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/sb-ibd-observation",
-  "version" : "0.1.0-snapshot-03c1ce9",
+  "version" : "0.1.0-snapshot-f2f42d0",
   "name" : "SbIbdObservation",
   "title" : "Observation (sb-ibd)",
   "status" : "draft",
-  "date" : "2026-12-09T10:38:17+00:00",
+  "date" : "2026-12-10T13:57:37+00:00",
   "publisher" : "Santeon",
   "contact" : [{
     "name" : "Santeon",

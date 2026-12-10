@@ -10,14 +10,19 @@
   fhir:Resource.id [ fhir:value "SIMDBC"] ;
   fhir:DomainResource.text [
      fhir:Narrative.status [ fhir:value "extensions" ] ;
-     fhir:Narrative.div "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: StructureDefinition SIMDBC</b></p><table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" class=\"xhtTableBorder0\"><tr class=\"xhtRowBorder1\"><th scope=\"col\" style=\"\" class=\"hierarchy xhtCellBorder0\"><a href=\"https://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#table-views\" title=\"The logical name of the element\">Name</a></th><th scope=\"col\" style=\"\" class=\"hierarchy xhtCellBorder0\"><a href=\"https://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#table-views\" title=\"Information about the use of the element\">Flags</a></th><th scope=\"col\" style=\"\" class=\"hierarchy xhtCellBorder0\"><a href=\"https://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#table-views\" title=\"Minimum and Maximum # of times the element can appear in the instance\">Card.</a></th><th scope=\"col\" style=\"; width: 100px\" class=\"hierarchy xhtCellBorder0\"><a href=\"https://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#table-views\" title=\"Reference to the type of the element\">Type</a></th><th scope=\"col\" style=\"\" class=\"hierarchy xhtCellBorder0\"><a href=\"https://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#table-views\" title=\"Additional information about the element\">Description &amp; Constraints</a><span style=\"float: right\"><a href=\"https://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#table-views\" title=\"Legend for this format\"><img src=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABmJLR0QA/wD/AP+gvaeTAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH3goXBCwdPqAP0wAAAldJREFUOMuNk0tIlFEYhp9z/vE2jHkhxXA0zJCMitrUQlq4lnSltEqCFhFG2MJFhIvIFpkEWaTQqjaWZRkp0g26URZkTpbaaOJkDqk10szoODP//7XIMUe0elcfnPd9zsfLOYplGrpRwZaqTtw3K7PtGem7Q6FoidbGgqHVy/HRb669R+56zx7eRV1L31JGxYbBtjKK93cxeqfyQHbehkZbUkK20goELEuIzEd+dHS+qz/Y8PTSif0FnGkbiwcAjHaU1+QWOptFiyCLp/LnKptpqIuXHx6rbR26kJcBX3yLgBfnd7CxwJmflpP2wUg0HIAoUUpZBmKzELGWcN8nAr6Gpu7tLU/CkwAaoKTWRSQyt89Q8w6J+oVQkKnBoblH7V0PPvUOvDYXfopE/SJmALsxnVm6LbkotrUtNowMeIrVrBcBpaMmdS0j9df7abpSuy7HWehwJdt1lhVwi/J58U5beXGAF6c3UXLycw1wdFklArBn87xdh0ZsZtArghBdAA3+OEDVubG4UEzP6x1FOWneHh2VDAHBAt80IbdXDcesNoCvs3E5AFyNSU5nbrDPZpcUEQQTFZiEVx+51fxMhhyJEAgvlriadIJZZksRuwBYMOPBbO3hePVVqgEJhFeUuFLhIPkRP6BQLIBrmMenujm/3g4zc398awIe90Zb5A1vREALqneMcYgP/xVQWlG+Ncu5vgwwlaUNx+3799rfe96u9K0JSDXcOzOTJg4B6IgmXfsygc7/Bvg9g9E58/cDVmGIBOP/zT8Bz1zqWqpbXIsd0O9hajXfL6u4BaOS6SeWAAAAAElFTkSuQmCC\" alt=\"doco\" style=\"background-color: inherit\"/></a></span></th></tr><tr class=\"xhtRowBorder0 xhtRowEven\"><td style=\"background-image: url(tbl_bck1.png)\" class=\"hierarchy xhtCellBorder0 xhtCellNoWrap\"><img src=\"tbl_spacer.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"icon_element.gif\" alt=\"\" style=\"background-color: white; background-color: inherit\" title=\"Element\" class=\"hierarchy\"/> <a href=\"StructureDefinition-SIMDBC-definitions.html#SIMDBC\" title=\"Generiek logisch model voor een DBC binnen het Santeon Informatiemodel.\">SIMDBC</a><a name=\"SIMDBC\"> </a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\"><a href=\"http://build.fhir.org/types.html#Base\">Base</a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\">DBC/Zorgtraject (model)</td></tr>&#xD;\n<tr class=\"xhtRowBorder0 xhtRowOdd\"><td style=\"background-image: url(tbl_bck10.png)\" class=\"hierarchy xhtCellBorder0 xhtCellNoWrap\"><img src=\"tbl_spacer.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vjoin.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"icon_datatype.gif\" alt=\"\" style=\"background-color: #F7F7F7; background-color: inherit\" title=\"Data Type\" class=\"hierarchy\"/> <span style=\"position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0\" class=\"sr-only\">SIMDBC.</span><a href=\"StructureDefinition-SIMDBC-definitions.html#SIMDBC.PatientIdentificatienummer\" title=\"Identificatienummer van de patiënt\">PatientIdentificatienummer</a><a name=\"SIMDBC.PatientIdentificatienummer\"> </a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\">1..1</td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><a href=\"http://hl7.org/fhir/R4/datatypes.html#Identifier\">Identifier</a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\">Identificatienummer van de patiënt</td></tr>&#xD;\n<tr class=\"xhtRowBorder0 xhtRowEven\"><td style=\"background-image: url(tbl_bck10.png)\" class=\"hierarchy xhtCellBorder0 xhtCellNoWrap\"><img src=\"tbl_spacer.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vjoin.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"icon_datatype.gif\" alt=\"\" style=\"background-color: white; background-color: inherit\" title=\"Data Type\" class=\"hierarchy\"/> <span style=\"position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0\" class=\"sr-only\">SIMDBC.</span><a href=\"StructureDefinition-SIMDBC-definitions.html#SIMDBC.SubtrajectNummer\" title=\"Uniek identificatienummer van het DBC-subtraject\">SubtrajectNummer</a><a name=\"SIMDBC.SubtrajectNummer\"> </a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\">0..1</td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><a href=\"http://hl7.org/fhir/R4/datatypes.html#Identifier\">Identifier</a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\">Uniek identificatienummer van het DBC-subtraject</td></tr>&#xD;\n<tr class=\"xhtRowBorder0 xhtRowOdd\"><td style=\"background-image: url(tbl_bck11.png)\" class=\"hierarchy xhtCellBorder0 xhtCellNoWrap\"><img src=\"tbl_spacer.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vjoin.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"icon_datatype.gif\" alt=\"\" style=\"background-color: #F7F7F7; background-color: inherit\" title=\"Data Type\" class=\"hierarchy\"/> <span style=\"position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0\" class=\"sr-only\">SIMDBC.</span><a href=\"StructureDefinition-SIMDBC-definitions.html#SIMDBC.Diagnose\" title=\"Diagnose behorend bij de DBC\">Diagnose</a><a name=\"SIMDBC.Diagnose\"> </a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\">0..1</td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><a href=\"http://hl7.org/fhir/R4/datatypes.html#CodeableConcept\">CodeableConcept</a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\">Diagnose behorend bij de DBC</td></tr>&#xD;\n<tr class=\"xhtRowBorder0 xhtRowEven\"><td style=\"background-image: url(tbl_bck101.png)\" class=\"hierarchy xhtCellBorder0 xhtCellNoWrap\"><img src=\"tbl_spacer.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vline.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vjoin_end.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"icon_element.gif\" alt=\"\" style=\"background-color: white; background-color: inherit\" title=\"Element\" class=\"hierarchy\"/> <span style=\"position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0\" class=\"sr-only\">SIMDBC.Diagnose.</span><a href=\"StructureDefinition-SIMDBC-definitions.html#SIMDBC.Diagnose.coding\">coding</a><a name=\"SIMDBC.Diagnose.coding\"> </a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><span style=\"padding-left: 3px; padding-right: 3px; color: black; background-color: white\" title=\"This element is included in summaries\" class=\"xhtPieceDeEmphasized\">Σ</span><span style=\"position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0\" class=\"sr-only\"> This element is included in summaries. </span></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><span class=\"xhtPieceDeEmphasized\">0</span><span class=\"xhtPieceDeEmphasized\">..</span><span class=\"xhtPieceDeEmphasized\">*</span></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><a href=\"http://hl7.org/fhir/R4/datatypes.html#Coding\" class=\"xhtPieceDeEmphasized\">Coding</a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><span class=\"xhtPieceDeEmphasized\">Code defined by a terminology system</span></td></tr>&#xD;\n<tr class=\"xhtRowBorder0 xhtRowOdd\"><td style=\"background-image: url(tbl_bck1010.png)\" class=\"hierarchy xhtCellBorder0 xhtCellNoWrap\"><img src=\"tbl_spacer.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vline.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_blank.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vjoin.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"icon_element.gif\" alt=\"\" style=\"background-color: #F7F7F7; background-color: inherit\" title=\"Element\" class=\"hierarchy\"/> <span style=\"position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0\" class=\"sr-only\">SIMDBC.Diagnose.coding.</span><a href=\"StructureDefinition-SIMDBC-definitions.html#SIMDBC.Diagnose.coding.code\">code</a><a name=\"SIMDBC.Diagnose.coding.code\"> </a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\"/></tr>&#xD;\n<tr class=\"xhtRowBorder0 xhtRowEven\"><td style=\"background-image: url(tbl_bck1000.png)\" class=\"hierarchy xhtCellBorder0 xhtCellNoWrap\"><img src=\"tbl_spacer.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vline.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_blank.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vjoin_end.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"icon_element.gif\" alt=\"\" style=\"background-color: white; background-color: inherit\" title=\"Element\" class=\"hierarchy\"/> <span style=\"position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0\" class=\"sr-only\">SIMDBC.Diagnose.coding.</span><a href=\"StructureDefinition-SIMDBC-definitions.html#SIMDBC.Diagnose.coding.display\">display</a><a name=\"SIMDBC.Diagnose.coding.display\"> </a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\"/></tr>&#xD;\n<tr class=\"xhtRowBorder0 xhtRowOdd\"><td style=\"background-image: url(tbl_bck11.png)\" class=\"hierarchy xhtCellBorder0 xhtCellNoWrap\"><img src=\"tbl_spacer.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vjoin.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"icon_datatype.gif\" alt=\"\" style=\"background-color: #F7F7F7; background-color: inherit\" title=\"Data Type\" class=\"hierarchy\"/> <span style=\"position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0\" class=\"sr-only\">SIMDBC.</span><a href=\"StructureDefinition-SIMDBC-definitions.html#SIMDBC.SpecialismeDiagnose\" title=\"Specialisme en diagnose behorend bij de DBC\">SpecialismeDiagnose</a><a name=\"SIMDBC.SpecialismeDiagnose\"> </a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\">0..1</td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><a href=\"http://hl7.org/fhir/R4/datatypes.html#CodeableConcept\">CodeableConcept</a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\">Specialisme en diagnose behorend bij de DBC</td></tr>&#xD;\n<tr class=\"xhtRowBorder0 xhtRowEven\"><td style=\"background-image: url(tbl_bck101.png)\" class=\"hierarchy xhtCellBorder0 xhtCellNoWrap\"><img src=\"tbl_spacer.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vline.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vjoin_end.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"icon_element.gif\" alt=\"\" style=\"background-color: white; background-color: inherit\" title=\"Element\" class=\"hierarchy\"/> <span style=\"position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0\" class=\"sr-only\">SIMDBC.SpecialismeDiagnose.</span><a href=\"StructureDefinition-SIMDBC-definitions.html#SIMDBC.SpecialismeDiagnose.coding\">coding</a><a name=\"SIMDBC.SpecialismeDiagnose.coding\"> </a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><span style=\"padding-left: 3px; padding-right: 3px; color: black; background-color: white\" title=\"This element is included in summaries\" class=\"xhtPieceDeEmphasized\">Σ</span><span style=\"position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0\" class=\"sr-only\"> This element is included in summaries. </span></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><span class=\"xhtPieceDeEmphasized\">0</span><span class=\"xhtPieceDeEmphasized\">..</span><span class=\"xhtPieceDeEmphasized\">*</span></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><a href=\"http://hl7.org/fhir/R4/datatypes.html#Coding\" class=\"xhtPieceDeEmphasized\">Coding</a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><span class=\"xhtPieceDeEmphasized\">Code defined by a terminology system</span></td></tr>&#xD;\n<tr class=\"xhtRowBorder0 xhtRowOdd\"><td style=\"background-image: url(tbl_bck1010.png)\" class=\"hierarchy xhtCellBorder0 xhtCellNoWrap\"><img src=\"tbl_spacer.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vline.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_blank.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vjoin.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"icon_element.gif\" alt=\"\" style=\"background-color: #F7F7F7; background-color: inherit\" title=\"Element\" class=\"hierarchy\"/> <span style=\"position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0\" class=\"sr-only\">SIMDBC.SpecialismeDiagnose.coding.</span><a href=\"StructureDefinition-SIMDBC-definitions.html#SIMDBC.SpecialismeDiagnose.coding.system\">system</a><a name=\"SIMDBC.SpecialismeDiagnose.coding.system\"> </a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\"/></tr>&#xD;\n<tr class=\"xhtRowBorder0 xhtRowEven\"><td style=\"background-image: url(tbl_bck1010.png)\" class=\"hierarchy xhtCellBorder0 xhtCellNoWrap\"><img src=\"tbl_spacer.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vline.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_blank.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vjoin.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"icon_element.gif\" alt=\"\" style=\"background-color: white; background-color: inherit\" title=\"Element\" class=\"hierarchy\"/> <span style=\"position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0\" class=\"sr-only\">SIMDBC.SpecialismeDiagnose.coding.</span><a href=\"StructureDefinition-SIMDBC-definitions.html#SIMDBC.SpecialismeDiagnose.coding.code\">code</a><a name=\"SIMDBC.SpecialismeDiagnose.coding.code\"> </a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\"/></tr>&#xD;\n<tr class=\"xhtRowBorder0 xhtRowOdd\"><td style=\"background-image: url(tbl_bck1000.png)\" class=\"hierarchy xhtCellBorder0 xhtCellNoWrap\"><img src=\"tbl_spacer.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vline.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_blank.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vjoin_end.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"icon_element.gif\" alt=\"\" style=\"background-color: #F7F7F7; background-color: inherit\" title=\"Element\" class=\"hierarchy\"/> <span style=\"position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0\" class=\"sr-only\">SIMDBC.SpecialismeDiagnose.coding.</span><a href=\"StructureDefinition-SIMDBC-definitions.html#SIMDBC.SpecialismeDiagnose.coding.display\">display</a><a name=\"SIMDBC.SpecialismeDiagnose.coding.display\"> </a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\"/></tr>&#xD;\n<tr class=\"xhtRowBorder0 xhtRowEven\"><td style=\"background-image: url(tbl_bck11.png)\" class=\"hierarchy xhtCellBorder0 xhtCellNoWrap\"><img src=\"tbl_spacer.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vjoin.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"icon_datatype.gif\" alt=\"\" style=\"background-color: white; background-color: inherit\" title=\"Data Type\" class=\"hierarchy\"/> <span style=\"position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0\" class=\"sr-only\">SIMDBC.</span><a href=\"StructureDefinition-SIMDBC-definitions.html#SIMDBC.ZorgType\" title=\"Zorgtype van de DBC\">ZorgType</a><a name=\"SIMDBC.ZorgType\"> </a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\">0..1</td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><a href=\"http://hl7.org/fhir/R4/datatypes.html#CodeableConcept\">CodeableConcept</a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\">Zorgtype van de DBC</td></tr>&#xD;\n<tr class=\"xhtRowBorder0 xhtRowOdd\"><td style=\"background-image: url(tbl_bck101.png)\" class=\"hierarchy xhtCellBorder0 xhtCellNoWrap\"><img src=\"tbl_spacer.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vline.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vjoin_end.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"icon_element.gif\" alt=\"\" style=\"background-color: #F7F7F7; background-color: inherit\" title=\"Element\" class=\"hierarchy\"/> <span style=\"position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0\" class=\"sr-only\">SIMDBC.ZorgType.</span><a href=\"StructureDefinition-SIMDBC-definitions.html#SIMDBC.ZorgType.coding\">coding</a><a name=\"SIMDBC.ZorgType.coding\"> </a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><span style=\"padding-left: 3px; padding-right: 3px; color: black; background-color: white\" title=\"This element is included in summaries\" class=\"xhtPieceDeEmphasized\">Σ</span><span style=\"position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0\" class=\"sr-only\"> This element is included in summaries. </span></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><span class=\"xhtPieceDeEmphasized\">0</span><span class=\"xhtPieceDeEmphasized\">..</span><span class=\"xhtPieceDeEmphasized\">*</span></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><a href=\"http://hl7.org/fhir/R4/datatypes.html#Coding\" class=\"xhtPieceDeEmphasized\">Coding</a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><span class=\"xhtPieceDeEmphasized\">Code defined by a terminology system</span></td></tr>&#xD;\n<tr class=\"xhtRowBorder0 xhtRowEven\"><td style=\"background-image: url(tbl_bck1010.png)\" class=\"hierarchy xhtCellBorder0 xhtCellNoWrap\"><img src=\"tbl_spacer.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vline.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_blank.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vjoin.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"icon_element.gif\" alt=\"\" style=\"background-color: white; background-color: inherit\" title=\"Element\" class=\"hierarchy\"/> <span style=\"position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0\" class=\"sr-only\">SIMDBC.ZorgType.coding.</span><a href=\"StructureDefinition-SIMDBC-definitions.html#SIMDBC.ZorgType.coding.system\">system</a><a name=\"SIMDBC.ZorgType.coding.system\"> </a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\"/></tr>&#xD;\n<tr class=\"xhtRowBorder0 xhtRowOdd\"><td style=\"background-image: url(tbl_bck1010.png)\" class=\"hierarchy xhtCellBorder0 xhtCellNoWrap\"><img src=\"tbl_spacer.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vline.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_blank.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vjoin.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"icon_element.gif\" alt=\"\" style=\"background-color: #F7F7F7; background-color: inherit\" title=\"Element\" class=\"hierarchy\"/> <span style=\"position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0\" class=\"sr-only\">SIMDBC.ZorgType.coding.</span><a href=\"StructureDefinition-SIMDBC-definitions.html#SIMDBC.ZorgType.coding.code\">code</a><a name=\"SIMDBC.ZorgType.coding.code\"> </a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\"/></tr>&#xD;\n<tr class=\"xhtRowBorder0 xhtRowEven\"><td style=\"background-image: url(tbl_bck1000.png)\" class=\"hierarchy xhtCellBorder0 xhtCellNoWrap\"><img src=\"tbl_spacer.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vline.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_blank.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vjoin_end.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"icon_element.gif\" alt=\"\" style=\"background-color: white; background-color: inherit\" title=\"Element\" class=\"hierarchy\"/> <span style=\"position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0\" class=\"sr-only\">SIMDBC.ZorgType.coding.</span><a href=\"StructureDefinition-SIMDBC-definitions.html#SIMDBC.ZorgType.coding.display\">display</a><a name=\"SIMDBC.ZorgType.coding.display\"> </a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\"/></tr>&#xD;\n<tr class=\"xhtRowBorder0 xhtRowOdd\"><td style=\"background-image: url(tbl_bck11.png)\" class=\"hierarchy xhtCellBorder0 xhtCellNoWrap\"><img src=\"tbl_spacer.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vjoin.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"icon_datatype.gif\" alt=\"\" style=\"background-color: #F7F7F7; background-color: inherit\" title=\"Data Type\" class=\"hierarchy\"/> <span style=\"position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0\" class=\"sr-only\">SIMDBC.</span><a href=\"StructureDefinition-SIMDBC-definitions.html#SIMDBC.ZorgProduct\" title=\"Zorgproduct van de DBC\">ZorgProduct</a><a name=\"SIMDBC.ZorgProduct\"> </a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\">0..1</td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><a href=\"http://hl7.org/fhir/R4/datatypes.html#CodeableConcept\">CodeableConcept</a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\">Zorgproduct van de DBC</td></tr>&#xD;\n<tr class=\"xhtRowBorder0 xhtRowEven\"><td style=\"background-image: url(tbl_bck101.png)\" class=\"hierarchy xhtCellBorder0 xhtCellNoWrap\"><img src=\"tbl_spacer.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vline.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vjoin_end.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"icon_element.gif\" alt=\"\" style=\"background-color: white; background-color: inherit\" title=\"Element\" class=\"hierarchy\"/> <span style=\"position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0\" class=\"sr-only\">SIMDBC.ZorgProduct.</span><a href=\"StructureDefinition-SIMDBC-definitions.html#SIMDBC.ZorgProduct.coding\">coding</a><a name=\"SIMDBC.ZorgProduct.coding\"> </a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><span style=\"padding-left: 3px; padding-right: 3px; color: black; background-color: white\" title=\"This element is included in summaries\" class=\"xhtPieceDeEmphasized\">Σ</span><span style=\"position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0\" class=\"sr-only\"> This element is included in summaries. </span></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><span class=\"xhtPieceDeEmphasized\">0</span><span class=\"xhtPieceDeEmphasized\">..</span><span class=\"xhtPieceDeEmphasized\">*</span></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><a href=\"http://hl7.org/fhir/R4/datatypes.html#Coding\" class=\"xhtPieceDeEmphasized\">Coding</a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><span class=\"xhtPieceDeEmphasized\">Code defined by a terminology system</span></td></tr>&#xD;\n<tr class=\"xhtRowBorder0 xhtRowOdd\"><td style=\"background-image: url(tbl_bck1010.png)\" class=\"hierarchy xhtCellBorder0 xhtCellNoWrap\"><img src=\"tbl_spacer.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vline.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_blank.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vjoin.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"icon_element.gif\" alt=\"\" style=\"background-color: #F7F7F7; background-color: inherit\" title=\"Element\" class=\"hierarchy\"/> <span style=\"position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0\" class=\"sr-only\">SIMDBC.ZorgProduct.coding.</span><a href=\"StructureDefinition-SIMDBC-definitions.html#SIMDBC.ZorgProduct.coding.system\">system</a><a name=\"SIMDBC.ZorgProduct.coding.system\"> </a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\"/></tr>&#xD;\n<tr class=\"xhtRowBorder0 xhtRowEven\"><td style=\"background-image: url(tbl_bck1010.png)\" class=\"hierarchy xhtCellBorder0 xhtCellNoWrap\"><img src=\"tbl_spacer.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vline.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_blank.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vjoin.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"icon_element.gif\" alt=\"\" style=\"background-color: white; background-color: inherit\" title=\"Element\" class=\"hierarchy\"/> <span style=\"position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0\" class=\"sr-only\">SIMDBC.ZorgProduct.coding.</span><a href=\"StructureDefinition-SIMDBC-definitions.html#SIMDBC.ZorgProduct.coding.code\">code</a><a name=\"SIMDBC.ZorgProduct.coding.code\"> </a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\"/></tr>&#xD;\n<tr class=\"xhtRowBorder0 xhtRowOdd\"><td style=\"background-image: url(tbl_bck1000.png)\" class=\"hierarchy xhtCellBorder0 xhtCellNoWrap\"><img src=\"tbl_spacer.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vline.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_blank.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vjoin_end.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"icon_element.gif\" alt=\"\" style=\"background-color: #F7F7F7; background-color: inherit\" title=\"Element\" class=\"hierarchy\"/> <span style=\"position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0\" class=\"sr-only\">SIMDBC.ZorgProduct.coding.</span><a href=\"StructureDefinition-SIMDBC-definitions.html#SIMDBC.ZorgProduct.coding.display\">display</a><a name=\"SIMDBC.ZorgProduct.coding.display\"> </a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\"/></tr>&#xD;\n<tr class=\"xhtRowBorder0 xhtRowEven\"><td style=\"background-image: url(tbl_bck10.png)\" class=\"hierarchy xhtCellBorder0 xhtCellNoWrap\"><img src=\"tbl_spacer.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vjoin.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"icon_primitive.png\" alt=\"\" style=\"background-color: white; background-color: inherit\" title=\"Primitive Data Type\" class=\"hierarchy\"/> <span style=\"position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0\" class=\"sr-only\">SIMDBC.</span><a href=\"StructureDefinition-SIMDBC-definitions.html#SIMDBC.Gevuld\" title=\"Geeft aan of de DBC verrichtingen bevat\">Gevuld</a><a name=\"SIMDBC.Gevuld\"> </a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\">0..1</td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><a href=\"http://hl7.org/fhir/R4/datatypes.html#boolean\">boolean</a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\">Geeft aan of de DBC verrichtingen bevat</td></tr>&#xD;\n<tr class=\"xhtRowBorder0 xhtRowOdd\"><td style=\"background-image: url(tbl_bck10.png)\" class=\"hierarchy xhtCellBorder0 xhtCellNoWrap\"><img src=\"tbl_spacer.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vjoin.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"icon_primitive.png\" alt=\"\" style=\"background-color: #F7F7F7; background-color: inherit\" title=\"Primitive Data Type\" class=\"hierarchy\"/> <span style=\"position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0\" class=\"sr-only\">SIMDBC.</span><a href=\"StructureDefinition-SIMDBC-definitions.html#SIMDBC.Geldig\" title=\"Geeft aan of de DBC administratief geldig is (niet vervallen; HIX: VERVALLEN = 0)\">Geldig</a><a name=\"SIMDBC.Geldig\"> </a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\">0..1</td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><a href=\"http://hl7.org/fhir/R4/datatypes.html#boolean\">boolean</a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\">Geeft aan of de DBC administratief geldig is (niet vervallen; HIX: VERVALLEN = 0)</td></tr>&#xD;\n<tr class=\"xhtRowBorder0 xhtRowEven\"><td style=\"background-image: url(tbl_bck10.png)\" class=\"hierarchy xhtCellBorder0 xhtCellNoWrap\"><img src=\"tbl_spacer.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vjoin.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"icon_primitive.png\" alt=\"\" style=\"background-color: white; background-color: inherit\" title=\"Primitive Data Type\" class=\"hierarchy\"/> <span style=\"position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0\" class=\"sr-only\">SIMDBC.</span><a href=\"StructureDefinition-SIMDBC-definitions.html#SIMDBC.OpeningsDatum\" title=\"Openingsdatum van de DBC\">OpeningsDatum</a><a name=\"SIMDBC.OpeningsDatum\"> </a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\">0..1</td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><a href=\"http://hl7.org/fhir/R4/datatypes.html#date\">date</a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\">Openingsdatum van de DBC</td></tr>&#xD;\n<tr class=\"xhtRowBorder0 xhtRowOdd\"><td style=\"background-image: url(tbl_bck10.png)\" class=\"hierarchy xhtCellBorder0 xhtCellNoWrap\"><img src=\"tbl_spacer.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vjoin.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"icon_primitive.png\" alt=\"\" style=\"background-color: #F7F7F7; background-color: inherit\" title=\"Primitive Data Type\" class=\"hierarchy\"/> <span style=\"position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0\" class=\"sr-only\">SIMDBC.</span><a href=\"StructureDefinition-SIMDBC-definitions.html#SIMDBC.SluitingsDatum\" title=\"Sluitingsdatum van de DBC\">SluitingsDatum</a><a name=\"SIMDBC.SluitingsDatum\"> </a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\">0..1</td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><a href=\"http://hl7.org/fhir/R4/datatypes.html#date\">date</a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\">Sluitingsdatum van de DBC</td></tr>&#xD;\n<tr class=\"xhtRowBorder0 xhtRowEven\"><td style=\"background-image: url(tbl_bck01.png)\" class=\"hierarchy xhtCellBorder0 xhtCellNoWrap\"><img src=\"tbl_spacer.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vjoin_end.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"icon_datatype.gif\" alt=\"\" style=\"background-color: white; background-color: inherit\" title=\"Data Type\" class=\"hierarchy\"/> <span style=\"position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0\" class=\"sr-only\">SIMDBC.</span><a href=\"StructureDefinition-SIMDBC-definitions.html#SIMDBC.UitvoerderSpecialisme\" title=\"Specialisme van de uitvoerder\">UitvoerderSpecialisme</a><a name=\"SIMDBC.UitvoerderSpecialisme\"> </a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\">0..1</td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><a href=\"http://hl7.org/fhir/R4/datatypes.html#Coding\">Coding</a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\">Specialisme van de uitvoerder</td></tr>&#xD;\n<tr class=\"xhtRowBorder0 xhtRowOdd\"><td style=\"background-image: url(tbl_bck010.png)\" class=\"hierarchy xhtCellBorder0 xhtCellNoWrap\"><img src=\"tbl_spacer.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_blank.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vjoin.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"icon_element.gif\" alt=\"\" style=\"background-color: #F7F7F7; background-color: inherit\" title=\"Element\" class=\"hierarchy\"/> <span style=\"position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0\" class=\"sr-only\">SIMDBC.UitvoerderSpecialisme.</span><a href=\"StructureDefinition-SIMDBC-definitions.html#SIMDBC.UitvoerderSpecialisme.system\">system</a><a name=\"SIMDBC.UitvoerderSpecialisme.system\"> </a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><span style=\"padding-left: 3px; padding-right: 3px; color: black; background-color: white\" title=\"This element is included in summaries\" class=\"xhtPieceDeEmphasized\">Σ</span><span style=\"position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0\" class=\"sr-only\"> This element is included in summaries. </span></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><span class=\"xhtPieceDeEmphasized\">0</span><span class=\"xhtPieceDeEmphasized\">..</span><span class=\"xhtPieceDeEmphasized\">1</span></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><a href=\"http://hl7.org/fhir/R4/datatypes.html#uri\" class=\"xhtPieceDeEmphasized\">uri</a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><span class=\"xhtPieceDeEmphasized\">Identity of the terminology system</span></td></tr>&#xD;\n<tr class=\"xhtRowBorder0 xhtRowEven\"><td style=\"background-image: url(tbl_bck000.png)\" class=\"hierarchy xhtCellBorder0 xhtCellNoWrap\"><img src=\"tbl_spacer.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_blank.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vjoin_end.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"icon_element.gif\" alt=\"\" style=\"background-color: white; background-color: inherit\" title=\"Element\" class=\"hierarchy\"/> <span style=\"position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0\" class=\"sr-only\">SIMDBC.UitvoerderSpecialisme.</span><a href=\"StructureDefinition-SIMDBC-definitions.html#SIMDBC.UitvoerderSpecialisme.code\">code</a><a name=\"SIMDBC.UitvoerderSpecialisme.code\"> </a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><span style=\"padding-left: 3px; padding-right: 3px; color: black; background-color: white\" title=\"This element is included in summaries\" class=\"xhtPieceDeEmphasized\">Σ</span><span style=\"position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0\" class=\"sr-only\"> This element is included in summaries. </span></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><span class=\"xhtPieceDeEmphasized\">0</span><span class=\"xhtPieceDeEmphasized\">..</span><span class=\"xhtPieceDeEmphasized\">1</span></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><a href=\"http://hl7.org/fhir/R4/datatypes.html#code\" class=\"xhtPieceDeEmphasized\">code</a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><span class=\"xhtPieceDeEmphasized\">Symbol in syntax defined by the system</span></td></tr>&#xD;\n<tr><td colspan=\"5\" class=\"hierarchy\"><br/><a href=\"https://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#table-views\" title=\"Legend for this format\"><img src=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABmJLR0QA/wD/AP+gvaeTAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH3goXBCwdPqAP0wAAAldJREFUOMuNk0tIlFEYhp9z/vE2jHkhxXA0zJCMitrUQlq4lnSltEqCFhFG2MJFhIvIFpkEWaTQqjaWZRkp0g26URZkTpbaaOJkDqk10szoODP//7XIMUe0elcfnPd9zsfLOYplGrpRwZaqTtw3K7PtGem7Q6FoidbGgqHVy/HRb669R+56zx7eRV1L31JGxYbBtjKK93cxeqfyQHbehkZbUkK20goELEuIzEd+dHS+qz/Y8PTSif0FnGkbiwcAjHaU1+QWOptFiyCLp/LnKptpqIuXHx6rbR26kJcBX3yLgBfnd7CxwJmflpP2wUg0HIAoUUpZBmKzELGWcN8nAr6Gpu7tLU/CkwAaoKTWRSQyt89Q8w6J+oVQkKnBoblH7V0PPvUOvDYXfopE/SJmALsxnVm6LbkotrUtNowMeIrVrBcBpaMmdS0j9df7abpSuy7HWehwJdt1lhVwi/J58U5beXGAF6c3UXLycw1wdFklArBn87xdh0ZsZtArghBdAA3+OEDVubG4UEzP6x1FOWneHh2VDAHBAt80IbdXDcesNoCvs3E5AFyNSU5nbrDPZpcUEQQTFZiEVx+51fxMhhyJEAgvlriadIJZZksRuwBYMOPBbO3hePVVqgEJhFeUuFLhIPkRP6BQLIBrmMenujm/3g4zc398awIe90Zb5A1vREALqneMcYgP/xVQWlG+Ncu5vgwwlaUNx+3799rfe96u9K0JSDXcOzOTJg4B6IgmXfsygc7/Bvg9g9E58/cDVmGIBOP/zT8Bz1zqWqpbXIsd0O9hajXfL6u4BaOS6SeWAAAAAElFTkSuQmCC\" alt=\"doco\" style=\"background-color: inherit\"/> Documentation for this format</a></td></tr></table></div>"
+     fhir:Narrative.div "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: StructureDefinition SIMDBC</b></p><table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" class=\"xhtTableBorder0\"><tr class=\"xhtRowBorder1\"><th scope=\"col\" style=\"\" class=\"hierarchy xhtCellBorder0\"><a href=\"https://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#table-views\" title=\"The logical name of the element\">Name</a></th><th scope=\"col\" style=\"\" class=\"hierarchy xhtCellBorder0\"><a href=\"https://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#table-views\" title=\"Information about the use of the element\">Flags</a></th><th scope=\"col\" style=\"\" class=\"hierarchy xhtCellBorder0\"><a href=\"https://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#table-views\" title=\"Minimum and Maximum # of times the element can appear in the instance\">Card.</a></th><th scope=\"col\" style=\"; width: 100px\" class=\"hierarchy xhtCellBorder0\"><a href=\"https://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#table-views\" title=\"Reference to the type of the element\">Type</a></th><th scope=\"col\" style=\"\" class=\"hierarchy xhtCellBorder0\"><a href=\"https://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#table-views\" title=\"Additional information about the element\">Description &amp; Constraints</a><span style=\"float: right\"><a href=\"https://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#table-views\" title=\"Legend for this format\"><img src=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABmJLR0QA/wD/AP+gvaeTAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH3goXBCwdPqAP0wAAAldJREFUOMuNk0tIlFEYhp9z/vE2jHkhxXA0zJCMitrUQlq4lnSltEqCFhFG2MJFhIvIFpkEWaTQqjaWZRkp0g26URZkTpbaaOJkDqk10szoODP//7XIMUe0elcfnPd9zsfLOYplGrpRwZaqTtw3K7PtGem7Q6FoidbGgqHVy/HRb669R+56zx7eRV1L31JGxYbBtjKK93cxeqfyQHbehkZbUkK20goELEuIzEd+dHS+qz/Y8PTSif0FnGkbiwcAjHaU1+QWOptFiyCLp/LnKptpqIuXHx6rbR26kJcBX3yLgBfnd7CxwJmflpP2wUg0HIAoUUpZBmKzELGWcN8nAr6Gpu7tLU/CkwAaoKTWRSQyt89Q8w6J+oVQkKnBoblH7V0PPvUOvDYXfopE/SJmALsxnVm6LbkotrUtNowMeIrVrBcBpaMmdS0j9df7abpSuy7HWehwJdt1lhVwi/J58U5beXGAF6c3UXLycw1wdFklArBn87xdh0ZsZtArghBdAA3+OEDVubG4UEzP6x1FOWneHh2VDAHBAt80IbdXDcesNoCvs3E5AFyNSU5nbrDPZpcUEQQTFZiEVx+51fxMhhyJEAgvlriadIJZZksRuwBYMOPBbO3hePVVqgEJhFeUuFLhIPkRP6BQLIBrmMenujm/3g4zc398awIe90Zb5A1vREALqneMcYgP/xVQWlG+Ncu5vgwwlaUNx+3799rfe96u9K0JSDXcOzOTJg4B6IgmXfsygc7/Bvg9g9E58/cDVmGIBOP/zT8Bz1zqWqpbXIsd0O9hajXfL6u4BaOS6SeWAAAAAElFTkSuQmCC\" alt=\"doco\" style=\"background-color: inherit\"/></a></span></th></tr><tr class=\"xhtRowBorder0 xhtRowEven\"><td style=\"background-image: url(tbl_bck1.png)\" class=\"hierarchy xhtCellBorder0 xhtCellNoWrap\"><img src=\"tbl_spacer.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"icon_element.gif\" alt=\"\" style=\"background-color: white; background-color: inherit\" title=\"Element\" class=\"hierarchy\"/> <a href=\"StructureDefinition-SIMDBC-definitions.html#SIMDBC\" title=\"Generiek logisch model voor een DBC binnen het Santeon Informatiemodel.\">SIMDBC</a><a name=\"SIMDBC\"> </a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\"><a href=\"http://build.fhir.org/types.html#Base\">Base</a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\">DBC/Zorgtraject (model)<br/><span class=\"xhtPieceBold\">Instances of this type can be the target of a Reference</span></td></tr>&#xD;\n<tr class=\"xhtRowBorder0 xhtRowOdd\"><td style=\"background-image: url(tbl_bck10.png)\" class=\"hierarchy xhtCellBorder0 xhtCellNoWrap\"><img src=\"tbl_spacer.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vjoin.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"icon_reference.png\" alt=\"\" style=\"background-color: #F7F7F7; background-color: inherit\" title=\"Reference to another Resource\" class=\"hierarchy\"/> <span style=\"position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0\" class=\"sr-only\">SIMDBC.</span><a href=\"StructureDefinition-SIMDBC-definitions.html#SIMDBC.Patient\" title=\"Patiënt op wie de DBC betrekking heeft\">Patient</a><a name=\"SIMDBC.Patient\"> </a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\">1..1</td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><a href=\"http://hl7.org/fhir/R4/references.html\">Reference</a>(<a href=\"StructureDefinition-SIMPatient.html\">Patiënt (model)</a>)</td><td style=\"\" class=\"hierarchy xhtCellBorder0\">Patiënt op wie de DBC betrekking heeft</td></tr>&#xD;\n<tr class=\"xhtRowBorder0 xhtRowEven\"><td style=\"background-image: url(tbl_bck11.png)\" class=\"hierarchy xhtCellBorder0 xhtCellNoWrap\"><img src=\"tbl_spacer.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vjoin.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"icon_datatype.gif\" alt=\"\" style=\"background-color: white; background-color: inherit\" title=\"Data Type\" class=\"hierarchy\"/> <span style=\"position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0\" class=\"sr-only\">SIMDBC.</span><a href=\"StructureDefinition-SIMDBC-definitions.html#SIMDBC.SubtrajectNummer\" title=\"Identificatienummer van het DBC-subtraject, uniek binnen de patiënt\">SubtrajectNummer</a><a name=\"SIMDBC.SubtrajectNummer\"> </a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\">0..1</td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><a href=\"http://hl7.org/fhir/R4/datatypes.html#Identifier\">Identifier</a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\">Identificatienummer van het DBC-subtraject, uniek binnen de patiënt</td></tr>&#xD;\n<tr class=\"xhtRowBorder0 xhtRowOdd\"><td style=\"background-image: url(tbl_bck100.png)\" class=\"hierarchy xhtCellBorder0 xhtCellNoWrap\"><img src=\"tbl_spacer.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vline.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vjoin_end.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"icon_element.gif\" alt=\"\" style=\"background-color: #F7F7F7; background-color: inherit\" title=\"Element\" class=\"hierarchy\"/> <span style=\"position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0\" class=\"sr-only\">SIMDBC.SubtrajectNummer.</span><a href=\"StructureDefinition-SIMDBC-definitions.html#SIMDBC.SubtrajectNummer.value\">value</a><a name=\"SIMDBC.SubtrajectNummer.value\"> </a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><span style=\"padding-left: 3px; padding-right: 3px; color: black; background-color: white\" title=\"This element is included in summaries\" class=\"xhtPieceDeEmphasized\">Σ</span><span style=\"position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0\" class=\"sr-only\"> This element is included in summaries. </span></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><span class=\"xhtPieceDeEmphasized\">0</span><span class=\"xhtPieceDeEmphasized\">..</span><span class=\"xhtPieceDeEmphasized\">1</span></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><a href=\"http://hl7.org/fhir/R4/datatypes.html#string\" class=\"xhtPieceDeEmphasized\">string</a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><span class=\"xhtPieceDeEmphasized\">The value that is unique</span></td></tr>&#xD;\n<tr class=\"xhtRowBorder0 xhtRowEven\"><td style=\"background-image: url(tbl_bck11.png)\" class=\"hierarchy xhtCellBorder0 xhtCellNoWrap\"><img src=\"tbl_spacer.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vjoin.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"icon_datatype.gif\" alt=\"\" style=\"background-color: white; background-color: inherit\" title=\"Data Type\" class=\"hierarchy\"/> <span style=\"position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0\" class=\"sr-only\">SIMDBC.</span><a href=\"StructureDefinition-SIMDBC-definitions.html#SIMDBC.Diagnose\" title=\"Diagnose behorend bij de DBC\">Diagnose</a><a name=\"SIMDBC.Diagnose\"> </a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\">0..1</td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><a href=\"http://hl7.org/fhir/R4/datatypes.html#CodeableConcept\">CodeableConcept</a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\">Diagnose behorend bij de DBC</td></tr>&#xD;\n<tr class=\"xhtRowBorder0 xhtRowOdd\"><td style=\"background-image: url(tbl_bck101.png)\" class=\"hierarchy xhtCellBorder0 xhtCellNoWrap\"><img src=\"tbl_spacer.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vline.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vjoin_end.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"icon_element.gif\" alt=\"\" style=\"background-color: #F7F7F7; background-color: inherit\" title=\"Element\" class=\"hierarchy\"/> <span style=\"position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0\" class=\"sr-only\">SIMDBC.Diagnose.</span><a href=\"StructureDefinition-SIMDBC-definitions.html#SIMDBC.Diagnose.coding\">coding</a><a name=\"SIMDBC.Diagnose.coding\"> </a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><span style=\"padding-left: 3px; padding-right: 3px; color: black; background-color: white\" title=\"This element is included in summaries\" class=\"xhtPieceDeEmphasized\">Σ</span><span style=\"position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0\" class=\"sr-only\"> This element is included in summaries. </span></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><span class=\"xhtPieceDeEmphasized\">0</span><span class=\"xhtPieceDeEmphasized\">..</span><span class=\"xhtPieceDeEmphasized\">*</span></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><a href=\"http://hl7.org/fhir/R4/datatypes.html#Coding\" class=\"xhtPieceDeEmphasized\">Coding</a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><span class=\"xhtPieceDeEmphasized\">Code defined by a terminology system</span></td></tr>&#xD;\n<tr class=\"xhtRowBorder0 xhtRowEven\"><td style=\"background-image: url(tbl_bck1010.png)\" class=\"hierarchy xhtCellBorder0 xhtCellNoWrap\"><img src=\"tbl_spacer.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vline.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_blank.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vjoin.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"icon_element.gif\" alt=\"\" style=\"background-color: white; background-color: inherit\" title=\"Element\" class=\"hierarchy\"/> <span style=\"position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0\" class=\"sr-only\">SIMDBC.Diagnose.coding.</span><a href=\"StructureDefinition-SIMDBC-definitions.html#SIMDBC.Diagnose.coding.code\">code</a><a name=\"SIMDBC.Diagnose.coding.code\"> </a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\"/></tr>&#xD;\n<tr class=\"xhtRowBorder0 xhtRowOdd\"><td style=\"background-image: url(tbl_bck1000.png)\" class=\"hierarchy xhtCellBorder0 xhtCellNoWrap\"><img src=\"tbl_spacer.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vline.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_blank.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vjoin_end.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"icon_element.gif\" alt=\"\" style=\"background-color: #F7F7F7; background-color: inherit\" title=\"Element\" class=\"hierarchy\"/> <span style=\"position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0\" class=\"sr-only\">SIMDBC.Diagnose.coding.</span><a href=\"StructureDefinition-SIMDBC-definitions.html#SIMDBC.Diagnose.coding.display\">display</a><a name=\"SIMDBC.Diagnose.coding.display\"> </a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\"/></tr>&#xD;\n<tr class=\"xhtRowBorder0 xhtRowEven\"><td style=\"background-image: url(tbl_bck11.png)\" class=\"hierarchy xhtCellBorder0 xhtCellNoWrap\"><img src=\"tbl_spacer.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vjoin.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"icon_datatype.gif\" alt=\"\" style=\"background-color: white; background-color: inherit\" title=\"Data Type\" class=\"hierarchy\"/> <span style=\"position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0\" class=\"sr-only\">SIMDBC.</span><a href=\"StructureDefinition-SIMDBC-definitions.html#SIMDBC.SpecialismeDiagnose\" title=\"Specialisme en diagnose behorend bij de DBC\">SpecialismeDiagnose</a><a name=\"SIMDBC.SpecialismeDiagnose\"> </a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\">0..1</td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><a href=\"http://hl7.org/fhir/R4/datatypes.html#CodeableConcept\">CodeableConcept</a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\">Specialisme en diagnose behorend bij de DBC</td></tr>&#xD;\n<tr class=\"xhtRowBorder0 xhtRowOdd\"><td style=\"background-image: url(tbl_bck101.png)\" class=\"hierarchy xhtCellBorder0 xhtCellNoWrap\"><img src=\"tbl_spacer.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vline.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vjoin_end.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"icon_element.gif\" alt=\"\" style=\"background-color: #F7F7F7; background-color: inherit\" title=\"Element\" class=\"hierarchy\"/> <span style=\"position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0\" class=\"sr-only\">SIMDBC.SpecialismeDiagnose.</span><a href=\"StructureDefinition-SIMDBC-definitions.html#SIMDBC.SpecialismeDiagnose.coding\">coding</a><a name=\"SIMDBC.SpecialismeDiagnose.coding\"> </a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><span style=\"padding-left: 3px; padding-right: 3px; color: black; background-color: white\" title=\"This element is included in summaries\" class=\"xhtPieceDeEmphasized\">Σ</span><span style=\"position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0\" class=\"sr-only\"> This element is included in summaries. </span></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><span class=\"xhtPieceDeEmphasized\">0</span><span class=\"xhtPieceDeEmphasized\">..</span><span class=\"xhtPieceDeEmphasized\">*</span></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><a href=\"http://hl7.org/fhir/R4/datatypes.html#Coding\" class=\"xhtPieceDeEmphasized\">Coding</a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><span class=\"xhtPieceDeEmphasized\">Code defined by a terminology system</span></td></tr>&#xD;\n<tr class=\"xhtRowBorder0 xhtRowEven\"><td style=\"background-image: url(tbl_bck1010.png)\" class=\"hierarchy xhtCellBorder0 xhtCellNoWrap\"><img src=\"tbl_spacer.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vline.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_blank.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vjoin.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"icon_element.gif\" alt=\"\" style=\"background-color: white; background-color: inherit\" title=\"Element\" class=\"hierarchy\"/> <span style=\"position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0\" class=\"sr-only\">SIMDBC.SpecialismeDiagnose.coding.</span><a href=\"StructureDefinition-SIMDBC-definitions.html#SIMDBC.SpecialismeDiagnose.coding.system\">system</a><a name=\"SIMDBC.SpecialismeDiagnose.coding.system\"> </a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\"/></tr>&#xD;\n<tr class=\"xhtRowBorder0 xhtRowOdd\"><td style=\"background-image: url(tbl_bck1010.png)\" class=\"hierarchy xhtCellBorder0 xhtCellNoWrap\"><img src=\"tbl_spacer.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vline.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_blank.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vjoin.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"icon_element.gif\" alt=\"\" style=\"background-color: #F7F7F7; background-color: inherit\" title=\"Element\" class=\"hierarchy\"/> <span style=\"position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0\" class=\"sr-only\">SIMDBC.SpecialismeDiagnose.coding.</span><a href=\"StructureDefinition-SIMDBC-definitions.html#SIMDBC.SpecialismeDiagnose.coding.code\">code</a><a name=\"SIMDBC.SpecialismeDiagnose.coding.code\"> </a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\"/></tr>&#xD;\n<tr class=\"xhtRowBorder0 xhtRowEven\"><td style=\"background-image: url(tbl_bck1000.png)\" class=\"hierarchy xhtCellBorder0 xhtCellNoWrap\"><img src=\"tbl_spacer.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vline.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_blank.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vjoin_end.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"icon_element.gif\" alt=\"\" style=\"background-color: white; background-color: inherit\" title=\"Element\" class=\"hierarchy\"/> <span style=\"position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0\" class=\"sr-only\">SIMDBC.SpecialismeDiagnose.coding.</span><a href=\"StructureDefinition-SIMDBC-definitions.html#SIMDBC.SpecialismeDiagnose.coding.display\">display</a><a name=\"SIMDBC.SpecialismeDiagnose.coding.display\"> </a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\"/></tr>&#xD;\n<tr class=\"xhtRowBorder0 xhtRowOdd\"><td style=\"background-image: url(tbl_bck11.png)\" class=\"hierarchy xhtCellBorder0 xhtCellNoWrap\"><img src=\"tbl_spacer.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vjoin.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"icon_datatype.gif\" alt=\"\" style=\"background-color: #F7F7F7; background-color: inherit\" title=\"Data Type\" class=\"hierarchy\"/> <span style=\"position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0\" class=\"sr-only\">SIMDBC.</span><a href=\"StructureDefinition-SIMDBC-definitions.html#SIMDBC.ZorgType\" title=\"Zorgtype van de DBC\">ZorgType</a><a name=\"SIMDBC.ZorgType\"> </a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\">0..1</td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><a href=\"http://hl7.org/fhir/R4/datatypes.html#CodeableConcept\">CodeableConcept</a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\">Zorgtype van de DBC</td></tr>&#xD;\n<tr class=\"xhtRowBorder0 xhtRowEven\"><td style=\"background-image: url(tbl_bck101.png)\" class=\"hierarchy xhtCellBorder0 xhtCellNoWrap\"><img src=\"tbl_spacer.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vline.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vjoin_end.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"icon_element.gif\" alt=\"\" style=\"background-color: white; background-color: inherit\" title=\"Element\" class=\"hierarchy\"/> <span style=\"position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0\" class=\"sr-only\">SIMDBC.ZorgType.</span><a href=\"StructureDefinition-SIMDBC-definitions.html#SIMDBC.ZorgType.coding\">coding</a><a name=\"SIMDBC.ZorgType.coding\"> </a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><span style=\"padding-left: 3px; padding-right: 3px; color: black; background-color: white\" title=\"This element is included in summaries\" class=\"xhtPieceDeEmphasized\">Σ</span><span style=\"position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0\" class=\"sr-only\"> This element is included in summaries. </span></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><span class=\"xhtPieceDeEmphasized\">0</span><span class=\"xhtPieceDeEmphasized\">..</span><span class=\"xhtPieceDeEmphasized\">*</span></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><a href=\"http://hl7.org/fhir/R4/datatypes.html#Coding\" class=\"xhtPieceDeEmphasized\">Coding</a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><span class=\"xhtPieceDeEmphasized\">Code defined by a terminology system</span></td></tr>&#xD;\n<tr class=\"xhtRowBorder0 xhtRowOdd\"><td style=\"background-image: url(tbl_bck1010.png)\" class=\"hierarchy xhtCellBorder0 xhtCellNoWrap\"><img src=\"tbl_spacer.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vline.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_blank.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vjoin.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"icon_element.gif\" alt=\"\" style=\"background-color: #F7F7F7; background-color: inherit\" title=\"Element\" class=\"hierarchy\"/> <span style=\"position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0\" class=\"sr-only\">SIMDBC.ZorgType.coding.</span><a href=\"StructureDefinition-SIMDBC-definitions.html#SIMDBC.ZorgType.coding.system\">system</a><a name=\"SIMDBC.ZorgType.coding.system\"> </a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\"/></tr>&#xD;\n<tr class=\"xhtRowBorder0 xhtRowEven\"><td style=\"background-image: url(tbl_bck1010.png)\" class=\"hierarchy xhtCellBorder0 xhtCellNoWrap\"><img src=\"tbl_spacer.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vline.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_blank.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vjoin.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"icon_element.gif\" alt=\"\" style=\"background-color: white; background-color: inherit\" title=\"Element\" class=\"hierarchy\"/> <span style=\"position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0\" class=\"sr-only\">SIMDBC.ZorgType.coding.</span><a href=\"StructureDefinition-SIMDBC-definitions.html#SIMDBC.ZorgType.coding.code\">code</a><a name=\"SIMDBC.ZorgType.coding.code\"> </a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\"/></tr>&#xD;\n<tr class=\"xhtRowBorder0 xhtRowOdd\"><td style=\"background-image: url(tbl_bck1000.png)\" class=\"hierarchy xhtCellBorder0 xhtCellNoWrap\"><img src=\"tbl_spacer.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vline.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_blank.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vjoin_end.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"icon_element.gif\" alt=\"\" style=\"background-color: #F7F7F7; background-color: inherit\" title=\"Element\" class=\"hierarchy\"/> <span style=\"position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0\" class=\"sr-only\">SIMDBC.ZorgType.coding.</span><a href=\"StructureDefinition-SIMDBC-definitions.html#SIMDBC.ZorgType.coding.display\">display</a><a name=\"SIMDBC.ZorgType.coding.display\"> </a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\"/></tr>&#xD;\n<tr class=\"xhtRowBorder0 xhtRowEven\"><td style=\"background-image: url(tbl_bck11.png)\" class=\"hierarchy xhtCellBorder0 xhtCellNoWrap\"><img src=\"tbl_spacer.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vjoin.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"icon_datatype.gif\" alt=\"\" style=\"background-color: white; background-color: inherit\" title=\"Data Type\" class=\"hierarchy\"/> <span style=\"position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0\" class=\"sr-only\">SIMDBC.</span><a href=\"StructureDefinition-SIMDBC-definitions.html#SIMDBC.ZorgProduct\" title=\"Zorgproduct van de DBC\">ZorgProduct</a><a name=\"SIMDBC.ZorgProduct\"> </a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\">0..1</td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><a href=\"http://hl7.org/fhir/R4/datatypes.html#CodeableConcept\">CodeableConcept</a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\">Zorgproduct van de DBC</td></tr>&#xD;\n<tr class=\"xhtRowBorder0 xhtRowOdd\"><td style=\"background-image: url(tbl_bck101.png)\" class=\"hierarchy xhtCellBorder0 xhtCellNoWrap\"><img src=\"tbl_spacer.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vline.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vjoin_end.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"icon_element.gif\" alt=\"\" style=\"background-color: #F7F7F7; background-color: inherit\" title=\"Element\" class=\"hierarchy\"/> <span style=\"position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0\" class=\"sr-only\">SIMDBC.ZorgProduct.</span><a href=\"StructureDefinition-SIMDBC-definitions.html#SIMDBC.ZorgProduct.coding\">coding</a><a name=\"SIMDBC.ZorgProduct.coding\"> </a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><span style=\"padding-left: 3px; padding-right: 3px; color: black; background-color: white\" title=\"This element is included in summaries\" class=\"xhtPieceDeEmphasized\">Σ</span><span style=\"position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0\" class=\"sr-only\"> This element is included in summaries. </span></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><span class=\"xhtPieceDeEmphasized\">0</span><span class=\"xhtPieceDeEmphasized\">..</span><span class=\"xhtPieceDeEmphasized\">*</span></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><a href=\"http://hl7.org/fhir/R4/datatypes.html#Coding\" class=\"xhtPieceDeEmphasized\">Coding</a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><span class=\"xhtPieceDeEmphasized\">Code defined by a terminology system</span></td></tr>&#xD;\n<tr class=\"xhtRowBorder0 xhtRowEven\"><td style=\"background-image: url(tbl_bck1010.png)\" class=\"hierarchy xhtCellBorder0 xhtCellNoWrap\"><img src=\"tbl_spacer.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vline.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_blank.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vjoin.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"icon_element.gif\" alt=\"\" style=\"background-color: white; background-color: inherit\" title=\"Element\" class=\"hierarchy\"/> <span style=\"position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0\" class=\"sr-only\">SIMDBC.ZorgProduct.coding.</span><a href=\"StructureDefinition-SIMDBC-definitions.html#SIMDBC.ZorgProduct.coding.system\">system</a><a name=\"SIMDBC.ZorgProduct.coding.system\"> </a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\"/></tr>&#xD;\n<tr class=\"xhtRowBorder0 xhtRowOdd\"><td style=\"background-image: url(tbl_bck1010.png)\" class=\"hierarchy xhtCellBorder0 xhtCellNoWrap\"><img src=\"tbl_spacer.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vline.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_blank.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vjoin.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"icon_element.gif\" alt=\"\" style=\"background-color: #F7F7F7; background-color: inherit\" title=\"Element\" class=\"hierarchy\"/> <span style=\"position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0\" class=\"sr-only\">SIMDBC.ZorgProduct.coding.</span><a href=\"StructureDefinition-SIMDBC-definitions.html#SIMDBC.ZorgProduct.coding.code\">code</a><a name=\"SIMDBC.ZorgProduct.coding.code\"> </a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\"/></tr>&#xD;\n<tr class=\"xhtRowBorder0 xhtRowEven\"><td style=\"background-image: url(tbl_bck1000.png)\" class=\"hierarchy xhtCellBorder0 xhtCellNoWrap\"><img src=\"tbl_spacer.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vline.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_blank.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vjoin_end.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"icon_element.gif\" alt=\"\" style=\"background-color: white; background-color: inherit\" title=\"Element\" class=\"hierarchy\"/> <span style=\"position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0\" class=\"sr-only\">SIMDBC.ZorgProduct.coding.</span><a href=\"StructureDefinition-SIMDBC-definitions.html#SIMDBC.ZorgProduct.coding.display\">display</a><a name=\"SIMDBC.ZorgProduct.coding.display\"> </a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\"/></tr>&#xD;\n<tr class=\"xhtRowBorder0 xhtRowOdd\"><td style=\"background-image: url(tbl_bck10.png)\" class=\"hierarchy xhtCellBorder0 xhtCellNoWrap\"><img src=\"tbl_spacer.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vjoin.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"icon_primitive.png\" alt=\"\" style=\"background-color: #F7F7F7; background-color: inherit\" title=\"Primitive Data Type\" class=\"hierarchy\"/> <span style=\"position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0\" class=\"sr-only\">SIMDBC.</span><a href=\"StructureDefinition-SIMDBC-definitions.html#SIMDBC.Gevuld\" title=\"Geeft aan of de DBC verrichtingen bevat\">Gevuld</a><a name=\"SIMDBC.Gevuld\"> </a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\">0..1</td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><a href=\"http://hl7.org/fhir/R4/datatypes.html#boolean\">boolean</a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\">Geeft aan of de DBC verrichtingen bevat</td></tr>&#xD;\n<tr class=\"xhtRowBorder0 xhtRowEven\"><td style=\"background-image: url(tbl_bck10.png)\" class=\"hierarchy xhtCellBorder0 xhtCellNoWrap\"><img src=\"tbl_spacer.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vjoin.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"icon_primitive.png\" alt=\"\" style=\"background-color: white; background-color: inherit\" title=\"Primitive Data Type\" class=\"hierarchy\"/> <span style=\"position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0\" class=\"sr-only\">SIMDBC.</span><a href=\"StructureDefinition-SIMDBC-definitions.html#SIMDBC.Geldig\" title=\"Geeft aan of het DBC-subtraject administratief geldig is.\">Geldig</a><a name=\"SIMDBC.Geldig\"> </a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\">0..1</td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><a href=\"http://hl7.org/fhir/R4/datatypes.html#boolean\">boolean</a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\">Geeft aan of het DBC-subtraject administratief geldig is.</td></tr>&#xD;\n<tr class=\"xhtRowBorder0 xhtRowOdd\"><td style=\"background-image: url(tbl_bck10.png)\" class=\"hierarchy xhtCellBorder0 xhtCellNoWrap\"><img src=\"tbl_spacer.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vjoin.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"icon_primitive.png\" alt=\"\" style=\"background-color: #F7F7F7; background-color: inherit\" title=\"Primitive Data Type\" class=\"hierarchy\"/> <span style=\"position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0\" class=\"sr-only\">SIMDBC.</span><a href=\"StructureDefinition-SIMDBC-definitions.html#SIMDBC.OpeningsDatum\" title=\"Openingsdatum van de DBC\">OpeningsDatum</a><a name=\"SIMDBC.OpeningsDatum\"> </a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\">0..1</td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><a href=\"http://hl7.org/fhir/R4/datatypes.html#date\">date</a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\">Openingsdatum van de DBC</td></tr>&#xD;\n<tr class=\"xhtRowBorder0 xhtRowEven\"><td style=\"background-image: url(tbl_bck10.png)\" class=\"hierarchy xhtCellBorder0 xhtCellNoWrap\"><img src=\"tbl_spacer.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vjoin.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"icon_primitive.png\" alt=\"\" style=\"background-color: white; background-color: inherit\" title=\"Primitive Data Type\" class=\"hierarchy\"/> <span style=\"position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0\" class=\"sr-only\">SIMDBC.</span><a href=\"StructureDefinition-SIMDBC-definitions.html#SIMDBC.SluitingsDatum\" title=\"Sluitingsdatum van de DBC\">SluitingsDatum</a><a name=\"SIMDBC.SluitingsDatum\"> </a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\">0..1</td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><a href=\"http://hl7.org/fhir/R4/datatypes.html#date\">date</a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\">Sluitingsdatum van de DBC</td></tr>&#xD;\n<tr class=\"xhtRowBorder0 xhtRowOdd\"><td style=\"background-image: url(tbl_bck01.png)\" class=\"hierarchy xhtCellBorder0 xhtCellNoWrap\"><img src=\"tbl_spacer.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vjoin_end.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"icon_datatype.gif\" alt=\"\" style=\"background-color: #F7F7F7; background-color: inherit\" title=\"Data Type\" class=\"hierarchy\"/> <span style=\"position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0\" class=\"sr-only\">SIMDBC.</span><a href=\"StructureDefinition-SIMDBC-definitions.html#SIMDBC.UitvoerderSpecialisme\" title=\"Specialisme van de uitvoerder\">UitvoerderSpecialisme</a><a name=\"SIMDBC.UitvoerderSpecialisme\"> </a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"/><td style=\"\" class=\"hierarchy xhtCellBorder0\">0..1</td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><a href=\"http://hl7.org/fhir/R4/datatypes.html#Coding\">Coding</a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\">Specialisme van de uitvoerder</td></tr>&#xD;\n<tr class=\"xhtRowBorder0 xhtRowEven\"><td style=\"background-image: url(tbl_bck010.png)\" class=\"hierarchy xhtCellBorder0 xhtCellNoWrap\"><img src=\"tbl_spacer.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_blank.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vjoin.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"icon_element.gif\" alt=\"\" style=\"background-color: white; background-color: inherit\" title=\"Element\" class=\"hierarchy\"/> <span style=\"position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0\" class=\"sr-only\">SIMDBC.UitvoerderSpecialisme.</span><a href=\"StructureDefinition-SIMDBC-definitions.html#SIMDBC.UitvoerderSpecialisme.system\">system</a><a name=\"SIMDBC.UitvoerderSpecialisme.system\"> </a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><span style=\"padding-left: 3px; padding-right: 3px; color: black; background-color: white\" title=\"This element is included in summaries\" class=\"xhtPieceDeEmphasized\">Σ</span><span style=\"position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0\" class=\"sr-only\"> This element is included in summaries. </span></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><span class=\"xhtPieceDeEmphasized\">0</span><span class=\"xhtPieceDeEmphasized\">..</span><span class=\"xhtPieceDeEmphasized\">1</span></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><a href=\"http://hl7.org/fhir/R4/datatypes.html#uri\" class=\"xhtPieceDeEmphasized\">uri</a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><span class=\"xhtPieceDeEmphasized\">Identity of the terminology system</span></td></tr>&#xD;\n<tr class=\"xhtRowBorder0 xhtRowOdd\"><td style=\"background-image: url(tbl_bck000.png)\" class=\"hierarchy xhtCellBorder0 xhtCellNoWrap\"><img src=\"tbl_spacer.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_blank.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vjoin_end.png\" alt=\"\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"icon_element.gif\" alt=\"\" style=\"background-color: #F7F7F7; background-color: inherit\" title=\"Element\" class=\"hierarchy\"/> <span style=\"position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0\" class=\"sr-only\">SIMDBC.UitvoerderSpecialisme.</span><a href=\"StructureDefinition-SIMDBC-definitions.html#SIMDBC.UitvoerderSpecialisme.code\">code</a><a name=\"SIMDBC.UitvoerderSpecialisme.code\"> </a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><span style=\"padding-left: 3px; padding-right: 3px; color: black; background-color: white\" title=\"This element is included in summaries\" class=\"xhtPieceDeEmphasized\">Σ</span><span style=\"position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0\" class=\"sr-only\"> This element is included in summaries. </span></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><span class=\"xhtPieceDeEmphasized\">0</span><span class=\"xhtPieceDeEmphasized\">..</span><span class=\"xhtPieceDeEmphasized\">1</span></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><a href=\"http://hl7.org/fhir/R4/datatypes.html#code\" class=\"xhtPieceDeEmphasized\">code</a></td><td style=\"\" class=\"hierarchy xhtCellBorder0\"><span class=\"xhtPieceDeEmphasized\">Symbol in syntax defined by the system</span></td></tr>&#xD;\n<tr><td colspan=\"5\" class=\"hierarchy\"><br/><a href=\"https://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#table-views\" title=\"Legend for this format\"><img src=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABmJLR0QA/wD/AP+gvaeTAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH3goXBCwdPqAP0wAAAldJREFUOMuNk0tIlFEYhp9z/vE2jHkhxXA0zJCMitrUQlq4lnSltEqCFhFG2MJFhIvIFpkEWaTQqjaWZRkp0g26URZkTpbaaOJkDqk10szoODP//7XIMUe0elcfnPd9zsfLOYplGrpRwZaqTtw3K7PtGem7Q6FoidbGgqHVy/HRb669R+56zx7eRV1L31JGxYbBtjKK93cxeqfyQHbehkZbUkK20goELEuIzEd+dHS+qz/Y8PTSif0FnGkbiwcAjHaU1+QWOptFiyCLp/LnKptpqIuXHx6rbR26kJcBX3yLgBfnd7CxwJmflpP2wUg0HIAoUUpZBmKzELGWcN8nAr6Gpu7tLU/CkwAaoKTWRSQyt89Q8w6J+oVQkKnBoblH7V0PPvUOvDYXfopE/SJmALsxnVm6LbkotrUtNowMeIrVrBcBpaMmdS0j9df7abpSuy7HWehwJdt1lhVwi/J58U5beXGAF6c3UXLycw1wdFklArBn87xdh0ZsZtArghBdAA3+OEDVubG4UEzP6x1FOWneHh2VDAHBAt80IbdXDcesNoCvs3E5AFyNSU5nbrDPZpcUEQQTFZiEVx+51fxMhhyJEAgvlriadIJZZksRuwBYMOPBbO3hePVVqgEJhFeUuFLhIPkRP6BQLIBrmMenujm/3g4zc398awIe90Zb5A1vREALqneMcYgP/xVQWlG+Ncu5vgwwlaUNx+3799rfe96u9K0JSDXcOzOTJg4B6IgmXfsygc7/Bvg9g9E58/cDVmGIBOP/zT8Bz1zqWqpbXIsd0O9hajXfL6u4BaOS6SeWAAAAAElFTkSuQmCC\" alt=\"doco\" style=\"background-color: inherit\"/> Documentation for this format</a></td></tr></table></div>"
+  ] ;
+  fhir:DomainResource.extension [
+     fhir:index 0 ;
+     fhir:Extension.url [ fhir:value "http://hl7.org/fhir/StructureDefinition/structuredefinition-type-characteristics" ] ;
+     fhir:Extension.valueCode [ fhir:value "can-be-target" ]
   ] ;
   fhir:StructureDefinition.url [ fhir:value "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/SIMDBC"] ;
-  fhir:StructureDefinition.version [ fhir:value "0.1.0-snapshot-03c1ce9"] ;
+  fhir:StructureDefinition.version [ fhir:value "0.1.0-snapshot-f2f42d0"] ;
   fhir:StructureDefinition.name [ fhir:value "SIMDBC"] ;
   fhir:StructureDefinition.title [ fhir:value "DBC/Zorgtraject (model)"] ;
   fhir:StructureDefinition.status [ fhir:value "draft"] ;
-  fhir:StructureDefinition.date [ fhir:value "2026-12-09T10:38:17+00:00"^^xsd:dateTime] ;
+  fhir:StructureDefinition.date [ fhir:value "2026-12-10T13:57:37+00:00"^^xsd:dateTime] ;
   fhir:StructureDefinition.publisher [ fhir:value "Santeon"] ;
   fhir:StructureDefinition.contact [
      fhir:index 0 ;
@@ -50,7 +55,7 @@
      fhir:StructureDefinition.mapping.identity [ fhir:value "SIMDBCToFHIR" ] ;
      fhir:StructureDefinition.mapping.uri [ fhir:value "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/episodeOfCare-san" ] ;
      fhir:StructureDefinition.mapping.name [ fhir:value "FHIR-mapping naar EpisodeOfCareSan" ] ;
-     fhir:StructureDefinition.mapping.comment [ fhir:value "Mapping van SIMDBC-elementen naar het Santeon FHIR-profiel EpisodeOfCareSan, inclusief harmonisatie met FHIR-standaarden en toelichting op benodigde conversies." ]
+     fhir:StructureDefinition.mapping.comment [ fhir:value "Mapping van SIMDBC-elementen naar het Santeon FHIR-profiel EpisodeOfCareSan, inclusief harmonisatie met FHIR-standaarden en toelichting op benodigde conversies van gegevens uit SIM-CSV." ]
   ] ;
   fhir:StructureDefinition.kind [ fhir:value "logical"] ;
   fhir:StructureDefinition.abstract [ fhir:value "false"^^xsd:boolean] ;
@@ -82,20 +87,25 @@
        fhir:ElementDefinition.isModifier [ fhir:value "false"^^xsd:boolean ]
      ], [
        fhir:index 1 ;
-       fhir:Element.id [ fhir:value "SIMDBC.PatientIdentificatienummer" ] ;
-       fhir:ElementDefinition.path [ fhir:value "SIMDBC.PatientIdentificatienummer" ] ;
-       fhir:ElementDefinition.short [ fhir:value "Identificatienummer van de patiënt" ] ;
-       fhir:ElementDefinition.definition [ fhir:value "Identificatienummer van de patiënt" ] ;
+       fhir:Element.id [ fhir:value "SIMDBC.Patient" ] ;
+       fhir:ElementDefinition.path [ fhir:value "SIMDBC.Patient" ] ;
+       fhir:ElementDefinition.short [ fhir:value "Patiënt op wie de DBC betrekking heeft" ] ;
+       fhir:ElementDefinition.definition [ fhir:value "Patiënt op wie de DBC betrekking heeft" ] ;
        fhir:ElementDefinition.min [ fhir:value "1"^^xsd:nonNegativeInteger ] ;
        fhir:ElementDefinition.max [ fhir:value "1" ] ;
        fhir:ElementDefinition.base [
-         fhir:ElementDefinition.base.path [ fhir:value "SIMDBC.PatientIdentificatienummer" ] ;
+         fhir:ElementDefinition.base.path [ fhir:value "SIMDBC.Patient" ] ;
          fhir:ElementDefinition.base.min [ fhir:value "1"^^xsd:nonNegativeInteger ] ;
          fhir:ElementDefinition.base.max [ fhir:value "1" ]
        ] ;
        fhir:ElementDefinition.type [
          fhir:index 0 ;
-         fhir:ElementDefinition.type.code [ fhir:value "Identifier" ]
+         fhir:ElementDefinition.type.code [ fhir:value "Reference" ] ;
+         fhir:ElementDefinition.type.targetProfile [
+           fhir:value "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/SIMPatient" ;
+           fhir:index 0 ;
+           fhir:link <https://ig.santeon.nl/sim-on-fhir/StructureDefinition/SIMPatient>
+         ]
        ] ;
        fhir:ElementDefinition.mapping [
          fhir:index 0 ;
@@ -105,14 +115,14 @@
          fhir:index 1 ;
          fhir:ElementDefinition.mapping.identity [ fhir:value "SIMDBCToFHIR" ] ;
          fhir:ElementDefinition.mapping.map [ fhir:value "EpisodeOfCare.patient" ] ;
-         fhir:ElementDefinition.mapping.comment [ fhir:value "Structuurconversie: Patient-reference op basis van identificatienummer." ]
+         fhir:ElementDefinition.mapping.comment [ fhir:value "Structuurconversie: het patiëntidentificatienummer uit de SIM-CSV-kolom Identificatienummer wordt gebruikt voor de verwijzing naar de patiënt op wie de DBC betrekking heeft." ]
        ]
      ], [
        fhir:index 2 ;
        fhir:Element.id [ fhir:value "SIMDBC.SubtrajectNummer" ] ;
        fhir:ElementDefinition.path [ fhir:value "SIMDBC.SubtrajectNummer" ] ;
-       fhir:ElementDefinition.short [ fhir:value "Uniek identificatienummer van het DBC-subtraject" ] ;
-       fhir:ElementDefinition.definition [ fhir:value "Uniek identificatienummer van het DBC-subtraject" ] ;
+       fhir:ElementDefinition.short [ fhir:value "Identificatienummer van het DBC-subtraject, uniek binnen de patiënt" ] ;
+       fhir:ElementDefinition.definition [ fhir:value "Identificatienummer van het DBC-subtraject, uniek binnen de patiënt" ] ;
        fhir:ElementDefinition.min [ fhir:value "0"^^xsd:nonNegativeInteger ] ;
        fhir:ElementDefinition.max [ fhir:value "1" ] ;
        fhir:ElementDefinition.base [
@@ -124,18 +134,437 @@
          fhir:index 0 ;
          fhir:ElementDefinition.type.code [ fhir:value "Identifier" ]
        ] ;
+       fhir:ElementDefinition.constraint [
+         fhir:index 0 ;
+         fhir:ElementDefinition.constraint.key [ fhir:value "ele-1" ] ;
+         fhir:ElementDefinition.constraint.severity [ fhir:value "error" ] ;
+         fhir:ElementDefinition.constraint.human [ fhir:value "All FHIR elements must have a @value or children" ] ;
+         fhir:ElementDefinition.constraint.expression [ fhir:value "hasValue() or (children().count() > id.count())" ] ;
+         fhir:ElementDefinition.constraint.xpath [ fhir:value "@value|f:*|h:div" ] ;
+         fhir:ElementDefinition.constraint.source [
+           fhir:value "http://hl7.org/fhir/StructureDefinition/Element" ;
+           fhir:link <http://hl7.org/fhir/StructureDefinition/Element>
+         ]
+       ] ;
+       fhir:ElementDefinition.mapping [
+         fhir:index 0 ;
+         fhir:ElementDefinition.mapping.identity [ fhir:value "SIMDBCToFHIR" ] ;
+         fhir:ElementDefinition.mapping.map [ fhir:value "EpisodeOfCare.identifier" ] ;
+         fhir:ElementDefinition.mapping.comment [ fhir:value "Als één EpisodeOfCare één DBC-subtraject representeert, is de SIM-CSV-kolom SubtrajectNr de bron voor Identifier.value. De hashing en de samenstelling van de sleutel worden gevalideerd tegen de ETL-specificatie." ]
+       ]
+     ], [
+       fhir:index 3 ;
+       fhir:Element.id [ fhir:value "SIMDBC.SubtrajectNummer.id" ] ;
+       fhir:ElementDefinition.path [ fhir:value "SIMDBC.SubtrajectNummer.id" ] ;
+       fhir:ElementDefinition.representation [
+         fhir:value "xmlAttr" ;
+         fhir:index 0
+       ] ;
+       fhir:ElementDefinition.short [ fhir:value "Unique id for inter-element referencing" ] ;
+       fhir:ElementDefinition.definition [ fhir:value "Unique id for the element within a resource (for internal references). This may be any string value that does not contain spaces." ] ;
+       fhir:ElementDefinition.min [ fhir:value "0"^^xsd:nonNegativeInteger ] ;
+       fhir:ElementDefinition.max [ fhir:value "1" ] ;
+       fhir:ElementDefinition.base [
+         fhir:ElementDefinition.base.path [ fhir:value "Element.id" ] ;
+         fhir:ElementDefinition.base.min [ fhir:value "0"^^xsd:nonNegativeInteger ] ;
+         fhir:ElementDefinition.base.max [ fhir:value "1" ]
+       ] ;
+       fhir:ElementDefinition.type [
+         fhir:index 0 ;
+         fhir:Element.extension [
+           fhir:index 0 ;
+           fhir:Extension.url [ fhir:value "http://hl7.org/fhir/StructureDefinition/structuredefinition-fhir-type" ] ;
+           fhir:Extension.valueUrl [ fhir:value "string" ]
+         ] ;
+         fhir:ElementDefinition.type.code [ fhir:value "http://hl7.org/fhirpath/System.String" ]
+       ] ;
+       fhir:ElementDefinition.isModifier [ fhir:value "false"^^xsd:boolean ] ;
+       fhir:ElementDefinition.isSummary [ fhir:value "false"^^xsd:boolean ] ;
+       fhir:ElementDefinition.mapping [
+         fhir:index 0 ;
+         fhir:ElementDefinition.mapping.identity [ fhir:value "rim" ] ;
+         fhir:ElementDefinition.mapping.map [ fhir:value "n/a" ]
+       ]
+     ], [
+       fhir:index 4 ;
+       fhir:Element.id [ fhir:value "SIMDBC.SubtrajectNummer.extension" ] ;
+       fhir:ElementDefinition.path [ fhir:value "SIMDBC.SubtrajectNummer.extension" ] ;
+       fhir:ElementDefinition.slicing [
+         fhir:ElementDefinition.slicing.discriminator [
+           fhir:index 0 ;
+           fhir:ElementDefinition.slicing.discriminator.type [ fhir:value "value" ] ;
+           fhir:ElementDefinition.slicing.discriminator.path [ fhir:value "url" ]
+         ] ;
+         fhir:ElementDefinition.slicing.description [ fhir:value "Extensions are always sliced by (at least) url" ] ;
+         fhir:ElementDefinition.slicing.rules [ fhir:value "open" ]
+       ] ;
+       fhir:ElementDefinition.short [ fhir:value "Additional content defined by implementations" ] ;
+       fhir:ElementDefinition.definition [ fhir:value "May be used to represent additional information that is not part of the basic definition of the element. To make the use of extensions safe and manageable, there is a strict set of governance  applied to the definition and use of extensions. Though any implementer can define an extension, there is a set of requirements that SHALL be met as part of the definition of the extension." ] ;
+       fhir:ElementDefinition.comment [ fhir:value "There can be no stigma associated with the use of extensions by any application, project, or standard - regardless of the institution or jurisdiction that uses or defines the extensions.  The use of extensions is what allows the FHIR specification to retain a core level of simplicity for everyone." ] ;
+       fhir:ElementDefinition.alias [
+         fhir:value "extensions" ;
+         fhir:index 0
+       ], [
+         fhir:value "user content" ;
+         fhir:index 1
+       ] ;
+       fhir:ElementDefinition.min [ fhir:value "0"^^xsd:nonNegativeInteger ] ;
+       fhir:ElementDefinition.max [ fhir:value "*" ] ;
+       fhir:ElementDefinition.base [
+         fhir:ElementDefinition.base.path [ fhir:value "Element.extension" ] ;
+         fhir:ElementDefinition.base.min [ fhir:value "0"^^xsd:nonNegativeInteger ] ;
+         fhir:ElementDefinition.base.max [ fhir:value "*" ]
+       ] ;
+       fhir:ElementDefinition.type [
+         fhir:index 0 ;
+         fhir:ElementDefinition.type.code [ fhir:value "Extension" ]
+       ] ;
+       fhir:ElementDefinition.constraint [
+         fhir:index 0 ;
+         fhir:ElementDefinition.constraint.key [ fhir:value "ele-1" ] ;
+         fhir:ElementDefinition.constraint.severity [ fhir:value "error" ] ;
+         fhir:ElementDefinition.constraint.human [ fhir:value "All FHIR elements must have a @value or children" ] ;
+         fhir:ElementDefinition.constraint.expression [ fhir:value "hasValue() or (children().count() > id.count())" ] ;
+         fhir:ElementDefinition.constraint.xpath [ fhir:value "@value|f:*|h:div" ] ;
+         fhir:ElementDefinition.constraint.source [
+           fhir:value "http://hl7.org/fhir/StructureDefinition/Element" ;
+           fhir:link <http://hl7.org/fhir/StructureDefinition/Element>
+         ]
+       ], [
+         fhir:index 1 ;
+         fhir:ElementDefinition.constraint.key [ fhir:value "ext-1" ] ;
+         fhir:ElementDefinition.constraint.severity [ fhir:value "error" ] ;
+         fhir:ElementDefinition.constraint.human [ fhir:value "Must have either extensions or value[x], not both" ] ;
+         fhir:ElementDefinition.constraint.expression [ fhir:value "extension.exists() != value.exists()" ] ;
+         fhir:ElementDefinition.constraint.xpath [ fhir:value "exists(f:extension)!=exists(f:*[starts-with(local-name(.), \"value\")])" ] ;
+         fhir:ElementDefinition.constraint.source [
+           fhir:value "http://hl7.org/fhir/StructureDefinition/Extension" ;
+           fhir:link <http://hl7.org/fhir/StructureDefinition/Extension>
+         ]
+       ] ;
+       fhir:ElementDefinition.isModifier [ fhir:value "false"^^xsd:boolean ] ;
+       fhir:ElementDefinition.isSummary [ fhir:value "false"^^xsd:boolean ] ;
+       fhir:ElementDefinition.mapping [
+         fhir:index 0 ;
+         fhir:ElementDefinition.mapping.identity [ fhir:value "rim" ] ;
+         fhir:ElementDefinition.mapping.map [ fhir:value "n/a" ]
+       ]
+     ], [
+       fhir:index 5 ;
+       fhir:Element.id [ fhir:value "SIMDBC.SubtrajectNummer.use" ] ;
+       fhir:ElementDefinition.path [ fhir:value "SIMDBC.SubtrajectNummer.use" ] ;
+       fhir:ElementDefinition.short [ fhir:value "usual | official | temp | secondary | old (If known)" ] ;
+       fhir:ElementDefinition.definition [ fhir:value "The purpose of this identifier." ] ;
+       fhir:ElementDefinition.comment [ fhir:value "Applications can assume that an identifier is permanent unless it explicitly says that it is temporary." ] ;
+       fhir:ElementDefinition.requirements [ fhir:value "Allows the appropriate identifier for a particular context of use to be selected from among a set of identifiers." ] ;
+       fhir:ElementDefinition.min [ fhir:value "0"^^xsd:nonNegativeInteger ] ;
+       fhir:ElementDefinition.max [ fhir:value "1" ] ;
+       fhir:ElementDefinition.base [
+         fhir:ElementDefinition.base.path [ fhir:value "Identifier.use" ] ;
+         fhir:ElementDefinition.base.min [ fhir:value "0"^^xsd:nonNegativeInteger ] ;
+         fhir:ElementDefinition.base.max [ fhir:value "1" ]
+       ] ;
+       fhir:ElementDefinition.type [
+         fhir:index 0 ;
+         fhir:ElementDefinition.type.code [ fhir:value "code" ]
+       ] ;
+       fhir:ElementDefinition.constraint [
+         fhir:index 0 ;
+         fhir:ElementDefinition.constraint.key [ fhir:value "ele-1" ] ;
+         fhir:ElementDefinition.constraint.severity [ fhir:value "error" ] ;
+         fhir:ElementDefinition.constraint.human [ fhir:value "All FHIR elements must have a @value or children" ] ;
+         fhir:ElementDefinition.constraint.expression [ fhir:value "hasValue() or (children().count() > id.count())" ] ;
+         fhir:ElementDefinition.constraint.xpath [ fhir:value "@value|f:*|h:div" ] ;
+         fhir:ElementDefinition.constraint.source [
+           fhir:value "http://hl7.org/fhir/StructureDefinition/Element" ;
+           fhir:link <http://hl7.org/fhir/StructureDefinition/Element>
+         ]
+       ] ;
+       fhir:ElementDefinition.isModifier [ fhir:value "true"^^xsd:boolean ] ;
+       fhir:ElementDefinition.isModifierReason [ fhir:value "This is labeled as \"Is Modifier\" because applications should not mistake a temporary id for a permanent one." ] ;
+       fhir:ElementDefinition.isSummary [ fhir:value "true"^^xsd:boolean ] ;
+       fhir:ElementDefinition.binding [
+         fhir:Element.extension [
+           fhir:index 0 ;
+           fhir:Extension.url [ fhir:value "http://hl7.org/fhir/StructureDefinition/elementdefinition-bindingName" ] ;
+           fhir:Extension.valueString [ fhir:value "IdentifierUse" ]
+         ] ;
+         fhir:ElementDefinition.binding.strength [ fhir:value "required" ] ;
+         fhir:ElementDefinition.binding.description [ fhir:value "Identifies the purpose for this identifier, if known ." ] ;
+         fhir:ElementDefinition.binding.valueSet [
+           fhir:value "http://hl7.org/fhir/ValueSet/identifier-use|4.0.1" ;
+           fhir:link <http://hl7.org/fhir/ValueSet/identifier-use|4.0.1>
+         ]
+       ] ;
+       fhir:ElementDefinition.mapping [
+         fhir:index 0 ;
+         fhir:ElementDefinition.mapping.identity [ fhir:value "v2" ] ;
+         fhir:ElementDefinition.mapping.map [ fhir:value "N/A" ]
+       ], [
+         fhir:index 1 ;
+         fhir:ElementDefinition.mapping.identity [ fhir:value "rim" ] ;
+         fhir:ElementDefinition.mapping.map [ fhir:value "Role.code or implied by context" ]
+       ]
+     ], [
+       fhir:index 6 ;
+       fhir:Element.id [ fhir:value "SIMDBC.SubtrajectNummer.type" ] ;
+       fhir:ElementDefinition.path [ fhir:value "SIMDBC.SubtrajectNummer.type" ] ;
+       fhir:ElementDefinition.short [ fhir:value "Description of identifier" ] ;
+       fhir:ElementDefinition.definition [ fhir:value "A coded type for the identifier that can be used to determine which identifier to use for a specific purpose." ] ;
+       fhir:ElementDefinition.comment [ fhir:value "This element deals only with general categories of identifiers.  It SHOULD not be used for codes that correspond 1..1 with the Identifier.system. Some identifiers may fall into multiple categories due to common usage.   Where the system is known, a type is unnecessary because the type is always part of the system definition. However systems often need to handle identifiers where the system is not known. There is not a 1:1 relationship between type and system, since many different systems have the same type." ] ;
+       fhir:ElementDefinition.requirements [ fhir:value "Allows users to make use of identifiers when the identifier system is not known." ] ;
+       fhir:ElementDefinition.min [ fhir:value "0"^^xsd:nonNegativeInteger ] ;
+       fhir:ElementDefinition.max [ fhir:value "1" ] ;
+       fhir:ElementDefinition.base [
+         fhir:ElementDefinition.base.path [ fhir:value "Identifier.type" ] ;
+         fhir:ElementDefinition.base.min [ fhir:value "0"^^xsd:nonNegativeInteger ] ;
+         fhir:ElementDefinition.base.max [ fhir:value "1" ]
+       ] ;
+       fhir:ElementDefinition.type [
+         fhir:index 0 ;
+         fhir:ElementDefinition.type.code [ fhir:value "CodeableConcept" ]
+       ] ;
+       fhir:ElementDefinition.constraint [
+         fhir:index 0 ;
+         fhir:ElementDefinition.constraint.key [ fhir:value "ele-1" ] ;
+         fhir:ElementDefinition.constraint.severity [ fhir:value "error" ] ;
+         fhir:ElementDefinition.constraint.human [ fhir:value "All FHIR elements must have a @value or children" ] ;
+         fhir:ElementDefinition.constraint.expression [ fhir:value "hasValue() or (children().count() > id.count())" ] ;
+         fhir:ElementDefinition.constraint.xpath [ fhir:value "@value|f:*|h:div" ] ;
+         fhir:ElementDefinition.constraint.source [
+           fhir:value "http://hl7.org/fhir/StructureDefinition/Element" ;
+           fhir:link <http://hl7.org/fhir/StructureDefinition/Element>
+         ]
+       ] ;
+       fhir:ElementDefinition.isModifier [ fhir:value "false"^^xsd:boolean ] ;
+       fhir:ElementDefinition.isSummary [ fhir:value "true"^^xsd:boolean ] ;
+       fhir:ElementDefinition.binding [
+         fhir:Element.extension [
+           fhir:index 0 ;
+           fhir:Extension.url [ fhir:value "http://hl7.org/fhir/StructureDefinition/elementdefinition-bindingName" ] ;
+           fhir:Extension.valueString [ fhir:value "IdentifierType" ]
+         ], [
+           fhir:index 1 ;
+           fhir:Extension.url [ fhir:value "http://hl7.org/fhir/StructureDefinition/elementdefinition-isCommonBinding" ] ;
+           fhir:Extension.valueBoolean [ fhir:value "true"^^xsd:boolean ]
+         ] ;
+         fhir:ElementDefinition.binding.strength [ fhir:value "extensible" ] ;
+         fhir:ElementDefinition.binding.description [ fhir:value "A coded type for an identifier that can be used to determine which identifier to use for a specific purpose." ] ;
+         fhir:ElementDefinition.binding.valueSet [
+           fhir:value "http://hl7.org/fhir/ValueSet/identifier-type|4.0.1" ;
+           fhir:link <http://hl7.org/fhir/ValueSet/identifier-type|4.0.1>
+         ]
+       ] ;
+       fhir:ElementDefinition.mapping [
+         fhir:index 0 ;
+         fhir:ElementDefinition.mapping.identity [ fhir:value "v2" ] ;
+         fhir:ElementDefinition.mapping.map [ fhir:value "CX.5" ]
+       ], [
+         fhir:index 1 ;
+         fhir:ElementDefinition.mapping.identity [ fhir:value "rim" ] ;
+         fhir:ElementDefinition.mapping.map [ fhir:value "Role.code or implied by context" ]
+       ]
+     ], [
+       fhir:index 7 ;
+       fhir:Element.id [ fhir:value "SIMDBC.SubtrajectNummer.system" ] ;
+       fhir:ElementDefinition.path [ fhir:value "SIMDBC.SubtrajectNummer.system" ] ;
+       fhir:ElementDefinition.short [ fhir:value "The namespace for the identifier value" ] ;
+       fhir:ElementDefinition.definition [ fhir:value "Establishes the namespace for the value - that is, a URL that describes a set values that are unique." ] ;
+       fhir:ElementDefinition.comment [ fhir:value "Identifier.system is always case sensitive." ] ;
+       fhir:ElementDefinition.requirements [ fhir:value "There are many sets  of identifiers.  To perform matching of two identifiers, we need to know what set we're dealing with. The system identifies a particular set of unique identifiers." ] ;
+       fhir:ElementDefinition.min [ fhir:value "0"^^xsd:nonNegativeInteger ] ;
+       fhir:ElementDefinition.max [ fhir:value "1" ] ;
+       fhir:ElementDefinition.base [
+         fhir:ElementDefinition.base.path [ fhir:value "Identifier.system" ] ;
+         fhir:ElementDefinition.base.min [ fhir:value "0"^^xsd:nonNegativeInteger ] ;
+         fhir:ElementDefinition.base.max [ fhir:value "1" ]
+       ] ;
+       fhir:ElementDefinition.type [
+         fhir:index 0 ;
+         fhir:ElementDefinition.type.code [ fhir:value "uri" ]
+       ] ;
+       fhir:ElementDefinition.example [
+         fhir:index 0 ;
+         fhir:ElementDefinition.example.label [ fhir:value "General" ] ;
+         fhir:ElementDefinition.example.valueUri [ fhir:value "http://www.acme.com/identifiers/patient" ]
+       ] ;
+       fhir:ElementDefinition.constraint [
+         fhir:index 0 ;
+         fhir:ElementDefinition.constraint.key [ fhir:value "ele-1" ] ;
+         fhir:ElementDefinition.constraint.severity [ fhir:value "error" ] ;
+         fhir:ElementDefinition.constraint.human [ fhir:value "All FHIR elements must have a @value or children" ] ;
+         fhir:ElementDefinition.constraint.expression [ fhir:value "hasValue() or (children().count() > id.count())" ] ;
+         fhir:ElementDefinition.constraint.xpath [ fhir:value "@value|f:*|h:div" ] ;
+         fhir:ElementDefinition.constraint.source [
+           fhir:value "http://hl7.org/fhir/StructureDefinition/Element" ;
+           fhir:link <http://hl7.org/fhir/StructureDefinition/Element>
+         ]
+       ] ;
+       fhir:ElementDefinition.isModifier [ fhir:value "false"^^xsd:boolean ] ;
+       fhir:ElementDefinition.isSummary [ fhir:value "true"^^xsd:boolean ] ;
+       fhir:ElementDefinition.mapping [
+         fhir:index 0 ;
+         fhir:ElementDefinition.mapping.identity [ fhir:value "v2" ] ;
+         fhir:ElementDefinition.mapping.map [ fhir:value "CX.4 / EI-2-4" ]
+       ], [
+         fhir:index 1 ;
+         fhir:ElementDefinition.mapping.identity [ fhir:value "rim" ] ;
+         fhir:ElementDefinition.mapping.map [ fhir:value "II.root or Role.id.root" ]
+       ], [
+         fhir:index 2 ;
+         fhir:ElementDefinition.mapping.identity [ fhir:value "servd" ] ;
+         fhir:ElementDefinition.mapping.map [ fhir:value "./IdentifierType" ]
+       ]
+     ], [
+       fhir:index 8 ;
+       fhir:Element.id [ fhir:value "SIMDBC.SubtrajectNummer.value" ] ;
+       fhir:ElementDefinition.path [ fhir:value "SIMDBC.SubtrajectNummer.value" ] ;
+       fhir:ElementDefinition.short [ fhir:value "The value that is unique" ] ;
+       fhir:ElementDefinition.definition [ fhir:value "The portion of the identifier typically relevant to the user and which is unique within the context of the system." ] ;
+       fhir:ElementDefinition.comment [ fhir:value "If the value is a full URI, then the system SHALL be urn:ietf:rfc:3986.  The value's primary purpose is computational mapping.  As a result, it may be normalized for comparison purposes (e.g. removing non-significant whitespace, dashes, etc.)  A value formatted for human display can be conveyed using the [Rendered Value extension](http://hl7.org/fhir/R4/extension-rendered-value.html). Identifier.value is to be treated as case sensitive unless knowledge of the Identifier.system allows the processer to be confident that non-case-sensitive processing is safe." ] ;
+       fhir:ElementDefinition.min [ fhir:value "0"^^xsd:nonNegativeInteger ] ;
+       fhir:ElementDefinition.max [ fhir:value "1" ] ;
+       fhir:ElementDefinition.base [
+         fhir:ElementDefinition.base.path [ fhir:value "Identifier.value" ] ;
+         fhir:ElementDefinition.base.min [ fhir:value "0"^^xsd:nonNegativeInteger ] ;
+         fhir:ElementDefinition.base.max [ fhir:value "1" ]
+       ] ;
+       fhir:ElementDefinition.type [
+         fhir:index 0 ;
+         fhir:ElementDefinition.type.code [ fhir:value "string" ]
+       ] ;
+       fhir:ElementDefinition.example [
+         fhir:index 0 ;
+         fhir:ElementDefinition.example.label [ fhir:value "General" ] ;
+         fhir:ElementDefinition.example.valueString [ fhir:value "123456" ]
+       ] ;
+       fhir:ElementDefinition.constraint [
+         fhir:index 0 ;
+         fhir:ElementDefinition.constraint.key [ fhir:value "ele-1" ] ;
+         fhir:ElementDefinition.constraint.severity [ fhir:value "error" ] ;
+         fhir:ElementDefinition.constraint.human [ fhir:value "All FHIR elements must have a @value or children" ] ;
+         fhir:ElementDefinition.constraint.expression [ fhir:value "hasValue() or (children().count() > id.count())" ] ;
+         fhir:ElementDefinition.constraint.xpath [ fhir:value "@value|f:*|h:div" ] ;
+         fhir:ElementDefinition.constraint.source [
+           fhir:value "http://hl7.org/fhir/StructureDefinition/Element" ;
+           fhir:link <http://hl7.org/fhir/StructureDefinition/Element>
+         ]
+       ] ;
+       fhir:ElementDefinition.isModifier [ fhir:value "false"^^xsd:boolean ] ;
+       fhir:ElementDefinition.isSummary [ fhir:value "true"^^xsd:boolean ] ;
        fhir:ElementDefinition.mapping [
          fhir:index 0 ;
          fhir:ElementDefinition.mapping.identity [ fhir:value "SIMDBCFromSIMCSV" ] ;
          fhir:ElementDefinition.mapping.map [ fhir:value "DBC;SubtrajectNr" ]
        ], [
          fhir:index 1 ;
-         fhir:ElementDefinition.mapping.identity [ fhir:value "SIMDBCToFHIR" ] ;
-         fhir:ElementDefinition.mapping.map [ fhir:value "EpisodeOfCare.identifier" ] ;
-         fhir:ElementDefinition.mapping.comment [ fhir:value "Direct: indien één EpisodeOfCare één DBC-subtraject representeert; samengestelde identifier (system|value), waardedeel gehasht volgens de ETL-specificatie." ]
+         fhir:ElementDefinition.mapping.identity [ fhir:value "v2" ] ;
+         fhir:ElementDefinition.mapping.map [ fhir:value "CX.1 / EI.1" ]
+       ], [
+         fhir:index 2 ;
+         fhir:ElementDefinition.mapping.identity [ fhir:value "rim" ] ;
+         fhir:ElementDefinition.mapping.map [ fhir:value "II.extension or II.root if system indicates OID or GUID (Or Role.id.extension or root)" ]
+       ], [
+         fhir:index 3 ;
+         fhir:ElementDefinition.mapping.identity [ fhir:value "servd" ] ;
+         fhir:ElementDefinition.mapping.map [ fhir:value "./Value" ]
        ]
      ], [
-       fhir:index 3 ;
+       fhir:index 9 ;
+       fhir:Element.id [ fhir:value "SIMDBC.SubtrajectNummer.period" ] ;
+       fhir:ElementDefinition.path [ fhir:value "SIMDBC.SubtrajectNummer.period" ] ;
+       fhir:ElementDefinition.short [ fhir:value "Time period when id is/was valid for use" ] ;
+       fhir:ElementDefinition.definition [ fhir:value "Time period during which identifier is/was valid for use." ] ;
+       fhir:ElementDefinition.min [ fhir:value "0"^^xsd:nonNegativeInteger ] ;
+       fhir:ElementDefinition.max [ fhir:value "1" ] ;
+       fhir:ElementDefinition.base [
+         fhir:ElementDefinition.base.path [ fhir:value "Identifier.period" ] ;
+         fhir:ElementDefinition.base.min [ fhir:value "0"^^xsd:nonNegativeInteger ] ;
+         fhir:ElementDefinition.base.max [ fhir:value "1" ]
+       ] ;
+       fhir:ElementDefinition.type [
+         fhir:index 0 ;
+         fhir:ElementDefinition.type.code [ fhir:value "Period" ]
+       ] ;
+       fhir:ElementDefinition.constraint [
+         fhir:index 0 ;
+         fhir:ElementDefinition.constraint.key [ fhir:value "ele-1" ] ;
+         fhir:ElementDefinition.constraint.severity [ fhir:value "error" ] ;
+         fhir:ElementDefinition.constraint.human [ fhir:value "All FHIR elements must have a @value or children" ] ;
+         fhir:ElementDefinition.constraint.expression [ fhir:value "hasValue() or (children().count() > id.count())" ] ;
+         fhir:ElementDefinition.constraint.xpath [ fhir:value "@value|f:*|h:div" ] ;
+         fhir:ElementDefinition.constraint.source [
+           fhir:value "http://hl7.org/fhir/StructureDefinition/Element" ;
+           fhir:link <http://hl7.org/fhir/StructureDefinition/Element>
+         ]
+       ] ;
+       fhir:ElementDefinition.isModifier [ fhir:value "false"^^xsd:boolean ] ;
+       fhir:ElementDefinition.isSummary [ fhir:value "true"^^xsd:boolean ] ;
+       fhir:ElementDefinition.mapping [
+         fhir:index 0 ;
+         fhir:ElementDefinition.mapping.identity [ fhir:value "v2" ] ;
+         fhir:ElementDefinition.mapping.map [ fhir:value "CX.7 + CX.8" ]
+       ], [
+         fhir:index 1 ;
+         fhir:ElementDefinition.mapping.identity [ fhir:value "rim" ] ;
+         fhir:ElementDefinition.mapping.map [ fhir:value "Role.effectiveTime or implied by context" ]
+       ], [
+         fhir:index 2 ;
+         fhir:ElementDefinition.mapping.identity [ fhir:value "servd" ] ;
+         fhir:ElementDefinition.mapping.map [ fhir:value "./StartDate and ./EndDate" ]
+       ]
+     ], [
+       fhir:index 10 ;
+       fhir:Element.id [ fhir:value "SIMDBC.SubtrajectNummer.assigner" ] ;
+       fhir:ElementDefinition.path [ fhir:value "SIMDBC.SubtrajectNummer.assigner" ] ;
+       fhir:ElementDefinition.short [ fhir:value "Organization that issued id (may be just text)" ] ;
+       fhir:ElementDefinition.definition [ fhir:value "Organization that issued/manages the identifier." ] ;
+       fhir:ElementDefinition.comment [ fhir:value "The Identifier.assigner may omit the .reference element and only contain a .display element reflecting the name or other textual information about the assigning organization." ] ;
+       fhir:ElementDefinition.min [ fhir:value "0"^^xsd:nonNegativeInteger ] ;
+       fhir:ElementDefinition.max [ fhir:value "1" ] ;
+       fhir:ElementDefinition.base [
+         fhir:ElementDefinition.base.path [ fhir:value "Identifier.assigner" ] ;
+         fhir:ElementDefinition.base.min [ fhir:value "0"^^xsd:nonNegativeInteger ] ;
+         fhir:ElementDefinition.base.max [ fhir:value "1" ]
+       ] ;
+       fhir:ElementDefinition.type [
+         fhir:index 0 ;
+         fhir:ElementDefinition.type.code [ fhir:value "Reference" ] ;
+         fhir:ElementDefinition.type.targetProfile [
+           fhir:value "http://hl7.org/fhir/StructureDefinition/Organization|4.0.1" ;
+           fhir:index 0 ;
+           fhir:link <http://hl7.org/fhir/StructureDefinition/Organization|4.0.1>
+         ]
+       ] ;
+       fhir:ElementDefinition.constraint [
+         fhir:index 0 ;
+         fhir:ElementDefinition.constraint.key [ fhir:value "ele-1" ] ;
+         fhir:ElementDefinition.constraint.severity [ fhir:value "error" ] ;
+         fhir:ElementDefinition.constraint.human [ fhir:value "All FHIR elements must have a @value or children" ] ;
+         fhir:ElementDefinition.constraint.expression [ fhir:value "hasValue() or (children().count() > id.count())" ] ;
+         fhir:ElementDefinition.constraint.xpath [ fhir:value "@value|f:*|h:div" ] ;
+         fhir:ElementDefinition.constraint.source [
+           fhir:value "http://hl7.org/fhir/StructureDefinition/Element" ;
+           fhir:link <http://hl7.org/fhir/StructureDefinition/Element>
+         ]
+       ] ;
+       fhir:ElementDefinition.isModifier [ fhir:value "false"^^xsd:boolean ] ;
+       fhir:ElementDefinition.isSummary [ fhir:value "true"^^xsd:boolean ] ;
+       fhir:ElementDefinition.mapping [
+         fhir:index 0 ;
+         fhir:ElementDefinition.mapping.identity [ fhir:value "v2" ] ;
+         fhir:ElementDefinition.mapping.map [ fhir:value "CX.4 / (CX.4,CX.9,CX.10)" ]
+       ], [
+         fhir:index 1 ;
+         fhir:ElementDefinition.mapping.identity [ fhir:value "rim" ] ;
+         fhir:ElementDefinition.mapping.map [ fhir:value "II.assigningAuthorityName but note that this is an improper use by the definition of the field.  Also Role.scoper" ]
+       ], [
+         fhir:index 2 ;
+         fhir:ElementDefinition.mapping.identity [ fhir:value "servd" ] ;
+         fhir:ElementDefinition.mapping.map [ fhir:value "./IdentifierIssuingAuthority" ]
+       ]
+     ], [
+       fhir:index 11 ;
        fhir:Element.id [ fhir:value "SIMDBC.Diagnose" ] ;
        fhir:ElementDefinition.path [ fhir:value "SIMDBC.Diagnose" ] ;
        fhir:ElementDefinition.short [ fhir:value "Diagnose behorend bij de DBC" ] ;
@@ -164,7 +593,7 @@
          ]
        ]
      ], [
-       fhir:index 4 ;
+       fhir:index 12 ;
        fhir:Element.id [ fhir:value "SIMDBC.Diagnose.id" ] ;
        fhir:ElementDefinition.path [ fhir:value "SIMDBC.Diagnose.id" ] ;
        fhir:ElementDefinition.representation [
@@ -197,7 +626,7 @@
          fhir:ElementDefinition.mapping.map [ fhir:value "n/a" ]
        ]
      ], [
-       fhir:index 5 ;
+       fhir:index 13 ;
        fhir:Element.id [ fhir:value "SIMDBC.Diagnose.extension" ] ;
        fhir:ElementDefinition.path [ fhir:value "SIMDBC.Diagnose.extension" ] ;
        fhir:ElementDefinition.slicing [
@@ -261,7 +690,7 @@
          fhir:ElementDefinition.mapping.map [ fhir:value "n/a" ]
        ]
      ], [
-       fhir:index 6 ;
+       fhir:index 14 ;
        fhir:Element.id [ fhir:value "SIMDBC.Diagnose.coding" ] ;
        fhir:ElementDefinition.path [ fhir:value "SIMDBC.Diagnose.coding" ] ;
        fhir:ElementDefinition.short [ fhir:value "Code defined by a terminology system" ] ;
@@ -307,7 +736,7 @@
          fhir:ElementDefinition.mapping.map [ fhir:value "fhir:CodeableConcept.coding rdfs:subPropertyOf dt:CD.coding" ]
        ]
      ], [
-       fhir:index 7 ;
+       fhir:index 15 ;
        fhir:Element.id [ fhir:value "SIMDBC.Diagnose.coding.code" ] ;
        fhir:ElementDefinition.path [ fhir:value "SIMDBC.Diagnose.coding.code" ] ;
        fhir:ElementDefinition.base [
@@ -320,7 +749,7 @@
          fhir:ElementDefinition.mapping.map [ fhir:value "DBC;DiagnoseCode" ]
        ]
      ], [
-       fhir:index 8 ;
+       fhir:index 16 ;
        fhir:Element.id [ fhir:value "SIMDBC.Diagnose.coding.display" ] ;
        fhir:ElementDefinition.path [ fhir:value "SIMDBC.Diagnose.coding.display" ] ;
        fhir:ElementDefinition.base [
@@ -333,7 +762,7 @@
          fhir:ElementDefinition.mapping.map [ fhir:value "DBC;DiagnoseOmschrijving" ]
        ]
      ], [
-       fhir:index 9 ;
+       fhir:index 17 ;
        fhir:Element.id [ fhir:value "SIMDBC.Diagnose.text" ] ;
        fhir:Element.extension [
          fhir:index 0 ;
@@ -384,7 +813,7 @@
          fhir:ElementDefinition.mapping.map [ fhir:value "fhir:CodeableConcept.text rdfs:subPropertyOf dt:CD.originalText" ]
        ]
      ], [
-       fhir:index 10 ;
+       fhir:index 18 ;
        fhir:Element.id [ fhir:value "SIMDBC.SpecialismeDiagnose" ] ;
        fhir:ElementDefinition.path [ fhir:value "SIMDBC.SpecialismeDiagnose" ] ;
        fhir:ElementDefinition.short [ fhir:value "Specialisme en diagnose behorend bij de DBC" ] ;
@@ -413,7 +842,7 @@
          ]
        ]
      ], [
-       fhir:index 11 ;
+       fhir:index 19 ;
        fhir:Element.id [ fhir:value "SIMDBC.SpecialismeDiagnose.id" ] ;
        fhir:ElementDefinition.path [ fhir:value "SIMDBC.SpecialismeDiagnose.id" ] ;
        fhir:ElementDefinition.representation [
@@ -446,7 +875,7 @@
          fhir:ElementDefinition.mapping.map [ fhir:value "n/a" ]
        ]
      ], [
-       fhir:index 12 ;
+       fhir:index 20 ;
        fhir:Element.id [ fhir:value "SIMDBC.SpecialismeDiagnose.extension" ] ;
        fhir:ElementDefinition.path [ fhir:value "SIMDBC.SpecialismeDiagnose.extension" ] ;
        fhir:ElementDefinition.slicing [
@@ -510,7 +939,7 @@
          fhir:ElementDefinition.mapping.map [ fhir:value "n/a" ]
        ]
      ], [
-       fhir:index 13 ;
+       fhir:index 21 ;
        fhir:Element.id [ fhir:value "SIMDBC.SpecialismeDiagnose.coding" ] ;
        fhir:ElementDefinition.path [ fhir:value "SIMDBC.SpecialismeDiagnose.coding" ] ;
        fhir:ElementDefinition.short [ fhir:value "Code defined by a terminology system" ] ;
@@ -556,7 +985,7 @@
          fhir:ElementDefinition.mapping.map [ fhir:value "fhir:CodeableConcept.coding rdfs:subPropertyOf dt:CD.coding" ]
        ]
      ], [
-       fhir:index 14 ;
+       fhir:index 22 ;
        fhir:Element.id [ fhir:value "SIMDBC.SpecialismeDiagnose.coding.system" ] ;
        fhir:ElementDefinition.path [ fhir:value "SIMDBC.SpecialismeDiagnose.coding.system" ] ;
        fhir:ElementDefinition.base [
@@ -569,7 +998,7 @@
          fhir:ElementDefinition.mapping.map [ fhir:value "DBC;SpecialismeDiagnoseSysteem" ]
        ]
      ], [
-       fhir:index 15 ;
+       fhir:index 23 ;
        fhir:Element.id [ fhir:value "SIMDBC.SpecialismeDiagnose.coding.code" ] ;
        fhir:ElementDefinition.path [ fhir:value "SIMDBC.SpecialismeDiagnose.coding.code" ] ;
        fhir:ElementDefinition.base [
@@ -582,7 +1011,7 @@
          fhir:ElementDefinition.mapping.map [ fhir:value "DBC;SpecialismeDiagnoseCode" ]
        ]
      ], [
-       fhir:index 16 ;
+       fhir:index 24 ;
        fhir:Element.id [ fhir:value "SIMDBC.SpecialismeDiagnose.coding.display" ] ;
        fhir:ElementDefinition.path [ fhir:value "SIMDBC.SpecialismeDiagnose.coding.display" ] ;
        fhir:ElementDefinition.base [
@@ -595,7 +1024,7 @@
          fhir:ElementDefinition.mapping.map [ fhir:value "DBC;SpecialismeDiagnoseOmschrijving" ]
        ]
      ], [
-       fhir:index 17 ;
+       fhir:index 25 ;
        fhir:Element.id [ fhir:value "SIMDBC.SpecialismeDiagnose.text" ] ;
        fhir:Element.extension [
          fhir:index 0 ;
@@ -646,7 +1075,7 @@
          fhir:ElementDefinition.mapping.map [ fhir:value "fhir:CodeableConcept.text rdfs:subPropertyOf dt:CD.originalText" ]
        ]
      ], [
-       fhir:index 18 ;
+       fhir:index 26 ;
        fhir:Element.id [ fhir:value "SIMDBC.ZorgType" ] ;
        fhir:ElementDefinition.path [ fhir:value "SIMDBC.ZorgType" ] ;
        fhir:ElementDefinition.short [ fhir:value "Zorgtype van de DBC" ] ;
@@ -678,10 +1107,10 @@
          fhir:index 0 ;
          fhir:ElementDefinition.mapping.identity [ fhir:value "SIMDBCToFHIR" ] ;
          fhir:ElementDefinition.mapping.map [ fhir:value "EpisodeOfCare.type" ] ;
-         fhir:ElementDefinition.mapping.comment [ fhir:value "Direct: mits het zorgtype de zorgepisode correct classificeert." ]
+         fhir:ElementDefinition.mapping.comment [ fhir:value "Structuurconversie: de codevelden voor het zorgtype uit de SIM-CSV vormen samen een Coding binnen EpisodeOfCare.type, mits het DBC-zorgtype de zorgepisode inhoudelijk classificeert." ]
        ]
      ], [
-       fhir:index 19 ;
+       fhir:index 27 ;
        fhir:Element.id [ fhir:value "SIMDBC.ZorgType.id" ] ;
        fhir:ElementDefinition.path [ fhir:value "SIMDBC.ZorgType.id" ] ;
        fhir:ElementDefinition.representation [
@@ -714,7 +1143,7 @@
          fhir:ElementDefinition.mapping.map [ fhir:value "n/a" ]
        ]
      ], [
-       fhir:index 20 ;
+       fhir:index 28 ;
        fhir:Element.id [ fhir:value "SIMDBC.ZorgType.extension" ] ;
        fhir:ElementDefinition.path [ fhir:value "SIMDBC.ZorgType.extension" ] ;
        fhir:ElementDefinition.slicing [
@@ -778,7 +1207,7 @@
          fhir:ElementDefinition.mapping.map [ fhir:value "n/a" ]
        ]
      ], [
-       fhir:index 21 ;
+       fhir:index 29 ;
        fhir:Element.id [ fhir:value "SIMDBC.ZorgType.coding" ] ;
        fhir:ElementDefinition.path [ fhir:value "SIMDBC.ZorgType.coding" ] ;
        fhir:ElementDefinition.short [ fhir:value "Code defined by a terminology system" ] ;
@@ -824,7 +1253,7 @@
          fhir:ElementDefinition.mapping.map [ fhir:value "fhir:CodeableConcept.coding rdfs:subPropertyOf dt:CD.coding" ]
        ]
      ], [
-       fhir:index 22 ;
+       fhir:index 30 ;
        fhir:Element.id [ fhir:value "SIMDBC.ZorgType.coding.system" ] ;
        fhir:ElementDefinition.path [ fhir:value "SIMDBC.ZorgType.coding.system" ] ;
        fhir:ElementDefinition.base [
@@ -837,7 +1266,7 @@
          fhir:ElementDefinition.mapping.map [ fhir:value "DBC;ZorgTypeCodeSysteem" ]
        ]
      ], [
-       fhir:index 23 ;
+       fhir:index 31 ;
        fhir:Element.id [ fhir:value "SIMDBC.ZorgType.coding.code" ] ;
        fhir:ElementDefinition.path [ fhir:value "SIMDBC.ZorgType.coding.code" ] ;
        fhir:ElementDefinition.base [
@@ -850,7 +1279,7 @@
          fhir:ElementDefinition.mapping.map [ fhir:value "DBC;ZorgTypeCode" ]
        ]
      ], [
-       fhir:index 24 ;
+       fhir:index 32 ;
        fhir:Element.id [ fhir:value "SIMDBC.ZorgType.coding.display" ] ;
        fhir:ElementDefinition.path [ fhir:value "SIMDBC.ZorgType.coding.display" ] ;
        fhir:ElementDefinition.base [
@@ -863,7 +1292,7 @@
          fhir:ElementDefinition.mapping.map [ fhir:value "DBC;ZorgTypeOmschrijving" ]
        ]
      ], [
-       fhir:index 25 ;
+       fhir:index 33 ;
        fhir:Element.id [ fhir:value "SIMDBC.ZorgType.text" ] ;
        fhir:Element.extension [
          fhir:index 0 ;
@@ -914,7 +1343,7 @@
          fhir:ElementDefinition.mapping.map [ fhir:value "fhir:CodeableConcept.text rdfs:subPropertyOf dt:CD.originalText" ]
        ]
      ], [
-       fhir:index 26 ;
+       fhir:index 34 ;
        fhir:Element.id [ fhir:value "SIMDBC.ZorgProduct" ] ;
        fhir:ElementDefinition.path [ fhir:value "SIMDBC.ZorgProduct" ] ;
        fhir:ElementDefinition.short [ fhir:value "Zorgproduct van de DBC" ] ;
@@ -943,7 +1372,7 @@
          ]
        ]
      ], [
-       fhir:index 27 ;
+       fhir:index 35 ;
        fhir:Element.id [ fhir:value "SIMDBC.ZorgProduct.id" ] ;
        fhir:ElementDefinition.path [ fhir:value "SIMDBC.ZorgProduct.id" ] ;
        fhir:ElementDefinition.representation [
@@ -976,7 +1405,7 @@
          fhir:ElementDefinition.mapping.map [ fhir:value "n/a" ]
        ]
      ], [
-       fhir:index 28 ;
+       fhir:index 36 ;
        fhir:Element.id [ fhir:value "SIMDBC.ZorgProduct.extension" ] ;
        fhir:ElementDefinition.path [ fhir:value "SIMDBC.ZorgProduct.extension" ] ;
        fhir:ElementDefinition.slicing [
@@ -1040,7 +1469,7 @@
          fhir:ElementDefinition.mapping.map [ fhir:value "n/a" ]
        ]
      ], [
-       fhir:index 29 ;
+       fhir:index 37 ;
        fhir:Element.id [ fhir:value "SIMDBC.ZorgProduct.coding" ] ;
        fhir:ElementDefinition.path [ fhir:value "SIMDBC.ZorgProduct.coding" ] ;
        fhir:ElementDefinition.short [ fhir:value "Code defined by a terminology system" ] ;
@@ -1086,7 +1515,7 @@
          fhir:ElementDefinition.mapping.map [ fhir:value "fhir:CodeableConcept.coding rdfs:subPropertyOf dt:CD.coding" ]
        ]
      ], [
-       fhir:index 30 ;
+       fhir:index 38 ;
        fhir:Element.id [ fhir:value "SIMDBC.ZorgProduct.coding.system" ] ;
        fhir:ElementDefinition.path [ fhir:value "SIMDBC.ZorgProduct.coding.system" ] ;
        fhir:ElementDefinition.base [
@@ -1099,7 +1528,7 @@
          fhir:ElementDefinition.mapping.map [ fhir:value "DBC;ZorgProductCodeSysteem" ]
        ]
      ], [
-       fhir:index 31 ;
+       fhir:index 39 ;
        fhir:Element.id [ fhir:value "SIMDBC.ZorgProduct.coding.code" ] ;
        fhir:ElementDefinition.path [ fhir:value "SIMDBC.ZorgProduct.coding.code" ] ;
        fhir:ElementDefinition.base [
@@ -1112,7 +1541,7 @@
          fhir:ElementDefinition.mapping.map [ fhir:value "DBC;ZorgProductCode" ]
        ]
      ], [
-       fhir:index 32 ;
+       fhir:index 40 ;
        fhir:Element.id [ fhir:value "SIMDBC.ZorgProduct.coding.display" ] ;
        fhir:ElementDefinition.path [ fhir:value "SIMDBC.ZorgProduct.coding.display" ] ;
        fhir:ElementDefinition.base [
@@ -1125,7 +1554,7 @@
          fhir:ElementDefinition.mapping.map [ fhir:value "DBC;ZorgProductOmschrijving" ]
        ]
      ], [
-       fhir:index 33 ;
+       fhir:index 41 ;
        fhir:Element.id [ fhir:value "SIMDBC.ZorgProduct.text" ] ;
        fhir:Element.extension [
          fhir:index 0 ;
@@ -1176,7 +1605,7 @@
          fhir:ElementDefinition.mapping.map [ fhir:value "fhir:CodeableConcept.text rdfs:subPropertyOf dt:CD.originalText" ]
        ]
      ], [
-       fhir:index 34 ;
+       fhir:index 42 ;
        fhir:Element.id [ fhir:value "SIMDBC.Gevuld" ] ;
        fhir:ElementDefinition.path [ fhir:value "SIMDBC.Gevuld" ] ;
        fhir:ElementDefinition.short [ fhir:value "Geeft aan of de DBC verrichtingen bevat" ] ;
@@ -1198,11 +1627,11 @@
          fhir:ElementDefinition.mapping.map [ fhir:value "DBC;DBCgevuld" ]
        ]
      ], [
-       fhir:index 35 ;
+       fhir:index 43 ;
        fhir:Element.id [ fhir:value "SIMDBC.Geldig" ] ;
        fhir:ElementDefinition.path [ fhir:value "SIMDBC.Geldig" ] ;
-       fhir:ElementDefinition.short [ fhir:value "Geeft aan of de DBC administratief geldig is (niet vervallen; HIX: VERVALLEN = 0)" ] ;
-       fhir:ElementDefinition.definition [ fhir:value "Geeft aan of de DBC administratief geldig is (niet vervallen; HIX: VERVALLEN = 0)" ] ;
+       fhir:ElementDefinition.short [ fhir:value "Geeft aan of het DBC-subtraject administratief geldig is." ] ;
+       fhir:ElementDefinition.definition [ fhir:value "Geeft aan of het DBC-subtraject administratief geldig is." ] ;
        fhir:ElementDefinition.min [ fhir:value "0"^^xsd:nonNegativeInteger ] ;
        fhir:ElementDefinition.max [ fhir:value "1" ] ;
        fhir:ElementDefinition.base [
@@ -1217,15 +1646,16 @@
        fhir:ElementDefinition.mapping [
          fhir:index 0 ;
          fhir:ElementDefinition.mapping.identity [ fhir:value "SIMDBCFromSIMCSV" ] ;
-         fhir:ElementDefinition.mapping.map [ fhir:value "DBC;DBCgeldig" ]
+         fhir:ElementDefinition.mapping.map [ fhir:value "DBC;DBCgeldig" ] ;
+         fhir:ElementDefinition.mapping.comment [ fhir:value "(niet vervallen; HIX: VERVALLEN = 0)" ]
        ], [
          fhir:index 1 ;
          fhir:ElementDefinition.mapping.identity [ fhir:value "SIMDBCToFHIR" ] ;
          fhir:ElementDefinition.mapping.map [ fhir:value "EpisodeOfCare.status" ] ;
-         fhir:ElementDefinition.mapping.comment [ fhir:value "Afleiding: Geldig = false -> entered-in-error; Geldig = true zonder SluitingsDatum -> active; Geldig = true met SluitingsDatum -> finished." ]
+         fhir:ElementDefinition.mapping.comment [ fhir:value "Afleiding nog te valideren: Geldig beschrijft de administratieve geldigheid van het DBC-subtraject. Vaststellen of Geldig en SluitingsDatum samen voldoende informatie geven om de status van de zorgepisode te bepalen." ]
        ]
      ], [
-       fhir:index 36 ;
+       fhir:index 44 ;
        fhir:Element.id [ fhir:value "SIMDBC.OpeningsDatum" ] ;
        fhir:ElementDefinition.path [ fhir:value "SIMDBC.OpeningsDatum" ] ;
        fhir:ElementDefinition.short [ fhir:value "Openingsdatum van de DBC" ] ;
@@ -1249,10 +1679,10 @@
          fhir:index 1 ;
          fhir:ElementDefinition.mapping.identity [ fhir:value "SIMDBCToFHIR" ] ;
          fhir:ElementDefinition.mapping.map [ fhir:value "EpisodeOfCare.period.start" ] ;
-         fhir:ElementDefinition.mapping.comment [ fhir:value "Structuurconversie: SIM OpeningsDatum en SluitingsDatum vormen samen de FHIR Period; OpeningsDatum vult period.start; SIM date naar FHIR dateTime met behoud van datumprecisie (geen tijdstip toevoegen); alleen indien de DBC-openingsdatum overeenkomt met de start van de zorgepisode." ]
+         fhir:ElementDefinition.mapping.comment [ fhir:value "Structuurconversie: als de DBC-openingsdatum het begin van de zorgepisode aangeeft, wordt OpeningsDatum (date) vastgelegd in period.start (dateTime) met behoud van datumprecisie." ]
        ]
      ], [
-       fhir:index 37 ;
+       fhir:index 45 ;
        fhir:Element.id [ fhir:value "SIMDBC.SluitingsDatum" ] ;
        fhir:ElementDefinition.path [ fhir:value "SIMDBC.SluitingsDatum" ] ;
        fhir:ElementDefinition.short [ fhir:value "Sluitingsdatum van de DBC" ] ;
@@ -1276,10 +1706,10 @@
          fhir:index 1 ;
          fhir:ElementDefinition.mapping.identity [ fhir:value "SIMDBCToFHIR" ] ;
          fhir:ElementDefinition.mapping.map [ fhir:value "EpisodeOfCare.period.end" ] ;
-         fhir:ElementDefinition.mapping.comment [ fhir:value "Structuurconversie: SIM OpeningsDatum en SluitingsDatum vormen samen de FHIR Period; SluitingsDatum vult period.end; SIM date naar FHIR dateTime met behoud van datumprecisie (geen tijdstip toevoegen); alleen indien de DBC-sluitingsdatum overeenkomt met het einde van de zorgepisode." ]
+         fhir:ElementDefinition.mapping.comment [ fhir:value "Structuurconversie: als de DBC-sluitingsdatum het einde van de zorgepisode aangeeft, wordt SluitingsDatum (date) vastgelegd in period.end (dateTime) met behoud van datumprecisie." ]
        ]
      ], [
-       fhir:index 38 ;
+       fhir:index 46 ;
        fhir:Element.id [ fhir:value "SIMDBC.UitvoerderSpecialisme" ] ;
        fhir:ElementDefinition.path [ fhir:value "SIMDBC.UitvoerderSpecialisme" ] ;
        fhir:ElementDefinition.short [ fhir:value "Specialisme van de uitvoerder" ] ;
@@ -1308,7 +1738,7 @@
          ]
        ]
      ], [
-       fhir:index 39 ;
+       fhir:index 47 ;
        fhir:Element.id [ fhir:value "SIMDBC.UitvoerderSpecialisme.id" ] ;
        fhir:ElementDefinition.path [ fhir:value "SIMDBC.UitvoerderSpecialisme.id" ] ;
        fhir:ElementDefinition.representation [
@@ -1341,7 +1771,7 @@
          fhir:ElementDefinition.mapping.map [ fhir:value "n/a" ]
        ]
      ], [
-       fhir:index 40 ;
+       fhir:index 48 ;
        fhir:Element.id [ fhir:value "SIMDBC.UitvoerderSpecialisme.extension" ] ;
        fhir:ElementDefinition.path [ fhir:value "SIMDBC.UitvoerderSpecialisme.extension" ] ;
        fhir:ElementDefinition.slicing [
@@ -1405,7 +1835,7 @@
          fhir:ElementDefinition.mapping.map [ fhir:value "n/a" ]
        ]
      ], [
-       fhir:index 41 ;
+       fhir:index 49 ;
        fhir:Element.id [ fhir:value "SIMDBC.UitvoerderSpecialisme.system" ] ;
        fhir:ElementDefinition.path [ fhir:value "SIMDBC.UitvoerderSpecialisme.system" ] ;
        fhir:ElementDefinition.short [ fhir:value "Identity of the terminology system" ] ;
@@ -1455,7 +1885,7 @@
          fhir:ElementDefinition.mapping.map [ fhir:value "fhir:Coding.system rdfs:subPropertyOf dt:CDCoding.codeSystem" ]
        ]
      ], [
-       fhir:index 42 ;
+       fhir:index 50 ;
        fhir:Element.id [ fhir:value "SIMDBC.UitvoerderSpecialisme.version" ] ;
        fhir:ElementDefinition.path [ fhir:value "SIMDBC.UitvoerderSpecialisme.version" ] ;
        fhir:ElementDefinition.short [ fhir:value "Version of the system - if relevant" ] ;
@@ -1500,7 +1930,7 @@
          fhir:ElementDefinition.mapping.map [ fhir:value "fhir:Coding.version rdfs:subPropertyOf dt:CDCoding.codeSystemVersion" ]
        ]
      ], [
-       fhir:index 43 ;
+       fhir:index 51 ;
        fhir:Element.id [ fhir:value "SIMDBC.UitvoerderSpecialisme.code" ] ;
        fhir:ElementDefinition.path [ fhir:value "SIMDBC.UitvoerderSpecialisme.code" ] ;
        fhir:ElementDefinition.short [ fhir:value "Symbol in syntax defined by the system" ] ;
@@ -1549,7 +1979,7 @@
          fhir:ElementDefinition.mapping.map [ fhir:value "fhir:Coding.code rdfs:subPropertyOf dt:CDCoding.code" ]
        ]
      ], [
-       fhir:index 44 ;
+       fhir:index 52 ;
        fhir:Element.id [ fhir:value "SIMDBC.UitvoerderSpecialisme.display" ] ;
        fhir:Element.extension [
          fhir:index 0 ;
@@ -1599,7 +2029,7 @@
          fhir:ElementDefinition.mapping.map [ fhir:value "fhir:Coding.display rdfs:subPropertyOf dt:CDCoding.displayName" ]
        ]
      ], [
-       fhir:index 45 ;
+       fhir:index 53 ;
        fhir:Element.id [ fhir:value "SIMDBC.UitvoerderSpecialisme.userSelected" ] ;
        fhir:ElementDefinition.path [ fhir:value "SIMDBC.UitvoerderSpecialisme.userSelected" ] ;
        fhir:ElementDefinition.short [ fhir:value "If this coding was chosen directly by the user" ] ;
@@ -1655,15 +2085,20 @@
        fhir:ElementDefinition.definition [ fhir:value "Generiek logisch model voor een DBC binnen het Santeon Informatiemodel." ]
      ], [
        fhir:index 1 ;
-       fhir:Element.id [ fhir:value "SIMDBC.PatientIdentificatienummer" ] ;
-       fhir:ElementDefinition.path [ fhir:value "SIMDBC.PatientIdentificatienummer" ] ;
-       fhir:ElementDefinition.short [ fhir:value "Identificatienummer van de patiënt" ] ;
-       fhir:ElementDefinition.definition [ fhir:value "Identificatienummer van de patiënt" ] ;
+       fhir:Element.id [ fhir:value "SIMDBC.Patient" ] ;
+       fhir:ElementDefinition.path [ fhir:value "SIMDBC.Patient" ] ;
+       fhir:ElementDefinition.short [ fhir:value "Patiënt op wie de DBC betrekking heeft" ] ;
+       fhir:ElementDefinition.definition [ fhir:value "Patiënt op wie de DBC betrekking heeft" ] ;
        fhir:ElementDefinition.min [ fhir:value "1"^^xsd:nonNegativeInteger ] ;
        fhir:ElementDefinition.max [ fhir:value "1" ] ;
        fhir:ElementDefinition.type [
          fhir:index 0 ;
-         fhir:ElementDefinition.type.code [ fhir:value "Identifier" ]
+         fhir:ElementDefinition.type.code [ fhir:value "Reference" ] ;
+         fhir:ElementDefinition.type.targetProfile [
+           fhir:value "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/SIMPatient" ;
+           fhir:index 0 ;
+           fhir:link <https://ig.santeon.nl/sim-on-fhir/StructureDefinition/SIMPatient>
+         ]
        ] ;
        fhir:ElementDefinition.mapping [
          fhir:index 0 ;
@@ -1673,14 +2108,14 @@
          fhir:index 1 ;
          fhir:ElementDefinition.mapping.identity [ fhir:value "SIMDBCToFHIR" ] ;
          fhir:ElementDefinition.mapping.map [ fhir:value "EpisodeOfCare.patient" ] ;
-         fhir:ElementDefinition.mapping.comment [ fhir:value "Structuurconversie: Patient-reference op basis van identificatienummer." ]
+         fhir:ElementDefinition.mapping.comment [ fhir:value "Structuurconversie: het patiëntidentificatienummer uit de SIM-CSV-kolom Identificatienummer wordt gebruikt voor de verwijzing naar de patiënt op wie de DBC betrekking heeft." ]
        ]
      ], [
        fhir:index 2 ;
        fhir:Element.id [ fhir:value "SIMDBC.SubtrajectNummer" ] ;
        fhir:ElementDefinition.path [ fhir:value "SIMDBC.SubtrajectNummer" ] ;
-       fhir:ElementDefinition.short [ fhir:value "Uniek identificatienummer van het DBC-subtraject" ] ;
-       fhir:ElementDefinition.definition [ fhir:value "Uniek identificatienummer van het DBC-subtraject" ] ;
+       fhir:ElementDefinition.short [ fhir:value "Identificatienummer van het DBC-subtraject, uniek binnen de patiënt" ] ;
+       fhir:ElementDefinition.definition [ fhir:value "Identificatienummer van het DBC-subtraject, uniek binnen de patiënt" ] ;
        fhir:ElementDefinition.min [ fhir:value "0"^^xsd:nonNegativeInteger ] ;
        fhir:ElementDefinition.max [ fhir:value "1" ] ;
        fhir:ElementDefinition.type [
@@ -1689,16 +2124,21 @@
        ] ;
        fhir:ElementDefinition.mapping [
          fhir:index 0 ;
-         fhir:ElementDefinition.mapping.identity [ fhir:value "SIMDBCFromSIMCSV" ] ;
-         fhir:ElementDefinition.mapping.map [ fhir:value "DBC;SubtrajectNr" ]
-       ], [
-         fhir:index 1 ;
          fhir:ElementDefinition.mapping.identity [ fhir:value "SIMDBCToFHIR" ] ;
          fhir:ElementDefinition.mapping.map [ fhir:value "EpisodeOfCare.identifier" ] ;
-         fhir:ElementDefinition.mapping.comment [ fhir:value "Direct: indien één EpisodeOfCare één DBC-subtraject representeert; samengestelde identifier (system|value), waardedeel gehasht volgens de ETL-specificatie." ]
+         fhir:ElementDefinition.mapping.comment [ fhir:value "Als één EpisodeOfCare één DBC-subtraject representeert, is de SIM-CSV-kolom SubtrajectNr de bron voor Identifier.value. De hashing en de samenstelling van de sleutel worden gevalideerd tegen de ETL-specificatie." ]
        ]
      ], [
        fhir:index 3 ;
+       fhir:Element.id [ fhir:value "SIMDBC.SubtrajectNummer.value" ] ;
+       fhir:ElementDefinition.path [ fhir:value "SIMDBC.SubtrajectNummer.value" ] ;
+       fhir:ElementDefinition.mapping [
+         fhir:index 0 ;
+         fhir:ElementDefinition.mapping.identity [ fhir:value "SIMDBCFromSIMCSV" ] ;
+         fhir:ElementDefinition.mapping.map [ fhir:value "DBC;SubtrajectNr" ]
+       ]
+     ], [
+       fhir:index 4 ;
        fhir:Element.id [ fhir:value "SIMDBC.Diagnose" ] ;
        fhir:ElementDefinition.path [ fhir:value "SIMDBC.Diagnose" ] ;
        fhir:ElementDefinition.short [ fhir:value "Diagnose behorend bij de DBC" ] ;
@@ -1710,7 +2150,7 @@
          fhir:ElementDefinition.type.code [ fhir:value "CodeableConcept" ]
        ]
      ], [
-       fhir:index 4 ;
+       fhir:index 5 ;
        fhir:Element.id [ fhir:value "SIMDBC.Diagnose.coding.code" ] ;
        fhir:ElementDefinition.path [ fhir:value "SIMDBC.Diagnose.coding.code" ] ;
        fhir:ElementDefinition.mapping [
@@ -1719,7 +2159,7 @@
          fhir:ElementDefinition.mapping.map [ fhir:value "DBC;DiagnoseCode" ]
        ]
      ], [
-       fhir:index 5 ;
+       fhir:index 6 ;
        fhir:Element.id [ fhir:value "SIMDBC.Diagnose.coding.display" ] ;
        fhir:ElementDefinition.path [ fhir:value "SIMDBC.Diagnose.coding.display" ] ;
        fhir:ElementDefinition.mapping [
@@ -1728,7 +2168,7 @@
          fhir:ElementDefinition.mapping.map [ fhir:value "DBC;DiagnoseOmschrijving" ]
        ]
      ], [
-       fhir:index 6 ;
+       fhir:index 7 ;
        fhir:Element.id [ fhir:value "SIMDBC.SpecialismeDiagnose" ] ;
        fhir:ElementDefinition.path [ fhir:value "SIMDBC.SpecialismeDiagnose" ] ;
        fhir:ElementDefinition.short [ fhir:value "Specialisme en diagnose behorend bij de DBC" ] ;
@@ -1740,7 +2180,7 @@
          fhir:ElementDefinition.type.code [ fhir:value "CodeableConcept" ]
        ]
      ], [
-       fhir:index 7 ;
+       fhir:index 8 ;
        fhir:Element.id [ fhir:value "SIMDBC.SpecialismeDiagnose.coding.system" ] ;
        fhir:ElementDefinition.path [ fhir:value "SIMDBC.SpecialismeDiagnose.coding.system" ] ;
        fhir:ElementDefinition.mapping [
@@ -1749,7 +2189,7 @@
          fhir:ElementDefinition.mapping.map [ fhir:value "DBC;SpecialismeDiagnoseSysteem" ]
        ]
      ], [
-       fhir:index 8 ;
+       fhir:index 9 ;
        fhir:Element.id [ fhir:value "SIMDBC.SpecialismeDiagnose.coding.code" ] ;
        fhir:ElementDefinition.path [ fhir:value "SIMDBC.SpecialismeDiagnose.coding.code" ] ;
        fhir:ElementDefinition.mapping [
@@ -1758,7 +2198,7 @@
          fhir:ElementDefinition.mapping.map [ fhir:value "DBC;SpecialismeDiagnoseCode" ]
        ]
      ], [
-       fhir:index 9 ;
+       fhir:index 10 ;
        fhir:Element.id [ fhir:value "SIMDBC.SpecialismeDiagnose.coding.display" ] ;
        fhir:ElementDefinition.path [ fhir:value "SIMDBC.SpecialismeDiagnose.coding.display" ] ;
        fhir:ElementDefinition.mapping [
@@ -1767,7 +2207,7 @@
          fhir:ElementDefinition.mapping.map [ fhir:value "DBC;SpecialismeDiagnoseOmschrijving" ]
        ]
      ], [
-       fhir:index 10 ;
+       fhir:index 11 ;
        fhir:Element.id [ fhir:value "SIMDBC.ZorgType" ] ;
        fhir:ElementDefinition.path [ fhir:value "SIMDBC.ZorgType" ] ;
        fhir:ElementDefinition.short [ fhir:value "Zorgtype van de DBC" ] ;
@@ -1782,10 +2222,10 @@
          fhir:index 0 ;
          fhir:ElementDefinition.mapping.identity [ fhir:value "SIMDBCToFHIR" ] ;
          fhir:ElementDefinition.mapping.map [ fhir:value "EpisodeOfCare.type" ] ;
-         fhir:ElementDefinition.mapping.comment [ fhir:value "Direct: mits het zorgtype de zorgepisode correct classificeert." ]
+         fhir:ElementDefinition.mapping.comment [ fhir:value "Structuurconversie: de codevelden voor het zorgtype uit de SIM-CSV vormen samen een Coding binnen EpisodeOfCare.type, mits het DBC-zorgtype de zorgepisode inhoudelijk classificeert." ]
        ]
      ], [
-       fhir:index 11 ;
+       fhir:index 12 ;
        fhir:Element.id [ fhir:value "SIMDBC.ZorgType.coding.system" ] ;
        fhir:ElementDefinition.path [ fhir:value "SIMDBC.ZorgType.coding.system" ] ;
        fhir:ElementDefinition.mapping [
@@ -1794,7 +2234,7 @@
          fhir:ElementDefinition.mapping.map [ fhir:value "DBC;ZorgTypeCodeSysteem" ]
        ]
      ], [
-       fhir:index 12 ;
+       fhir:index 13 ;
        fhir:Element.id [ fhir:value "SIMDBC.ZorgType.coding.code" ] ;
        fhir:ElementDefinition.path [ fhir:value "SIMDBC.ZorgType.coding.code" ] ;
        fhir:ElementDefinition.mapping [
@@ -1803,7 +2243,7 @@
          fhir:ElementDefinition.mapping.map [ fhir:value "DBC;ZorgTypeCode" ]
        ]
      ], [
-       fhir:index 13 ;
+       fhir:index 14 ;
        fhir:Element.id [ fhir:value "SIMDBC.ZorgType.coding.display" ] ;
        fhir:ElementDefinition.path [ fhir:value "SIMDBC.ZorgType.coding.display" ] ;
        fhir:ElementDefinition.mapping [
@@ -1812,7 +2252,7 @@
          fhir:ElementDefinition.mapping.map [ fhir:value "DBC;ZorgTypeOmschrijving" ]
        ]
      ], [
-       fhir:index 14 ;
+       fhir:index 15 ;
        fhir:Element.id [ fhir:value "SIMDBC.ZorgProduct" ] ;
        fhir:ElementDefinition.path [ fhir:value "SIMDBC.ZorgProduct" ] ;
        fhir:ElementDefinition.short [ fhir:value "Zorgproduct van de DBC" ] ;
@@ -1824,7 +2264,7 @@
          fhir:ElementDefinition.type.code [ fhir:value "CodeableConcept" ]
        ]
      ], [
-       fhir:index 15 ;
+       fhir:index 16 ;
        fhir:Element.id [ fhir:value "SIMDBC.ZorgProduct.coding.system" ] ;
        fhir:ElementDefinition.path [ fhir:value "SIMDBC.ZorgProduct.coding.system" ] ;
        fhir:ElementDefinition.mapping [
@@ -1833,7 +2273,7 @@
          fhir:ElementDefinition.mapping.map [ fhir:value "DBC;ZorgProductCodeSysteem" ]
        ]
      ], [
-       fhir:index 16 ;
+       fhir:index 17 ;
        fhir:Element.id [ fhir:value "SIMDBC.ZorgProduct.coding.code" ] ;
        fhir:ElementDefinition.path [ fhir:value "SIMDBC.ZorgProduct.coding.code" ] ;
        fhir:ElementDefinition.mapping [
@@ -1842,7 +2282,7 @@
          fhir:ElementDefinition.mapping.map [ fhir:value "DBC;ZorgProductCode" ]
        ]
      ], [
-       fhir:index 17 ;
+       fhir:index 18 ;
        fhir:Element.id [ fhir:value "SIMDBC.ZorgProduct.coding.display" ] ;
        fhir:ElementDefinition.path [ fhir:value "SIMDBC.ZorgProduct.coding.display" ] ;
        fhir:ElementDefinition.mapping [
@@ -1851,7 +2291,7 @@
          fhir:ElementDefinition.mapping.map [ fhir:value "DBC;ZorgProductOmschrijving" ]
        ]
      ], [
-       fhir:index 18 ;
+       fhir:index 19 ;
        fhir:Element.id [ fhir:value "SIMDBC.Gevuld" ] ;
        fhir:ElementDefinition.path [ fhir:value "SIMDBC.Gevuld" ] ;
        fhir:ElementDefinition.short [ fhir:value "Geeft aan of de DBC verrichtingen bevat" ] ;
@@ -1868,11 +2308,11 @@
          fhir:ElementDefinition.mapping.map [ fhir:value "DBC;DBCgevuld" ]
        ]
      ], [
-       fhir:index 19 ;
+       fhir:index 20 ;
        fhir:Element.id [ fhir:value "SIMDBC.Geldig" ] ;
        fhir:ElementDefinition.path [ fhir:value "SIMDBC.Geldig" ] ;
-       fhir:ElementDefinition.short [ fhir:value "Geeft aan of de DBC administratief geldig is (niet vervallen; HIX: VERVALLEN = 0)" ] ;
-       fhir:ElementDefinition.definition [ fhir:value "Geeft aan of de DBC administratief geldig is (niet vervallen; HIX: VERVALLEN = 0)" ] ;
+       fhir:ElementDefinition.short [ fhir:value "Geeft aan of het DBC-subtraject administratief geldig is." ] ;
+       fhir:ElementDefinition.definition [ fhir:value "Geeft aan of het DBC-subtraject administratief geldig is." ] ;
        fhir:ElementDefinition.min [ fhir:value "0"^^xsd:nonNegativeInteger ] ;
        fhir:ElementDefinition.max [ fhir:value "1" ] ;
        fhir:ElementDefinition.type [
@@ -1882,15 +2322,16 @@
        fhir:ElementDefinition.mapping [
          fhir:index 0 ;
          fhir:ElementDefinition.mapping.identity [ fhir:value "SIMDBCFromSIMCSV" ] ;
-         fhir:ElementDefinition.mapping.map [ fhir:value "DBC;DBCgeldig" ]
+         fhir:ElementDefinition.mapping.map [ fhir:value "DBC;DBCgeldig" ] ;
+         fhir:ElementDefinition.mapping.comment [ fhir:value "(niet vervallen; HIX: VERVALLEN = 0)" ]
        ], [
          fhir:index 1 ;
          fhir:ElementDefinition.mapping.identity [ fhir:value "SIMDBCToFHIR" ] ;
          fhir:ElementDefinition.mapping.map [ fhir:value "EpisodeOfCare.status" ] ;
-         fhir:ElementDefinition.mapping.comment [ fhir:value "Afleiding: Geldig = false -> entered-in-error; Geldig = true zonder SluitingsDatum -> active; Geldig = true met SluitingsDatum -> finished." ]
+         fhir:ElementDefinition.mapping.comment [ fhir:value "Afleiding nog te valideren: Geldig beschrijft de administratieve geldigheid van het DBC-subtraject. Vaststellen of Geldig en SluitingsDatum samen voldoende informatie geven om de status van de zorgepisode te bepalen." ]
        ]
      ], [
-       fhir:index 20 ;
+       fhir:index 21 ;
        fhir:Element.id [ fhir:value "SIMDBC.OpeningsDatum" ] ;
        fhir:ElementDefinition.path [ fhir:value "SIMDBC.OpeningsDatum" ] ;
        fhir:ElementDefinition.short [ fhir:value "Openingsdatum van de DBC" ] ;
@@ -1909,10 +2350,10 @@
          fhir:index 1 ;
          fhir:ElementDefinition.mapping.identity [ fhir:value "SIMDBCToFHIR" ] ;
          fhir:ElementDefinition.mapping.map [ fhir:value "EpisodeOfCare.period.start" ] ;
-         fhir:ElementDefinition.mapping.comment [ fhir:value "Structuurconversie: SIM OpeningsDatum en SluitingsDatum vormen samen de FHIR Period; OpeningsDatum vult period.start; SIM date naar FHIR dateTime met behoud van datumprecisie (geen tijdstip toevoegen); alleen indien de DBC-openingsdatum overeenkomt met de start van de zorgepisode." ]
+         fhir:ElementDefinition.mapping.comment [ fhir:value "Structuurconversie: als de DBC-openingsdatum het begin van de zorgepisode aangeeft, wordt OpeningsDatum (date) vastgelegd in period.start (dateTime) met behoud van datumprecisie." ]
        ]
      ], [
-       fhir:index 21 ;
+       fhir:index 22 ;
        fhir:Element.id [ fhir:value "SIMDBC.SluitingsDatum" ] ;
        fhir:ElementDefinition.path [ fhir:value "SIMDBC.SluitingsDatum" ] ;
        fhir:ElementDefinition.short [ fhir:value "Sluitingsdatum van de DBC" ] ;
@@ -1931,10 +2372,10 @@
          fhir:index 1 ;
          fhir:ElementDefinition.mapping.identity [ fhir:value "SIMDBCToFHIR" ] ;
          fhir:ElementDefinition.mapping.map [ fhir:value "EpisodeOfCare.period.end" ] ;
-         fhir:ElementDefinition.mapping.comment [ fhir:value "Structuurconversie: SIM OpeningsDatum en SluitingsDatum vormen samen de FHIR Period; SluitingsDatum vult period.end; SIM date naar FHIR dateTime met behoud van datumprecisie (geen tijdstip toevoegen); alleen indien de DBC-sluitingsdatum overeenkomt met het einde van de zorgepisode." ]
+         fhir:ElementDefinition.mapping.comment [ fhir:value "Structuurconversie: als de DBC-sluitingsdatum het einde van de zorgepisode aangeeft, wordt SluitingsDatum (date) vastgelegd in period.end (dateTime) met behoud van datumprecisie." ]
        ]
      ], [
-       fhir:index 22 ;
+       fhir:index 23 ;
        fhir:Element.id [ fhir:value "SIMDBC.UitvoerderSpecialisme" ] ;
        fhir:ElementDefinition.path [ fhir:value "SIMDBC.UitvoerderSpecialisme" ] ;
        fhir:ElementDefinition.short [ fhir:value "Specialisme van de uitvoerder" ] ;
@@ -1946,7 +2387,7 @@
          fhir:ElementDefinition.type.code [ fhir:value "Coding" ]
        ]
      ], [
-       fhir:index 23 ;
+       fhir:index 24 ;
        fhir:Element.id [ fhir:value "SIMDBC.UitvoerderSpecialisme.system" ] ;
        fhir:ElementDefinition.path [ fhir:value "SIMDBC.UitvoerderSpecialisme.system" ] ;
        fhir:ElementDefinition.mapping [
@@ -1955,7 +2396,7 @@
          fhir:ElementDefinition.mapping.map [ fhir:value "DBC;Uitvoerder_SpecialismeSysteem" ]
        ]
      ], [
-       fhir:index 24 ;
+       fhir:index 25 ;
        fhir:Element.id [ fhir:value "SIMDBC.UitvoerderSpecialisme.code" ] ;
        fhir:ElementDefinition.path [ fhir:value "SIMDBC.UitvoerderSpecialisme.code" ] ;
        fhir:ElementDefinition.mapping [

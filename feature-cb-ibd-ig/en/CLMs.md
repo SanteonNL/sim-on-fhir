@@ -1,4 +1,4 @@
-# SIM Logical Models - SIM on FHIR v0.1.0-snapshot-03c1ce9
+# SIM Logical Models - SIM on FHIR v0.1.0-snapshot-f2f42d0
 
 ## SIM Logical Models
 
@@ -6,18 +6,18 @@ The Santeon Information Model (SIM) is the content authority of this guide. Each
 
 ### Overview
 
-9 logical models: 1 ready for validation, 8 in progress.
+9 logical models: 3 ready for validation, 6 in progress.
 
 | | | | |
 | :--- | :--- | :--- | :--- |
-| [Algemene meting (SIMAlgemeneMeting)](StructureDefinition-SIMAlgemeneMeting.md) | [Observation (SAN)](StructureDefinition-observation-san.md) | [SIM CSV](StructureDefinition-SIMAlgemeneMeting-mappings.md)·[Santeon FHIR](StructureDefinition-SIMAlgemeneMeting-mappings.md) | In progress · 6 open checks |
+| [Algemene meting (SIMAlgemeneMeting)](StructureDefinition-SIMAlgemeneMeting.md) | [Observation (SAN)](StructureDefinition-observation-san.md) | [SIM CSV](StructureDefinition-SIMAlgemeneMeting-mappings.md)·[Santeon FHIR](StructureDefinition-SIMAlgemeneMeting-mappings.md) | Ready for validation · 6 open checks |
 | [Contact (SIMContact)](StructureDefinition-SIMContact.md) | [Encounter (SAN)](StructureDefinition-encounter-san.md) | [SIM CSV](StructureDefinition-SIMContact-mappings.md)·[Santeon FHIR](StructureDefinition-SIMContact-mappings.md) | In progress · 8 open checks |
 | [DBC/Zorgtraject (SIMDBC)](StructureDefinition-SIMDBC.md) | [EpisodeOfCare (SAN)](StructureDefinition-episodeOfCare-san.md) | [SIM CSV](StructureDefinition-SIMDBC-mappings.md)·[Santeon FHIR](StructureDefinition-SIMDBC-mappings.md) | In progress · 6 open checks |
 | [Fasering (SIMFasering)](StructureDefinition-SIMFasering.md) | – | [SIM CSV](StructureDefinition-SIMFasering-mappings.md) | In progress · 3 open checks |
 | [Medicatieafspraak (SIMMedicatieAfspraak)](StructureDefinition-SIMMedicatieAfspraak.md) | [MedicationRequest (SAN)](StructureDefinition-medicationRequest-san.md) | [SIM CSV](StructureDefinition-SIMMedicatieAfspraak-mappings.md)·[Santeon FHIR](StructureDefinition-SIMMedicatieAfspraak-mappings.md) | In progress · 5 open checks |
 | [Patiënt (SIMPatient)](StructureDefinition-SIMPatient.md) | [Patient (SAN)](StructureDefinition-patient-san.md) | [SIM CSV](StructureDefinition-SIMPatient-mappings.md)·[Nictiz GBB](StructureDefinition-SIMPatient-mappings.md)·[Santeon FHIR](StructureDefinition-SIMPatient-mappings.md) | Ready for validation · 2 open checks |
-| [Verrichting (SIMVerrichting)](StructureDefinition-SIMVerrichting.md) | [Procedure (SAN)](StructureDefinition-procedure-san.md) | [SIM CSV](StructureDefinition-SIMVerrichting-mappings.md)·[Nictiz GBB](StructureDefinition-SIMVerrichting-mappings.md)·[Santeon FHIR](StructureDefinition-SIMVerrichting-mappings.md) | In progress · 5 open checks |
-| [Vragenlijstantwoord (SIMVragenlijstAntwoord)](StructureDefinition-SIMVragenlijstAntwoord.md) | [QuestionnaireResponse (SAN)](StructureDefinition-questionnaireResponse-san.md) | [SIM CSV](StructureDefinition-SIMVragenlijstAntwoord-mappings.md)·[Santeon FHIR](StructureDefinition-SIMVragenlijstAntwoord-mappings.md) | In progress · 5 open checks |
+| [Verrichting (SIMVerrichting)](StructureDefinition-SIMVerrichting.md) | [Procedure (SAN)](StructureDefinition-procedure-san.md) | [SIM CSV](StructureDefinition-SIMVerrichting-mappings.md)·[Nictiz GBB](StructureDefinition-SIMVerrichting-mappings.md)·[Santeon FHIR](StructureDefinition-SIMVerrichting-mappings.md) | Ready for validation · 6 open checks |
+| [Vragenlijstantwoord (SIMVragenlijstAntwoord)](StructureDefinition-SIMVragenlijstAntwoord.md) | [QuestionnaireResponse (SAN)](StructureDefinition-questionnaireResponse-san.md) | [SIM CSV](StructureDefinition-SIMVragenlijstAntwoord-mappings.md)·[Santeon FHIR](StructureDefinition-SIMVragenlijstAntwoord-mappings.md) | In progress · 6 open checks |
 | [Zorgplan (SIMCarePlan)](StructureDefinition-SIMCarePlan.md) | [CarePlan (SAN)](StructureDefinition-carePlan-san.md) | [SIM CSV](StructureDefinition-SIMCarePlan-mappings.md)·[Santeon FHIR](StructureDefinition-SIMCarePlan-mappings.md) | In progress · 3 open checks |
 
 ### Reading the table

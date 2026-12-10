@@ -1,4 +1,4 @@
-# K3.6.3 Calprotectine voor scopie - SIM on FHIR v0.1.0-snapshot-03c1ce9
+# K3.6.3 Calprotectine voor scopie - SIM on FHIR v0.1.0-snapshot-f2f42d0
 
 ## Binary: K3.6.3 Calprotectine voor scopie
 

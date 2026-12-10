@@ -1,4 +1,4 @@
-# De-identification Action Code System - SIM on FHIR v0.1.0-snapshot-03c1ce9
+# De-identification Action Code System - SIM on FHIR v0.1.0-snapshot-f2f42d0
 
 ## CodeSystem: De-identification Action Code System 
 
@@ -19,12 +19,12 @@ This Code system is referenced in the definition of the following value sets:
   "resourceType" : "CodeSystem",
   "id" : "deidentification-action-cs",
   "url" : "https://ig.santeon.nl/sim-on-fhir/CodeSystem/deidentification-action-cs",
-  "version" : "0.1.0-snapshot-03c1ce9",
+  "version" : "0.1.0-snapshot-f2f42d0",
   "name" : "DeidentificationActionCS",
   "title" : "De-identification Action Code System",
   "status" : "active",
   "experimental" : false,
-  "date" : "2026-12-09T10:38:17+00:00",
+  "date" : "2026-12-10T13:57:37+00:00",
   "publisher" : "Santeon",
   "contact" : [{
     "name" : "Santeon",

@@ -34,7 +34,7 @@
   },
   {
     "url" : "http://decor.nictiz.nl/fhir/ValueSet/2.16.840.1.113883.2.4.3.11.60.124.11.140--20240925070229",
-    "version" : "0.1.0-snapshot-03c1ce9",
+    "version" : "0.1.0-snapshot-f2f42d0",
     "status" : "retired",
     "name" : "CareplanCategoryCodelijst",
     "title" : "CareplanCategoryCodelijst",
@@ -45,7 +45,7 @@
   },
   {
     "url" : "http://decor.nictiz.nl/fhir/ValueSet/2.16.840.1.113883.2.4.3.11.60.40.2.7.3.2--20200901000000",
-    "version" : "0.1.0-snapshot-03c1ce9",
+    "version" : "0.1.0-snapshot-f2f42d0",
     "status" : "active",
     "name" : "AlcoholGebruikStatusCodelijst",
     "title" : "AlcoholGebruikStatusCodelijst",
@@ -95,8 +95,8 @@
     "sources" : ["2.16.840.1.113883.4.642.3.1"],
     "uses" : {
     },
-    "StructureDefinition-patient-san.html" : "Patient (SAN)",
-    "StructureDefinition-sb-cva-patient.html" : "Patient (sb-cva)"
+    "StructureDefinition-sb-cva-patient.html" : "Patient (sb-cva)",
+    "StructureDefinition-patient-san.html" : "Patient (SAN)"
   },
   {
     "url" : "http://hl7.org/fhir/ValueSet/approach-site-codes",
@@ -124,13 +124,13 @@
     "sources" : ["2.16.840.1.113883.4.642.3.141"],
     "uses" : {
     },
-    "StructureDefinition-sb-cva-procedure.html" : "Procedure (sb-cva)",
     "StructureDefinition-condition-san.html" : "Condition (SAN)",
-    "StructureDefinition-sb-ibd-observation.html" : "Observation (sb-ibd)",
-    "StructureDefinition-procedure-san.html" : "Procedure (SAN)",
-    "StructureDefinition-sb-cva-observation.html" : "Observation (sb-cva)",
+    "StructureDefinition-sb-cva-procedure.html" : "Procedure (sb-cva)",
     "StructureDefinition-observation-san.html" : "Observation (SAN)",
-    "StructureDefinition-sb-ibd-procedure.html" : "Procedure (sb-ibd)"
+    "StructureDefinition-sb-ibd-observation.html" : "Observation (sb-ibd)",
+    "StructureDefinition-sb-cva-observation.html" : "Observation (sb-cva)",
+    "StructureDefinition-sb-ibd-procedure.html" : "Procedure (sb-ibd)",
+    "StructureDefinition-procedure-san.html" : "Procedure (SAN)"
   },
   {
     "url" : "http://hl7.org/fhir/ValueSet/care-plan-activity-kind",
@@ -326,9 +326,9 @@
     "sources" : ["2.16.840.1.113883.4.642.3.5"],
     "uses" : {
     },
+    "StructureDefinition-observation-san.html" : "Observation (SAN)",
     "StructureDefinition-sb-ibd-observation.html" : "Observation (sb-ibd)",
-    "StructureDefinition-sb-cva-observation.html" : "Observation (sb-cva)",
-    "StructureDefinition-observation-san.html" : "Observation (SAN)"
+    "StructureDefinition-sb-cva-observation.html" : "Observation (sb-cva)"
   },
   {
     "url" : "http://hl7.org/fhir/ValueSet/days-of-week",
@@ -357,8 +357,8 @@
     "uses" : {
     },
     "StructureDefinition-sb-cva-procedure.html" : "Procedure (sb-cva)",
-    "StructureDefinition-procedure-san.html" : "Procedure (SAN)",
-    "StructureDefinition-sb-ibd-procedure.html" : "Procedure (sb-ibd)"
+    "StructureDefinition-sb-ibd-procedure.html" : "Procedure (sb-ibd)",
+    "StructureDefinition-procedure-san.html" : "Procedure (SAN)"
   },
   {
     "url" : "http://hl7.org/fhir/ValueSet/device-kind",
@@ -373,8 +373,8 @@
     "uses" : {
     },
     "StructureDefinition-sb-cva-procedure.html" : "Procedure (sb-cva)",
-    "StructureDefinition-procedure-san.html" : "Procedure (SAN)",
-    "StructureDefinition-sb-ibd-procedure.html" : "Procedure (sb-ibd)"
+    "StructureDefinition-sb-ibd-procedure.html" : "Procedure (sb-ibd)",
+    "StructureDefinition-procedure-san.html" : "Procedure (SAN)"
   },
   {
     "url" : "http://hl7.org/fhir/ValueSet/diagnosis-role",
@@ -388,8 +388,8 @@
     "sources" : ["2.16.840.1.113883.4.642.3.49"],
     "uses" : {
     },
-    "StructureDefinition-encounter-san.html" : "Encounter (SAN)",
-    "StructureDefinition-episodeOfCare-san.html" : "EpisodeOfCare (SAN)"
+    "StructureDefinition-episodeOfCare-san.html" : "EpisodeOfCare (SAN)",
+    "StructureDefinition-encounter-san.html" : "Encounter (SAN)"
   },
   {
     "url" : "http://hl7.org/fhir/ValueSet/dose-rate-type",
@@ -588,8 +588,8 @@
     "uses" : {
     },
     "StructureDefinition-sb-cva-procedure.html" : "Procedure (sb-cva)",
-    "StructureDefinition-procedure-san.html" : "Procedure (SAN)",
-    "StructureDefinition-sb-ibd-procedure.html" : "Procedure (sb-ibd)"
+    "StructureDefinition-sb-ibd-procedure.html" : "Procedure (sb-ibd)",
+    "StructureDefinition-procedure-san.html" : "Procedure (SAN)"
   },
   {
     "url" : "http://hl7.org/fhir/ValueSet/event-timing",
@@ -607,6 +607,50 @@
     "StructureDefinition-medicationRequest-san.html" : "MedicationRequest (SAN)"
   },
   {
+    "url" : "http://hl7.org/fhir/ValueSet/identifier-type",
+    "version" : "4.0.1",
+    "status" : "active",
+    "name" : "Identifier Type Codes",
+    "title" : "IdentifierType",
+    "description" : "A coded type for an identifier that can be used to determine which identifier to use for a specific purpose.",
+    "systems" : ["http://terminology.hl7.org/CodeSystem/v2-0203"],
+    "oids" : ["2.16.840.1.113883.4.642.3.45"],
+    "sources" : ["2.16.840.1.113883.4.642.3.45"],
+    "uses" : {
+    },
+    "StructureDefinition-SIMMedicatieAfspraak.html" : "Medicatieafspraak (model)",
+    "StructureDefinition-SIMPatient.html" : "Patiënt (model)",
+    "StructureDefinition-SIMDBC.html" : "DBC/Zorgtraject (model)",
+    "StructureDefinition-SIMContact.html" : "Contact (model)",
+    "StructureDefinition-SIMVerrichting.html" : "Verrichting (model)",
+    "StructureDefinition-SIMVragenlijstAntwoord.html" : "Vragenlijstantwoord (model)",
+    "StructureDefinition-SIMCarePlan.html" : "Zorgplan (model)",
+    "StructureDefinition-SIMAlgemeneMeting.html" : "Algemene meting (model)",
+    "StructureDefinition-SIMFasering.html" : "Fasering (model)"
+  },
+  {
+    "url" : "http://hl7.org/fhir/ValueSet/identifier-use",
+    "version" : "4.0.1",
+    "status" : "active",
+    "name" : "IdentifierUse",
+    "title" : "IdentifierUse",
+    "description" : "Identifies the purpose for this identifier, if known .",
+    "systems" : ["http://hl7.org/fhir/identifier-use"],
+    "oids" : ["2.16.840.1.113883.4.642.3.57"],
+    "sources" : ["2.16.840.1.113883.4.642.3.57"],
+    "uses" : {
+    },
+    "StructureDefinition-SIMMedicatieAfspraak.html" : "Medicatieafspraak (model)",
+    "StructureDefinition-SIMPatient.html" : "Patiënt (model)",
+    "StructureDefinition-SIMDBC.html" : "DBC/Zorgtraject (model)",
+    "StructureDefinition-SIMContact.html" : "Contact (model)",
+    "StructureDefinition-SIMVerrichting.html" : "Verrichting (model)",
+    "StructureDefinition-SIMVragenlijstAntwoord.html" : "Vragenlijstantwoord (model)",
+    "StructureDefinition-SIMCarePlan.html" : "Zorgplan (model)",
+    "StructureDefinition-SIMAlgemeneMeting.html" : "Algemene meting (model)",
+    "StructureDefinition-SIMFasering.html" : "Fasering (model)"
+  },
+  {
     "url" : "http://hl7.org/fhir/ValueSet/languages",
     "version" : "4.0.1",
     "status" : "draft",
@@ -618,22 +662,22 @@
     "sources" : ["2.16.840.1.113883.4.642.3.20"],
     "uses" : {
     },
-    "StructureDefinition-patient-san.html" : "Patient (SAN)",
-    "StructureDefinition-sb-cva-procedure.html" : "Procedure (sb-cva)",
     "StructureDefinition-condition-san.html" : "Condition (SAN)",
-    "StructureDefinition-sb-ibd-observation.html" : "Observation (sb-ibd)",
-    "StructureDefinition-encounter-san.html" : "Encounter (SAN)",
-    "StructureDefinition-sb-cva-observation.html" : "Observation (sb-cva)",
-    "StructureDefinition-carePlan-san.html" : "CarePlan (SAN)",
-    "StructureDefinition-observation-san.html" : "Observation (SAN)",
-    "StructureDefinition-sb-ibd-procedure.html" : "Procedure (sb-ibd)",
-    "StructureDefinition-sb-cva-questionnaireresponse.html" : "QuestionnaireResponse (sb-cva)",
-    "StructureDefinition-procedure-san.html" : "Procedure (SAN)",
-    "StructureDefinition-medicationRequest-san.html" : "MedicationRequest (SAN)",
+    "StructureDefinition-sb-cva-procedure.html" : "Procedure (sb-cva)",
+    "StructureDefinition-episodeOfCare-san.html" : "EpisodeOfCare (SAN)",
     "StructureDefinition-sb-cva-patient.html" : "Patient (sb-cva)",
-    "StructureDefinition-questionnaireResponse-san.html" : "QuestionnaireResponse (SAN)",
     "StructureDefinition-sb-ibd-questionnaireresponse.html" : "QuestionnaireResponse (sb-ibd)",
-    "StructureDefinition-episodeOfCare-san.html" : "EpisodeOfCare (SAN)"
+    "StructureDefinition-sb-cva-questionnaireresponse.html" : "QuestionnaireResponse (sb-cva)",
+    "StructureDefinition-carePlan-san.html" : "CarePlan (SAN)",
+    "StructureDefinition-sb-cva-observation.html" : "Observation (sb-cva)",
+    "StructureDefinition-observation-san.html" : "Observation (SAN)",
+    "StructureDefinition-patient-san.html" : "Patient (SAN)",
+    "StructureDefinition-encounter-san.html" : "Encounter (SAN)",
+    "StructureDefinition-sb-ibd-observation.html" : "Observation (sb-ibd)",
+    "StructureDefinition-sb-ibd-procedure.html" : "Procedure (sb-ibd)",
+    "StructureDefinition-medicationRequest-san.html" : "MedicationRequest (SAN)",
+    "StructureDefinition-procedure-san.html" : "Procedure (SAN)",
+    "StructureDefinition-questionnaireResponse-san.html" : "QuestionnaireResponse (SAN)"
   },
   {
     "url" : "http://hl7.org/fhir/ValueSet/link-type",
@@ -647,8 +691,8 @@
     "sources" : ["2.16.840.1.113883.4.642.3.423"],
     "uses" : {
     },
-    "StructureDefinition-patient-san.html" : "Patient (SAN)",
-    "StructureDefinition-sb-cva-patient.html" : "Patient (sb-cva)"
+    "StructureDefinition-sb-cva-patient.html" : "Patient (sb-cva)",
+    "StructureDefinition-patient-san.html" : "Patient (SAN)"
   },
   {
     "url" : "http://hl7.org/fhir/ValueSet/location-physical-type",
@@ -691,8 +735,8 @@
     "sources" : ["2.16.840.1.113883.4.642.3.29"],
     "uses" : {
     },
-    "StructureDefinition-patient-san.html" : "Patient (SAN)",
-    "StructureDefinition-sb-cva-patient.html" : "Patient (sb-cva)"
+    "StructureDefinition-sb-cva-patient.html" : "Patient (sb-cva)",
+    "StructureDefinition-patient-san.html" : "Patient (SAN)"
   },
   {
     "url" : "http://hl7.org/fhir/ValueSet/medication-as-needed-reason",
@@ -720,8 +764,8 @@
     "sources" : ["2.16.840.1.113883.4.642.3.375"],
     "uses" : {
     },
-    "StructureDefinition-medicationRequest-san.html" : "MedicationRequest (SAN)",
-    "StructureDefinition-carePlan-san.html" : "CarePlan (SAN)"
+    "StructureDefinition-carePlan-san.html" : "CarePlan (SAN)",
+    "StructureDefinition-medicationRequest-san.html" : "MedicationRequest (SAN)"
   },
   {
     "url" : "http://hl7.org/fhir/ValueSet/medicationrequest-category",
@@ -805,9 +849,9 @@
     "sources" : ["2.16.840.1.113883.4.642.3.403"],
     "uses" : {
     },
+    "StructureDefinition-observation-san.html" : "Observation (SAN)",
     "StructureDefinition-sb-ibd-observation.html" : "Observation (sb-ibd)",
-    "StructureDefinition-sb-cva-observation.html" : "Observation (sb-cva)",
-    "StructureDefinition-observation-san.html" : "Observation (SAN)"
+    "StructureDefinition-sb-cva-observation.html" : "Observation (sb-cva)"
   },
   {
     "url" : "http://hl7.org/fhir/ValueSet/observation-codes",
@@ -821,9 +865,9 @@
     "sources" : ["2.16.840.1.113883.4.642.3.396"],
     "uses" : {
     },
+    "StructureDefinition-observation-san.html" : "Observation (SAN)",
     "StructureDefinition-sb-ibd-observation.html" : "Observation (sb-ibd)",
-    "StructureDefinition-sb-cva-observation.html" : "Observation (sb-cva)",
-    "StructureDefinition-observation-san.html" : "Observation (SAN)"
+    "StructureDefinition-sb-cva-observation.html" : "Observation (sb-cva)"
   },
   {
     "url" : "http://hl7.org/fhir/ValueSet/observation-interpretation",
@@ -837,9 +881,9 @@
     "sources" : ["2.16.840.1.113883.4.642.3.399"],
     "uses" : {
     },
+    "StructureDefinition-observation-san.html" : "Observation (SAN)",
     "StructureDefinition-sb-ibd-observation.html" : "Observation (sb-ibd)",
-    "StructureDefinition-sb-cva-observation.html" : "Observation (sb-cva)",
-    "StructureDefinition-observation-san.html" : "Observation (SAN)"
+    "StructureDefinition-sb-cva-observation.html" : "Observation (sb-cva)"
   },
   {
     "url" : "http://hl7.org/fhir/ValueSet/observation-methods",
@@ -853,9 +897,9 @@
     "sources" : ["2.16.840.1.113883.4.642.3.395"],
     "uses" : {
     },
+    "StructureDefinition-observation-san.html" : "Observation (SAN)",
     "StructureDefinition-sb-ibd-observation.html" : "Observation (sb-ibd)",
-    "StructureDefinition-sb-cva-observation.html" : "Observation (sb-cva)",
-    "StructureDefinition-observation-san.html" : "Observation (SAN)"
+    "StructureDefinition-sb-cva-observation.html" : "Observation (sb-cva)"
   },
   {
     "url" : "http://hl7.org/fhir/ValueSet/observation-status",
@@ -869,9 +913,9 @@
     "sources" : ["2.16.840.1.113883.4.642.3.400"],
     "uses" : {
     },
+    "StructureDefinition-observation-san.html" : "Observation (SAN)",
     "StructureDefinition-sb-ibd-observation.html" : "Observation (sb-ibd)",
-    "StructureDefinition-sb-cva-observation.html" : "Observation (sb-cva)",
-    "StructureDefinition-observation-san.html" : "Observation (SAN)"
+    "StructureDefinition-sb-cva-observation.html" : "Observation (sb-cva)"
   },
   {
     "url" : "http://hl7.org/fhir/ValueSet/patient-contactrelationship",
@@ -885,8 +929,8 @@
     "sources" : ["2.16.840.1.113883.4.642.3.1130"],
     "uses" : {
     },
-    "StructureDefinition-patient-san.html" : "Patient (SAN)",
-    "StructureDefinition-sb-cva-patient.html" : "Patient (sb-cva)"
+    "StructureDefinition-sb-cva-patient.html" : "Patient (sb-cva)",
+    "StructureDefinition-patient-san.html" : "Patient (SAN)"
   },
   {
     "url" : "http://hl7.org/fhir/ValueSet/performer-role",
@@ -901,9 +945,9 @@
     "uses" : {
     },
     "StructureDefinition-sb-cva-procedure.html" : "Procedure (sb-cva)",
-    "StructureDefinition-procedure-san.html" : "Procedure (SAN)",
+    "StructureDefinition-sb-ibd-procedure.html" : "Procedure (sb-ibd)",
     "StructureDefinition-medicationRequest-san.html" : "MedicationRequest (SAN)",
-    "StructureDefinition-sb-ibd-procedure.html" : "Procedure (sb-ibd)"
+    "StructureDefinition-procedure-san.html" : "Procedure (SAN)"
   },
   {
     "url" : "http://hl7.org/fhir/ValueSet/procedure-code",
@@ -932,8 +976,8 @@
     "uses" : {
     },
     "StructureDefinition-sb-cva-procedure.html" : "Procedure (sb-cva)",
-    "StructureDefinition-procedure-san.html" : "Procedure (SAN)",
-    "StructureDefinition-sb-ibd-procedure.html" : "Procedure (sb-ibd)"
+    "StructureDefinition-sb-ibd-procedure.html" : "Procedure (sb-ibd)",
+    "StructureDefinition-procedure-san.html" : "Procedure (SAN)"
   },
   {
     "url" : "http://hl7.org/fhir/ValueSet/procedure-not-performed-reason",
@@ -948,8 +992,8 @@
     "uses" : {
     },
     "StructureDefinition-sb-cva-procedure.html" : "Procedure (sb-cva)",
-    "StructureDefinition-procedure-san.html" : "Procedure (SAN)",
-    "StructureDefinition-sb-ibd-procedure.html" : "Procedure (sb-ibd)"
+    "StructureDefinition-sb-ibd-procedure.html" : "Procedure (sb-ibd)",
+    "StructureDefinition-procedure-san.html" : "Procedure (SAN)"
   },
   {
     "url" : "http://hl7.org/fhir/ValueSet/quantity-comparator",
@@ -963,9 +1007,9 @@
     "sources" : ["2.16.840.1.113883.4.642.3.59"],
     "uses" : {
     },
+    "StructureDefinition-SIMMedicatieAfspraak.html" : "Medicatieafspraak (model)",
     "StructureDefinition-SIMVragenlijstAntwoord.html" : "Vragenlijstantwoord (model)",
-    "StructureDefinition-SIMAlgemeneMeting.html" : "Algemene meting (model)",
-    "StructureDefinition-SIMMedicatieAfspraak.html" : "Medicatieafspraak (model)"
+    "StructureDefinition-SIMAlgemeneMeting.html" : "Algemene meting (model)"
   },
   {
     "url" : "http://hl7.org/fhir/ValueSet/questionnaire-answers",
@@ -979,9 +1023,9 @@
     "sources" : ["2.16.840.1.113883.4.642.3.446"],
     "uses" : {
     },
+    "StructureDefinition-sb-ibd-questionnaireresponse.html" : "QuestionnaireResponse (sb-ibd)",
     "StructureDefinition-sb-cva-questionnaireresponse.html" : "QuestionnaireResponse (sb-cva)",
-    "StructureDefinition-questionnaireResponse-san.html" : "QuestionnaireResponse (SAN)",
-    "StructureDefinition-sb-ibd-questionnaireresponse.html" : "QuestionnaireResponse (sb-ibd)"
+    "StructureDefinition-questionnaireResponse-san.html" : "QuestionnaireResponse (SAN)"
   },
   {
     "url" : "http://hl7.org/fhir/ValueSet/questionnaire-answers-status",
@@ -995,9 +1039,9 @@
     "sources" : ["required"],
     "uses" : {
     },
+    "StructureDefinition-sb-ibd-questionnaireresponse.html" : "QuestionnaireResponse (sb-ibd)",
     "StructureDefinition-sb-cva-questionnaireresponse.html" : "QuestionnaireResponse (sb-cva)",
-    "StructureDefinition-questionnaireResponse-san.html" : "QuestionnaireResponse (SAN)",
-    "StructureDefinition-sb-ibd-questionnaireresponse.html" : "QuestionnaireResponse (sb-ibd)"
+    "StructureDefinition-questionnaireResponse-san.html" : "QuestionnaireResponse (SAN)"
   },
   {
     "url" : "http://hl7.org/fhir/ValueSet/referencerange-appliesto",
@@ -1012,9 +1056,9 @@
     "sources" : ["2.16.840.1.113883.4.642.3.407"],
     "uses" : {
     },
+    "StructureDefinition-observation-san.html" : "Observation (SAN)",
     "StructureDefinition-sb-ibd-observation.html" : "Observation (sb-ibd)",
-    "StructureDefinition-sb-cva-observation.html" : "Observation (sb-cva)",
-    "StructureDefinition-observation-san.html" : "Observation (SAN)"
+    "StructureDefinition-sb-cva-observation.html" : "Observation (sb-cva)"
   },
   {
     "url" : "http://hl7.org/fhir/ValueSet/referencerange-meaning",
@@ -1028,9 +1072,9 @@
     "sources" : ["2.16.840.1.113883.4.642.3.397"],
     "uses" : {
     },
+    "StructureDefinition-observation-san.html" : "Observation (SAN)",
     "StructureDefinition-sb-ibd-observation.html" : "Observation (sb-ibd)",
-    "StructureDefinition-sb-cva-observation.html" : "Observation (sb-cva)",
-    "StructureDefinition-observation-san.html" : "Observation (SAN)"
+    "StructureDefinition-sb-cva-observation.html" : "Observation (sb-cva)"
   },
   {
     "url" : "http://hl7.org/fhir/ValueSet/request-priority",
@@ -1100,8 +1144,8 @@
     "sources" : ["2.16.840.1.113883.4.642.3.3112"],
     "uses" : {
     },
-    "StructureDefinition-patient-san.html" : "Patient (SAN)",
-    "StructureDefinition-sb-cva-patient.html" : "Patient (sb-cva)"
+    "StructureDefinition-sb-cva-patient.html" : "Patient (sb-cva)",
+    "StructureDefinition-patient-san.html" : "Patient (SAN)"
   },
   {
     "url" : "http://hl7.org/fhir/ValueSet/timing-abbreviation",
@@ -1164,8 +1208,8 @@
     "uses" : {
     },
     "StructureDefinition-sb-cva-procedure.html" : "Procedure (sb-cva)",
-    "StructureDefinition-procedure-san.html" : "Procedure (SAN)",
-    "StructureDefinition-sb-ibd-procedure.html" : "Procedure (sb-ibd)"
+    "StructureDefinition-sb-ibd-procedure.html" : "Procedure (sb-ibd)",
+    "StructureDefinition-procedure-san.html" : "Procedure (SAN)"
   },
   {
     "url" : "http://ig.nictiz.nl/gbb/ValueSet/2.16.840.1.113883.2.4.3.11.60.153.11.21",
@@ -1180,8 +1224,8 @@
     "uses" : {
     },
     "StructureDefinition-sb-cva-procedure.html" : "Procedure (sb-cva)",
-    "StructureDefinition-procedure-san.html" : "Procedure (SAN)",
-    "StructureDefinition-sb-ibd-procedure.html" : "Procedure (sb-ibd)"
+    "StructureDefinition-sb-ibd-procedure.html" : "Procedure (sb-ibd)",
+    "StructureDefinition-procedure-san.html" : "Procedure (SAN)"
   },
   {
     "url" : "http://ig.nictiz.nl/gbb/ValueSet/2.16.840.1.113883.2.4.3.11.60.153.11.22",
@@ -1196,8 +1240,8 @@
     "uses" : {
     },
     "StructureDefinition-sb-cva-procedure.html" : "Procedure (sb-cva)",
-    "StructureDefinition-procedure-san.html" : "Procedure (SAN)",
-    "StructureDefinition-sb-ibd-procedure.html" : "Procedure (sb-ibd)"
+    "StructureDefinition-sb-ibd-procedure.html" : "Procedure (sb-ibd)",
+    "StructureDefinition-procedure-san.html" : "Procedure (SAN)"
   },
   {
     "url" : "http://ig.nictiz.nl/gbb/ValueSet/2.16.840.1.113883.2.4.3.11.60.153.11.25",
@@ -1212,8 +1256,8 @@
     "uses" : {
     },
     "StructureDefinition-sb-cva-procedure.html" : "Procedure (sb-cva)",
-    "StructureDefinition-procedure-san.html" : "Procedure (SAN)",
-    "StructureDefinition-sb-ibd-procedure.html" : "Procedure (sb-ibd)"
+    "StructureDefinition-sb-ibd-procedure.html" : "Procedure (sb-ibd)",
+    "StructureDefinition-procedure-san.html" : "Procedure (SAN)"
   },
   {
     "url" : "http://ig.nictiz.nl/gbb/ValueSet/2.16.840.1.113883.2.4.3.11.60.153.11.27",
@@ -1230,8 +1274,8 @@
     "uses" : {
     },
     "StructureDefinition-sb-cva-procedure.html" : "Procedure (sb-cva)",
-    "StructureDefinition-procedure-san.html" : "Procedure (SAN)",
-    "StructureDefinition-sb-ibd-procedure.html" : "Procedure (sb-ibd)"
+    "StructureDefinition-sb-ibd-procedure.html" : "Procedure (sb-ibd)",
+    "StructureDefinition-procedure-san.html" : "Procedure (SAN)"
   },
   {
     "url" : "http://ig.nictiz.nl/gbb/ValueSet/2.16.840.1.113883.2.4.3.11.60.153.11.28",
@@ -1246,8 +1290,8 @@
     "uses" : {
     },
     "StructureDefinition-sb-cva-procedure.html" : "Procedure (sb-cva)",
-    "StructureDefinition-procedure-san.html" : "Procedure (SAN)",
-    "StructureDefinition-sb-ibd-procedure.html" : "Procedure (sb-ibd)"
+    "StructureDefinition-sb-ibd-procedure.html" : "Procedure (sb-ibd)",
+    "StructureDefinition-procedure-san.html" : "Procedure (SAN)"
   },
   {
     "url" : "http://ig.nictiz.nl/gbb/ValueSet/2.16.840.1.113883.2.4.3.11.60.153.11.6",
@@ -1265,8 +1309,8 @@
     "uses" : {
     },
     "StructureDefinition-sb-cva-procedure.html" : "Procedure (sb-cva)",
-    "StructureDefinition-procedure-san.html" : "Procedure (SAN)",
-    "StructureDefinition-sb-ibd-procedure.html" : "Procedure (sb-ibd)"
+    "StructureDefinition-sb-ibd-procedure.html" : "Procedure (sb-ibd)",
+    "StructureDefinition-procedure-san.html" : "Procedure (SAN)"
   },
   {
     "url" : "http://ig.nictiz.nl/gbb/ValueSet/2.16.840.1.113883.2.4.3.11.60.153.11.7",
@@ -1296,8 +1340,8 @@
     "sources" : ["2.16.840.1.113883.4.642.3.3291"],
     "uses" : {
     },
-    "StructureDefinition-patient-san.html" : "Patient (SAN)",
-    "StructureDefinition-sb-cva-patient.html" : "Patient (sb-cva)"
+    "StructureDefinition-sb-cva-patient.html" : "Patient (sb-cva)",
+    "StructureDefinition-patient-san.html" : "Patient (SAN)"
   },
   {
     "url" : "http://terminology.hl7.org/ValueSet/pronouns",
@@ -1311,8 +1355,8 @@
     "sources" : ["2.16.840.1.113883.4.642.3.3290"],
     "uses" : {
     },
-    "StructureDefinition-patient-san.html" : "Patient (SAN)",
-    "StructureDefinition-sb-cva-patient.html" : "Patient (sb-cva)"
+    "StructureDefinition-sb-cva-patient.html" : "Patient (sb-cva)",
+    "StructureDefinition-patient-san.html" : "Patient (SAN)"
   },
   {
     "url" : "http://terminology.hl7.org/ValueSet/sex-parameter-for-clinical-use",
@@ -1327,8 +1371,8 @@
     "sources" : ["2.16.840.1.113883.4.642.3.3181"],
     "uses" : {
     },
-    "StructureDefinition-patient-san.html" : "Patient (SAN)",
-    "StructureDefinition-sb-cva-patient.html" : "Patient (sb-cva)"
+    "StructureDefinition-sb-cva-patient.html" : "Patient (sb-cva)",
+    "StructureDefinition-patient-san.html" : "Patient (SAN)"
   },
   {
     "url" : "http://terminology.hl7.org/ValueSet/v2-0092",
@@ -1403,7 +1447,7 @@
   },
   {
     "url" : "https://ig.santeon.nl/sim-on-fhir/ValueSet/TabakGebruikStatusCodelijst",
-    "version" : "0.1.0-snapshot-03c1ce9",
+    "version" : "0.1.0-snapshot-f2f42d0",
     "status" : "draft",
     "name" : "TabakGebruikStatusCodelijst",
     "title" : "TabakGebruikStatusCodelijst",
@@ -1413,7 +1457,7 @@
   },
   {
     "url" : "https://ig.santeon.nl/sim-on-fhir/ValueSet/deidentification-action-vs",
-    "version" : "0.1.0-snapshot-03c1ce9",
+    "version" : "0.1.0-snapshot-f2f42d0",
     "status" : "active",
     "name" : "DeidentificationActionVS",
     "title" : "De-identification Action Value Set",
@@ -1425,7 +1469,7 @@
   },
   {
     "url" : "https://ig.santeon.nl/sim-on-fhir/ValueSet/observation-codes-san",
-    "version" : "0.1.0-snapshot-03c1ce9",
+    "version" : "0.1.0-snapshot-f2f42d0",
     "status" : "draft",
     "name" : "ObservationCodesSan",
     "title" : "Observation codes (SAN)",
@@ -1437,7 +1481,7 @@
   },
   {
     "url" : "https://ig.santeon.nl/sim-on-fhir/ValueSet/sb-cva-observation-code",
-    "version" : "0.1.0-snapshot-03c1ce9",
+    "version" : "0.1.0-snapshot-f2f42d0",
     "status" : "draft",
     "name" : "SbCvaObservationCode",
     "title" : "Observation code (sb-cva)",
@@ -1449,7 +1493,7 @@
   },
   {
     "url" : "https://ig.santeon.nl/sim-on-fhir/ValueSet/sb-cva-procedure-code",
-    "version" : "0.1.0-snapshot-03c1ce9",
+    "version" : "0.1.0-snapshot-f2f42d0",
     "status" : "draft",
     "name" : "SbCvaProcedureCode",
     "title" : "Procedure code (sb-cva)",
@@ -1461,7 +1505,7 @@
   },
   {
     "url" : "https://ig.santeon.nl/sim-on-fhir/ValueSet/sb-ibd-observation-code",
-    "version" : "0.1.0-snapshot-03c1ce9",
+    "version" : "0.1.0-snapshot-f2f42d0",
     "status" : "draft",
     "name" : "SbIbdObservationCode",
     "title" : "Observation code (sb-ibd)",
@@ -1473,7 +1517,7 @@
   },
   {
     "url" : "https://ig.santeon.nl/sim-on-fhir/ValueSet/sb-ibd-procedure-code",
-    "version" : "0.1.0-snapshot-03c1ce9",
+    "version" : "0.1.0-snapshot-f2f42d0",
     "status" : "draft",
     "name" : "SbIbdProcedureCode",
     "title" : "Procedure code (sb-ibd)",

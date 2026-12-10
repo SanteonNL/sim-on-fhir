@@ -1,4 +1,4 @@
-# NIHSS totaalscore - SIM on FHIR v0.1.0-snapshot-03c1ce9
+# NIHSS totaalscore - SIM on FHIR v0.1.0-snapshot-f2f42d0
 
 ## ObservationDefinition: NIHSS totaalscore 
 

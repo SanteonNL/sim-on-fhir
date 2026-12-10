@@ -1,10 +1,10 @@
-# DBC/Zorgtraject (model) - SIM on FHIR v0.1.0-snapshot-03c1ce9
+# DBC/Zorgtraject (model) - SIM on FHIR v0.1.0-snapshot-f2f42d0
 
 ## Logical Model: DBC/Zorgtraject (model) 
 
 **Usages:**
 
-* This Logical Model is not used by any profiles in this Specification
+* Refer to this Logical Model: [Contact (model)](StructureDefinition-SIMContact.md) and [Verrichting (model)](StructureDefinition-SIMVerrichting.md)
 
 You can also check for [usages in the FHIR IG Statistics](https://packages2.fhir.org/xig/resource/santeon.sim-on-fhir|current/StructureDefinition/StructureDefinition-SIMDBC.json)
 
@@ -24,12 +24,16 @@ Other representations of profile: [CSV](../StructureDefinition-SIMDBC.csv), [Exc
 {
   "resourceType" : "StructureDefinition",
   "id" : "SIMDBC",
+  "extension" : [{
+    "url" : "http://hl7.org/fhir/StructureDefinition/structuredefinition-type-characteristics",
+    "valueCode" : "can-be-target"
+  }],
   "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/SIMDBC",
-  "version" : "0.1.0-snapshot-03c1ce9",
+  "version" : "0.1.0-snapshot-f2f42d0",
   "name" : "SIMDBC",
   "title" : "DBC/Zorgtraject (model)",
   "status" : "draft",
-  "date" : "2026-12-09T10:38:17+00:00",
+  "date" : "2026-12-10T13:57:37+00:00",
   "publisher" : "Santeon",
   "contact" : [{
     "name" : "Santeon",
@@ -57,7 +61,7 @@ Other representations of profile: [CSV](../StructureDefinition-SIMDBC.csv), [Exc
     "identity" : "SIMDBCToFHIR",
     "uri" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/episodeOfCare-san",
     "name" : "FHIR-mapping naar EpisodeOfCareSan",
-    "comment" : "Mapping van SIMDBC-elementen naar het Santeon FHIR-profiel EpisodeOfCareSan, inclusief harmonisatie met FHIR-standaarden en toelichting op benodigde conversies."
+    "comment" : "Mapping van SIMDBC-elementen naar het Santeon FHIR-profiel EpisodeOfCareSan, inclusief harmonisatie met FHIR-standaarden en toelichting op benodigde conversies van gegevens uit SIM-CSV."
   }],
   "kind" : "logical",
   "abstract" : false,
@@ -72,14 +76,15 @@ Other representations of profile: [CSV](../StructureDefinition-SIMDBC.csv), [Exc
       "definition" : "Generiek logisch model voor een DBC binnen het Santeon Informatiemodel."
     },
     {
-      "id" : "SIMDBC.PatientIdentificatienummer",
-      "path" : "SIMDBC.PatientIdentificatienummer",
-      "short" : "Identificatienummer van de patiënt",
-      "definition" : "Identificatienummer van de patiënt",
+      "id" : "SIMDBC.Patient",
+      "path" : "SIMDBC.Patient",
+      "short" : "Patiënt op wie de DBC betrekking heeft",
+      "definition" : "Patiënt op wie de DBC betrekking heeft",
       "min" : 1,
       "max" : "1",
       "type" : [{
-        "code" : "Identifier"
+        "code" : "Reference",
+        "targetProfile" : ["https://ig.santeon.nl/sim-on-fhir/StructureDefinition/SIMPatient"]
       }],
       "mapping" : [{
         "identity" : "SIMDBCFromSIMCSV",
@@ -88,27 +93,31 @@ Other representations of profile: [CSV](../StructureDefinition-SIMDBC.csv), [Exc
       {
         "identity" : "SIMDBCToFHIR",
         "map" : "EpisodeOfCare.patient",
-        "comment" : "Structuurconversie: Patient-reference op basis van identificatienummer."
+        "comment" : "Structuurconversie: het patiëntidentificatienummer uit de SIM-CSV-kolom Identificatienummer wordt gebruikt voor de verwijzing naar de patiënt op wie de DBC betrekking heeft."
       }]
     },
     {
       "id" : "SIMDBC.SubtrajectNummer",
       "path" : "SIMDBC.SubtrajectNummer",
-      "short" : "Uniek identificatienummer van het DBC-subtraject",
-      "definition" : "Uniek identificatienummer van het DBC-subtraject",
+      "short" : "Identificatienummer van het DBC-subtraject, uniek binnen de patiënt",
+      "definition" : "Identificatienummer van het DBC-subtraject, uniek binnen de patiënt",
       "min" : 0,
       "max" : "1",
       "type" : [{
         "code" : "Identifier"
       }],
       "mapping" : [{
-        "identity" : "SIMDBCFromSIMCSV",
-        "map" : "DBC;SubtrajectNr"
-      },
-      {
         "identity" : "SIMDBCToFHIR",
         "map" : "EpisodeOfCare.identifier",
-        "comment" : "Direct: indien één EpisodeOfCare één DBC-subtraject representeert; samengestelde identifier (system|value), waardedeel gehasht volgens de ETL-specificatie."
+        "comment" : "Als één EpisodeOfCare één DBC-subtraject representeert, is de SIM-CSV-kolom SubtrajectNr de bron voor Identifier.value. De hashing en de samenstelling van de sleutel worden gevalideerd tegen de ETL-specificatie."
+      }]
+    },
+    {
+      "id" : "SIMDBC.SubtrajectNummer.value",
+      "path" : "SIMDBC.SubtrajectNummer.value",
+      "mapping" : [{
+        "identity" : "SIMDBCFromSIMCSV",
+        "map" : "DBC;SubtrajectNr"
       }]
     },
     {
@@ -186,7 +195,7 @@ Other representations of profile: [CSV](../StructureDefinition-SIMDBC.csv), [Exc
       "mapping" : [{
         "identity" : "SIMDBCToFHIR",
         "map" : "EpisodeOfCare.type",
-        "comment" : "Direct: mits het zorgtype de zorgepisode correct classificeert."
+        "comment" : "Structuurconversie: de codevelden voor het zorgtype uit de SIM-CSV vormen samen een Coding binnen EpisodeOfCare.type, mits het DBC-zorgtype de zorgepisode inhoudelijk classificeert."
       }]
     },
     {
@@ -266,8 +275,8 @@ Other representations of profile: [CSV](../StructureDefinition-SIMDBC.csv), [Exc
     {
       "id" : "SIMDBC.Geldig",
       "path" : "SIMDBC.Geldig",
-      "short" : "Geeft aan of de DBC administratief geldig is (niet vervallen; HIX: VERVALLEN = 0)",
-      "definition" : "Geeft aan of de DBC administratief geldig is (niet vervallen; HIX: VERVALLEN = 0)",
+      "short" : "Geeft aan of het DBC-subtraject administratief geldig is.",
+      "definition" : "Geeft aan of het DBC-subtraject administratief geldig is.",
       "min" : 0,
       "max" : "1",
       "type" : [{
@@ -275,12 +284,13 @@ Other representations of profile: [CSV](../StructureDefinition-SIMDBC.csv), [Exc
       }],
       "mapping" : [{
         "identity" : "SIMDBCFromSIMCSV",
-        "map" : "DBC;DBCgeldig"
+        "map" : "DBC;DBCgeldig",
+        "comment" : "(niet vervallen; HIX: VERVALLEN = 0)"
       },
       {
         "identity" : "SIMDBCToFHIR",
         "map" : "EpisodeOfCare.status",
-        "comment" : "Afleiding: Geldig = false -> entered-in-error; Geldig = true zonder SluitingsDatum -> active; Geldig = true met SluitingsDatum -> finished."
+        "comment" : "Afleiding nog te valideren: Geldig beschrijft de administratieve geldigheid van het DBC-subtraject. Vaststellen of Geldig en SluitingsDatum samen voldoende informatie geven om de status van de zorgepisode te bepalen."
       }]
     },
     {
@@ -300,7 +310,7 @@ Other representations of profile: [CSV](../StructureDefinition-SIMDBC.csv), [Exc
       {
         "identity" : "SIMDBCToFHIR",
         "map" : "EpisodeOfCare.period.start",
-        "comment" : "Structuurconversie: SIM OpeningsDatum en SluitingsDatum vormen samen de FHIR Period; OpeningsDatum vult period.start; SIM date naar FHIR dateTime met behoud van datumprecisie (geen tijdstip toevoegen); alleen indien de DBC-openingsdatum overeenkomt met de start van de zorgepisode."
+        "comment" : "Structuurconversie: als de DBC-openingsdatum het begin van de zorgepisode aangeeft, wordt OpeningsDatum (date) vastgelegd in period.start (dateTime) met behoud van datumprecisie."
       }]
     },
     {
@@ -320,7 +330,7 @@ Other representations of profile: [CSV](../StructureDefinition-SIMDBC.csv), [Exc
       {
         "identity" : "SIMDBCToFHIR",
         "map" : "EpisodeOfCare.period.end",
-        "comment" : "Structuurconversie: SIM OpeningsDatum en SluitingsDatum vormen samen de FHIR Period; SluitingsDatum vult period.end; SIM date naar FHIR dateTime met behoud van datumprecisie (geen tijdstip toevoegen); alleen indien de DBC-sluitingsdatum overeenkomt met het einde van de zorgepisode."
+        "comment" : "Structuurconversie: als de DBC-sluitingsdatum het einde van de zorgepisode aangeeft, wordt SluitingsDatum (date) vastgelegd in period.end (dateTime) met behoud van datumprecisie."
       }]
     },
     {

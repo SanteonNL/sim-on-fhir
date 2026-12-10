@@ -1,4 +1,4 @@
-# Patient (SAN) - SIM on FHIR v0.1.0-snapshot-03c1ce9
+# Patient (SAN) - SIM on FHIR v0.1.0-snapshot-f2f42d0
 
 ## Resource Profile: Patient (SAN) 
 
@@ -29,11 +29,11 @@ Other representations of profile: [CSV](../StructureDefinition-patient-san.csv),
     "valueCanonical" : "http://hl7.eu/fhir/base/StructureDefinition/patient-eu-core"
   }],
   "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/patient-san",
-  "version" : "0.1.0-snapshot-03c1ce9",
+  "version" : "0.1.0-snapshot-f2f42d0",
   "name" : "PatientSan",
   "title" : "Patient (SAN)",
   "status" : "draft",
-  "date" : "2026-12-09T10:38:17+00:00",
+  "date" : "2026-12-10T13:57:37+00:00",
   "publisher" : "Santeon",
   "contact" : [{
     "name" : "Santeon",
@@ -114,7 +114,7 @@ Other representations of profile: [CSV](../StructureDefinition-patient-san.csv),
       "mapping" : [{
         "identity" : "PatientSanFromSIMPatient",
         "map" : "SIMPatient.Identificatienummer",
-        "comment" : "Direct: system en value worden behouden conform de afgesproken identificatiesystematiek."
+        "comment" : "Afleiding: de waarde uit de SIM-CSV-kolom Identificatienummer wordt na hashing vastgelegd in Identifier.value."
       },
       {
         "identity" : "PatientSanToNlCore",
@@ -128,7 +128,7 @@ Other representations of profile: [CSV](../StructureDefinition-patient-san.csv),
       "mapping" : [{
         "identity" : "PatientSanFromSIMPatient",
         "map" : "SIMPatient.Geslacht",
-        "comment" : "Terminologieconversie: SIM gebruikt nog GeslachtCodelijst ZIB 2020, FHIR gebruikt AdministrativeGender. Er bestaat een Nictiz-ConceptMap GeslachtCodelijst-to-AdministrativeGender (http://nictiz.nl/fhir/ConceptMap/GeslachtCodelijst-to-AdministrativeGender, zib2020, draft) indien nodig: M naar male, F naar female, UN naar other (narrower), UNK naar unknown; toepassing van deze ConceptMap in de ETL nog te bevestigen."
+        "comment" : "Terminologieconversie: SIM-CSV gebruikt nog GeslachtCodelijst ZIB 2020, FHIR gebruikt AdministrativeGender. Er bestaat een Nictiz-ConceptMap GeslachtCodelijst-to-AdministrativeGender (http://nictiz.nl/fhir/ConceptMap/GeslachtCodelijst-to-AdministrativeGender, zib2020, draft) indien nodig: M naar male, F naar female, UN naar other (narrower), UNK naar unknown; toepassing van deze ConceptMap in de ETL nog te bevestigen."
       },
       {
         "identity" : "PatientSanToNlCore",
@@ -142,7 +142,7 @@ Other representations of profile: [CSV](../StructureDefinition-patient-san.csv),
       "mapping" : [{
         "identity" : "PatientSanFromSIMPatient",
         "map" : "SIMPatient.Geboortedatum",
-        "comment" : "Direct: SIM date wordt overgenomen als FHIR date."
+        "comment" : "Direct: SIM-CSV date wordt overgenomen als FHIR date."
       },
       {
         "identity" : "PatientSanToNlCore",
@@ -160,7 +160,7 @@ Other representations of profile: [CSV](../StructureDefinition-patient-san.csv),
       "mapping" : [{
         "identity" : "PatientSanFromSIMPatient",
         "map" : "SIMPatient.DatumOverlijden",
-        "comment" : "Datatypeconversie: SIM date naar FHIR dateTime met dagprecisie; deceasedBoolean wordt vanuit dit SIM-element niet gevuld."
+        "comment" : "Datatypeconversie: SIM-CSV levert een date, FHIR gebruikt dateTime de dagprecisie blijft behouden; SIM-CSV bevat geen deceasedBoolean FHIR-profiel wel"
       },
       {
         "identity" : "PatientSanToNlCore",

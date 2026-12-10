@@ -1,4 +1,4 @@
-# CVA bij volwassenen (Group sb-cva) - SIM on FHIR v0.1.0-snapshot-03c1ce9
+# CVA bij volwassenen (Group sb-cva) - SIM on FHIR v0.1.0-snapshot-f2f42d0
 
 ## Binary: CVA bij volwassenen (Group sb-cva)
 

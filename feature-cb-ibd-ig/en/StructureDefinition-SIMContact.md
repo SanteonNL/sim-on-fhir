@@ -1,10 +1,10 @@
-# Contact (model) - SIM on FHIR v0.1.0-snapshot-03c1ce9
+# Contact (model) - SIM on FHIR v0.1.0-snapshot-f2f42d0
 
 ## Logical Model: Contact (model) 
 
 **Usages:**
 
-* This Logical Model is not used by any profiles in this Specification
+* Refer to this Logical Model: [Fasering (model)](StructureDefinition-SIMFasering.md) and [Verrichting (model)](StructureDefinition-SIMVerrichting.md)
 
 You can also check for [usages in the FHIR IG Statistics](https://packages2.fhir.org/xig/resource/santeon.sim-on-fhir|current/StructureDefinition/StructureDefinition-SIMContact.json)
 
@@ -24,12 +24,16 @@ Other representations of profile: [CSV](../StructureDefinition-SIMContact.csv), 
 {
   "resourceType" : "StructureDefinition",
   "id" : "SIMContact",
+  "extension" : [{
+    "url" : "http://hl7.org/fhir/StructureDefinition/structuredefinition-type-characteristics",
+    "valueCode" : "can-be-target"
+  }],
   "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/SIMContact",
-  "version" : "0.1.0-snapshot-03c1ce9",
+  "version" : "0.1.0-snapshot-f2f42d0",
   "name" : "SIMContact",
   "title" : "Contact (model)",
   "status" : "draft",
-  "date" : "2026-12-09T10:38:17+00:00",
+  "date" : "2026-12-10T13:57:37+00:00",
   "publisher" : "Santeon",
   "contact" : [{
     "name" : "Santeon",
@@ -57,7 +61,7 @@ Other representations of profile: [CSV](../StructureDefinition-SIMContact.csv), 
     "identity" : "SIMContactToFHIR",
     "uri" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/encounter-san",
     "name" : "FHIR-mapping naar EncounterSan",
-    "comment" : "Mapping van SIMContact-elementen naar het Santeon FHIR-profiel EncounterSan, inclusief harmonisatie met FHIR-standaarden en toelichting op benodigde conversies."
+    "comment" : "Mapping van SIMContact-elementen naar het Santeon FHIR-profiel EncounterSan, inclusief harmonisatie met FHIR-standaarden en toelichting op benodigde conversies van gegevens uit SIM-CSV."
   }],
   "kind" : "logical",
   "abstract" : false,
@@ -82,59 +86,68 @@ Other representations of profile: [CSV](../StructureDefinition-SIMContact.csv), 
         "code" : "Identifier"
       }],
       "mapping" : [{
-        "identity" : "SIMContactFromSIMCSV",
-        "map" : "Contact;ContactID"
-      },
-      {
         "identity" : "SIMContactToFHIR",
         "map" : "Encounter.identifier",
-        "comment" : "Direct: samengestelde identifier (system|value); het waardedeel wordt gehasht volgens de ETL-specificatie."
+        "comment" : "Afleiding: de waarde uit de SIM-CSV-kolom ContactID wordt na hashing vastgelegd in Identifier.value."
       }]
     },
     {
-      "id" : "SIMContact.VerrichtingID",
-      "path" : "SIMContact.VerrichtingID",
-      "short" : "Uniek ID (key) binnen patiënt per verrichting",
-      "definition" : "Uniek ID (key) binnen patiënt per verrichting",
-      "min" : 0,
-      "max" : "1",
-      "type" : [{
-        "code" : "Identifier"
-      }],
+      "id" : "SIMContact.ContactID.value",
+      "path" : "SIMContact.ContactID.value",
       "mapping" : [{
         "identity" : "SIMContactFromSIMCSV",
-        "map" : "Contact;VerrichtingID"
+        "map" : "Contact;ContactID"
       }]
     },
     {
-      "id" : "SIMContact.SubtrajectNummer",
-      "path" : "SIMContact.SubtrajectNummer",
-      "short" : "Uniek ID (key) binnen patiënt per DBC-subtraject",
-      "definition" : "Uniek ID (key) binnen patiënt per DBC-subtraject",
+      "id" : "SIMContact.Verrichting",
+      "path" : "SIMContact.Verrichting",
+      "short" : "Verrichtingen die aan het contact zijn gekoppeld",
+      "definition" : "Verrichtingen die aan het contact zijn gekoppeld",
       "min" : 0,
-      "max" : "1",
+      "max" : "*",
       "type" : [{
-        "code" : "Identifier"
+        "code" : "Reference",
+        "targetProfile" : ["https://ig.santeon.nl/sim-on-fhir/StructureDefinition/SIMVerrichting"]
       }],
       "mapping" : [{
         "identity" : "SIMContactFromSIMCSV",
-        "map" : "Contact;SubtrajectNr"
+        "map" : "Contact;VerrichtingID",
+        "comment" : "VerrichtingID is uniek binnen de patiënt; de SIMVerrichting wordt gevonden met VerrichtingID en Identificatienummer samen."
+      }]
+    },
+    {
+      "id" : "SIMContact.Subtraject",
+      "path" : "SIMContact.Subtraject",
+      "short" : "DBC-subtraject waartoe het contact behoort",
+      "definition" : "DBC-subtraject waartoe het contact behoort",
+      "min" : 0,
+      "max" : "1",
+      "type" : [{
+        "code" : "Reference",
+        "targetProfile" : ["https://ig.santeon.nl/sim-on-fhir/StructureDefinition/SIMDBC"]
+      }],
+      "mapping" : [{
+        "identity" : "SIMContactFromSIMCSV",
+        "map" : "Contact;SubtrajectNr",
+        "comment" : "SubtrajectNr wordt samen met Identificatienummer gekoppeld aan SIMDBC.SubtrajectNummer."
       },
       {
         "identity" : "SIMContactToFHIR",
         "map" : "Encounter.episodeOfCare",
-        "comment" : "Structuurconversie: EpisodeOfCare-reference op basis van SubtrajectNummer, indien het DBC-subtraject als EpisodeOfCare wordt gerepresenteerd."
+        "comment" : "Structuurconversie: het subtrajectnummer en het patiëntidentificatienummer uit de SIM-CSV worden gebruikt voor de verwijzing naar het bijbehorende DBC-subtraject, als dit als EpisodeOfCare is vastgelegd."
       }]
     },
     {
-      "id" : "SIMContact.PatientIdentificatienummer",
-      "path" : "SIMContact.PatientIdentificatienummer",
-      "short" : "Identificatienummer van de patiënt",
-      "definition" : "Identificatienummer van de patiënt",
+      "id" : "SIMContact.Patient",
+      "path" : "SIMContact.Patient",
+      "short" : "Patiënt op wie het contact betrekking heeft",
+      "definition" : "Patiënt op wie het contact betrekking heeft",
       "min" : 1,
       "max" : "1",
       "type" : [{
-        "code" : "Identifier"
+        "code" : "Reference",
+        "targetProfile" : ["https://ig.santeon.nl/sim-on-fhir/StructureDefinition/SIMPatient"]
       }],
       "mapping" : [{
         "identity" : "SIMContactFromSIMCSV",
@@ -143,7 +156,7 @@ Other representations of profile: [CSV](../StructureDefinition-SIMContact.csv), 
       {
         "identity" : "SIMContactToFHIR",
         "map" : "Encounter.subject",
-        "comment" : "Structuurconversie: Patient-reference op basis van identificatienummer."
+        "comment" : "Structuurconversie: het patiëntidentificatienummer uit de SIM-CSV wordt gebruikt voor de verwijzing naar de patiënt op wie het contact betrekking heeft."
       }]
     },
     {
@@ -159,7 +172,7 @@ Other representations of profile: [CSV](../StructureDefinition-SIMContact.csv), 
       "mapping" : [{
         "identity" : "SIMContactToFHIR",
         "map" : "Encounter.class",
-        "comment" : "Direct: SIM Coding wordt overgenomen als FHIR Coding; aansluiting van Santeon_ContactTypeCodelijst op de FHIR-binding nog te beoordelen."
+        "comment" : "Structuurconversie: de SIM-CSV-velden voor het contacttype vormen samen de Coding in Encounter.class. De aansluiting van Santeon_ContactTypeCodelijst op de extensible FHIR R4-binding aan v3.ActEncounterCode moet nog worden beoordeeld."
       }]
     },
     {
@@ -203,7 +216,7 @@ Other representations of profile: [CSV](../StructureDefinition-SIMContact.csv), 
       "mapping" : [{
         "identity" : "SIMContactToFHIR",
         "map" : "Encounter.priority",
-        "comment" : "Direct: SIM en FHIR gebruiken beide v3-ActPriority (example)."
+        "comment" : "Structuurconversie: de SIM-CSV-velden voor de contactprioriteit vormen samen een Coding binnen Encounter.priority. FHIR R4 heeft hiervoor een example-binding aan v3.ActPriority."
       }]
     },
     {
@@ -243,7 +256,7 @@ Other representations of profile: [CSV](../StructureDefinition-SIMContact.csv), 
       "mapping" : [{
         "identity" : "SIMContactToFHIR",
         "map" : "Encounter.hospitalization.dischargeDisposition",
-        "comment" : "Direct: wanneer het gegeven de ontslagbestemming beschrijft."
+        "comment" : "Structuurconversie: als de bestemming in de SIM-CSV beschrijft waar de patiënt na ontslag naartoe gaat, worden de bijbehorende codevelden opgenomen als Coding binnen Encounter.hospitalization.dischargeDisposition."
       }]
     },
     {
@@ -287,7 +300,7 @@ Other representations of profile: [CSV](../StructureDefinition-SIMContact.csv), 
       {
         "identity" : "SIMContactToFHIR",
         "map" : "Encounter.period.start",
-        "comment" : "Structuurconversie: SIM BeginDatumTijd en EindDatumTijd vormen samen de FHIR Period; dateshift volgens afzonderlijke transformatiespecificatie."
+        "comment" : "Structuurconversie: BeginDatumTijd wordt vastgelegd als het begin van de contactperiode. Dateshift volgens de afzonderlijke transformatiespecificatie."
       }]
     },
     {
@@ -307,7 +320,7 @@ Other representations of profile: [CSV](../StructureDefinition-SIMContact.csv), 
       {
         "identity" : "SIMContactToFHIR",
         "map" : "Encounter.period.end",
-        "comment" : "Structuurconversie: SIM BeginDatumTijd en EindDatumTijd vormen samen de FHIR Period; dateshift volgens afzonderlijke transformatiespecificatie."
+        "comment" : "Structuurconversie: EindDatumTijd wordt vastgelegd als het einde van de contactperiode. Dateshift volgens de afzonderlijke transformatiespecificatie."
       }]
     },
     {

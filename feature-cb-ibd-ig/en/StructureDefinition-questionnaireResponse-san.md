@@ -1,4 +1,4 @@
-# QuestionnaireResponse (SAN) - SIM on FHIR v0.1.0-snapshot-03c1ce9
+# QuestionnaireResponse (SAN) - SIM on FHIR v0.1.0-snapshot-f2f42d0
 
 ## Resource Profile: QuestionnaireResponse (SAN) 
 
@@ -25,11 +25,11 @@ Other representations of profile: [CSV](../StructureDefinition-questionnaireResp
   "resourceType" : "StructureDefinition",
   "id" : "questionnaireResponse-san",
   "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/questionnaireResponse-san",
-  "version" : "0.1.0-snapshot-03c1ce9",
+  "version" : "0.1.0-snapshot-f2f42d0",
   "name" : "QuestionnaireResponseSan",
   "title" : "QuestionnaireResponse (SAN)",
   "status" : "draft",
-  "date" : "2026-12-09T10:38:17+00:00",
+  "date" : "2026-12-10T13:57:37+00:00",
   "publisher" : "Santeon",
   "contact" : [{
     "name" : "Santeon",
@@ -79,21 +79,12 @@ Other representations of profile: [CSV](../StructureDefinition-questionnaireResp
       "path" : "QuestionnaireResponse"
     },
     {
-      "id" : "QuestionnaireResponse.identifier",
-      "path" : "QuestionnaireResponse.identifier",
-      "mapping" : [{
-        "identity" : "QuestionnaireResponseSanFromSIMVragenlijstAntwoord",
-        "map" : "SIMVragenlijstAntwoord.VragenlijstAntwoordID",
-        "comment" : "Direct: samengestelde identifier (system|value); het waardedeel wordt gehasht volgens de ETL-specificatie."
-      }]
-    },
-    {
       "id" : "QuestionnaireResponse.subject",
       "path" : "QuestionnaireResponse.subject",
       "mapping" : [{
         "identity" : "QuestionnaireResponseSanFromSIMVragenlijstAntwoord",
-        "map" : "SIMVragenlijstAntwoord.PatientIdentificatienummer",
-        "comment" : "Structuurconversie: Patient-reference op basis van identificatienummer; SIM benoemt daarnaast QuestionnaireResponse.source."
+        "map" : "SIMVragenlijstAntwoord.Patient",
+        "comment" : "Structuurconversie: het patiëntidentificatienummer uit de SIM-CSV wordt gebruikt voor de verwijzing naar de patiënt over wie de antwoorden gaan."
       }]
     },
     {
@@ -102,7 +93,7 @@ Other representations of profile: [CSV](../StructureDefinition-questionnaireResp
       "mapping" : [{
         "identity" : "QuestionnaireResponseSanFromSIMVragenlijstAntwoord",
         "map" : "SIMVragenlijstAntwoord.InvulDatumTijd",
-        "comment" : "Direct: SIM dateTime wordt overgenomen als FHIR dateTime."
+        "comment" : "Direct: SIMVragenlijstAntwoord.InvulDatumTijd wordt overgenomen als dit het tijdstip is waarop de antwoorden van de betreffende vragenlijstrespons voor het laatst zijn gewijzigd."
       }]
     },
     {
@@ -129,7 +120,7 @@ Other representations of profile: [CSV](../StructureDefinition-questionnaireResp
       "mapping" : [{
         "identity" : "QuestionnaireResponseSanFromSIMVragenlijstAntwoord",
         "map" : "SIMVragenlijstAntwoord.AntwoordWaarde",
-        "comment" : "Structuurconversie: één SIM-record wordt één item met één answer; SIM Quantity wordt overgenomen als FHIR Quantity."
+        "comment" : "Structuurconversie: de numerieke antwoordwaarde uit SIMVragenlijstAntwoord wordt als Quantity vastgelegd bij het item van de bijbehorende vraag."
       }]
     },
     {
@@ -144,7 +135,7 @@ Other representations of profile: [CSV](../StructureDefinition-questionnaireResp
       "mapping" : [{
         "identity" : "QuestionnaireResponseSanFromSIMVragenlijstAntwoord",
         "map" : "SIMVragenlijstAntwoord.AntwoordCode",
-        "comment" : "Structuurconversie: één SIM-record wordt één item met één answer; SIM Coding wordt overgenomen als FHIR Coding."
+        "comment" : "Structuurconversie: het gecodeerde antwoord uit SIMVragenlijstAntwoord wordt als Coding vastgelegd bij het item van de bijbehorende vraag."
       }]
     },
     {
@@ -159,7 +150,7 @@ Other representations of profile: [CSV](../StructureDefinition-questionnaireResp
       "mapping" : [{
         "identity" : "QuestionnaireResponseSanFromSIMVragenlijstAntwoord",
         "map" : "SIMVragenlijstAntwoord.AntwoordDatumTijd",
-        "comment" : "Structuurconversie: één SIM-record wordt één item met één answer; SIM dateTime wordt overgenomen als FHIR dateTime."
+        "comment" : "Structuurconversie: de datum en eventuele tijd uit SIMVragenlijstAntwoord.AntwoordDatumTijd worden als antwoord vastgelegd bij het item van de bijbehorende vraag."
       }]
     }]
   }

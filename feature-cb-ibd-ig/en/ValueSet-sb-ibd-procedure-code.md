@@ -1,4 +1,4 @@
-# Procedure code (sb-ibd) - SIM on FHIR v0.1.0-snapshot-03c1ce9
+# Procedure code (sb-ibd) - SIM on FHIR v0.1.0-snapshot-f2f42d0
 
 ## ValueSet: Procedure code (sb-ibd) 
 
@@ -25,12 +25,12 @@
   "resourceType" : "ValueSet",
   "id" : "sb-ibd-procedure-code",
   "url" : "https://ig.santeon.nl/sim-on-fhir/ValueSet/sb-ibd-procedure-code",
-  "version" : "0.1.0-snapshot-03c1ce9",
+  "version" : "0.1.0-snapshot-f2f42d0",
   "name" : "SbIbdProcedureCode",
   "title" : "Procedure code (sb-ibd)",
   "status" : "draft",
   "experimental" : false,
-  "date" : "2026-12-09T10:38:17+00:00",
+  "date" : "2026-12-10T13:57:37+00:00",
   "publisher" : "Santeon",
   "contact" : [{
     "name" : "Santeon",

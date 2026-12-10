@@ -1,4 +1,4 @@
-# Encounter (SAN) - SIM on FHIR v0.1.0-snapshot-03c1ce9
+# Encounter (SAN) - SIM on FHIR v0.1.0-snapshot-f2f42d0
 
 ## Resource Profile: Encounter (SAN) 
 
@@ -25,11 +25,11 @@ Other representations of profile: [CSV](../StructureDefinition-encounter-san.csv
   "resourceType" : "StructureDefinition",
   "id" : "encounter-san",
   "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/encounter-san",
-  "version" : "0.1.0-snapshot-03c1ce9",
+  "version" : "0.1.0-snapshot-f2f42d0",
   "name" : "EncounterSan",
   "title" : "Encounter (SAN)",
   "status" : "draft",
-  "date" : "2026-12-09T10:38:17+00:00",
+  "date" : "2026-12-10T13:57:37+00:00",
   "publisher" : "Santeon",
   "contact" : [{
     "name" : "Santeon",
@@ -89,7 +89,7 @@ Other representations of profile: [CSV](../StructureDefinition-encounter-san.csv
       "mapping" : [{
         "identity" : "EncounterSanFromSIMContact",
         "map" : "SIMContact.ContactID",
-        "comment" : "Direct: samengestelde identifier (system|value); het waardedeel wordt gehasht volgens de ETL-specificatie."
+        "comment" : "Afleiding: de waarde uit de SIM-CSV-kolom ContactID wordt na hashing vastgelegd in Identifier.value."
       }]
     },
     {
@@ -98,7 +98,7 @@ Other representations of profile: [CSV](../StructureDefinition-encounter-san.csv
       "mapping" : [{
         "identity" : "EncounterSanFromSIMContact",
         "map" : "SIMContact.ContactType",
-        "comment" : "Direct: SIM Coding wordt overgenomen als FHIR Coding; aansluiting van Santeon_ContactTypeCodelijst op de FHIR-binding nog te beoordelen."
+        "comment" : "Structuurconversie: de SIM-CSV-velden voor het contacttype vormen samen de Coding in Encounter.class. De aansluiting van Santeon_ContactTypeCodelijst op de extensible FHIR R4-binding aan v3.ActEncounterCode moet nog worden beoordeeld."
       }]
     },
     {
@@ -107,7 +107,7 @@ Other representations of profile: [CSV](../StructureDefinition-encounter-san.csv
       "mapping" : [{
         "identity" : "EncounterSanFromSIMContact",
         "map" : "SIMContact.ContactPrioriteit",
-        "comment" : "Direct: SIM en FHIR gebruiken beide v3-ActPriority (example)."
+        "comment" : "Structuurconversie: de SIM-CSV-velden voor de contactprioriteit vormen samen een Coding binnen Encounter.priority. FHIR R4 heeft hiervoor een example-binding aan v3.ActPriority."
       }]
     },
     {
@@ -115,8 +115,8 @@ Other representations of profile: [CSV](../StructureDefinition-encounter-san.csv
       "path" : "Encounter.subject",
       "mapping" : [{
         "identity" : "EncounterSanFromSIMContact",
-        "map" : "SIMContact.PatientIdentificatienummer",
-        "comment" : "Structuurconversie: Patient-reference op basis van identificatienummer."
+        "map" : "SIMContact.Patient",
+        "comment" : "Structuurconversie: het patiëntidentificatienummer uit de SIM-CSV wordt gebruikt voor de verwijzing naar de patiënt op wie het contact betrekking heeft."
       }]
     },
     {
@@ -124,8 +124,8 @@ Other representations of profile: [CSV](../StructureDefinition-encounter-san.csv
       "path" : "Encounter.episodeOfCare",
       "mapping" : [{
         "identity" : "EncounterSanFromSIMContact",
-        "map" : "SIMContact.SubtrajectNummer",
-        "comment" : "Structuurconversie: EpisodeOfCare-reference op basis van SubtrajectNummer, indien het DBC-subtraject als EpisodeOfCare wordt gerepresenteerd."
+        "map" : "SIMContact.Subtraject",
+        "comment" : "Structuurconversie: het subtrajectnummer en het patiëntidentificatienummer uit de SIM-CSV worden gebruikt voor de verwijzing naar het bijbehorende DBC-subtraject, als dit als EpisodeOfCare is vastgelegd."
       }]
     },
     {
@@ -134,7 +134,7 @@ Other representations of profile: [CSV](../StructureDefinition-encounter-san.csv
       "mapping" : [{
         "identity" : "EncounterSanFromSIMContact",
         "map" : "SIMContact.BeginDatumTijd",
-        "comment" : "Structuurconversie: SIM BeginDatumTijd en EindDatumTijd vormen samen de FHIR Period; dateshift volgens afzonderlijke transformatiespecificatie."
+        "comment" : "Structuurconversie: BeginDatumTijd wordt vastgelegd als het begin van de contactperiode. Dateshift volgens de afzonderlijke transformatiespecificatie."
       }]
     },
     {
@@ -143,7 +143,7 @@ Other representations of profile: [CSV](../StructureDefinition-encounter-san.csv
       "mapping" : [{
         "identity" : "EncounterSanFromSIMContact",
         "map" : "SIMContact.EindDatumTijd",
-        "comment" : "Structuurconversie: SIM BeginDatumTijd en EindDatumTijd vormen samen de FHIR Period; dateshift volgens afzonderlijke transformatiespecificatie."
+        "comment" : "Structuurconversie: EindDatumTijd wordt vastgelegd als het einde van de contactperiode. Dateshift volgens de afzonderlijke transformatiespecificatie."
       }]
     },
     {
@@ -152,7 +152,7 @@ Other representations of profile: [CSV](../StructureDefinition-encounter-san.csv
       "mapping" : [{
         "identity" : "EncounterSanFromSIMContact",
         "map" : "SIMContact.Bestemming",
-        "comment" : "Direct: wanneer het gegeven de ontslagbestemming beschrijft."
+        "comment" : "Structuurconversie: als de bestemming in de SIM-CSV beschrijft waar de patiënt na ontslag naartoe gaat, worden de bijbehorende codevelden opgenomen als Coding binnen Encounter.hospitalization.dischargeDisposition."
       }]
     }]
   }
