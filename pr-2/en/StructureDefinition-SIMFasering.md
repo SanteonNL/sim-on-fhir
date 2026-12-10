@@ -1,4 +1,4 @@
-# Fasering (model) - SIM on FHIR v0.1.0-snapshot-a762a49
+# Fasering (model) - SIM on FHIR v0.1.0-snapshot-ebc5df9
 
 ## Logical Model: Fasering (model) 
 
@@ -25,11 +25,11 @@ Other representations of profile: [CSV](../StructureDefinition-SIMFasering.csv),
   "resourceType" : "StructureDefinition",
   "id" : "SIMFasering",
   "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/SIMFasering",
-  "version" : "0.1.0-snapshot-a762a49",
+  "version" : "0.1.0-snapshot-ebc5df9",
   "name" : "SIMFasering",
   "title" : "Fasering (model)",
   "status" : "draft",
-  "date" : "2026-12-09T10:22:14+00:00",
+  "date" : "2026-12-10T13:57:33+00:00",
   "publisher" : "Santeon",
   "contact" : [{
     "name" : "Santeon",
@@ -74,25 +74,31 @@ Other representations of profile: [CSV](../StructureDefinition-SIMFasering.csv),
       "max" : "1",
       "type" : [{
         "code" : "Identifier"
-      }],
+      }]
+    },
+    {
+      "id" : "SIMFasering.FaseringID.value",
+      "path" : "SIMFasering.FaseringID.value",
       "mapping" : [{
         "identity" : "SIMFaseringFromSIMCSV",
         "map" : "Fasering;FaseringID"
       }]
     },
     {
-      "id" : "SIMFasering.ContactID",
-      "path" : "SIMFasering.ContactID",
-      "short" : "Uniek ID (key) binnen patiënt per contact",
-      "definition" : "Uniek ID (key) binnen patiënt per contact",
+      "id" : "SIMFasering.Contact",
+      "path" : "SIMFasering.Contact",
+      "short" : "Contact waaraan de fasering is gekoppeld",
+      "definition" : "Contact waaraan de fasering is gekoppeld",
       "min" : 0,
       "max" : "1",
       "type" : [{
-        "code" : "Identifier"
+        "code" : "Reference",
+        "targetProfile" : ["https://ig.santeon.nl/sim-on-fhir/StructureDefinition/SIMContact"]
       }],
       "mapping" : [{
         "identity" : "SIMFaseringFromSIMCSV",
-        "map" : "Fasering;ContactID"
+        "map" : "Fasering;ContactID",
+        "comment" : "ContactID is uniek binnen de patiënt; het SIMContact wordt gevonden met ContactID en Identificatienummer samen."
       }]
     },
     {
@@ -104,21 +110,26 @@ Other representations of profile: [CSV](../StructureDefinition-SIMFasering.csv),
       "max" : "1",
       "type" : [{
         "code" : "Identifier"
-      }],
+      }]
+    },
+    {
+      "id" : "SIMFasering.OperatieID.value",
+      "path" : "SIMFasering.OperatieID.value",
       "mapping" : [{
         "identity" : "SIMFaseringFromSIMCSV",
         "map" : "Fasering;OperatieID"
       }]
     },
     {
-      "id" : "SIMFasering.PatientIdentificatienummer",
-      "path" : "SIMFasering.PatientIdentificatienummer",
-      "short" : "Identificatienummer van de patiënt",
-      "definition" : "Identificatienummer van de patiënt",
+      "id" : "SIMFasering.Patient",
+      "path" : "SIMFasering.Patient",
+      "short" : "Patiënt op wie de fasering betrekking heeft",
+      "definition" : "Patiënt op wie de fasering betrekking heeft",
       "min" : 1,
       "max" : "1",
       "type" : [{
-        "code" : "Identifier"
+        "code" : "Reference",
+        "targetProfile" : ["https://ig.santeon.nl/sim-on-fhir/StructureDefinition/SIMPatient"]
       }],
       "mapping" : [{
         "identity" : "SIMFaseringFromSIMCSV",

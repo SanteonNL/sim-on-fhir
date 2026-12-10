@@ -1,6 +1,6 @@
 {
   "package": "santeon.sim-on-fhir",
-  "version": "0.1.0-snapshot-a762a49",
+  "version": "0.1.0-snapshot-ebc5df9",
   "fhirVersion": "4.0.1",
   "jurisdiction": "NL",
   "extensions": [
@@ -100,6 +100,9 @@
     "http://hl7.org/fhir/StructureDefinition/elementdefinition-bindingName": [
       "StructureDefinition.snapshot.element.binding"
     ],
+    "http://hl7.org/fhir/StructureDefinition/elementdefinition-isCommonBinding": [
+      "StructureDefinition.snapshot.element.binding"
+    ],
     "http://hl7.org/fhir/StructureDefinition/elementdefinition-maxValueSet": [
       "StructureDefinition.snapshot.element.binding"
     ],
@@ -150,6 +153,9 @@
       "StructureDefinition.snapshot.element.type"
     ],
     "http://hl7.org/fhir/StructureDefinition/structuredefinition-imposeProfile": [
+      "StructureDefinition"
+    ],
+    "http://hl7.org/fhir/StructureDefinition/structuredefinition-type-characteristics": [
       "StructureDefinition"
     ],
     "http://hl7.org/fhir/StructureDefinition/valueset-concept-comments": [

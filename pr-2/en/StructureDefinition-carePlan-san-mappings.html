@@ -8,7 +8,7 @@
 <html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en" dir="ltr">
   <head>
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
-    <title>CarePlan (SAN) - SIM on FHIR v0.1.0-snapshot-a762a49</title>
+    <title>CarePlan (SAN) - SIM on FHIR v0.1.0-snapshot-ebc5df9</title>
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="author" content="http://hl7.org/fhir"/>
@@ -27,6 +27,7 @@
   	<!-- Placeholder for child template CSS declarations -->
 
     <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+    <script type="text/javascript" src="fhir-publisher-scripts.js"> </script>
     <script type="text/javascript" src="assets/js/direction-management.js"> </script>
 
     <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
@@ -42,7 +43,7 @@
     <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
     <link rel="shortcut icon" href="assets/ico/favicon.png"/>
   </head>
-  <body onload="document.body.style.opacity='1'">
+  <body>
 
 	  <script type="text/javascript" src="assets/js/prism.js"></script>
 	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
@@ -59,7 +60,7 @@
         <div id="ig-status" data-fhir="generated">
           <p><span style="font-size:12pt;font-weight:bold">SIM on FHIR</span>
             <br/>
-            <span style="display:inline-block;">0.1.0-snapshot-a762a49 - ci-build
+            <span style="display:inline-block;">0.1.0-snapshot-ebc5df9 - ci-build
 
 
 
@@ -157,7 +158,7 @@
 
 <!-- layouts\layout-profile-mappings -->
 <div style="counter-reset: section 5" class="col-12">
-  <!--ReleaseHeader--><p id="publish-box">SIM on FHIR - Local Development build (v0.1.0-snapshot-a762a49) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://ig.santeon.nl/sim-on-fhir/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
+  <!--ReleaseHeader--><p id="publish-box">SIM on FHIR - Local Development build (v0.1.0-snapshot-ebc5df9) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://ig.santeon.nl/sim-on-fhir/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
   
 
 
@@ -234,7 +235,7 @@
           
 
             as of 
-2026-12-09
+2026-12-10
 
           
         
@@ -287,7 +288,7 @@ Modifier extensions SHALL NOT change the meaning of any elements on Resource or 
 <div></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-b8." class="xhtRowBorder0 xhtRowEven" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck10.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_datatype.gif" alt="" style="background-color: white; background-color: inherit" title="Data Type" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">CarePlan / </span><a href="StructureDefinition-carePlan-san-definitions.html#CarePlan.identifier" title="Business identifiers assigned to this care plan by the performer or other systems which remain constant as the resource is updated and propagates from server to server.">identifier</a><a name="i-CarePlan.identifier"> </a></td>
 <td style="" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
-<div><a href="StructureDefinition-SIMCarePlan.html#SIMCarePlan.CarePlanID" title="SIMCarePlan.CarePlanID">SIMCarePlan.CarePlanID</a><br/><span style="background-color: #fffde7"><i>Direct: samengestelde identifier (system|value); het waardedeel wordt gehasht volgens de ETL-specificatie.</i></span></div></td></tr>
+<div><a href="StructureDefinition-SIMCarePlan.html#SIMCarePlan.CarePlanID" title="SIMCarePlan.CarePlanID">SIMCarePlan.CarePlanID</a><br/><span style="background-color: #fffde7"><i>Afleiding: de waarde uit de SIM-CSV-kolom CarePlanIdentifier wordt na hashing vastgelegd in Identifier.value.</i></span></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-b9." class="xhtRowBorder0 xhtRowOdd" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck10.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_primitive.png" alt="" style="background-color: #F7F7F7; background-color: inherit" title="Primitive Data Type" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">CarePlan / </span><a href="StructureDefinition-carePlan-san-definitions.html#CarePlan.instantiatesCanonical" title="The URL pointing to a FHIR-defined protocol, guideline, questionnaire or other definition that is adhered to in whole or in part by this CarePlan.">instantiatesCanonical</a><a name="i-CarePlan.instantiatesCanonical"> </a></td>
 <td style="" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
 <div></div></td></tr>
@@ -305,13 +306,13 @@ Modifier extensions SHALL NOT change the meaning of any elements on Resource or 
 <div></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-b14." class="xhtRowBorder0 xhtRowEven" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck10.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_primitive.png" alt="" style="background-color: white; background-color: inherit" title="Primitive Data Type" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">CarePlan / </span><a href="StructureDefinition-carePlan-san-definitions.html#CarePlan.status" title="Indicates whether the plan is currently being acted upon, represents future intentions or is now a historical record.">status</a><a name="i-CarePlan.status"> </a></td>
 <td style="" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
-<div><a href="StructureDefinition-SIMCarePlan.html#SIMCarePlan.Status" title="SIMCarePlan.Status">SIMCarePlan.Status</a><br/><span style="background-color: #fffde7"><i>Direct: SIM code wordt ongewijzigd overgenomen als FHIR code. De in de IBD-indicatoren gebruikte code active komt voor in FHIR request-status; aansluiting van overige SIM-statuscodes nog te beoordelen.</i></span></div></td></tr>
+<div><a href="StructureDefinition-SIMCarePlan.html#SIMCarePlan.Status" title="SIMCarePlan.Status">SIMCarePlan.Status</a><br/><span style="background-color: #fffde7"><i>Direct: de voor IBD gebruikte code active uit de SIM-CSV-kolom CarePlanStatus wordt ongewijzigd overgenomen in CarePlan.status. Voor de overige broncodes moet de aansluiting op de FHIR-waardelijst request-status nog worden beoordeeld.</i></span></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-b15." class="xhtRowBorder0 xhtRowOdd" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck10.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_primitive.png" alt="" style="background-color: #F7F7F7; background-color: inherit" title="Primitive Data Type" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">CarePlan / </span><a href="StructureDefinition-carePlan-san-definitions.html#CarePlan.intent" title="Indicates the level of authority/intentionality associated with the care plan and where the care plan fits into the workflow chain.">intent</a><a name="i-CarePlan.intent"> </a></td>
 <td style="" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
 <div></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-b16." class="xhtRowBorder0 xhtRowEven" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck10.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_datatype.gif" alt="" style="background-color: white; background-color: inherit" title="Data Type" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">CarePlan / </span><a href="StructureDefinition-carePlan-san-definitions.html#CarePlan.category" title="Identifies what &quot;kind&quot; of plan this is to support differentiation between multiple co-existing plans; e.g. &quot;Home health&quot;, &quot;psychiatric&quot;, &quot;asthma&quot;, &quot;disease management&quot;, &quot;wellness plan&quot;, etc.">category</a><a name="i-CarePlan.category"> </a></td>
 <td style="" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
-<div><a href="StructureDefinition-SIMCarePlan.html#SIMCarePlan.Categorie" title="SIMCarePlan.Categorie">SIMCarePlan.Categorie</a><br/><span style="background-color: #fffde7"><i>Direct: SIM CodeableConcept wordt overgenomen als FHIR CodeableConcept.</i></span></div></td></tr>
+<div><a href="StructureDefinition-SIMCarePlan.html#SIMCarePlan.Categorie" title="SIMCarePlan.Categorie">SIMCarePlan.Categorie</a><br/><span style="background-color: #fffde7"><i>Structuurconversie: de SIM-CSV-kolommen CarePlanCategoryCodingSystem, CarePlanCategoryCodingCode en CarePlanCategoryCodingDisplay vormen samen een Coding binnen CarePlan.category.</i></span></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-b17." class="xhtRowBorder0 xhtRowOdd" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck10.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_primitive.png" alt="" style="background-color: #F7F7F7; background-color: inherit" title="Primitive Data Type" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">CarePlan / </span><a href="StructureDefinition-carePlan-san-definitions.html#CarePlan.title" title="Human-friendly name for the care plan.">title</a><a name="i-CarePlan.title"> </a></td>
 <td style="" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
 <div></div></td></tr>
@@ -320,7 +321,7 @@ Modifier extensions SHALL NOT change the meaning of any elements on Resource or 
 <div></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-b19." class="xhtRowBorder0 xhtRowOdd" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck10.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_reference.png" alt="" style="background-color: #F7F7F7; background-color: inherit" title="Reference to another Resource" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">CarePlan / </span><a href="StructureDefinition-carePlan-san-definitions.html#CarePlan.subject" title="Identifies the patient or group whose intended care is described by the plan.">subject</a><a name="i-CarePlan.subject"> </a></td>
 <td style="" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
-<div><a href="StructureDefinition-SIMCarePlan.html#SIMCarePlan.PatientIdentificatienummer" title="SIMCarePlan.PatientIdentificatienummer">SIMCarePlan.PatientIdentificatienummer</a><br/><span style="background-color: #fffde7"><i>Structuurconversie: Patient-reference op basis van identificatienummer.</i></span></div></td></tr>
+<div><a href="StructureDefinition-SIMCarePlan.html#SIMCarePlan.Patient" title="SIMCarePlan.Patient">SIMCarePlan.Patient</a><br/><span style="background-color: #fffde7"><i>Structuurconversie: het patiëntidentificatienummer uit de SIM-CSV-kolom Identificatienummer wordt gebruikt voor de verwijzing naar de patiënt op wie het zorgplan betrekking heeft.</i></span></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-b20." class="xhtRowBorder0 xhtRowEven" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck10.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_reference.png" alt="" style="background-color: white; background-color: inherit" title="Reference to another Resource" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">CarePlan / </span><a href="StructureDefinition-carePlan-san-definitions.html#CarePlan.encounter" title="The Encounter during which this CarePlan was created or to which the creation of this record is tightly associated.">encounter</a><a name="i-CarePlan.encounter"> </a></td>
 <td style="" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
 <div></div></td></tr>
@@ -335,10 +336,10 @@ Modifier extensions SHALL NOT change the meaning of any elements on Resource or 
 <div></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-b21.c" class="xhtRowBorder0 xhtRowEven" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck110.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vline.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_primitive.png" alt="" style="background-color: white; background-color: inherit" title="Primitive Data Type" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">CarePlan / period / </span><a href="StructureDefinition-carePlan-san-definitions.html#CarePlan.period.start" title="The start of the period. The boundary is inclusive.">start</a><a name="i-CarePlan.period.start"> </a></td>
 <td style="" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
-<div><a href="StructureDefinition-SIMCarePlan.html#SIMCarePlan.StartDatumTijd" title="SIMCarePlan.StartDatumTijd">SIMCarePlan.StartDatumTijd</a><br/><span style="background-color: #fffde7"><i>Structuurconversie: SIM StartDatumTijd en EindDatumTijd vormen samen de FHIR Period.</i></span></div></td></tr>
+<div><a href="StructureDefinition-SIMCarePlan.html#SIMCarePlan.StartDatumTijd" title="SIMCarePlan.StartDatumTijd">SIMCarePlan.StartDatumTijd</a><br/><span style="background-color: #fffde7"><i>Structuurconversie: StartDatumTijd wordt vastgelegd als het begin van de zorgplanperiode in CarePlan.period.start.</i></span></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-b21.d" class="xhtRowBorder0 xhtRowOdd" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck100.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vline.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin_end.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_primitive.png" alt="" style="background-color: #F7F7F7; background-color: inherit" title="Primitive Data Type" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">CarePlan / period / </span><a href="StructureDefinition-carePlan-san-definitions.html#CarePlan.period.end" title="The end of the period. If the end of the period is missing, it means no end was known or planned at the time the instance was created. The start may be in the past, and the end date in the future, which means that period is expected/planned to end at that time.">end</a><a name="i-CarePlan.period.end"> </a></td>
 <td style="" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
-<div><a href="StructureDefinition-SIMCarePlan.html#SIMCarePlan.EindDatumTijd" title="SIMCarePlan.EindDatumTijd">SIMCarePlan.EindDatumTijd</a><br/><span style="background-color: #fffde7"><i>Structuurconversie: SIM StartDatumTijd en EindDatumTijd vormen samen de FHIR Period.</i></span></div></td></tr>
+<div><a href="StructureDefinition-SIMCarePlan.html#SIMCarePlan.EindDatumTijd" title="SIMCarePlan.EindDatumTijd">SIMCarePlan.EindDatumTijd</a><br/><span style="background-color: #fffde7"><i>Structuurconversie: EindDatumTijd wordt vastgelegd als het einde van de zorgplanperiode in CarePlan.period.end.</i></span></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-b22." class="xhtRowBorder0 xhtRowEven" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck10.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_primitive.png" alt="" style="background-color: white; background-color: inherit" title="Primitive Data Type" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">CarePlan / </span><a href="StructureDefinition-carePlan-san-definitions.html#CarePlan.created" title="Represents when this particular CarePlan record was created in the system, which is often a system-generated date.">created</a><a name="i-CarePlan.created"> </a></td>
 <td style="" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
 <div></div></td></tr>
@@ -1074,10 +1075,10 @@ Modifier extensions SHALL NOT change the meaning of any elements on Resource or 
 
 
           IG © 2025+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.santeon.nl">Santeon</a>.  
-          Package santeon.sim-on-fhir#0.1.0-snapshot-a762a49 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Package santeon.sim-on-fhir#0.1.0-snapshot-ebc5df9 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
           Generated 
-  <span title="2026-12-09 10:22:00 +0000">
-    2026-12-09
+  <span title="2026-12-10 13:57:00 +0000">
+    2026-12-10
   </span>
 
           <br/>

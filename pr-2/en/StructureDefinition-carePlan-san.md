@@ -1,4 +1,4 @@
-# CarePlan (SAN) - SIM on FHIR v0.1.0-snapshot-a762a49
+# CarePlan (SAN) - SIM on FHIR v0.1.0-snapshot-ebc5df9
 
 ## Resource Profile: CarePlan (SAN) 
 
@@ -25,11 +25,11 @@ Other representations of profile: [CSV](../StructureDefinition-carePlan-san.csv)
   "resourceType" : "StructureDefinition",
   "id" : "carePlan-san",
   "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/carePlan-san",
-  "version" : "0.1.0-snapshot-a762a49",
+  "version" : "0.1.0-snapshot-ebc5df9",
   "name" : "CarePlanSan",
   "title" : "CarePlan (SAN)",
   "status" : "draft",
-  "date" : "2026-12-09T10:22:14+00:00",
+  "date" : "2026-12-10T13:57:33+00:00",
   "publisher" : "Santeon",
   "contact" : [{
     "name" : "Santeon",
@@ -89,7 +89,7 @@ Other representations of profile: [CSV](../StructureDefinition-carePlan-san.csv)
       "mapping" : [{
         "identity" : "CarePlanSanFromSIMCarePlan",
         "map" : "SIMCarePlan.CarePlanID",
-        "comment" : "Direct: samengestelde identifier (system|value); het waardedeel wordt gehasht volgens de ETL-specificatie."
+        "comment" : "Afleiding: de waarde uit de SIM-CSV-kolom CarePlanIdentifier wordt na hashing vastgelegd in Identifier.value."
       }]
     },
     {
@@ -98,7 +98,7 @@ Other representations of profile: [CSV](../StructureDefinition-carePlan-san.csv)
       "mapping" : [{
         "identity" : "CarePlanSanFromSIMCarePlan",
         "map" : "SIMCarePlan.Status",
-        "comment" : "Direct: SIM code wordt ongewijzigd overgenomen als FHIR code. De in de IBD-indicatoren gebruikte code active komt voor in FHIR request-status; aansluiting van overige SIM-statuscodes nog te beoordelen."
+        "comment" : "Direct: de voor IBD gebruikte code active uit de SIM-CSV-kolom CarePlanStatus wordt ongewijzigd overgenomen in CarePlan.status. Voor de overige broncodes moet de aansluiting op de FHIR-waardelijst request-status nog worden beoordeeld."
       }]
     },
     {
@@ -107,7 +107,7 @@ Other representations of profile: [CSV](../StructureDefinition-carePlan-san.csv)
       "mapping" : [{
         "identity" : "CarePlanSanFromSIMCarePlan",
         "map" : "SIMCarePlan.Categorie",
-        "comment" : "Direct: SIM CodeableConcept wordt overgenomen als FHIR CodeableConcept."
+        "comment" : "Structuurconversie: de SIM-CSV-kolommen CarePlanCategoryCodingSystem, CarePlanCategoryCodingCode en CarePlanCategoryCodingDisplay vormen samen een Coding binnen CarePlan.category."
       }]
     },
     {
@@ -115,8 +115,8 @@ Other representations of profile: [CSV](../StructureDefinition-carePlan-san.csv)
       "path" : "CarePlan.subject",
       "mapping" : [{
         "identity" : "CarePlanSanFromSIMCarePlan",
-        "map" : "SIMCarePlan.PatientIdentificatienummer",
-        "comment" : "Structuurconversie: Patient-reference op basis van identificatienummer."
+        "map" : "SIMCarePlan.Patient",
+        "comment" : "Structuurconversie: het patiëntidentificatienummer uit de SIM-CSV-kolom Identificatienummer wordt gebruikt voor de verwijzing naar de patiënt op wie het zorgplan betrekking heeft."
       }]
     },
     {
@@ -125,7 +125,7 @@ Other representations of profile: [CSV](../StructureDefinition-carePlan-san.csv)
       "mapping" : [{
         "identity" : "CarePlanSanFromSIMCarePlan",
         "map" : "SIMCarePlan.StartDatumTijd",
-        "comment" : "Structuurconversie: SIM StartDatumTijd en EindDatumTijd vormen samen de FHIR Period."
+        "comment" : "Structuurconversie: StartDatumTijd wordt vastgelegd als het begin van de zorgplanperiode in CarePlan.period.start."
       }]
     },
     {
@@ -134,7 +134,7 @@ Other representations of profile: [CSV](../StructureDefinition-carePlan-san.csv)
       "mapping" : [{
         "identity" : "CarePlanSanFromSIMCarePlan",
         "map" : "SIMCarePlan.EindDatumTijd",
-        "comment" : "Structuurconversie: SIM StartDatumTijd en EindDatumTijd vormen samen de FHIR Period."
+        "comment" : "Structuurconversie: EindDatumTijd wordt vastgelegd als het einde van de zorgplanperiode in CarePlan.period.end."
       }]
     }]
   }

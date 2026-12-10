@@ -1,4 +1,4 @@
-# Zorgplan (model) - SIM on FHIR v0.1.0-snapshot-a762a49
+# Zorgplan (model) - SIM on FHIR v0.1.0-snapshot-ebc5df9
 
 ## Logical Model: Zorgplan (model) 
 
@@ -25,11 +25,11 @@ Other representations of profile: [CSV](../StructureDefinition-SIMCarePlan.csv),
   "resourceType" : "StructureDefinition",
   "id" : "SIMCarePlan",
   "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/SIMCarePlan",
-  "version" : "0.1.0-snapshot-a762a49",
+  "version" : "0.1.0-snapshot-ebc5df9",
   "name" : "SIMCarePlan",
   "title" : "Zorgplan (model)",
   "status" : "draft",
-  "date" : "2026-12-09T10:22:14+00:00",
+  "date" : "2026-12-10T13:57:33+00:00",
   "publisher" : "Santeon",
   "contact" : [{
     "name" : "Santeon",
@@ -57,7 +57,7 @@ Other representations of profile: [CSV](../StructureDefinition-SIMCarePlan.csv),
     "identity" : "SIMCarePlanToFHIR",
     "uri" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/carePlan-san",
     "name" : "FHIR-mapping naar CarePlanSan",
-    "comment" : "Mapping van SIMCarePlan-elementen naar het Santeon FHIR-profiel CarePlanSan, inclusief harmonisatie met FHIR-standaarden en toelichting op benodigde conversies."
+    "comment" : "Mapping van SIMCarePlan-elementen naar het Santeon FHIR-profiel CarePlanSan, inclusief harmonisatie met FHIR-standaarden en toelichting op benodigde conversies van gegevens uit SIM-CSV."
   }],
   "kind" : "logical",
   "abstract" : false,
@@ -82,24 +82,29 @@ Other representations of profile: [CSV](../StructureDefinition-SIMCarePlan.csv),
         "code" : "Identifier"
       }],
       "mapping" : [{
-        "identity" : "SIMCarePlanFromSIMCSV",
-        "map" : "CarePlan;CarePlanIdentifier"
-      },
-      {
         "identity" : "SIMCarePlanToFHIR",
         "map" : "CarePlan.identifier",
-        "comment" : "Direct: samengestelde identifier (system|value); het waardedeel wordt gehasht volgens de ETL-specificatie."
+        "comment" : "Afleiding: de waarde uit de SIM-CSV-kolom CarePlanIdentifier wordt na hashing vastgelegd in Identifier.value."
       }]
     },
     {
-      "id" : "SIMCarePlan.PatientIdentificatienummer",
-      "path" : "SIMCarePlan.PatientIdentificatienummer",
-      "short" : "Identificatienummer van de patiënt",
-      "definition" : "Identificatienummer van de patiënt",
+      "id" : "SIMCarePlan.CarePlanID.value",
+      "path" : "SIMCarePlan.CarePlanID.value",
+      "mapping" : [{
+        "identity" : "SIMCarePlanFromSIMCSV",
+        "map" : "CarePlan;CarePlanIdentifier"
+      }]
+    },
+    {
+      "id" : "SIMCarePlan.Patient",
+      "path" : "SIMCarePlan.Patient",
+      "short" : "Patiënt op wie het zorgplan betrekking heeft",
+      "definition" : "Patiënt op wie het zorgplan betrekking heeft",
       "min" : 1,
       "max" : "1",
       "type" : [{
-        "code" : "Identifier"
+        "code" : "Reference",
+        "targetProfile" : ["https://ig.santeon.nl/sim-on-fhir/StructureDefinition/SIMPatient"]
       }],
       "mapping" : [{
         "identity" : "SIMCarePlanFromSIMCSV",
@@ -108,7 +113,7 @@ Other representations of profile: [CSV](../StructureDefinition-SIMCarePlan.csv),
       {
         "identity" : "SIMCarePlanToFHIR",
         "map" : "CarePlan.subject",
-        "comment" : "Structuurconversie: Patient-reference op basis van identificatienummer."
+        "comment" : "Structuurconversie: het patiëntidentificatienummer uit de SIM-CSV-kolom Identificatienummer wordt gebruikt voor de verwijzing naar de patiënt op wie het zorgplan betrekking heeft."
       }]
     },
     {
@@ -128,7 +133,7 @@ Other representations of profile: [CSV](../StructureDefinition-SIMCarePlan.csv),
       {
         "identity" : "SIMCarePlanToFHIR",
         "map" : "CarePlan.status",
-        "comment" : "Direct: SIM code wordt ongewijzigd overgenomen als FHIR code. De in de IBD-indicatoren gebruikte code active komt voor in FHIR request-status; aansluiting van overige SIM-statuscodes nog te beoordelen."
+        "comment" : "Direct: de voor IBD gebruikte code active uit de SIM-CSV-kolom CarePlanStatus wordt ongewijzigd overgenomen in CarePlan.status. Voor de overige broncodes moet de aansluiting op de FHIR-waardelijst request-status nog worden beoordeeld."
       }]
     },
     {
@@ -144,7 +149,7 @@ Other representations of profile: [CSV](../StructureDefinition-SIMCarePlan.csv),
       "mapping" : [{
         "identity" : "SIMCarePlanToFHIR",
         "map" : "CarePlan.category",
-        "comment" : "Direct: SIM CodeableConcept wordt overgenomen als FHIR CodeableConcept."
+        "comment" : "Structuurconversie: de SIM-CSV-kolommen CarePlanCategoryCodingSystem, CarePlanCategoryCodingCode en CarePlanCategoryCodingDisplay vormen samen een Coding binnen CarePlan.category."
       }]
     },
     {
@@ -188,7 +193,7 @@ Other representations of profile: [CSV](../StructureDefinition-SIMCarePlan.csv),
       {
         "identity" : "SIMCarePlanToFHIR",
         "map" : "CarePlan.period.start",
-        "comment" : "Structuurconversie: SIM StartDatumTijd en EindDatumTijd vormen samen de FHIR Period."
+        "comment" : "Structuurconversie: StartDatumTijd wordt vastgelegd als het begin van de zorgplanperiode in CarePlan.period.start."
       }]
     },
     {
@@ -208,7 +213,7 @@ Other representations of profile: [CSV](../StructureDefinition-SIMCarePlan.csv),
       {
         "identity" : "SIMCarePlanToFHIR",
         "map" : "CarePlan.period.end",
-        "comment" : "Structuurconversie: SIM StartDatumTijd en EindDatumTijd vormen samen de FHIR Period."
+        "comment" : "Structuurconversie: EindDatumTijd wordt vastgelegd als het einde van de zorgplanperiode in CarePlan.period.end."
       }]
     }]
   }

@@ -1,4 +1,4 @@
-# Algemene meting (model) - SIM on FHIR v0.1.0-snapshot-a762a49
+# Algemene meting (model) - SIM on FHIR v0.1.0-snapshot-ebc5df9
 
 ## Logical Model: Algemene meting (model) 
 
@@ -25,11 +25,11 @@ Other representations of profile: [CSV](../StructureDefinition-SIMAlgemeneMeting
   "resourceType" : "StructureDefinition",
   "id" : "SIMAlgemeneMeting",
   "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/SIMAlgemeneMeting",
-  "version" : "0.1.0-snapshot-a762a49",
+  "version" : "0.1.0-snapshot-ebc5df9",
   "name" : "SIMAlgemeneMeting",
   "title" : "Algemene meting (model)",
   "status" : "draft",
-  "date" : "2026-12-09T10:22:14+00:00",
+  "date" : "2026-12-10T13:57:33+00:00",
   "publisher" : "Santeon",
   "contact" : [{
     "name" : "Santeon",
@@ -57,7 +57,7 @@ Other representations of profile: [CSV](../StructureDefinition-SIMAlgemeneMeting
     "identity" : "SIMAlgemeneMetingToFHIR",
     "uri" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/observation-san",
     "name" : "FHIR-mapping naar ObservationSan",
-    "comment" : "Mapping van SIMAlgemeneMeting-elementen naar het Santeon FHIR-profiel ObservationSan, inclusief harmonisatie met FHIR-standaarden en toelichting op benodigde conversies."
+    "comment" : "Mapping van SIMAlgemeneMeting-elementen naar het Santeon FHIR-profiel ObservationSan, inclusief harmonisatie met FHIR-standaarden en toelichting op benodigde conversies van gegevens uit SIM-CSV."
   }],
   "kind" : "logical",
   "abstract" : false,
@@ -82,24 +82,29 @@ Other representations of profile: [CSV](../StructureDefinition-SIMAlgemeneMeting
         "code" : "Identifier"
       }],
       "mapping" : [{
-        "identity" : "SIMAlgemeneMetingFromSIMCSV",
-        "map" : "AlgemeneMeting;MetingID"
-      },
-      {
         "identity" : "SIMAlgemeneMetingToFHIR",
         "map" : "Observation.identifier",
-        "comment" : "Direct: samengestelde identifier (system|value); het waardedeel wordt gehasht volgens de ETL-specificatie."
+        "comment" : "Afleiding: de waarde uit de SIM-CSV-kolom MetingID wordt na hashing vastgelegd in Identifier.value."
       }]
     },
     {
-      "id" : "SIMAlgemeneMeting.PatientIdentificatienummer",
-      "path" : "SIMAlgemeneMeting.PatientIdentificatienummer",
-      "short" : "Identificatienummer van de patiënt",
-      "definition" : "Identificatienummer van de patiënt",
+      "id" : "SIMAlgemeneMeting.MetingID.value",
+      "path" : "SIMAlgemeneMeting.MetingID.value",
+      "mapping" : [{
+        "identity" : "SIMAlgemeneMetingFromSIMCSV",
+        "map" : "AlgemeneMeting;MetingID"
+      }]
+    },
+    {
+      "id" : "SIMAlgemeneMeting.Patient",
+      "path" : "SIMAlgemeneMeting.Patient",
+      "short" : "Patiënt op wie de meting betrekking heeft",
+      "definition" : "Patiënt op wie de meting betrekking heeft",
       "min" : 1,
       "max" : "1",
       "type" : [{
-        "code" : "Identifier"
+        "code" : "Reference",
+        "targetProfile" : ["https://ig.santeon.nl/sim-on-fhir/StructureDefinition/SIMPatient"]
       }],
       "mapping" : [{
         "identity" : "SIMAlgemeneMetingFromSIMCSV",
@@ -108,7 +113,7 @@ Other representations of profile: [CSV](../StructureDefinition-SIMAlgemeneMeting
       {
         "identity" : "SIMAlgemeneMetingToFHIR",
         "map" : "Observation.subject",
-        "comment" : "Structuurconversie: Patient-reference op basis van identificatienummer."
+        "comment" : "Structuurconversie: het patiëntidentificatienummer uit de SIM-CSV wordt gebruikt voor de verwijzing naar de patiënt."
       }]
     },
     {
@@ -128,7 +133,7 @@ Other representations of profile: [CSV](../StructureDefinition-SIMAlgemeneMeting
       "mapping" : [{
         "identity" : "SIMAlgemeneMetingToFHIR",
         "map" : "Observation.code",
-        "comment" : "Direct: SIM CodeableConcept wordt overgenomen als FHIR CodeableConcept."
+        "comment" : "Structuurconversie: codesysteem, code en omschrijving uit de SIM-CSV vormen samen een Coding binnen Observation.code."
       }]
     },
     {
@@ -172,7 +177,7 @@ Other representations of profile: [CSV](../StructureDefinition-SIMAlgemeneMeting
       {
         "identity" : "SIMAlgemeneMetingToFHIR",
         "map" : "Observation.effectiveDateTime",
-        "comment" : "Direct: SIM dateTime wordt overgenomen als FHIR dateTime."
+        "comment" : "Direct: het meetmoment wordt met de beschikbare precisie overgenomen."
       }]
     },
     {
@@ -188,7 +193,7 @@ Other representations of profile: [CSV](../StructureDefinition-SIMAlgemeneMeting
       "mapping" : [{
         "identity" : "SIMAlgemeneMetingToFHIR",
         "map" : "Observation.valueQuantity",
-        "comment" : "Direct: SIM Quantity wordt overgenomen als FHIR Quantity."
+        "comment" : "Structuurconversie: de numerieke waarde, eenheidscode, het eenhedensysteem en de eventuele vergelijkingsoperator worden samengevoegd tot een Quantity."
       }]
     },
     {
@@ -236,7 +241,7 @@ Other representations of profile: [CSV](../StructureDefinition-SIMAlgemeneMeting
       "mapping" : [{
         "identity" : "SIMAlgemeneMetingToFHIR",
         "map" : "Observation.valueRange",
-        "comment" : "Direct: SIM Range wordt overgenomen als FHIR Range."
+        "comment" : "Structuurconversie: de SIM-CSV velden voor de ondergrens en bovengrens worden ondergebracht in Range.low en Range.high."
       }]
     },
     {
@@ -307,7 +312,7 @@ Other representations of profile: [CSV](../StructureDefinition-SIMAlgemeneMeting
       "id" : "SIMAlgemeneMeting.UitslagCode",
       "path" : "SIMAlgemeneMeting.UitslagCode",
       "short" : "Gecodeerde uitslag van de meting",
-      "definition" : "Welke ValueSet van toepassing is op UitslagCode wordt bepaald door MetingNaam. De bijbehorende terminologierelaties worden afzonderlijk beheerd.",
+      "definition" : "Welke ValueSet van toepassing is op UitslagCode wordt bepaald door MetingNaam. De bijbehorende terminologierelaties worden beheerd in ObservationDefinition.",
       "min" : 0,
       "max" : "1",
       "type" : [{
@@ -316,7 +321,7 @@ Other representations of profile: [CSV](../StructureDefinition-SIMAlgemeneMeting
       "mapping" : [{
         "identity" : "SIMAlgemeneMetingToFHIR",
         "map" : "Observation.valueCodeableConcept",
-        "comment" : "Direct: SIM CodeableConcept wordt overgenomen als FHIR CodeableConcept."
+        "comment" : "Structuurconversie: codesysteem, code en omschrijving van de uitslag vormen samen een Coding binnen Observation.valueCodeableConcept."
       }]
     },
     {
@@ -360,7 +365,7 @@ Other representations of profile: [CSV](../StructureDefinition-SIMAlgemeneMeting
       {
         "identity" : "SIMAlgemeneMetingToFHIR",
         "map" : "Observation.valueDateTime",
-        "comment" : "Direct: SIM dateTime wordt overgenomen als FHIR dateTime."
+        "comment" : "Direct: de datum en eventuele tijd van de uitslag worden met de beschikbare precisie overgenomen."
       }]
     },
     {
@@ -376,7 +381,7 @@ Other representations of profile: [CSV](../StructureDefinition-SIMAlgemeneMeting
       "mapping" : [{
         "identity" : "SIMAlgemeneMetingToFHIR",
         "map" : "Observation.method",
-        "comment" : "Direct: SIM CodeableConcept wordt overgenomen als FHIR CodeableConcept."
+        "comment" : "Structuurconversie: codesysteem, code en omschrijving van de meetmethode vormen samen een Coding binnen Observation.method."
       }]
     },
     {

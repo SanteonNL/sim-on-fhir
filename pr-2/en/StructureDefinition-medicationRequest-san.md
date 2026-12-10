@@ -1,4 +1,4 @@
-# MedicationRequest (SAN) - SIM on FHIR v0.1.0-snapshot-a762a49
+# MedicationRequest (SAN) - SIM on FHIR v0.1.0-snapshot-ebc5df9
 
 ## Resource Profile: MedicationRequest (SAN) 
 
@@ -25,11 +25,11 @@ Other representations of profile: [CSV](../StructureDefinition-medicationRequest
   "resourceType" : "StructureDefinition",
   "id" : "medicationRequest-san",
   "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/medicationRequest-san",
-  "version" : "0.1.0-snapshot-a762a49",
+  "version" : "0.1.0-snapshot-ebc5df9",
   "name" : "MedicationRequestSan",
   "title" : "MedicationRequest (SAN)",
   "status" : "draft",
-  "date" : "2026-12-09T10:22:14+00:00",
+  "date" : "2026-12-10T13:57:33+00:00",
   "publisher" : "Santeon",
   "contact" : [{
     "name" : "Santeon",
@@ -94,7 +94,7 @@ Other representations of profile: [CSV](../StructureDefinition-medicationRequest
       "mapping" : [{
         "identity" : "MedicationRequestSanFromSIMMedicatieAfspraak",
         "map" : "SIMMedicatieAfspraak.MedicatieAfspraakID",
-        "comment" : "Direct: samengestelde identifier (system|value); het waardedeel wordt gehasht volgens de ETL-specificatie."
+        "comment" : "MedicatieAfspraakID is de bron voor Identifier.value. Te bevestigen of de hash al in de SIM-CSV staat of tijdens de omzetting naar FHIR wordt berekend."
       }]
     },
     {
@@ -103,34 +103,7 @@ Other representations of profile: [CSV](../StructureDefinition-medicationRequest
       "mapping" : [{
         "identity" : "MedicationRequestSanFromSIMMedicatieAfspraak",
         "map" : "SIMMedicatieAfspraak.MedicatieAfspraakStatus",
-        "comment" : "Datatypeconversie: SIM Coding naar FHIR code; de codewaarde wordt ongewijzigd overgenomen. De in de IBD-indicatoren gebruikte codes active, completed, stopped en cancelled komen ongewijzigd voor in FHIR medicationrequest-status; aansluiting van overige codes uit MedicatieAfspraakStatusSysteem nog te beoordelen."
-      }]
-    },
-    {
-      "id" : "MedicationRequest.medication[x]",
-      "path" : "MedicationRequest.medication[x]",
-      "slicing" : {
-        "discriminator" : [{
-          "type" : "type",
-          "path" : "$this"
-        }],
-        "ordered" : false,
-        "rules" : "open"
-      }
-    },
-    {
-      "id" : "MedicationRequest.medication[x]:medicationCodeableConcept",
-      "path" : "MedicationRequest.medication[x]",
-      "sliceName" : "medicationCodeableConcept",
-      "min" : 0,
-      "max" : "1",
-      "type" : [{
-        "code" : "CodeableConcept"
-      }],
-      "mapping" : [{
-        "identity" : "MedicationRequestSanFromSIMMedicatieAfspraak",
-        "map" : "SIMMedicatieAfspraak.Product",
-        "comment" : "Direct: SIM CodeableConcept wordt overgenomen als FHIR CodeableConcept. Het SIM documenteert medicationReference naar een Medication met deze code; keuze nog te maken."
+        "comment" : "Datatypeconversie: de code uit SIMMedicatieAfspraak.MedicatieAfspraakStatus (Coding) wordt vastgelegd als FHIR code. Voor active, completed, stopped en cancelled is rechtstreekse overname mogelijk als de betekenis in het broncodestelsel overeenkomt. De overige broncodes moeten nog worden beoordeeld."
       }]
     },
     {
@@ -138,8 +111,8 @@ Other representations of profile: [CSV](../StructureDefinition-medicationRequest
       "path" : "MedicationRequest.subject",
       "mapping" : [{
         "identity" : "MedicationRequestSanFromSIMMedicatieAfspraak",
-        "map" : "SIMMedicatieAfspraak.PatientIdentificatienummer",
-        "comment" : "Structuurconversie: Patient-reference op basis van identificatienummer."
+        "map" : "SIMMedicatieAfspraak.Patient",
+        "comment" : "Structuurconversie: het patiëntidentificatienummer uit de SIM-CSV wordt gebruikt voor de verwijzing naar de patiënt op wie de medicatieafspraak betrekking heeft."
       }]
     },
     {
@@ -170,7 +143,7 @@ Other representations of profile: [CSV](../StructureDefinition-medicationRequest
       "mapping" : [{
         "identity" : "MedicationRequestSanFromSIMMedicatieAfspraak",
         "map" : "SIMMedicatieAfspraak.GebruiksperiodeStart",
-        "comment" : "Direct: SIM dateTime wordt overgenomen als FHIR dateTime."
+        "comment" : "Structuurconversie: SIMMedicatieAfspraak.GebruiksperiodeStart wordt met behoud van datumprecisie vastgelegd als het begin van de gebruiksperiode waarop de doseerinstructie van toepassing is."
       }]
     },
     {
@@ -179,7 +152,7 @@ Other representations of profile: [CSV](../StructureDefinition-medicationRequest
       "mapping" : [{
         "identity" : "MedicationRequestSanFromSIMMedicatieAfspraak",
         "map" : "SIMMedicatieAfspraak.Toedieningsweg",
-        "comment" : "Direct: SIM CodeableConcept wordt overgenomen als FHIR CodeableConcept."
+        "comment" : "Structuurconversie: de codevelden voor de toedieningsweg uit de SIM-CSV vormen samen een Coding binnen MedicationRequest.dosageInstruction.route."
       }]
     }]
   }

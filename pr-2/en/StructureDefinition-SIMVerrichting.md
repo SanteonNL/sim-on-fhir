@@ -1,10 +1,10 @@
-# Verrichting (model) - SIM on FHIR v0.1.0-snapshot-a762a49
+# Verrichting (model) - SIM on FHIR v0.1.0-snapshot-ebc5df9
 
 ## Logical Model: Verrichting (model) 
 
 **Usages:**
 
-* This Logical Model is not used by any profiles in this Specification
+* Refer to this Logical Model: [Contact (model)](StructureDefinition-SIMContact.md)
 
 You can also check for [usages in the FHIR IG Statistics](https://packages2.fhir.org/xig/resource/santeon.sim-on-fhir|current/StructureDefinition/StructureDefinition-SIMVerrichting.json)
 
@@ -24,12 +24,16 @@ Other representations of profile: [CSV](../StructureDefinition-SIMVerrichting.cs
 {
   "resourceType" : "StructureDefinition",
   "id" : "SIMVerrichting",
+  "extension" : [{
+    "url" : "http://hl7.org/fhir/StructureDefinition/structuredefinition-type-characteristics",
+    "valueCode" : "can-be-target"
+  }],
   "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/SIMVerrichting",
-  "version" : "0.1.0-snapshot-a762a49",
+  "version" : "0.1.0-snapshot-ebc5df9",
   "name" : "SIMVerrichting",
   "title" : "Verrichting (model)",
   "status" : "draft",
-  "date" : "2026-12-09T10:22:14+00:00",
+  "date" : "2026-12-10T13:57:33+00:00",
   "publisher" : "Santeon",
   "contact" : [{
     "name" : "Santeon",
@@ -63,7 +67,7 @@ Other representations of profile: [CSV](../StructureDefinition-SIMVerrichting.cs
     "identity" : "SIMVerrichtingToFHIR",
     "uri" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/procedure-san",
     "name" : "FHIR-mapping naar ProcedureSan",
-    "comment" : "Mapping van SIMVerrichting-elementen naar het Santeon FHIR-profiel ProcedureSan, inclusief harmonisatie met FHIR-standaarden en toelichting op benodigde conversies."
+    "comment" : "Mapping van SIMVerrichting-elementen naar het Santeon FHIR-profiel ProcedureSan, inclusief harmonisatie met FHIR-standaarden en toelichting op benodigde conversies van gegevens uit SIM-CSV."
   }],
   "kind" : "logical",
   "abstract" : false,
@@ -88,38 +92,44 @@ Other representations of profile: [CSV](../StructureDefinition-SIMVerrichting.cs
         "code" : "Identifier"
       }],
       "mapping" : [{
-        "identity" : "SIMVerrichtingFromSIMCSV",
-        "map" : "Verrichting;VerrichtingID"
-      },
-      {
         "identity" : "SIMVerrichtingToGBB",
         "map" : "Procedure.feederAuditOriginatingSystemItemIds",
-        "comment" : "🟡 Verschil in cardinaliteit: SIM 1..1, GBB 0..*."
+        "comment" : "🟡 Verschil in cardinaliteit: SIMVerrichting 1..1, GBB 0..*."
       },
       {
         "identity" : "SIMVerrichtingToFHIR",
         "map" : "Procedure.identifier",
-        "comment" : "Direct: samengestelde identifier (system|value); het waardedeel wordt gehasht volgens de ETL-specificatie."
+        "comment" : "Afleiding: de waarde uit de SIM-CSV-kolom VerrichtingID wordt na hashing vastgelegd in Identifier.value."
       }]
     },
     {
-      "id" : "SIMVerrichting.ContactID",
-      "path" : "SIMVerrichting.ContactID",
-      "short" : "Uniek ID (key) binnen patiënt per contact",
-      "definition" : "Uniek ID (key) binnen patiënt per contact",
+      "id" : "SIMVerrichting.VerrichtingID.value",
+      "path" : "SIMVerrichting.VerrichtingID.value",
+      "mapping" : [{
+        "identity" : "SIMVerrichtingFromSIMCSV",
+        "map" : "Verrichting;VerrichtingID"
+      }]
+    },
+    {
+      "id" : "SIMVerrichting.Contact",
+      "path" : "SIMVerrichting.Contact",
+      "short" : "Contact waaraan de verrichting is gekoppeld",
+      "definition" : "Contact waaraan de verrichting is gekoppeld",
       "min" : 0,
       "max" : "1",
       "type" : [{
-        "code" : "Identifier"
+        "code" : "Reference",
+        "targetProfile" : ["https://ig.santeon.nl/sim-on-fhir/StructureDefinition/SIMContact"]
       }],
       "mapping" : [{
         "identity" : "SIMVerrichtingFromSIMCSV",
-        "map" : "Verrichting;ContactID"
+        "map" : "Verrichting;ContactID",
+        "comment" : "ContactID is uniek binnen de patiënt; het SIMContact wordt gevonden met ContactID en Identificatienummer samen."
       },
       {
         "identity" : "SIMVerrichtingToFHIR",
         "map" : "Procedure.encounter",
-        "comment" : "Structuurconversie: Encounter-reference op basis van ContactID."
+        "comment" : "Structuurconversie: ContactID en het patiëntidentificatienummer identificeren samen het contact waarnaar Procedure.encounter verwijst."
       }]
     },
     {
@@ -138,29 +148,32 @@ Other representations of profile: [CSV](../StructureDefinition-SIMVerrichting.cs
       }]
     },
     {
-      "id" : "SIMVerrichting.SubtrajectNummer",
-      "path" : "SIMVerrichting.SubtrajectNummer",
-      "short" : "Identificatienummer van het DBC-subtraject",
-      "definition" : "Identificatienummer van het DBC-subtraject",
+      "id" : "SIMVerrichting.Subtraject",
+      "path" : "SIMVerrichting.Subtraject",
+      "short" : "DBC-subtraject waartoe de verrichting behoort",
+      "definition" : "DBC-subtraject waartoe de verrichting behoort",
       "min" : 0,
       "max" : "1",
       "type" : [{
-        "code" : "Identifier"
+        "code" : "Reference",
+        "targetProfile" : ["https://ig.santeon.nl/sim-on-fhir/StructureDefinition/SIMDBC"]
       }],
       "mapping" : [{
         "identity" : "SIMVerrichtingFromSIMCSV",
-        "map" : "Verrichting;SubtrajectNr"
+        "map" : "Verrichting;SubtrajectNr",
+        "comment" : "SubtrajectNr wordt samen met Identificatienummer gekoppeld aan SIMDBC.SubtrajectNummer."
       }]
     },
     {
-      "id" : "SIMVerrichting.PatientIdentificatienummer",
-      "path" : "SIMVerrichting.PatientIdentificatienummer",
-      "short" : "Identificatienummer van de patiënt",
-      "definition" : "Identificatienummer van de patiënt",
+      "id" : "SIMVerrichting.Patient",
+      "path" : "SIMVerrichting.Patient",
+      "short" : "Patiënt op wie de verrichting betrekking heeft",
+      "definition" : "Patiënt op wie de verrichting betrekking heeft",
       "min" : 1,
       "max" : "1",
       "type" : [{
-        "code" : "Identifier"
+        "code" : "Reference",
+        "targetProfile" : ["https://ig.santeon.nl/sim-on-fhir/StructureDefinition/SIMPatient"]
       }],
       "mapping" : [{
         "identity" : "SIMVerrichtingFromSIMCSV",
@@ -168,13 +181,13 @@ Other representations of profile: [CSV](../StructureDefinition-SIMVerrichting.cs
       },
       {
         "identity" : "SIMVerrichtingToGBB",
-        "map" : "Procedure.subject.patient.patientIdentificationNumber",
-        "comment" : "🟡 Nog te beoordelen: SIM legt het identificatienummer direct vast; GBB koppelt via GBB Patient."
+        "map" : "Procedure.subject.patient",
+        "comment" : "Equivalent"
       },
       {
         "identity" : "SIMVerrichtingToFHIR",
         "map" : "Procedure.subject",
-        "comment" : "Structuurconversie: Patient-reference op basis van identificatienummer."
+        "comment" : "Structuurconversie: het patiëntidentificatienummer uit de SIM-CSV wordt gebruikt voor de verwijzing naar de patiënt."
       }]
     },
     {
@@ -190,12 +203,12 @@ Other representations of profile: [CSV](../StructureDefinition-SIMVerrichting.cs
       "mapping" : [{
         "identity" : "SIMVerrichtingToGBB",
         "map" : "Procedure.procedureName",
-        "comment" : "🟡 Verschil in terminologiebinding: SIM gebruikt NZa, SNOMED CT en/of DHD; GBB gebruikt een required SNOMED CT ValueSet."
+        "comment" : "🟡 Verschil in terminologiebinding: SIMVerrichting gebruikt NZa, SNOMED CT en/of DHD; GBB gebruikt een required SNOMED CT ValueSet."
       },
       {
         "identity" : "SIMVerrichtingToFHIR",
         "map" : "Procedure.code",
-        "comment" : "Direct: NZa-, SNOMED CT- en DHD-coderingen worden alleen gecombineerd wanneer zij hetzelfde concept vertegenwoordigen. Het SIM-systeem NZa wordt in de NZa-coding https://declaratie.nza.nl/zorgactiviteit, het systeem van de lokale ValueSet local-verrichting-codes-nza."
+        "comment" : "Structuurconversie: per codesysteem worden systeem, code en omschrijving samengevoegd tot een Coding. Coderingen voor hetzelfde verrichtingsconcept worden opgenomen in één CodeableConcept. Voor NZa-zorgactiviteiten wordt de bronaanduiding NZa in Coding.system weergegeven als https://declaratie.nza.nl/zorgactiviteit."
       }]
     },
     {
@@ -223,21 +236,6 @@ Other representations of profile: [CSV](../StructureDefinition-SIMVerrichting.cs
       }]
     },
     {
-      "id" : "SIMVerrichting.VerrichtingAantal",
-      "path" : "SIMVerrichting.VerrichtingAantal",
-      "short" : "Aantal verrichtingen",
-      "definition" : "Aantal verrichtingen",
-      "min" : 0,
-      "max" : "1",
-      "type" : [{
-        "code" : "integer"
-      }],
-      "mapping" : [{
-        "identity" : "SIMVerrichtingFromSIMCSV",
-        "map" : "Verrichting;VerrichtingAantal"
-      }]
-    },
-    {
       "id" : "SIMVerrichting.VerrichtingStartDatum",
       "path" : "SIMVerrichting.VerrichtingStartDatum",
       "short" : "Datum en eventueel tijd waarop de verrichting is gestart",
@@ -259,7 +257,7 @@ Other representations of profile: [CSV](../StructureDefinition-SIMVerrichting.cs
       {
         "identity" : "SIMVerrichtingToFHIR",
         "map" : "Procedure.performedPeriod.start",
-        "comment" : "Structuurconversie: bij een verrichting met tijdsduur performedPeriod.start, anders performedDateTime; dateshift volgens afzonderlijke transformatiespecificatie."
+        "comment" : "Structuurconversie: bij een verrichting met tijdsduur wordt de werkelijke starttijd vastgelegd in performedPeriod.start. Dateshift volgens de afzonderlijke transformatiespecificatie. 🟠 In nl-core v1.0.0-alpha.2 noemt de omschrijving van performedPeriod.start zowel StartDateTime als ScheduledStartDateTime. De Nictiz-mappingtabel vermeldt bij dit pad alleen Procedure.ScheduledStartDateTime."
       }]
     },
     {
@@ -279,7 +277,7 @@ Other representations of profile: [CSV](../StructureDefinition-SIMVerrichting.cs
       {
         "identity" : "SIMVerrichtingToFHIR",
         "map" : "Procedure.performedPeriod.end",
-        "comment" : "Structuurconversie: bij een verrichting met tijdsduur performedPeriod.end, anders performedDateTime; dateshift volgens afzonderlijke transformatiespecificatie."
+        "comment" : "Structuurconversie: bij een verrichting met tijdsduur wordt de werkelijke eindtijd vastgelegd in performedPeriod.end. Dateshift volgens de afzonderlijke transformatiespecificatie."
       }]
     },
     {
@@ -293,9 +291,14 @@ Other representations of profile: [CSV](../StructureDefinition-SIMVerrichting.cs
         "code" : "CodeableConcept"
       }],
       "mapping" : [{
+        "identity" : "SIMVerrichtingToGBB",
+        "map" : "🟡 Geen GBB-element",
+        "comment" : "🟡 Verschil in reikwijdte: SIMVerrichting legt het medisch specialisme van de aanvrager vast. Het GBB-afsprakenmodel Procedure bevat hiervoor geen expliciet element."
+      },
+      {
         "identity" : "SIMVerrichtingToFHIR",
         "map" : "Procedure.basedOn",
-        "comment" : "Structuurconversie: een contained ServiceRequest (status, intent = order, subject = dezelfde patiënt) met requester naar een contained PractitionerRole met specialty = AanvragerSpecialisme (AGB-specialismecode, systeem urn:oid:2.16.840.1.113883.2.4.6.7); basedOn verwijst naar die ServiceRequest; er wordt geen zorgverlener geïdentificeerd."
+        "comment" : "Structuurconversie: het SIM-CSV-veld bevat alleen het medisch specialisme van de aanvrager. Als de bijbehorende aanvraag als ServiceRequest is vastgelegd, verwijst Procedure.basedOn naar die aanvraag. In deze mapping verwijst ServiceRequest.requester naar een PractitionerRole met het specialisme in PractitionerRole.specialty."
       }]
     },
     {
@@ -325,9 +328,14 @@ Other representations of profile: [CSV](../StructureDefinition-SIMVerrichting.cs
         "code" : "CodeableConcept"
       }],
       "mapping" : [{
+        "identity" : "SIMVerrichtingToGBB",
+        "map" : "Procedure.participations.performer[x]",
+        "comment" : "🟡 Verschil in structuur: SIMVerrichting legt het medisch specialisme rechtstreeks vast. Bij een uitvoerder van het type PractitionerRole beschrijft PractitionerRole.specialty het overeenkomstige gegeven."
+      },
+      {
         "identity" : "SIMVerrichtingToFHIR",
         "map" : "Procedure.performer.actor",
-        "comment" : "Structuurconversie: een contained PractitionerRole met specialty = UitvoerderSpecialisme (AGB-specialismecode, systeem urn:oid:2.16.840.1.113883.2.4.6.7); performer.actor verwijst naar die PractitionerRole; er wordt geen zorgverlener geïdentificeerd."
+        "comment" : "Structuurconversie: het SIM-CSV-veld bevat alleen het medisch specialisme van de uitvoerder. FHIR kan ook de individuele uitvoerder identificeren. In deze mapping verwijst Procedure.performer.actor naar een PractitionerRole met het specialisme in PractitionerRole.specialty."
       }]
     },
     {
@@ -349,8 +357,8 @@ Other representations of profile: [CSV](../StructureDefinition-SIMVerrichting.cs
     {
       "id" : "SIMVerrichting.VerrichtingCategorie",
       "path" : "SIMVerrichting.VerrichtingCategorie",
-      "short" : "Duiding tot welke zorgprofielklasse een verrichting behoort",
-      "definition" : "Duiding tot welke zorgprofielklasse een verrichting behoort",
+      "short" : "De categorie waarin de verrichting is ingedeeld.",
+      "definition" : "De categorie waarin de verrichting is ingedeeld.",
       "min" : 0,
       "max" : "1",
       "type" : [{
@@ -364,7 +372,7 @@ Other representations of profile: [CSV](../StructureDefinition-SIMVerrichting.cs
       {
         "identity" : "SIMVerrichtingToFHIR",
         "map" : "Procedure.category",
-        "comment" : "Direct: SIM CodeableConcept wordt overgenomen als FHIR CodeableConcept."
+        "comment" : "Structuurconversie: codesysteem, code en omschrijving worden samengevoegd tot een Coding binnen Procedure.category. SIM-CSV gebruikt lokale zorgprofielklassen, nl-core-Procedure volgt de preferred binding van nl-core-Procedure aan de Nictiz VerrichtingCategorieCodelijst."
       }]
     },
     {

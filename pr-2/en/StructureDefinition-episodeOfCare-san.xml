@@ -15,11 +15,11 @@
 <tr><td colspan="5" class="hierarchy"><br/><a href="https://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#table-views" title="Legend for this format"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABmJLR0QA/wD/AP+gvaeTAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH3goXBCwdPqAP0wAAAldJREFUOMuNk0tIlFEYhp9z/vE2jHkhxXA0zJCMitrUQlq4lnSltEqCFhFG2MJFhIvIFpkEWaTQqjaWZRkp0g26URZkTpbaaOJkDqk10szoODP//7XIMUe0elcfnPd9zsfLOYplGrpRwZaqTtw3K7PtGem7Q6FoidbGgqHVy/HRb669R+56zx7eRV1L31JGxYbBtjKK93cxeqfyQHbehkZbUkK20goELEuIzEd+dHS+qz/Y8PTSif0FnGkbiwcAjHaU1+QWOptFiyCLp/LnKptpqIuXHx6rbR26kJcBX3yLgBfnd7CxwJmflpP2wUg0HIAoUUpZBmKzELGWcN8nAr6Gpu7tLU/CkwAaoKTWRSQyt89Q8w6J+oVQkKnBoblH7V0PPvUOvDYXfopE/SJmALsxnVm6LbkotrUtNowMeIrVrBcBpaMmdS0j9df7abpSuy7HWehwJdt1lhVwi/J58U5beXGAF6c3UXLycw1wdFklArBn87xdh0ZsZtArghBdAA3+OEDVubG4UEzP6x1FOWneHh2VDAHBAt80IbdXDcesNoCvs3E5AFyNSU5nbrDPZpcUEQQTFZiEVx+51fxMhhyJEAgvlriadIJZZksRuwBYMOPBbO3hePVVqgEJhFeUuFLhIPkRP6BQLIBrmMenujm/3g4zc398awIe90Zb5A1vREALqneMcYgP/xVQWlG+Ncu5vgwwlaUNx+3799rfe96u9K0JSDXcOzOTJg4B6IgmXfsygc7/Bvg9g9E58/cDVmGIBOP/zT8Bz1zqWqpbXIsd0O9hajXfL6u4BaOS6SeWAAAAAElFTkSuQmCC" alt="doco" style="background-color: inherit"/> Documentation for this format</a></td></tr></table></div>
   </text>
   <url value="https://ig.santeon.nl/sim-on-fhir/StructureDefinition/episodeOfCare-san"/>
-  <version value="0.1.0-snapshot-a762a49"/>
+  <version value="0.1.0-snapshot-ebc5df9"/>
   <name value="EpisodeOfCareSan"/>
   <title value="EpisodeOfCare (SAN)"/>
   <status value="draft"/>
-  <date value="2026-12-09T10:22:14+00:00"/>
+  <date value="2026-12-10T13:57:33+00:00"/>
   <publisher value="Santeon"/>
   <contact>
     <name value="Santeon"/>
@@ -418,7 +418,7 @@
       <mapping>
         <identity value="EpisodeOfCareSanFromSIMDBC"/>
         <map value="SIMDBC.SubtrajectNummer"/>
-        <comment value="Direct: indien één EpisodeOfCare één DBC-subtraject representeert; samengestelde identifier (system|value), waardedeel gehasht volgens de ETL-specificatie."/>
+        <comment value="Als één EpisodeOfCare één DBC-subtraject representeert, is de SIM-CSV-kolom SubtrajectNr de bron voor Identifier.value. De hashing en de samenstelling van de sleutel worden gevalideerd tegen de ETL-specificatie."/>
       </mapping>
       <mapping>
         <identity value="workflow"/>
@@ -466,7 +466,7 @@
       <mapping>
         <identity value="EpisodeOfCareSanFromSIMDBC"/>
         <map value="SIMDBC.Geldig"/>
-        <comment value="Afleiding: Geldig = false -&gt; entered-in-error; Geldig = true zonder SluitingsDatum -&gt; active; Geldig = true met SluitingsDatum -&gt; finished."/>
+        <comment value="Afleiding nog te valideren: Geldig beschrijft de administratieve geldigheid van het DBC-subtraject. Vaststellen of Geldig en SluitingsDatum samen voldoende informatie geven om de status van de zorgepisode te bepalen."/>
       </mapping>
       <mapping>
         <identity value="workflow"/>
@@ -704,7 +704,7 @@
       <mapping>
         <identity value="EpisodeOfCareSanFromSIMDBC"/>
         <map value="SIMDBC.ZorgType"/>
-        <comment value="Direct: mits het zorgtype de zorgepisode correct classificeert."/>
+        <comment value="Structuurconversie: de codevelden voor het zorgtype uit de SIM-CSV vormen samen een Coding binnen EpisodeOfCare.type, mits het DBC-zorgtype de zorgepisode inhoudelijk classificeert."/>
       </mapping>
       <mapping>
         <identity value="workflow"/>
@@ -967,8 +967,8 @@
       <isSummary value="true"/>
       <mapping>
         <identity value="EpisodeOfCareSanFromSIMDBC"/>
-        <map value="SIMDBC.PatientIdentificatienummer"/>
-        <comment value="Structuurconversie: Patient-reference op basis van identificatienummer."/>
+        <map value="SIMDBC.Patient"/>
+        <comment value="Structuurconversie: het patiëntidentificatienummer uit de SIM-CSV-kolom Identificatienummer wordt gebruikt voor de verwijzing naar de patiënt op wie de DBC betrekking heeft."/>
       </mapping>
       <mapping>
         <identity value="workflow"/>
@@ -1148,7 +1148,7 @@
       <mapping>
         <identity value="EpisodeOfCareSanFromSIMDBC"/>
         <map value="SIMDBC.OpeningsDatum"/>
-        <comment value="Structuurconversie: SIM OpeningsDatum en SluitingsDatum vormen samen de FHIR Period; OpeningsDatum vult period.start; SIM date naar FHIR dateTime met behoud van datumprecisie (geen tijdstip toevoegen); alleen indien de DBC-openingsdatum overeenkomt met de start van de zorgepisode."/>
+        <comment value="Structuurconversie: als de DBC-openingsdatum het begin van de zorgepisode aangeeft, wordt OpeningsDatum (date) vastgelegd in period.start (dateTime) met behoud van datumprecisie."/>
       </mapping>
       <mapping>
         <identity value="v2"/>
@@ -1189,7 +1189,7 @@
       <mapping>
         <identity value="EpisodeOfCareSanFromSIMDBC"/>
         <map value="SIMDBC.SluitingsDatum"/>
-        <comment value="Structuurconversie: SIM OpeningsDatum en SluitingsDatum vormen samen de FHIR Period; SluitingsDatum vult period.end; SIM date naar FHIR dateTime met behoud van datumprecisie (geen tijdstip toevoegen); alleen indien de DBC-sluitingsdatum overeenkomt met het einde van de zorgepisode."/>
+        <comment value="Structuurconversie: als de DBC-sluitingsdatum het einde van de zorgepisode aangeeft, wordt SluitingsDatum (date) vastgelegd in period.end (dateTime) met behoud van datumprecisie."/>
       </mapping>
       <mapping>
         <identity value="v2"/>
@@ -1329,7 +1329,7 @@
       <mapping>
         <identity value="EpisodeOfCareSanFromSIMDBC"/>
         <map value="SIMDBC.SubtrajectNummer"/>
-        <comment value="Direct: indien één EpisodeOfCare één DBC-subtraject representeert; samengestelde identifier (system|value), waardedeel gehasht volgens de ETL-specificatie."/>
+        <comment value="Als één EpisodeOfCare één DBC-subtraject representeert, is de SIM-CSV-kolom SubtrajectNr de bron voor Identifier.value. De hashing en de samenstelling van de sleutel worden gevalideerd tegen de ETL-specificatie."/>
       </mapping>
     </element>
     <element id="EpisodeOfCare.status">
@@ -1337,7 +1337,7 @@
       <mapping>
         <identity value="EpisodeOfCareSanFromSIMDBC"/>
         <map value="SIMDBC.Geldig"/>
-        <comment value="Afleiding: Geldig = false -&gt; entered-in-error; Geldig = true zonder SluitingsDatum -&gt; active; Geldig = true met SluitingsDatum -&gt; finished."/>
+        <comment value="Afleiding nog te valideren: Geldig beschrijft de administratieve geldigheid van het DBC-subtraject. Vaststellen of Geldig en SluitingsDatum samen voldoende informatie geven om de status van de zorgepisode te bepalen."/>
       </mapping>
     </element>
     <element id="EpisodeOfCare.type">
@@ -1345,15 +1345,15 @@
       <mapping>
         <identity value="EpisodeOfCareSanFromSIMDBC"/>
         <map value="SIMDBC.ZorgType"/>
-        <comment value="Direct: mits het zorgtype de zorgepisode correct classificeert."/>
+        <comment value="Structuurconversie: de codevelden voor het zorgtype uit de SIM-CSV vormen samen een Coding binnen EpisodeOfCare.type, mits het DBC-zorgtype de zorgepisode inhoudelijk classificeert."/>
       </mapping>
     </element>
     <element id="EpisodeOfCare.patient">
       <path value="EpisodeOfCare.patient"/>
       <mapping>
         <identity value="EpisodeOfCareSanFromSIMDBC"/>
-        <map value="SIMDBC.PatientIdentificatienummer"/>
-        <comment value="Structuurconversie: Patient-reference op basis van identificatienummer."/>
+        <map value="SIMDBC.Patient"/>
+        <comment value="Structuurconversie: het patiëntidentificatienummer uit de SIM-CSV-kolom Identificatienummer wordt gebruikt voor de verwijzing naar de patiënt op wie de DBC betrekking heeft."/>
       </mapping>
     </element>
     <element id="EpisodeOfCare.period.start">
@@ -1361,7 +1361,7 @@
       <mapping>
         <identity value="EpisodeOfCareSanFromSIMDBC"/>
         <map value="SIMDBC.OpeningsDatum"/>
-        <comment value="Structuurconversie: SIM OpeningsDatum en SluitingsDatum vormen samen de FHIR Period; OpeningsDatum vult period.start; SIM date naar FHIR dateTime met behoud van datumprecisie (geen tijdstip toevoegen); alleen indien de DBC-openingsdatum overeenkomt met de start van de zorgepisode."/>
+        <comment value="Structuurconversie: als de DBC-openingsdatum het begin van de zorgepisode aangeeft, wordt OpeningsDatum (date) vastgelegd in period.start (dateTime) met behoud van datumprecisie."/>
       </mapping>
     </element>
     <element id="EpisodeOfCare.period.end">
@@ -1369,7 +1369,7 @@
       <mapping>
         <identity value="EpisodeOfCareSanFromSIMDBC"/>
         <map value="SIMDBC.SluitingsDatum"/>
-        <comment value="Structuurconversie: SIM OpeningsDatum en SluitingsDatum vormen samen de FHIR Period; SluitingsDatum vult period.end; SIM date naar FHIR dateTime met behoud van datumprecisie (geen tijdstip toevoegen); alleen indien de DBC-sluitingsdatum overeenkomt met het einde van de zorgepisode."/>
+        <comment value="Structuurconversie: als de DBC-sluitingsdatum het einde van de zorgepisode aangeeft, wordt SluitingsDatum (date) vastgelegd in period.end (dateTime) met behoud van datumprecisie."/>
       </mapping>
     </element>
   </differential>

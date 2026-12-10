@@ -1,10 +1,10 @@
-# Patiënt (model) - SIM on FHIR v0.1.0-snapshot-a762a49
+# Patiënt (model) - SIM on FHIR v0.1.0-snapshot-ebc5df9
 
 ## Logical Model: Patiënt (model) 
 
 **Usages:**
 
-* This Logical Model is not used by any profiles in this Specification
+* Refer to this Logical Model: [Algemene meting (model)](StructureDefinition-SIMAlgemeneMeting.md), [Zorgplan (model)](StructureDefinition-SIMCarePlan.md), [Contact (model)](StructureDefinition-SIMContact.md), [DBC/Zorgtraject (model)](StructureDefinition-SIMDBC.md)... Show 4 more, [Fasering (model)](StructureDefinition-SIMFasering.md), [Medicatieafspraak (model)](StructureDefinition-SIMMedicatieAfspraak.md), [Verrichting (model)](StructureDefinition-SIMVerrichting.md) and [Vragenlijstantwoord (model)](StructureDefinition-SIMVragenlijstAntwoord.md)
 
 You can also check for [usages in the FHIR IG Statistics](https://packages2.fhir.org/xig/resource/santeon.sim-on-fhir|current/StructureDefinition/StructureDefinition-SIMPatient.json)
 
@@ -24,12 +24,16 @@ Other representations of profile: [CSV](../StructureDefinition-SIMPatient.csv), 
 {
   "resourceType" : "StructureDefinition",
   "id" : "SIMPatient",
+  "extension" : [{
+    "url" : "http://hl7.org/fhir/StructureDefinition/structuredefinition-type-characteristics",
+    "valueCode" : "can-be-target"
+  }],
   "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/SIMPatient",
-  "version" : "0.1.0-snapshot-a762a49",
+  "version" : "0.1.0-snapshot-ebc5df9",
   "name" : "SIMPatient",
   "title" : "Patiënt (model)",
   "status" : "draft",
-  "date" : "2026-12-09T10:22:14+00:00",
+  "date" : "2026-12-10T13:57:33+00:00",
   "publisher" : "Santeon",
   "contact" : [{
     "name" : "Santeon",
@@ -63,7 +67,7 @@ Other representations of profile: [CSV](../StructureDefinition-SIMPatient.csv), 
     "identity" : "SIMPatientToFHIR",
     "uri" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/patient-san",
     "name" : "FHIR-mapping naar PatientSan",
-    "comment" : "Mapping van SIMPatient-elementen naar het Santeon FHIR-profiel PatientSan, inclusief harmonisatie met FHIR-standaarden en toelichting op benodigde conversies."
+    "comment" : "Mapping van SIMPatient-elementen naar het Santeon FHIR-profiel PatientSan, inclusief harmonisatie met FHIR-standaarden en toelichting op benodigde conversies van gegevens uit SIM-CSV."
   }],
   "kind" : "logical",
   "abstract" : false,
@@ -88,10 +92,6 @@ Other representations of profile: [CSV](../StructureDefinition-SIMPatient.csv), 
         "code" : "Identifier"
       }],
       "mapping" : [{
-        "identity" : "SIMPatientFromSIMCSV",
-        "map" : "Patient;Identificatienummer"
-      },
-      {
         "identity" : "SIMPatientToGBB",
         "map" : "Patient.patientIdentificationNumber",
         "comment" : "Equivalent"
@@ -99,14 +99,22 @@ Other representations of profile: [CSV](../StructureDefinition-SIMPatient.csv), 
       {
         "identity" : "SIMPatientToFHIR",
         "map" : "Patient.identifier",
-        "comment" : "Direct: system en value worden behouden conform de afgesproken identificatiesystematiek."
+        "comment" : "Afleiding: de waarde uit de SIM-CSV-kolom Identificatienummer wordt na hashing vastgelegd in Identifier.value."
+      }]
+    },
+    {
+      "id" : "SIMPatient.Identificatienummer.value",
+      "path" : "SIMPatient.Identificatienummer.value",
+      "mapping" : [{
+        "identity" : "SIMPatientFromSIMCSV",
+        "map" : "Patient;Identificatienummer"
       }]
     },
     {
       "id" : "SIMPatient.Geslacht",
       "path" : "SIMPatient.Geslacht",
-      "short" : "Administratief geslacht van de patiënt",
-      "definition" : "Administratief geslacht van de patiënt",
+      "short" : "Geslacht van de patiënt",
+      "definition" : "Geslacht van de patiënt",
       "min" : 0,
       "max" : "1",
       "type" : [{
@@ -115,12 +123,12 @@ Other representations of profile: [CSV](../StructureDefinition-SIMPatient.csv), 
       "mapping" : [{
         "identity" : "SIMPatientToGBB",
         "map" : "Patient.gender",
-        "comment" : "🟡 Verschil in terminologiebinding: SIM gebruikt GeslachtCodelijst ZIB 2020; GBB gebruikt FHIR AdministrativeGender."
+        "comment" : "Equivalent"
       },
       {
         "identity" : "SIMPatientToFHIR",
         "map" : "Patient.gender",
-        "comment" : "Terminologieconversie: SIM gebruikt nog GeslachtCodelijst ZIB 2020, FHIR gebruikt AdministrativeGender. Er bestaat een Nictiz-ConceptMap GeslachtCodelijst-to-AdministrativeGender (http://nictiz.nl/fhir/ConceptMap/GeslachtCodelijst-to-AdministrativeGender, zib2020, draft) indien nodig: M naar male, F naar female, UN naar other (narrower), UNK naar unknown; toepassing van deze ConceptMap in de ETL nog te bevestigen."
+        "comment" : "Terminologieconversie: SIM-CSV gebruikt nog GeslachtCodelijst ZIB 2020, FHIR gebruikt AdministrativeGender. Er bestaat een Nictiz-ConceptMap GeslachtCodelijst-to-AdministrativeGender (http://nictiz.nl/fhir/ConceptMap/GeslachtCodelijst-to-AdministrativeGender, zib2020, draft) indien nodig: M naar male, F naar female, UN naar other (narrower), UNK naar unknown; toepassing van deze ConceptMap in de ETL nog te bevestigen."
       }]
     },
     {
@@ -165,12 +173,12 @@ Other representations of profile: [CSV](../StructureDefinition-SIMPatient.csv), 
       {
         "identity" : "SIMPatientToGBB",
         "map" : "Patient.dateOfBirth",
-        "comment" : "Semantisch compatibel op dagniveau: SIM gebruikt date; GBB gebruikt dateTime."
+        "comment" : "Equivalent"
       },
       {
         "identity" : "SIMPatientToFHIR",
         "map" : "Patient.birthDate",
-        "comment" : "Direct: SIM date wordt overgenomen als FHIR date."
+        "comment" : "Direct: SIM-CSV date wordt overgenomen als FHIR date."
       }]
     },
     {
@@ -181,7 +189,7 @@ Other representations of profile: [CSV](../StructureDefinition-SIMPatient.csv), 
       "min" : 0,
       "max" : "1",
       "type" : [{
-        "code" : "date"
+        "code" : "dateTime"
       }],
       "mapping" : [{
         "identity" : "SIMPatientFromSIMCSV",
@@ -190,12 +198,12 @@ Other representations of profile: [CSV](../StructureDefinition-SIMPatient.csv), 
       {
         "identity" : "SIMPatientToGBB",
         "map" : "Patient.deceased[x]",
-        "comment" : "🟡 Verschil in representatie: SIM registreert uitsluitend de overlijdensdatum als date; GBB ondersteunt zowel dateTime als boolean."
+        "comment" : "🟡 SIMPatient legt de overlijdensdatum vast, eventueel met tijdstip. De GBB ondersteunt daarnaast een booleaanse overlijdensstatus."
       },
       {
         "identity" : "SIMPatientToFHIR",
         "map" : "Patient.deceasedDateTime",
-        "comment" : "Datatypeconversie: SIM date naar FHIR dateTime met dagprecisie; deceasedBoolean wordt vanuit dit SIM-element niet gevuld."
+        "comment" : "Datatypeconversie: SIM-CSV levert een date, FHIR gebruikt dateTime de dagprecisie blijft behouden; SIM-CSV bevat geen deceasedBoolean FHIR-profiel wel"
       }]
     }]
   }

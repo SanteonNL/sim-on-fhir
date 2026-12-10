@@ -15,11 +15,11 @@
 <tr><td colspan="5" class="hierarchy"><br/><a href="https://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#table-views" title="Legend for this format"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABmJLR0QA/wD/AP+gvaeTAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH3goXBCwdPqAP0wAAAldJREFUOMuNk0tIlFEYhp9z/vE2jHkhxXA0zJCMitrUQlq4lnSltEqCFhFG2MJFhIvIFpkEWaTQqjaWZRkp0g26URZkTpbaaOJkDqk10szoODP//7XIMUe0elcfnPd9zsfLOYplGrpRwZaqTtw3K7PtGem7Q6FoidbGgqHVy/HRb669R+56zx7eRV1L31JGxYbBtjKK93cxeqfyQHbehkZbUkK20goELEuIzEd+dHS+qz/Y8PTSif0FnGkbiwcAjHaU1+QWOptFiyCLp/LnKptpqIuXHx6rbR26kJcBX3yLgBfnd7CxwJmflpP2wUg0HIAoUUpZBmKzELGWcN8nAr6Gpu7tLU/CkwAaoKTWRSQyt89Q8w6J+oVQkKnBoblH7V0PPvUOvDYXfopE/SJmALsxnVm6LbkotrUtNowMeIrVrBcBpaMmdS0j9df7abpSuy7HWehwJdt1lhVwi/J58U5beXGAF6c3UXLycw1wdFklArBn87xdh0ZsZtArghBdAA3+OEDVubG4UEzP6x1FOWneHh2VDAHBAt80IbdXDcesNoCvs3E5AFyNSU5nbrDPZpcUEQQTFZiEVx+51fxMhhyJEAgvlriadIJZZksRuwBYMOPBbO3hePVVqgEJhFeUuFLhIPkRP6BQLIBrmMenujm/3g4zc398awIe90Zb5A1vREALqneMcYgP/xVQWlG+Ncu5vgwwlaUNx+3799rfe96u9K0JSDXcOzOTJg4B6IgmXfsygc7/Bvg9g9E58/cDVmGIBOP/zT8Bz1zqWqpbXIsd0O9hajXfL6u4BaOS6SeWAAAAAElFTkSuQmCC" alt="doco" style="background-color: inherit"/> Documentation for this format</a></td></tr></table></div>
   </text>
   <url value="https://ig.santeon.nl/sim-on-fhir/StructureDefinition/carePlan-san"/>
-  <version value="0.1.0-snapshot-a762a49"/>
+  <version value="0.1.0-snapshot-ebc5df9"/>
   <name value="CarePlanSan"/>
   <title value="CarePlan (SAN)"/>
   <status value="draft"/>
-  <date value="2026-12-09T10:22:14+00:00"/>
+  <date value="2026-12-10T13:57:33+00:00"/>
   <publisher value="Santeon"/>
   <contact>
     <name value="Santeon"/>
@@ -425,7 +425,7 @@
       <mapping>
         <identity value="CarePlanSanFromSIMCarePlan"/>
         <map value="SIMCarePlan.CarePlanID"/>
-        <comment value="Direct: samengestelde identifier (system|value); het waardedeel wordt gehasht volgens de ETL-specificatie."/>
+        <comment value="Afleiding: de waarde uit de SIM-CSV-kolom CarePlanIdentifier wordt na hashing vastgelegd in Identifier.value."/>
       </mapping>
       <mapping>
         <identity value="workflow"/>
@@ -655,7 +655,7 @@
       <mapping>
         <identity value="CarePlanSanFromSIMCarePlan"/>
         <map value="SIMCarePlan.Status"/>
-        <comment value="Direct: SIM code wordt ongewijzigd overgenomen als FHIR code. De in de IBD-indicatoren gebruikte code active komt voor in FHIR request-status; aansluiting van overige SIM-statuscodes nog te beoordelen."/>
+        <comment value="Direct: de voor IBD gebruikte code active uit de SIM-CSV-kolom CarePlanStatus wordt ongewijzigd overgenomen in CarePlan.status. Voor de overige broncodes moet de aansluiting op de FHIR-waardelijst request-status nog worden beoordeeld."/>
       </mapping>
       <mapping>
         <identity value="workflow"/>
@@ -751,7 +751,7 @@
       <mapping>
         <identity value="CarePlanSanFromSIMCarePlan"/>
         <map value="SIMCarePlan.Categorie"/>
-        <comment value="Direct: SIM CodeableConcept wordt overgenomen als FHIR CodeableConcept."/>
+        <comment value="Structuurconversie: de SIM-CSV-kolommen CarePlanCategoryCodingSystem, CarePlanCategoryCodingCode en CarePlanCategoryCodingDisplay vormen samen een Coding binnen CarePlan.category."/>
       </mapping>
       <mapping>
         <identity value="w5"/>
@@ -842,8 +842,8 @@
       <isSummary value="true"/>
       <mapping>
         <identity value="CarePlanSanFromSIMCarePlan"/>
-        <map value="SIMCarePlan.PatientIdentificatienummer"/>
-        <comment value="Structuurconversie: Patient-reference op basis van identificatienummer."/>
+        <map value="SIMCarePlan.Patient"/>
+        <comment value="Structuurconversie: het patiëntidentificatienummer uit de SIM-CSV-kolom Identificatienummer wordt gebruikt voor de verwijzing naar de patiënt op wie het zorgplan betrekking heeft."/>
       </mapping>
       <mapping>
         <identity value="workflow"/>
@@ -1055,7 +1055,7 @@
       <mapping>
         <identity value="CarePlanSanFromSIMCarePlan"/>
         <map value="SIMCarePlan.StartDatumTijd"/>
-        <comment value="Structuurconversie: SIM StartDatumTijd en EindDatumTijd vormen samen de FHIR Period."/>
+        <comment value="Structuurconversie: StartDatumTijd wordt vastgelegd als het begin van de zorgplanperiode in CarePlan.period.start."/>
       </mapping>
       <mapping>
         <identity value="v2"/>
@@ -1096,7 +1096,7 @@
       <mapping>
         <identity value="CarePlanSanFromSIMCarePlan"/>
         <map value="SIMCarePlan.EindDatumTijd"/>
-        <comment value="Structuurconversie: SIM StartDatumTijd en EindDatumTijd vormen samen de FHIR Period."/>
+        <comment value="Structuurconversie: EindDatumTijd wordt vastgelegd als het einde van de zorgplanperiode in CarePlan.period.end."/>
       </mapping>
       <mapping>
         <identity value="v2"/>
@@ -2528,7 +2528,7 @@
       <mapping>
         <identity value="CarePlanSanFromSIMCarePlan"/>
         <map value="SIMCarePlan.CarePlanID"/>
-        <comment value="Direct: samengestelde identifier (system|value); het waardedeel wordt gehasht volgens de ETL-specificatie."/>
+        <comment value="Afleiding: de waarde uit de SIM-CSV-kolom CarePlanIdentifier wordt na hashing vastgelegd in Identifier.value."/>
       </mapping>
     </element>
     <element id="CarePlan.status">
@@ -2536,7 +2536,7 @@
       <mapping>
         <identity value="CarePlanSanFromSIMCarePlan"/>
         <map value="SIMCarePlan.Status"/>
-        <comment value="Direct: SIM code wordt ongewijzigd overgenomen als FHIR code. De in de IBD-indicatoren gebruikte code active komt voor in FHIR request-status; aansluiting van overige SIM-statuscodes nog te beoordelen."/>
+        <comment value="Direct: de voor IBD gebruikte code active uit de SIM-CSV-kolom CarePlanStatus wordt ongewijzigd overgenomen in CarePlan.status. Voor de overige broncodes moet de aansluiting op de FHIR-waardelijst request-status nog worden beoordeeld."/>
       </mapping>
     </element>
     <element id="CarePlan.category">
@@ -2544,15 +2544,15 @@
       <mapping>
         <identity value="CarePlanSanFromSIMCarePlan"/>
         <map value="SIMCarePlan.Categorie"/>
-        <comment value="Direct: SIM CodeableConcept wordt overgenomen als FHIR CodeableConcept."/>
+        <comment value="Structuurconversie: de SIM-CSV-kolommen CarePlanCategoryCodingSystem, CarePlanCategoryCodingCode en CarePlanCategoryCodingDisplay vormen samen een Coding binnen CarePlan.category."/>
       </mapping>
     </element>
     <element id="CarePlan.subject">
       <path value="CarePlan.subject"/>
       <mapping>
         <identity value="CarePlanSanFromSIMCarePlan"/>
-        <map value="SIMCarePlan.PatientIdentificatienummer"/>
-        <comment value="Structuurconversie: Patient-reference op basis van identificatienummer."/>
+        <map value="SIMCarePlan.Patient"/>
+        <comment value="Structuurconversie: het patiëntidentificatienummer uit de SIM-CSV-kolom Identificatienummer wordt gebruikt voor de verwijzing naar de patiënt op wie het zorgplan betrekking heeft."/>
       </mapping>
     </element>
     <element id="CarePlan.period.start">
@@ -2560,7 +2560,7 @@
       <mapping>
         <identity value="CarePlanSanFromSIMCarePlan"/>
         <map value="SIMCarePlan.StartDatumTijd"/>
-        <comment value="Structuurconversie: SIM StartDatumTijd en EindDatumTijd vormen samen de FHIR Period."/>
+        <comment value="Structuurconversie: StartDatumTijd wordt vastgelegd als het begin van de zorgplanperiode in CarePlan.period.start."/>
       </mapping>
     </element>
     <element id="CarePlan.period.end">
@@ -2568,7 +2568,7 @@
       <mapping>
         <identity value="CarePlanSanFromSIMCarePlan"/>
         <map value="SIMCarePlan.EindDatumTijd"/>
-        <comment value="Structuurconversie: SIM StartDatumTijd en EindDatumTijd vormen samen de FHIR Period."/>
+        <comment value="Structuurconversie: EindDatumTijd wordt vastgelegd als het einde van de zorgplanperiode in CarePlan.period.end."/>
       </mapping>
     </element>
   </differential>

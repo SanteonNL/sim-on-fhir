@@ -1,4 +1,4 @@
-# EpisodeOfCare (SAN) - SIM on FHIR v0.1.0-snapshot-a762a49
+# EpisodeOfCare (SAN) - SIM on FHIR v0.1.0-snapshot-ebc5df9
 
 ## Resource Profile: EpisodeOfCare (SAN) 
 
@@ -25,11 +25,11 @@ Other representations of profile: [CSV](../StructureDefinition-episodeOfCare-san
   "resourceType" : "StructureDefinition",
   "id" : "episodeOfCare-san",
   "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/episodeOfCare-san",
-  "version" : "0.1.0-snapshot-a762a49",
+  "version" : "0.1.0-snapshot-ebc5df9",
   "name" : "EpisodeOfCareSan",
   "title" : "EpisodeOfCare (SAN)",
   "status" : "draft",
-  "date" : "2026-12-09T10:22:14+00:00",
+  "date" : "2026-12-10T13:57:33+00:00",
   "publisher" : "Santeon",
   "contact" : [{
     "name" : "Santeon",
@@ -84,7 +84,7 @@ Other representations of profile: [CSV](../StructureDefinition-episodeOfCare-san
       "mapping" : [{
         "identity" : "EpisodeOfCareSanFromSIMDBC",
         "map" : "SIMDBC.SubtrajectNummer",
-        "comment" : "Direct: indien één EpisodeOfCare één DBC-subtraject representeert; samengestelde identifier (system|value), waardedeel gehasht volgens de ETL-specificatie."
+        "comment" : "Als één EpisodeOfCare één DBC-subtraject representeert, is de SIM-CSV-kolom SubtrajectNr de bron voor Identifier.value. De hashing en de samenstelling van de sleutel worden gevalideerd tegen de ETL-specificatie."
       }]
     },
     {
@@ -93,7 +93,7 @@ Other representations of profile: [CSV](../StructureDefinition-episodeOfCare-san
       "mapping" : [{
         "identity" : "EpisodeOfCareSanFromSIMDBC",
         "map" : "SIMDBC.Geldig",
-        "comment" : "Afleiding: Geldig = false -> entered-in-error; Geldig = true zonder SluitingsDatum -> active; Geldig = true met SluitingsDatum -> finished."
+        "comment" : "Afleiding nog te valideren: Geldig beschrijft de administratieve geldigheid van het DBC-subtraject. Vaststellen of Geldig en SluitingsDatum samen voldoende informatie geven om de status van de zorgepisode te bepalen."
       }]
     },
     {
@@ -102,7 +102,7 @@ Other representations of profile: [CSV](../StructureDefinition-episodeOfCare-san
       "mapping" : [{
         "identity" : "EpisodeOfCareSanFromSIMDBC",
         "map" : "SIMDBC.ZorgType",
-        "comment" : "Direct: mits het zorgtype de zorgepisode correct classificeert."
+        "comment" : "Structuurconversie: de codevelden voor het zorgtype uit de SIM-CSV vormen samen een Coding binnen EpisodeOfCare.type, mits het DBC-zorgtype de zorgepisode inhoudelijk classificeert."
       }]
     },
     {
@@ -110,8 +110,8 @@ Other representations of profile: [CSV](../StructureDefinition-episodeOfCare-san
       "path" : "EpisodeOfCare.patient",
       "mapping" : [{
         "identity" : "EpisodeOfCareSanFromSIMDBC",
-        "map" : "SIMDBC.PatientIdentificatienummer",
-        "comment" : "Structuurconversie: Patient-reference op basis van identificatienummer."
+        "map" : "SIMDBC.Patient",
+        "comment" : "Structuurconversie: het patiëntidentificatienummer uit de SIM-CSV-kolom Identificatienummer wordt gebruikt voor de verwijzing naar de patiënt op wie de DBC betrekking heeft."
       }]
     },
     {
@@ -120,7 +120,7 @@ Other representations of profile: [CSV](../StructureDefinition-episodeOfCare-san
       "mapping" : [{
         "identity" : "EpisodeOfCareSanFromSIMDBC",
         "map" : "SIMDBC.OpeningsDatum",
-        "comment" : "Structuurconversie: SIM OpeningsDatum en SluitingsDatum vormen samen de FHIR Period; OpeningsDatum vult period.start; SIM date naar FHIR dateTime met behoud van datumprecisie (geen tijdstip toevoegen); alleen indien de DBC-openingsdatum overeenkomt met de start van de zorgepisode."
+        "comment" : "Structuurconversie: als de DBC-openingsdatum het begin van de zorgepisode aangeeft, wordt OpeningsDatum (date) vastgelegd in period.start (dateTime) met behoud van datumprecisie."
       }]
     },
     {
@@ -129,7 +129,7 @@ Other representations of profile: [CSV](../StructureDefinition-episodeOfCare-san
       "mapping" : [{
         "identity" : "EpisodeOfCareSanFromSIMDBC",
         "map" : "SIMDBC.SluitingsDatum",
-        "comment" : "Structuurconversie: SIM OpeningsDatum en SluitingsDatum vormen samen de FHIR Period; SluitingsDatum vult period.end; SIM date naar FHIR dateTime met behoud van datumprecisie (geen tijdstip toevoegen); alleen indien de DBC-sluitingsdatum overeenkomt met het einde van de zorgepisode."
+        "comment" : "Structuurconversie: als de DBC-sluitingsdatum het einde van de zorgepisode aangeeft, wordt SluitingsDatum (date) vastgelegd in period.end (dateTime) met behoud van datumprecisie."
       }]
     }]
   }

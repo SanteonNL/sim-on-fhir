@@ -8,7 +8,7 @@
 <html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en" dir="ltr">
   <head>
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
-    <title>Patient (sb-cva) - SIM on FHIR v0.1.0-snapshot-a762a49</title>
+    <title>Patient (sb-cva) - SIM on FHIR v0.1.0-snapshot-ebc5df9</title>
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="author" content="http://hl7.org/fhir"/>
@@ -27,6 +27,7 @@
   	<!-- Placeholder for child template CSS declarations -->
 
     <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+    <script type="text/javascript" src="fhir-publisher-scripts.js"> </script>
     <script type="text/javascript" src="assets/js/direction-management.js"> </script>
 
     <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
@@ -42,7 +43,7 @@
     <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
     <link rel="shortcut icon" href="assets/ico/favicon.png"/>
   </head>
-  <body onload="document.body.style.opacity='1'">
+  <body>
 
 	  <script type="text/javascript" src="assets/js/prism.js"></script>
 	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
@@ -59,7 +60,7 @@
         <div id="ig-status" data-fhir="generated">
           <p><span style="font-size:12pt;font-weight:bold">SIM on FHIR</span>
             <br/>
-            <span style="display:inline-block;">0.1.0-snapshot-a762a49 - ci-build
+            <span style="display:inline-block;">0.1.0-snapshot-ebc5df9 - ci-build
 
 
 
@@ -157,7 +158,7 @@
 
 <!-- layouts\layout-profile-mappings -->
 <div style="counter-reset: section 5" class="col-12">
-  <!--ReleaseHeader--><p id="publish-box">SIM on FHIR - Local Development build (v0.1.0-snapshot-a762a49) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://ig.santeon.nl/sim-on-fhir/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
+  <!--ReleaseHeader--><p id="publish-box">SIM on FHIR - Local Development build (v0.1.0-snapshot-ebc5df9) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://ig.santeon.nl/sim-on-fhir/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
   
 
 
@@ -234,7 +235,7 @@
           
 
             as of 
-2026-12-09
+2026-12-10
 
           
         
@@ -666,7 +667,7 @@ Modifier extensions SHALL NOT change the meaning of any elements on Resource or 
 <div></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-bi" class="xhtRowBorder0 xhtRowOdd" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck13.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img data-fhir-action="ht-row" src="tbl_vjoin-open.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_slice.png" alt="" style="background-color: #F7F7F7; background-color: inherit" title="Slice Definition" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">Patient / </span><a href="StructureDefinition-sb-cva-patient-definitions.html#Patient.identifier" title="The patient’s identification number. In Dutch transfer situations, use of the social security number (BSN) must comply with the Use of Social Security Numbers in Healthcare Act (Wbsn-z). In other situations, other number systems can be used, such as internal hospital patient numbers, foreign identification numbers and passport numbers." class="xhtPieceItalic">Slices for identifier</a><a name="i-Patient.identifier"> </a></td>
 <td style="" data-col="map-PatientSanFromSIMPatient" class="hierarchy xhtCellBorder0 xhtCellLeftLine"><span class="xhtPieceItalic"></span>
-<div><a href="StructureDefinition-SIMPatient.html#SIMPatient.Identificatienummer" title="SIMPatient.Identificatienummer">SIMPatient.Identificatienummer</a><br/><span style="background-color: #fffde7"><i>Direct: system en value worden behouden conform de afgesproken identificatiesystematiek.</i></span></div></td>
+<div><a href="StructureDefinition-SIMPatient.html#SIMPatient.Identificatienummer" title="SIMPatient.Identificatienummer">SIMPatient.Identificatienummer</a><br/><span style="background-color: #fffde7"><i>Afleiding: de waarde uit de SIM-CSV-kolom Identificatienummer wordt na hashing vastgelegd in Identifier.value.</i></span></div></td>
 <td style="" data-col="map-PatientSanToNlCore" class="hierarchy xhtCellBorder0 xhtCellLeftLine"><span class="xhtPieceItalic"></span>
 <div>Patient.identifier<br/><span style="background-color: #fffde7"><i>Equivalent</i></span></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-bia" class="xhtRowBorder0 xhtRowEven" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck124.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vline.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin_end_slicer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_slice_item.png" alt="" style="background-color: white; background-color: inherit" title="Slice Item" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">Patient / Slices for identifier / </span><a href="StructureDefinition-sb-cva-patient-definitions.html#Patient.identifier:bsn" title="Slice bsn: An identifier for this patient.">:bsn</a><a name="i-Patient.identifier:bsn"> </a></td>
@@ -696,12 +697,12 @@ Deceased patients may also be marked as inactive for the same reasons, but may b
 <div></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-bm" class="xhtRowBorder0 xhtRowEven" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck10.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_primitive.png" alt="" style="background-color: white; background-color: inherit" title="Primitive Data Type" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">Patient / </span><a href="StructureDefinition-sb-cva-patient-definitions.html#Patient.gender" title="Patient’s administrative gender.">gender</a><a name="i-Patient.gender"> </a></td>
 <td style="" data-col="map-PatientSanFromSIMPatient" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
-<div><a href="StructureDefinition-SIMPatient.html#SIMPatient.Geslacht" title="SIMPatient.Geslacht">SIMPatient.Geslacht</a><br/><span style="background-color: #fffde7"><i>Terminologieconversie: SIM gebruikt nog GeslachtCodelijst ZIB 2020, FHIR gebruikt AdministrativeGender. Er bestaat een Nictiz-ConceptMap GeslachtCodelijst-to-AdministrativeGender (http://nictiz.nl/fhir/ConceptMap/GeslachtCodelijst-to-AdministrativeGender, zib2020, draft) indien nodig: M naar male, F naar female, UN naar other (narrower), UNK naar unknown; toepassing van deze ConceptMap in de ETL nog te bevestigen.</i></span></div></td>
+<div><a href="StructureDefinition-SIMPatient.html#SIMPatient.Geslacht" title="SIMPatient.Geslacht">SIMPatient.Geslacht</a><br/><span style="background-color: #fffde7"><i>Terminologieconversie: SIM-CSV gebruikt nog GeslachtCodelijst ZIB 2020, FHIR gebruikt AdministrativeGender. Er bestaat een Nictiz-ConceptMap GeslachtCodelijst-to-AdministrativeGender (http://nictiz.nl/fhir/ConceptMap/GeslachtCodelijst-to-AdministrativeGender, zib2020, draft) indien nodig: M naar male, F naar female, UN naar other (narrower), UNK naar unknown; toepassing van deze ConceptMap in de ETL nog te bevestigen.</i></span></div></td>
 <td style="" data-col="map-PatientSanToNlCore" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
 <div>Patient.gender<br/><span style="background-color: #fffde7"><i>Equivalent</i></span></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-bn" class="xhtRowBorder0 xhtRowOdd" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck10.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_primitive.png" alt="" style="background-color: #F7F7F7; background-color: inherit" title="Primitive Data Type" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">Patient / </span><a href="StructureDefinition-sb-cva-patient-definitions.html#Patient.birthDate" title="Patient’s date of birth. The date of birth is mandatory for a patient. A vague date (such as only the year) is permitted.">birthDate</a><a name="i-Patient.birthDate"> </a></td>
 <td style="" data-col="map-PatientSanFromSIMPatient" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
-<div><a href="StructureDefinition-SIMPatient.html#SIMPatient.Geboortedatum" title="SIMPatient.Geboortedatum">SIMPatient.Geboortedatum</a><br/><span style="background-color: #fffde7"><i>Direct: SIM date wordt overgenomen als FHIR date.</i></span></div></td>
+<div><a href="StructureDefinition-SIMPatient.html#SIMPatient.Geboortedatum" title="SIMPatient.Geboortedatum">SIMPatient.Geboortedatum</a><br/><span style="background-color: #fffde7"><i>Direct: SIM-CSV date wordt overgenomen als FHIR date.</i></span></div></td>
 <td style="" data-col="map-PatientSanToNlCore" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
 <div>Patient.birthDate<br/><span style="background-color: #fffde7"><i>Equivalent</i></span></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-bo" class="xhtRowBorder0 xhtRowEven" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck13.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img data-fhir-action="ht-row" src="tbl_vjoin-open.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_slice.png" alt="" style="background-color: white; background-color: inherit" title="Slice Definition" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">Patient / </span><a href="StructureDefinition-sb-cva-patient-definitions.html#Patient.deceased[x]" title="Indicates if the individual is deceased or not." class="xhtPieceItalic">Slices for deceased[x]</a><a name="i-Patient.deceased_x_"> </a></td>
@@ -716,7 +717,7 @@ Deceased patients may also be marked as inactive for the same reasons, but may b
 <div></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-bob" class="xhtRowBorder0 xhtRowEven" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck124.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vline.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin_end_slicer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_slice_item.png" alt="" style="background-color: white; background-color: inherit" title="Slice Item" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">Patient / Slices for deceased[x] / </span><a href="StructureDefinition-sb-cva-patient-definitions.html#Patient.deceased[x]:deceasedDateTime" title="Slice deceasedDateTime: The date on which the patient died. A ‘vague’ date, such as only the year, is permitted.">:deceasedDateTime</a><a name="i-Patient.deceased_x_:deceasedDateTime"> </a></td>
 <td style="" data-col="map-PatientSanFromSIMPatient" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
-<div><a href="StructureDefinition-SIMPatient.html#SIMPatient.DatumOverlijden" title="SIMPatient.DatumOverlijden">SIMPatient.DatumOverlijden</a><br/><span style="background-color: #fffde7"><i>Datatypeconversie: SIM date naar FHIR dateTime met dagprecisie; deceasedBoolean wordt vanuit dit SIM-element niet gevuld.</i></span></div></td>
+<div><a href="StructureDefinition-SIMPatient.html#SIMPatient.DatumOverlijden" title="SIMPatient.DatumOverlijden">SIMPatient.DatumOverlijden</a><br/><span style="background-color: #fffde7"><i>Datatypeconversie: SIM-CSV levert een date, FHIR gebruikt dateTime de dagprecisie blijft behouden; SIM-CSV bevat geen deceasedBoolean FHIR-profiel wel</i></span></div></td>
 <td style="" data-col="map-PatientSanToNlCore" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
 <div>Patient.deceasedDateTime<br/><span style="background-color: #fffde7"><i>Equivalent</i></span></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-bp" class="xhtRowBorder0 xhtRowOdd" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck10.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_datatype.gif" alt="" style="background-color: #F7F7F7; background-color: inherit" title="Data Type" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">Patient / </span><a href="StructureDefinition-sb-cva-patient-definitions.html#Patient.address" title="Patient address separated in address parts; potentially a simple address string">address</a><a name="i-Patient.address"> </a></td>
@@ -2453,10 +2454,10 @@ Deceased patients may also be marked as inactive for the same reasons, but may b
 
 
           IG © 2025+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.santeon.nl">Santeon</a>.  
-          Package santeon.sim-on-fhir#0.1.0-snapshot-a762a49 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Package santeon.sim-on-fhir#0.1.0-snapshot-ebc5df9 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
           Generated 
-  <span title="2026-12-09 10:22:00 +0000">
-    2026-12-09
+  <span title="2026-12-10 13:57:00 +0000">
+    2026-12-10
   </span>
 
           <br/>

@@ -8,7 +8,7 @@
 <html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en" dir="ltr">
   <head>
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
-    <title>Encounter (SAN) - SIM on FHIR v0.1.0-snapshot-a762a49</title>
+    <title>Encounter (SAN) - SIM on FHIR v0.1.0-snapshot-ebc5df9</title>
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="author" content="http://hl7.org/fhir"/>
@@ -27,6 +27,7 @@
   	<!-- Placeholder for child template CSS declarations -->
 
     <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+    <script type="text/javascript" src="fhir-publisher-scripts.js"> </script>
     <script type="text/javascript" src="assets/js/direction-management.js"> </script>
 
     <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
@@ -42,7 +43,7 @@
     <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
     <link rel="shortcut icon" href="assets/ico/favicon.png"/>
   </head>
-  <body onload="document.body.style.opacity='1'">
+  <body>
 
 	  <script type="text/javascript" src="assets/js/prism.js"></script>
 	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
@@ -59,7 +60,7 @@
         <div id="ig-status" data-fhir="generated">
           <p><span style="font-size:12pt;font-weight:bold">SIM on FHIR</span>
             <br/>
-            <span style="display:inline-block;">0.1.0-snapshot-a762a49 - ci-build
+            <span style="display:inline-block;">0.1.0-snapshot-ebc5df9 - ci-build
 
 
 
@@ -157,7 +158,7 @@
 
 <!-- layouts\layout-profile-mappings -->
 <div style="counter-reset: section 5" class="col-12">
-  <!--ReleaseHeader--><p id="publish-box">SIM on FHIR - Local Development build (v0.1.0-snapshot-a762a49) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://ig.santeon.nl/sim-on-fhir/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
+  <!--ReleaseHeader--><p id="publish-box">SIM on FHIR - Local Development build (v0.1.0-snapshot-ebc5df9) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://ig.santeon.nl/sim-on-fhir/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
   
 
 
@@ -234,7 +235,7 @@
           
 
             as of 
-2026-12-09
+2026-12-10
 
           
         
@@ -287,7 +288,7 @@ Modifier extensions SHALL NOT change the meaning of any elements on Resource or 
 <div></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-b8." class="xhtRowBorder0 xhtRowEven" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck10.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_datatype.gif" alt="" style="background-color: white; background-color: inherit" title="Data Type" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">Encounter / </span><a href="StructureDefinition-encounter-san-definitions.html#Encounter.identifier" title="Identifier(s) by which this encounter is known.">identifier</a><a name="i-Encounter.identifier"> </a></td>
 <td style="" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
-<div><a href="StructureDefinition-SIMContact.html#SIMContact.ContactID" title="SIMContact.ContactID">SIMContact.ContactID</a><br/><span style="background-color: #fffde7"><i>Direct: samengestelde identifier (system|value); het waardedeel wordt gehasht volgens de ETL-specificatie.</i></span></div></td></tr>
+<div><a href="StructureDefinition-SIMContact.html#SIMContact.ContactID" title="SIMContact.ContactID">SIMContact.ContactID</a><br/><span style="background-color: #fffde7"><i>Afleiding: de waarde uit de SIM-CSV-kolom ContactID wordt na hashing vastgelegd in Identifier.value.</i></span></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-b9." class="xhtRowBorder0 xhtRowOdd" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck10.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_primitive.png" alt="" style="background-color: #F7F7F7; background-color: inherit" title="Primitive Data Type" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">Encounter / </span><a href="StructureDefinition-encounter-san-definitions.html#Encounter.status" title="planned | arrived | triaged | in-progress | onleave | finished | cancelled +.">status</a><a name="i-Encounter.status"> </a></td>
 <td style="" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
 <div></div></td></tr>
@@ -313,7 +314,7 @@ Modifier extensions SHALL NOT change the meaning of any elements on Resource or 
 <div></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-b11." class="xhtRowBorder0 xhtRowEven" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck10.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_datatype.gif" alt="" style="background-color: white; background-color: inherit" title="Data Type" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">Encounter / </span><a href="StructureDefinition-encounter-san-definitions.html#Encounter.class" title="Concepts representing classification of patient encounter such as ambulatory (outpatient), inpatient, emergency, home health or others due to local variations.">class</a><a name="i-Encounter.class"> </a></td>
 <td style="" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
-<div><a href="StructureDefinition-SIMContact.html#SIMContact.ContactType" title="SIMContact.ContactType">SIMContact.ContactType</a><br/><span style="background-color: #fffde7"><i>Direct: SIM Coding wordt overgenomen als FHIR Coding; aansluiting van Santeon_ContactTypeCodelijst op de FHIR-binding nog te beoordelen.</i></span></div></td></tr>
+<div><a href="StructureDefinition-SIMContact.html#SIMContact.ContactType" title="SIMContact.ContactType">SIMContact.ContactType</a><br/><span style="background-color: #fffde7"><i>Structuurconversie: de SIM-CSV-velden voor het contacttype vormen samen de Coding in Encounter.class. De aansluiting van Santeon_ContactTypeCodelijst op de extensible FHIR R4-binding aan v3.ActEncounterCode moet nog worden beoordeeld.</i></span></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-b12." class="xhtRowBorder0 xhtRowOdd" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck11.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img data-fhir-action="ht-row" src="tbl_vjoin-open.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_datatype.gif" alt="" style="background-color: #F7F7F7; background-color: inherit" title="Data Type" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">Encounter / </span><a href="StructureDefinition-encounter-san-definitions.html#Encounter.classHistory" title="The class history permits the tracking of the encounters transitions without needing to go  through the resource history.  This would be used for a case where an admission starts of as an emergency encounter, then transitions into an inpatient scenario. Doing this and not restarting a new encounter ensures that any lab/diagnostic results can more easily follow the patient and not require re-processing and not get lost or cancelled during a kind of discharge from emergency to inpatient.">classHistory</a><a name="i-Encounter.classHistory"> </a></td>
 <td style="" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
 <div></div></td></tr>
@@ -342,13 +343,13 @@ Modifier extensions SHALL NOT change the meaning of any elements on Resource or 
 <div></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-b15." class="xhtRowBorder0 xhtRowOdd" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck10.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_datatype.gif" alt="" style="background-color: #F7F7F7; background-color: inherit" title="Data Type" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">Encounter / </span><a href="StructureDefinition-encounter-san-definitions.html#Encounter.priority" title="Indicates the urgency of the encounter.">priority</a><a name="i-Encounter.priority"> </a></td>
 <td style="" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
-<div><a href="StructureDefinition-SIMContact.html#SIMContact.ContactPrioriteit" title="SIMContact.ContactPrioriteit">SIMContact.ContactPrioriteit</a><br/><span style="background-color: #fffde7"><i>Direct: SIM en FHIR gebruiken beide v3-ActPriority (example).</i></span></div></td></tr>
+<div><a href="StructureDefinition-SIMContact.html#SIMContact.ContactPrioriteit" title="SIMContact.ContactPrioriteit">SIMContact.ContactPrioriteit</a><br/><span style="background-color: #fffde7"><i>Structuurconversie: de SIM-CSV-velden voor de contactprioriteit vormen samen een Coding binnen Encounter.priority. FHIR R4 heeft hiervoor een example-binding aan v3.ActPriority.</i></span></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-b16." class="xhtRowBorder0 xhtRowEven" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck10.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_reference.png" alt="" style="background-color: white; background-color: inherit" title="Reference to another Resource" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">Encounter / </span><a href="StructureDefinition-encounter-san-definitions.html#Encounter.subject" title="The patient or group present at the encounter.">subject</a><a name="i-Encounter.subject"> </a></td>
 <td style="" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
-<div><a href="StructureDefinition-SIMContact.html#SIMContact.PatientIdentificatienummer" title="SIMContact.PatientIdentificatienummer">SIMContact.PatientIdentificatienummer</a><br/><span style="background-color: #fffde7"><i>Structuurconversie: Patient-reference op basis van identificatienummer.</i></span></div></td></tr>
+<div><a href="StructureDefinition-SIMContact.html#SIMContact.Patient" title="SIMContact.Patient">SIMContact.Patient</a><br/><span style="background-color: #fffde7"><i>Structuurconversie: het patiëntidentificatienummer uit de SIM-CSV wordt gebruikt voor de verwijzing naar de patiënt op wie het contact betrekking heeft.</i></span></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-b17." class="xhtRowBorder0 xhtRowOdd" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck10.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_reference.png" alt="" style="background-color: #F7F7F7; background-color: inherit" title="Reference to another Resource" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">Encounter / </span><a href="StructureDefinition-encounter-san-definitions.html#Encounter.episodeOfCare" title="Where a specific encounter should be classified as a part of a specific episode(s) of care this field should be used. This association can facilitate grouping of related encounters together for a specific purpose, such as government reporting, issue tracking, association via a common problem.  The association is recorded on the encounter as these are typically created after the episode of care and grouped on entry rather than editing the episode of care to append another encounter to it (the episode of care could span years).">episodeOfCare</a><a name="i-Encounter.episodeOfCare"> </a></td>
 <td style="" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
-<div><a href="StructureDefinition-SIMContact.html#SIMContact.SubtrajectNummer" title="SIMContact.SubtrajectNummer">SIMContact.SubtrajectNummer</a><br/><span style="background-color: #fffde7"><i>Structuurconversie: EpisodeOfCare-reference op basis van SubtrajectNummer, indien het DBC-subtraject als EpisodeOfCare wordt gerepresenteerd.</i></span></div></td></tr>
+<div><a href="StructureDefinition-SIMContact.html#SIMContact.Subtraject" title="SIMContact.Subtraject">SIMContact.Subtraject</a><br/><span style="background-color: #fffde7"><i>Structuurconversie: het subtrajectnummer en het patiëntidentificatienummer uit de SIM-CSV worden gebruikt voor de verwijzing naar het bijbehorende DBC-subtraject, als dit als EpisodeOfCare is vastgelegd.</i></span></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-b18." class="xhtRowBorder0 xhtRowEven" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck10.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_reference.png" alt="" style="background-color: white; background-color: inherit" title="Reference to another Resource" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">Encounter / </span><a href="StructureDefinition-encounter-san-definitions.html#Encounter.basedOn" title="The request this encounter satisfies (e.g. incoming referral or procedure request).">basedOn</a><a name="i-Encounter.basedOn"> </a></td>
 <td style="" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
 <div></div></td></tr>
@@ -389,10 +390,10 @@ Modifier extensions SHALL NOT change the meaning of any elements on Resource or 
 <div></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-b21.c" class="xhtRowBorder0 xhtRowEven" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck110.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vline.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_primitive.png" alt="" style="background-color: white; background-color: inherit" title="Primitive Data Type" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">Encounter / period / </span><a href="StructureDefinition-encounter-san-definitions.html#Encounter.period.start" title="The start of the period. The boundary is inclusive.">start</a><a name="i-Encounter.period.start"> </a></td>
 <td style="" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
-<div><a href="StructureDefinition-SIMContact.html#SIMContact.BeginDatumTijd" title="SIMContact.BeginDatumTijd">SIMContact.BeginDatumTijd</a><br/><span style="background-color: #fffde7"><i>Structuurconversie: SIM BeginDatumTijd en EindDatumTijd vormen samen de FHIR Period; dateshift volgens afzonderlijke transformatiespecificatie.</i></span></div></td></tr>
+<div><a href="StructureDefinition-SIMContact.html#SIMContact.BeginDatumTijd" title="SIMContact.BeginDatumTijd">SIMContact.BeginDatumTijd</a><br/><span style="background-color: #fffde7"><i>Structuurconversie: BeginDatumTijd wordt vastgelegd als het begin van de contactperiode. Dateshift volgens de afzonderlijke transformatiespecificatie.</i></span></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-b21.d" class="xhtRowBorder0 xhtRowOdd" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck100.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vline.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin_end.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_primitive.png" alt="" style="background-color: #F7F7F7; background-color: inherit" title="Primitive Data Type" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">Encounter / period / </span><a href="StructureDefinition-encounter-san-definitions.html#Encounter.period.end" title="The end of the period. If the end of the period is missing, it means no end was known or planned at the time the instance was created. The start may be in the past, and the end date in the future, which means that period is expected/planned to end at that time.">end</a><a name="i-Encounter.period.end"> </a></td>
 <td style="" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
-<div><a href="StructureDefinition-SIMContact.html#SIMContact.EindDatumTijd" title="SIMContact.EindDatumTijd">SIMContact.EindDatumTijd</a><br/><span style="background-color: #fffde7"><i>Structuurconversie: SIM BeginDatumTijd en EindDatumTijd vormen samen de FHIR Period; dateshift volgens afzonderlijke transformatiespecificatie.</i></span></div></td></tr>
+<div><a href="StructureDefinition-SIMContact.html#SIMContact.EindDatumTijd" title="SIMContact.EindDatumTijd">SIMContact.EindDatumTijd</a><br/><span style="background-color: #fffde7"><i>Structuurconversie: EindDatumTijd wordt vastgelegd als het einde van de contactperiode. Dateshift volgens de afzonderlijke transformatiespecificatie.</i></span></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-b22." class="xhtRowBorder0 xhtRowEven" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck10.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_datatype.gif" alt="" style="background-color: white; background-color: inherit" title="Data Type" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">Encounter / </span><a href="StructureDefinition-encounter-san-definitions.html#Encounter.length" title="Quantity of time the encounter lasted. This excludes the time during leaves of absence.">length</a><a name="i-Encounter.length"> </a></td>
 <td style="" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
 <div></div></td></tr>
@@ -468,7 +469,7 @@ Modifier extensions SHALL NOT change the meaning of any elements on Resource or 
 <div></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-b27.l" class="xhtRowBorder0 xhtRowOdd" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck100.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vline.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="tbl_vjoin_end.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_datatype.gif" alt="" style="background-color: #F7F7F7; background-color: inherit" title="Data Type" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">Encounter / hospitalization / </span><a href="StructureDefinition-encounter-san-definitions.html#Encounter.hospitalization.dischargeDisposition" title="Category or kind of location after discharge.">dischargeDisposition</a><a name="i-Encounter.hospitalization.dischargeDisposition"> </a></td>
 <td style="" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
-<div><a href="StructureDefinition-SIMContact.html#SIMContact.Bestemming" title="SIMContact.Bestemming">SIMContact.Bestemming</a><br/><span style="background-color: #fffde7"><i>Direct: wanneer het gegeven de ontslagbestemming beschrijft.</i></span></div></td></tr>
+<div><a href="StructureDefinition-SIMContact.html#SIMContact.Bestemming" title="SIMContact.Bestemming">SIMContact.Bestemming</a><br/><span style="background-color: #fffde7"><i>Structuurconversie: als de bestemming in de SIM-CSV beschrijft waar de patiënt na ontslag naartoe gaat, worden de bijbehorende codevelden opgenomen als Coding binnen Encounter.hospitalization.dischargeDisposition.</i></span></div></td></tr>
 <tr fhir="generated-heirarchy" id="i-b28." class="xhtRowBorder0 xhtRowEven" data-fhir="generated-heirarchy"><td role="rowheader" style="background-image: url(tbl_bck11.png)" class="hierarchy xhtCellBorder0 xhtCellNoWrap"><img src="tbl_spacer.png" alt="" style="background-color: inherit" class="hierarchy"/><img data-fhir-action="ht-row" src="tbl_vjoin-open.png" alt="" style="background-color: inherit" class="hierarchy"/><img src="icon_datatype.gif" alt="" style="background-color: white; background-color: inherit" title="Data Type" class="hierarchy"/> <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0" class="sr-only">Encounter / </span><a href="StructureDefinition-encounter-san-definitions.html#Encounter.location" title="List of locations where  the patient has been during this encounter.">location</a><a name="i-Encounter.location"> </a></td>
 <td style="" class="hierarchy xhtCellBorder0 xhtCellLeftLine">
 <div></div></td></tr>
@@ -1246,10 +1247,10 @@ Modifier extensions SHALL NOT change the meaning of any elements on Resource or 
 
 
           IG © 2025+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.santeon.nl">Santeon</a>.  
-          Package santeon.sim-on-fhir#0.1.0-snapshot-a762a49 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Package santeon.sim-on-fhir#0.1.0-snapshot-ebc5df9 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
           Generated 
-  <span title="2026-12-09 10:22:00 +0000">
-    2026-12-09
+  <span title="2026-12-10 13:57:00 +0000">
+    2026-12-10
   </span>
 
           <br/>

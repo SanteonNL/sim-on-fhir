@@ -1,4 +1,4 @@
-# ObservationDefinition Component - SIM on FHIR v0.1.0-snapshot-a762a49
+# ObservationDefinition Component - SIM on FHIR v0.1.0-snapshot-ebc5df9
 
 ## Extension: ObservationDefinition Component 
 
@@ -29,11 +29,11 @@ Other representations of profile: [CSV](../StructureDefinition-od-component.csv)
   "resourceType" : "StructureDefinition",
   "id" : "od-component",
   "url" : "https://ig.santeon.nl/sim-on-fhir/StructureDefinition/od-component",
-  "version" : "0.1.0-snapshot-a762a49",
+  "version" : "0.1.0-snapshot-ebc5df9",
   "name" : "ODComponent",
   "title" : "ObservationDefinition Component",
   "status" : "draft",
-  "date" : "2026-12-09T10:22:14+00:00",
+  "date" : "2026-12-10T13:57:33+00:00",
   "publisher" : "Santeon",
   "contact" : [{
     "name" : "Santeon",
