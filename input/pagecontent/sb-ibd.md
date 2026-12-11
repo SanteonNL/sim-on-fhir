@@ -4,11 +4,20 @@
 
 Gegevensset voor volwassen patiënten met inflammatoire darmziekten (IBD): verrichtingen (waaronder scopieën), calprotectinemetingen en de Luscii PREMs.
 
-Version 0.1.0 · definition [sb-ibd](Binary-sb-ibd.html) · [Group](Group-sb-ibd-group.html) · [Parameters](Parameters-sb-ibd-export.html) · profiles [Procedure](StructureDefinition-sb-ibd-procedure.html), [Observation](StructureDefinition-sb-ibd-observation.html), [QuestionnaireResponse](StructureDefinition-sb-ibd-questionnaireresponse.html)
+Version 0.1.0 · definition [sb-ibd](Binary-sb-ibd.html) · [Group](Group-sb-ibd-group.html) · [Parameters](Parameters-sb-ibd-export.html) · profiles [Procedure](StructureDefinition-sb-ibd-procedure.html), [Observation](StructureDefinition-sb-ibd-observation.html), [QuestionnaireResponse](StructureDefinition-sb-ibd-questionnaireresponse.html), [Condition](StructureDefinition-sb-ibd-condition.html)
 
-### Group
+This page has two parts. **Definitions**: what the dataset is made of, one folded block per definition; open a block for its filters, fields and FSH source. **Result**: the Group and the export query the generator builds from those definitions.
 
-Selected by the data requirement [IBD bij volwassenen (Group sb-ibd)](Binary-sb-ibd-group.html).
+### Definitions
+
+#### Group requirement
+
+Who is in the Group: each filter becomes a member-filter, and a patient is in the Group when **all** apply.
+
+<details markdown="1">
+<summary><b>IBD bij volwassenen (Group sb-ibd)</b> <code>sb-ibd-group</code> <span style="color:#666">· Patient, EpisodeOfCare, CarePlan</span></summary>
+
+[IBD bij volwassenen (Group sb-ibd)](Binary-sb-ibd-group.html) · version 0.1.0 · `input/fsh/datasets/sb-ibd/DataRequirements.fsh`
 
 **IBD bij volwassenen** (HIX: cohort_sb-ibd_dbc.sql). Alle patiënten van 18 jaar of ouder op het moment van
 aanleveren met een geldige DOT (niet vervallen) met zorgtype 11 of 21, geopend op of na 01-01-2018, en:
@@ -26,21 +35,415 @@ De startdatum 01-01-2018 is bewust niet dynamisch.
 - *ZBJ_IBD*: patiënten met een CarePlan-categorie ZBJ_IBD gestart op of na 01-01-2018 (alleen in de
   toelichting van de query, niet in de SQL zelf).
 
-A patient is in the Group when **all** filters apply.
+| Resource | Field | Parameter | Condition |
+|---|---|---|---|
+| **Patient** | `birthDate` | `birthdate` | 18 years or older at delivery |
+| **EpisodeOfCare** | `type` | `type` | NZa zorgtype:<br>11 Reguliere zorg<br>21 Vervolg |
+|  | `status` | `status` | active (open), finished (closed) |
+|  | `period` | `date` | < 2018-01-01 |
+|  | `diagnosis.condition.code` | `condition:Condition.code` | DBC-diagnose Interne Geneeskunde (0313):<br>922 Crohn<br>923 Colitis ulcerosa<br>DBC-diagnose Maag-Darm-Leverziekten (0318):<br>601 Morbus Crohn<br>602 Colitis ulcerosa |
+| **CarePlan** | `category` | `category` | https://santeon.nl/sct\|IC_000275 |
+
+- After the query: De DOT moet op of na 01-01-2018 geopend zijn. Een FHIR-datumzoekactie op EpisodeOfCare.period (`date=ge2018-01-01`) selecteert elke DOT die 2018 of later overlapt, dus ook een DOT die eerder begon; de begindatum wordt daarom na de query gecontroleerd. `EpisodeOfCare.period.start >= @2018-01-01`
+
+<details markdown="1">
+<summary>FSH</summary>
+
+{% raw %}
+```
+Instance: req-sb-ibd-group
+InstanceOf: DataRequirementDefinition
+Usage: #definition
+Title: "IBD bij volwassenen (Group sb-ibd)"
+Description: "Patients in the sb-ibd Group: adults with an IBD DBC since 2018."
+* id = "sb-ibd-group"
+* version = "0.1.0"
+* title = "IBD bij volwassenen (Group sb-ibd)"
+* description = """
+**IBD bij volwassenen** (HIX: cohort_sb-ibd_dbc.sql). Alle patiënten van 18 jaar of ouder op het moment van
+aanleveren met een geldige DOT (niet vervallen) met zorgtype 11 of 21, geopend op of na 01-01-2018, en:
+
+- 0313 Interne Geneeskunde met diagnose 922 of 923 (internist met specialisatie maag-darm-leverziekten); of
+- 0318 Maag-Darm-Leverziekten met diagnose 601 of 602.
+
+De startdatum 01-01-2018 is bewust niet dynamisch.
+
+**Nog niet in deze definitie** (staat wel in de Group-beschrijving van de query):
+
+- *IBD bij kinderen*: een Paris-classificatie (Crohn of CU) op of na 01-01-2020 én een DOT 0316
+  Kindergeneeskunde met diagnose 3303, 3308, 3311, 3314, 3315 of 3399, zonder leeftijdsgrens. Dit is een
+  tweede, alternatieve tak (OF); een Group met member-filters kent alleen EN.
+- *ZBJ_IBD*: patiënten met een CarePlan-categorie ZBJ_IBD gestart op of na 01-01-2018 (alleen in de
+  toelichting van de query, niet in de SQL zelf).
+"""
+* criteria[+].resource = #Patient
+* criteria[=].param[+].name = "birthdate"
+* criteria[=].param[=].value = "le{today-18y}"
+* criteria[+].resource = #EpisodeOfCare
+* criteria[=].param[+].name = "type"
+* criteria[=].param[=].coding[+] = $NZaZorgtype#11 "Reguliere zorg"
+* criteria[=].param[=].coding[+] = $NZaZorgtype#21 "Vervolg"
+* criteria[=].param[+].name = "status"
+* criteria[=].param[=].value = "active,finished"
+* criteria[=].param[+].name = "date"
+* criteria[=].param[=].value = "lt2018-01-01"
+// DBC-diagnosecodes (DBC Onderhoud): één codesysteem per specialisme,
+// urn:oid:2.16.840.1.113883.2.4.3.27.15.4.<specialisme zonder voorloopnullen>.
+// 0313 Interne Geneeskunde 922, 923 (internist MDL) en 0318 Maag-Darm-Leverziekten 601, 602.
+// R4-zoekparameter condition (EpisodeOfCare.diagnosis.condition), geketend naar Condition.code.
+// Displays: the NZa Elektronische Typeringslijst (validated by the generator against nza-dbc-diagnose).
+* criteria[=].param[+].name = "condition:Condition.code"
+* criteria[=].param[=].coding[+] = $DBCDiagnose0313#922 "Crohn"
+* criteria[=].param[=].coding[+] = $DBCDiagnose0313#923 "Colitis ulcerosa"
+* criteria[=].param[=].coding[+] = $DBCDiagnose0318#601 "Morbus Crohn"
+* criteria[=].param[=].coding[+] = $DBCDiagnose0318#602 "Colitis ulcerosa"
+* criteria[+].resource = #CarePlan
+* criteria[=].param[+].name = "category"
+* criteria[=].param[=].coding[+] = https://santeon.nl/sct#IC_000275 "Thuismonitoring IBD ZBJ"
+* postFilter[+].description = "De DOT moet op of na 01-01-2018 geopend zijn. Een FHIR-datumzoekactie op EpisodeOfCare.period (`date=ge2018-01-01`) selecteert elke DOT die 2018 of later overlapt, dus ook een DOT die eerder begon; de begindatum wordt daarom na de query gecontroleerd."
+* postFilter[=].expression = "EpisodeOfCare.period.start >= @2018-01-01"
+```
+{% endraw %}
+
+</details>
+
+</details>
+
+#### Data requirements (4)
+
+What is exported for the patients in the Group. A requirement another one builds on is exported as well.
+
+<details markdown="1">
+<summary><b>K3.1.2 Scopie</b> <code>k312-scopie</code> <span style="color:#666">· Procedure, Observation</span></summary>
+
+[K3.1.2 Scopie](Binary-k312-scopie.html) · version 0.1.0 · `input/fsh/datasets/sb-ibd/DataRequirements.fsh`
+
+Aantal volwassen IBD-patiënten met een scopie-verrichting vanaf 2018. Alleen de NZa-scopiecodes 034620, 034686, 034690 en 035582; de codes staan inline.
+
+| Resource | Field | Parameter | Condition |
+|---|---|---|---|
+| **Procedure** | `code` | `code` | NZa zorgactiviteit:<br>034620 Diagnostische endoscopie van oesofagus, maag en/of duodenum met behulp van flexibele endoscoop, eventueel inclusief biopten of antroduodenale manometrie.<br>034686 Diagnostische endoscopie van het colon met behulp van flexibele endoscoop, eventueel inclusief biopten, poliepectomie of colonmanometrie.<br>034690 Diagnostische endoscopie alleen van het sigmoïd met behulp van een flexibele endoscoop, inclusief eventuele biopten en poliepectomie.<br>035582 Diagnostische laparoscopie, inclusief eventuele proefexcisie(s) (excl. bij vruchtbaarheidsproblematiek, zie 035583). |
+|  | `performed[x]` | `date` | ≥ 2018-01-01 |
+|  | `subject` |  |  |
+| **Observation** | `method` |  |  |
+|  | `code` | `code` | SNOMED CT:<br>195967001 astma |
+
+<details markdown="1">
+<summary>FSH</summary>
+
+{% raw %}
+```
+Instance: req-k312-scopie
+InstanceOf: DataRequirementDefinition
+Usage: #definition
+Title: "K3.1.2 Scopie"
+Description: "Number of adult IBD patients with a scopie since 2018."
+* id = "k312-scopie"
+* version = "0.1.0"
+* title = "K3.1.2 Scopie"
+* description = "Aantal volwassen IBD-patiënten met een scopie-verrichting vanaf 2018. Alleen de NZa-scopiecodes 034620, 034686, 034690 en 035582; de codes staan inline."
+* criteria[+].resource = #Procedure
+* criteria[=].param[+].name = "code"
+* criteria[=].param[=].coding[+] = $NZaZorgactiviteit#034620 "Diagnostische endoscopie van oesofagus, maag en/of duodenum met behulp van flexibele endoscoop, eventueel inclusief biopten of antroduodenale manometrie."
+* criteria[=].param[=].coding[+] = $NZaZorgactiviteit#034686 "Diagnostische endoscopie van het colon met behulp van flexibele endoscoop, eventueel inclusief biopten, poliepectomie of colonmanometrie."
+* criteria[=].param[=].coding[+] = $NZaZorgactiviteit#034690 "Diagnostische endoscopie alleen van het sigmoïd met behulp van een flexibele endoscoop, inclusief eventuele biopten en poliepectomie."
+* criteria[=].param[=].coding[+] = $NZaZorgactiviteit#035582 "Diagnostische laparoscopie, inclusief eventuele proefexcisie(s) (excl. bij vruchtbaarheidsproblematiek, zie 035583)."
+* criteria[=].param[+].name = "date"
+* criteria[=].param[=].value = "ge2018-01-01"
+* criteria[=].element[+] = "code"
+* criteria[=].element[+] = "performed[x]"
+* criteria[=].element[+] = "subject"
+* criteria[+].resource = #Observation
+* criteria[=].param[+].name = "code"
+* criteria[=].param[=].coding[+] = $SCT#195967001 "astma"
+* criteria[=].element[+] = "method"
+```
+{% endraw %}
+
+</details>
+
+</details>
+
+<details markdown="1">
+<summary><b>Consistentie van feces bij IBD</b> <code>ibd-feces-consistency</code> <span style="color:#666">· Observation</span></summary>
+
+[Consistentie van feces bij IBD](Binary-ibd-feces-consistency.html) · version 0.1.0 · `input/fsh/datasets/sb-ibd/DataRequirements.fsh`
+
+Vastgelegde consistentie van de ontlasting vanaf 2018, met een gecodeerd antwoord uit de lokale ValueSet FecesConsistentieSan. Voorbeeld.
+
+| Resource | Field | Parameter | Condition |
+|---|---|---|---|
+| **Observation** | `code` | `code` | SNOMED CT:<br>249618009 consistentie van feces |
+|  | `value[x]` |  |  |
+|  | `effective[x]` | `date` | ≥ 2018-01-01 |
+|  | `subject` |  |  |
+
+<details markdown="1">
+<summary>FSH</summary>
+
+{% raw %}
+```
+Instance: req-ibd-feces-consistency
+InstanceOf: DataRequirementDefinition
+Usage: #definition
+Title: "Consistentie van feces bij IBD"
+Description: "Recorded stool consistency (illustrative example of a local answer value set)."
+* id = "ibd-feces-consistency"
+* version = "0.1.0"
+* title = "Consistentie van feces bij IBD"
+* description = "Vastgelegde consistentie van de ontlasting vanaf 2018, met een gecodeerd antwoord uit de lokale ValueSet FecesConsistentieSan. Voorbeeld."
+* criteria[+].resource = #Observation
+* criteria[=].param[+].name = "code"
+* criteria[=].param[=].coding[+] = $SCT#249618009 "consistentie van feces"
+* criteria[=].param[+].name = "date"
+* criteria[=].param[=].value = "ge2018-01-01"
+* criteria[=].element[+] = "code"
+* criteria[=].element[+] = "value[x]"
+* criteria[=].element[+] = "effective[x]"
+* criteria[=].element[+] = "subject"
+```
+{% endraw %}
+
+</details>
+
+</details>
+
+<details markdown="1">
+<summary><b>Luscii PREMs</b> <code>luscii-prems</code> <span style="color:#666">· QuestionnaireResponse</span></summary>
+
+[Luscii PREMs](Binary-luscii-prems.html) · version 0.1.0 · `input/fsh/definitions/DataRequirements.fsh`
+
+Ingevulde Luscii PREM-vragenlijsten (ervaring met zorg op afstand), vragen IC_000253 t/m IC_000257. De vragenlijst komt uit ART-DECOR; het hele formulier wordt opgevraagd.
+
+| Resource | Field | Parameter | Condition |
+|---|---|---|---|
+| **QuestionnaireResponse** | `questionnaire` | `questionnaire` | [Luscii_PREMs](Questionnaire-2.16.840.1.113883.2.4.3.11.60.124.27.62--20250714064425.html) |
+|  | `authored` | `authored` | ≥ 2018-01-01 |
+|  | `item` |  |  |
+|  | `subject` |  |  |
+
+<details markdown="1">
+<summary>FSH</summary>
+
+{% raw %}
+```
+Instance: req-luscii-prems
+InstanceOf: DataRequirementDefinition
+Usage: #definition
+Title: "Luscii PREMs"
+Description: "Completed Luscii PREM questionnaires (remote care experience)."
+* id = "luscii-prems"
+* version = "0.1.0"
+* title = "Luscii PREMs"
+* description = "Ingevulde Luscii PREM-vragenlijsten (ervaring met zorg op afstand), vragen IC_000253 t/m IC_000257. De vragenlijst komt uit ART-DECOR; het hele formulier wordt opgevraagd."
+* criteria[+].resource = #QuestionnaireResponse
+* criteria[=].param[+].name = "questionnaire"
+* criteria[=].param[=].value = "http://decor.nictiz.nl/fhir/Questionnaire/2.16.840.1.113883.2.4.3.11.60.124.27.62"  // ART-DECOR; the version is pinned in terminology-lock.json
+* criteria[=].param[+].name = "authored"
+* criteria[=].param[=].value = "ge2018-01-01"
+* criteria[=].element[+] = "questionnaire"
+* criteria[=].element[+] = "authored"
+* criteria[=].element[+] = "item"
+* criteria[=].element[+] = "subject"
+```
+{% endraw %}
+
+</details>
+
+</details>
+
+<details markdown="1">
+<summary><b>k-example</b> <code>k-example</code> <span style="color:#666">· QuestionnaireResponse, Condition</span></summary>
+
+[k-example](Binary-k-example.html) · version 0.1.0 · `input/fsh/datasets/sb-ibd/DataRequirements.fsh`
+
+[INVULLEN]
+
+| Resource | Field | Parameter | Condition |
+|---|---|---|---|
+| **QuestionnaireResponse** | – |  |  |
+| **Condition** | `code` | `code` | urn:oid:2.16.840.1.113883.2.4.3.27.15.4.322:<br>1201 Astma |
+
+<details markdown="1">
+<summary>FSH</summary>
+
+{% raw %}
+```
+Instance: req-k-example
+InstanceOf: DataRequirementDefinition
+Usage: #definition
+Title: "k-example"
+Description: "[INVULLEN]"
+* id = "k-example"
+* version = "0.1.0"
+* title = "k-example"
+* description = "[INVULLEN]"
+* criteria[+].resource = #QuestionnaireResponse
+* criteria[+].resource = #Condition
+* criteria[=].param[+].name = "code"
+* criteria[=].param[=].coding[+] = urn:oid:2.16.840.1.113883.2.4.3.27.15.4.322#1201 "Astma"
+```
+{% endraw %}
+
+</details>
+
+</details>
+
+#### Measurements (2)
+
+The ObservationDefinitions the data requirements refer to.
+
+<details markdown="1">
+<summary><b>astma</b> <code>od-astma</code> <span style="color:#666">· SNOMED CT 195967001</span></summary>
+
+[astma](ObservationDefinition-od-astma.html) · `input/fsh/datasets/sb-ibd/ObservationDefinitions.fsh`
+
+- Code: SNOMED CT `195967001` astma
+- Data type: CodeableConcept
+- Answers: [feces-consistentie-san](ValueSet-feces-consistentie-san.html)
+
+<details markdown="1">
+<summary>FSH</summary>
+
+{% raw %}
+```
+Instance: od-astma
+InstanceOf: ObservationDefinition
+Usage: #definition
+Title: "astma"
+Description: "[INVULLEN] Added with _codeUI.py."
+* code = $SCT#195967001 "astma"
+* preferredReportName = "astma"
+* permittedDataType = #CodeableConcept
+* validCodedValueSet.reference = "ValueSet/feces-consistentie-san"
+```
+{% endraw %}
+
+</details>
+
+</details>
+
+<details markdown="1">
+<summary><b>Consistentie van feces</b> <code>od-feces-consistency</code> <span style="color:#666">· SNOMED CT 249618009</span></summary>
+
+[Consistentie van feces](ObservationDefinition-od-feces-consistency.html) · `input/fsh/datasets/sb-ibd/ObservationDefinitions.fsh`
+
+- Code: SNOMED CT `249618009` consistentie van feces
+- Data type: CodeableConcept
+- Answers: [feces-consistentie-san](ValueSet-feces-consistentie-san.html)
+
+<details markdown="1">
+<summary>FSH</summary>
+
+{% raw %}
+```
+Instance: od-feces-consistency
+InstanceOf: ObservationDefinition
+Usage: #definition
+Title: "Consistentie van feces"
+Description: "Consistency of the stool; the answer is a code from the local value set FecesConsistentieSan."
+* category = $ObsCategory#exam
+* code = $SCT#249618009 "consistentie van feces"
+* preferredReportName = "Consistentie van feces"
+* permittedDataType = #CodeableConcept
+// A ValueSet of this repository is referenced by its id (not by a canonical URL).
+* validCodedValueSet.reference = "ValueSet/feces-consistentie-san"
+```
+{% endraw %}
+
+</details>
+
+</details>
+
+#### Dataset definition
+
+<details markdown="1">
+<summary><b>sb-ibd</b> <code>sb-ibd</code> <span style="color:#666">· DatasetDefinition</span></summary>
+
+{% raw %}
+```
+Instance: sb-ibd
+InstanceOf: DatasetDefinition
+Usage: #definition
+Title: "sb-ibd"
+Description: "Dataset for adult IBD patients."
+* id = "sb-ibd"
+* version = "0.1.0"
+* title = "sb-ibd"
+* description = "Gegevensset voor volwassen patiënten met inflammatoire darmziekten (IBD): verrichtingen (waaronder scopieën), calprotectinemetingen en de Luscii PREMs."
+
+* group = "sb-ibd-group"
+
+* requirement[+] = "k312-scopie"
+// * requirement[+] = "k363-calprotectin-before-scopie"
+* requirement[+] = "ibd-feces-consistency"
+* requirement[+] = "luscii-prems"
+* requirement[+] = "k-example"
+```
+{% endraw %}
+
+</details>
+
+### Result
+
+#### Group
+
+All filters of the Group requirement [IBD bij volwassenen (Group sb-ibd)](Binary-sb-ibd-group.html) together.
 
 | Resource | Field | Parameter | Condition |
 |---|---|---|---|
 | **Patient** | `birthDate` | `birthdate` | 18 years or older at delivery |
 | **EpisodeOfCare** | `type` | `type` | NZa zorgtype:<br>11 Reguliere zorg<br>21 Vervolg |
 |  | `status` | `status` | active (open), finished (closed) |
-|  | `period` | `date` | ≥ 2018-01-01 |
+|  | `period` | `date` | < 2018-01-01 |
 |  | `diagnosis.condition.code` | `condition:Condition.code` | DBC-diagnose Interne Geneeskunde (0313):<br>922 Crohn<br>923 Colitis ulcerosa<br>DBC-diagnose Maag-Darm-Leverziekten (0318):<br>601 Morbus Crohn<br>602 Colitis ulcerosa |
+| **CarePlan** | `category` | `category` | https://santeon.nl/sct\|IC_000275 |
 
 Checked after selection:
 
 - De DOT moet op of na 01-01-2018 geopend zijn. Een FHIR-datumzoekactie op EpisodeOfCare.period (`date=ge2018-01-01`) selecteert elke DOT die 2018 of later overlapt, dus ook een DOT die eerder begon; de begindatum wordt daarom na de query gecontroleerd.
 
-### Export
+<details markdown="1">
+<summary>Group <code>sb-ibd-group</code> as FHIR JSON</summary>
+
+{% raw %}
+```json
+{
+  "resourceType": "Group",
+  "id": "sb-ibd-group",
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/uv/bulkdata/StructureDefinition/member-filter",
+      "valueExpression": {
+        "language": "application/x-fhir-query",
+        "expression": "Patient?birthdate=le{today-18y}"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/uv/bulkdata/StructureDefinition/member-filter",
+      "valueExpression": {
+        "language": "application/x-fhir-query",
+        "expression": "EpisodeOfCare?type=https://declaratie.nza.nl/zorgtype|11,https://declaratie.nza.nl/zorgtype|21&status=active,finished&date=lt2018-01-01&condition:Condition.code=urn:oid:2.16.840.1.113883.2.4.3.27.15.4.313|922,urn:oid:2.16.840.1.113883.2.4.3.27.15.4.313|923,urn:oid:2.16.840.1.113883.2.4.3.27.15.4.318|601,urn:oid:2.16.840.1.113883.2.4.3.27.15.4.318|602"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/uv/bulkdata/StructureDefinition/member-filter",
+      "valueExpression": {
+        "language": "application/x-fhir-query",
+        "expression": "CarePlan?category=https://santeon.nl/sct|IC_000275"
+      }
+    }
+  ],
+  "type": "person",
+  "actual": true,
+  "name": "sb-ibd Group"
+}
+```
+{% endraw %}
+
+</details>
+
+#### Export
 
 The fields requested for the patients in the Group; a field with a filter shows its search parameter and condition. Requests that differ only in their codes are merged (**or**). Every record also carries a hashed `identifier`.
 
@@ -49,6 +452,8 @@ The fields requested for the patients in the Group; a field with a filter shows 
 | **Procedure** | `code` | `code` | NZa zorgactiviteit:<br>034620 Diagnostische endoscopie van oesofagus, maag en/of duodenum met behulp van flexibele endoscoop, eventueel inclusief biopten of antroduodenale manometrie.<br>034686 Diagnostische endoscopie van het colon met behulp van flexibele endoscoop, eventueel inclusief biopten, poliepectomie of colonmanometrie.<br>034690 Diagnostische endoscopie alleen van het sigmoïd met behulp van een flexibele endoscoop, inclusief eventuele biopten en poliepectomie.<br>035582 Diagnostische laparoscopie, inclusief eventuele proefexcisie(s) (excl. bij vruchtbaarheidsproblematiek, zie 035583). | [K3.1.2 Scopie](Binary-k312-scopie.html) |
 |  | `performed[x]` | `date` | ≥ 2018-01-01 |  |
 |  | `subject` |  |  |  |
+| **Observation** | `method` |  |  | [K3.1.2 Scopie](Binary-k312-scopie.html) |
+|  | `code` | `code` | SNOMED CT:<br>195967001 astma |  |
 | **Observation** | `code` | `code` | SNOMED CT:<br>249618009 consistentie van feces | [Consistentie van feces bij IBD](Binary-ibd-feces-consistency.html) |
 |  | `value[x]` |  |  |  |
 |  | `effective[x]` | `date` | ≥ 2018-01-01 |  |
@@ -57,33 +462,107 @@ The fields requested for the patients in the Group; a field with a filter shows 
 |  | `authored` | `authored` | ≥ 2018-01-01 |  |
 |  | `item` |  |  |  |
 |  | `subject` |  |  |  |
+| **QuestionnaireResponse** | – |  |  | [k-example](Binary-k-example.html) |
+| **Condition** | `code` | `code` | urn:oid:2.16.840.1.113883.2.4.3.27.15.4.322:<br>1201 Astma | [k-example](Binary-k-example.html) |
 
-### Query
+#### Export query
 
-Executed in this order; `$export` is asynchronous, so poll each status location until it completes. Date placeholders such as `{today-18y}` are filled in when the request is sent. Every filter and element must be covered by the [de-identification](deidentification.html#core-principles) ruleset. Long values are wrapped for reading: a line starting with `&` continues the filter above it.
+Paste into a `.http` file (VS Code REST Client, httpyac) and replace `[base]` after `@base` with the address of your FHIR server. Run the three requests in order: create the Group, start `$export` (asynchronous), then poll the status until it returns the files. {% raw %}`{{$datetime ...}}`{% endraw %} fills in today's date, so age and date filters stay valid on any day. Every filter and element must be covered by the [de-identification](deidentification.html#core-principles) ruleset.
 
+{% raw %}
+```http
+# sb-ibd (sb-ibd): Group en export, gegenereerd door _generateFromDefinitions.py
+@base = [base]
+
+### 1. Group sb-ibd-group aanmaken of bijwerken
+PUT {{base}}/Group/sb-ibd-group
+Content-Type: application/fhir+json
+
+{
+  "resourceType": "Group",
+  "id": "sb-ibd-group",
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/uv/bulkdata/StructureDefinition/member-filter",
+      "valueExpression": {
+        "language": "application/x-fhir-query",
+        "expression": "Patient?birthdate=le{{$datetime "YYYY-MM-DD" -18 y}}"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/uv/bulkdata/StructureDefinition/member-filter",
+      "valueExpression": {
+        "language": "application/x-fhir-query",
+        "expression": "EpisodeOfCare?type=https://declaratie.nza.nl/zorgtype|11,https://declaratie.nza.nl/zorgtype|21&status=active,finished&date=lt2018-01-01&condition:Condition.code=urn:oid:2.16.840.1.113883.2.4.3.27.15.4.313|922,urn:oid:2.16.840.1.113883.2.4.3.27.15.4.313|923,urn:oid:2.16.840.1.113883.2.4.3.27.15.4.318|601,urn:oid:2.16.840.1.113883.2.4.3.27.15.4.318|602"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/uv/bulkdata/StructureDefinition/member-filter",
+      "valueExpression": {
+        "language": "application/x-fhir-query",
+        "expression": "CarePlan?category=https://santeon.nl/sct|IC_000275"
+      }
+    }
+  ],
+  "type": "person",
+  "actual": true,
+  "name": "sb-ibd Group"
+}
+
+### 2. Bulk export starten
+# @name kickoff
+GET {{base}}/Group/sb-ibd-group/$export
+    ?_type=Procedure,Observation,QuestionnaireResponse,Condition
+    &_typeFilter=Procedure?code=urn:oid:2.16.840.1.113883.2.4.3.27.15.5|034620,urn:oid:2.16.840.1.113883.2.4.3.27.15.5|034686,urn:oid:2.16.840.1.113883.2.4.3.27.15.5|034690,urn:oid:2.16.840.1.113883.2.4.3.27.15.5|035582%26date=ge2018-01-01
+    &_typeFilter=Observation?code=http://snomed.info/sct|195967001
+    &_typeFilter=Observation?code=http://snomed.info/sct|249618009%26date=ge2018-01-01
+    &_typeFilter=Condition?code=urn:oid:2.16.840.1.113883.2.4.3.27.15.4.322|1201
+    &_elements=Procedure.identifier,Procedure.code,Procedure.performed[x],Procedure.subject,Observation.identifier,Observation.method,Observation.code,Observation.value[x],Observation.effective[x],Observation.subject,QuestionnaireResponse.identifier,QuestionnaireResponse.questionnaire,QuestionnaireResponse.authored,QuestionnaireResponse.item,QuestionnaireResponse.subject,Condition.identifier
+Accept: application/fhir+json
+Prefer: respond-async
+
+### 3. Status van de export (herhaal tot 200 OK met de bestanden)
+GET {{kickoff.response.headers.Content-Location}}
+Accept: application/json
+```
+{% endraw %}
+
+<details markdown="1">
+<summary>The same request in plain text</summary>
+
+Date placeholders such as `{today-18y}` are filled in when the request is sent. A line starting with `&` continues the filter above it.
+
+{% raw %}
 ```text
 PUT [base]/Group/sb-ibd-group
   member-filter (all must match):
     Patient?birthdate=le{today-18y}
     EpisodeOfCare?type=https://declaratie.nza.nl/zorgtype|11,https://declaratie.nza.nl/zorgtype|21
                  &status=active,finished
-                 &date=ge2018-01-01
+                 &date=lt2018-01-01
                  &condition:Condition.code=urn:oid:2.16.840.1.113883.2.4.3.27.15.4.313|922,urn:oid:2.16.840.1.113883.2.4.3.27.15.4.313|923,urn:oid:2.16.840.1.113883.2.4.3.27.15.4.318|601,urn:oid:2.16.840.1.113883.2.4.3.27.15.4.318|602
+    CarePlan?category=https://santeon.nl/sct|IC_000275
 
 POST [base]/Group/sb-ibd-group/$export
   Prefer: respond-async
 
-  _type       = Procedure,Observation,QuestionnaireResponse
+  _type       = Procedure,Observation,QuestionnaireResponse,Condition
 
   _typeFilter = Procedure?code=urn:oid:2.16.840.1.113883.2.4.3.27.15.5|034620,urn:oid:2.16.840.1.113883.2.4.3.27.15.5|034686,urn:oid:2.16.840.1.113883.2.4.3.27.15.5|034690,urn:oid:2.16.840.1.113883.2.4.3.27.15.5|035582
                          &date=ge2018-01-01
+  _typeFilter = Observation?code=http://snomed.info/sct|195967001
   _typeFilter = Observation?code=http://snomed.info/sct|249618009
                            &date=ge2018-01-01
   _typeFilter = QuestionnaireResponse?questionnaire=http://decor.nictiz.nl/fhir/Questionnaire/2.16.840.1.113883.2.4.3.11.60.124.27.62--20250714064425
                                      &authored=ge2018-01-01
+  _typeFilter = QuestionnaireResponse
+  _typeFilter = Condition?code=urn:oid:2.16.840.1.113883.2.4.3.27.15.4.322|1201
 
   _elements   = Procedure.identifier,Procedure.code,Procedure.performed[x],Procedure.subject,
-                Observation.identifier,Observation.code,Observation.value[x],Observation.effective[x],Observation.subject,
-                QuestionnaireResponse.identifier,QuestionnaireResponse.questionnaire,QuestionnaireResponse.authored,QuestionnaireResponse.item,QuestionnaireResponse.subject
+                Observation.identifier,Observation.method,Observation.code,Observation.value[x],Observation.effective[x],Observation.subject,
+                QuestionnaireResponse.identifier,QuestionnaireResponse.questionnaire,QuestionnaireResponse.authored,QuestionnaireResponse.item,QuestionnaireResponse.subject,
+                Condition.identifier
 ```
+{% endraw %}
+
+</details>

@@ -29,7 +29,6 @@ Description: "Observation as exported in dataset sb-cva: derived from Observatio
 * ^status = #draft
 * code 1..1
 * code from SbCvaObservationCode (required)
-* subject only Reference(SbCvaPatient)
 * basedOn 0..0
 * partOf 0..0
 * category 0..0
@@ -78,7 +77,6 @@ Description: "Procedure as exported in dataset sb-cva: derived from ProcedureSan
 * ^status = #draft
 * code 1..1
 * code from SbCvaProcedureCode (required)
-* subject only Reference(SbCvaPatient)
 * instantiatesCanonical 0..0
 * instantiatesUri 0..0
 * basedOn 0..0
@@ -100,8 +98,8 @@ Description: "Procedure as exported in dataset sb-cva: derived from ProcedureSan
 * followUp 0..0
 * note 0..0
 * focalDevice 0..0
-* usedCode 0..0
 * usedReference 0..0
+* usedCode 0..0
 
 // ---------------------------------------------------------------------
 // QuestionnaireResponse (sb-cva)
@@ -123,7 +121,6 @@ Id: sb-cva-questionnaireresponse
 Title: "QuestionnaireResponse (sb-cva)"
 Description: "QuestionnaireResponse as exported in dataset sb-cva: derived from QuestionnaireResponseSan, generated from the data requirements of the dataset. Elements the dataset does not ask for are closed."
 * ^status = #draft
-* subject only Reference(SbCvaPatient)
 * basedOn 0..0
 * partOf 0..0
 * encounter 0..0
@@ -132,27 +129,3 @@ Description: "QuestionnaireResponse as exported in dataset sb-cva: derived from 
 * questionnaire 1..1
 * obeys sb-cva-questionnaireresponse-questionnaire
 * obeys sb-cva-questionnaireresponse-luscii-prems
-
-// ---------------------------------------------------------------------
-// Patient (sb-cva)
-// ---------------------------------------------------------------------
-
-Profile: SbCvaPatient
-Parent: PatientSan
-Id: sb-cva-patient
-Title: "Patient (sb-cva)"
-Description: "Patient as exported in dataset sb-cva: derived from PatientSan, generated from the data requirements of the dataset. Elements the dataset does not ask for are closed."
-* ^status = #draft
-* active 0..0
-* name 0..0
-* telecom 0..0
-* deceased[x] 0..0
-* address 0..0
-* maritalStatus 0..0
-* multipleBirth[x] 0..0
-* photo 0..0
-* contact 0..0
-* communication 0..0
-* generalPractitioner 0..0
-* managingOrganization 0..0
-* link 0..0

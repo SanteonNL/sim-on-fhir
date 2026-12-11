@@ -17,7 +17,10 @@ Description: "Group of the sb-ibd dataset as bulk-data member-filters."
 * modifierExtension[=].valueExpression.expression = "Patient?birthdate=le{today-18y}"
 * modifierExtension[+].url = "http://hl7.org/fhir/uv/bulkdata/StructureDefinition/member-filter"
 * modifierExtension[=].valueExpression.language = #application/x-fhir-query
-* modifierExtension[=].valueExpression.expression = "EpisodeOfCare?type=https://declaratie.nza.nl/zorgtype|11,https://declaratie.nza.nl/zorgtype|21&status=active,finished&date=ge2018-01-01&condition:Condition.code=urn:oid:2.16.840.1.113883.2.4.3.27.15.4.313|922,urn:oid:2.16.840.1.113883.2.4.3.27.15.4.313|923,urn:oid:2.16.840.1.113883.2.4.3.27.15.4.318|601,urn:oid:2.16.840.1.113883.2.4.3.27.15.4.318|602"
+* modifierExtension[=].valueExpression.expression = "EpisodeOfCare?type=https://declaratie.nza.nl/zorgtype|11,https://declaratie.nza.nl/zorgtype|21&status=active,finished&date=lt2018-01-01&condition:Condition.code=urn:oid:2.16.840.1.113883.2.4.3.27.15.4.313|922,urn:oid:2.16.840.1.113883.2.4.3.27.15.4.313|923,urn:oid:2.16.840.1.113883.2.4.3.27.15.4.318|601,urn:oid:2.16.840.1.113883.2.4.3.27.15.4.318|602"
+* modifierExtension[+].url = "http://hl7.org/fhir/uv/bulkdata/StructureDefinition/member-filter"
+* modifierExtension[=].valueExpression.language = #application/x-fhir-query
+* modifierExtension[=].valueExpression.expression = "CarePlan?category=https://santeon.nl/sct|IC_000275"
 
 Instance: sb-ibd-export
 InstanceOf: Parameters
@@ -25,12 +28,18 @@ Usage: #definition
 Title: "sb-ibd export parameters (generated)"
 Description: "_type, _typeFilter and _elements of the sb-ibd export."
 * parameter[+].name = "_type"
-* parameter[=].valueString = "Procedure,Observation,QuestionnaireResponse"
+* parameter[=].valueString = "Procedure,Observation,QuestionnaireResponse,Condition"
 * parameter[+].name = "_typeFilter"
 * parameter[=].valueString = "Procedure?code=urn:oid:2.16.840.1.113883.2.4.3.27.15.5|034620,urn:oid:2.16.840.1.113883.2.4.3.27.15.5|034686,urn:oid:2.16.840.1.113883.2.4.3.27.15.5|034690,urn:oid:2.16.840.1.113883.2.4.3.27.15.5|035582&date=ge2018-01-01"
+* parameter[+].name = "_typeFilter"
+* parameter[=].valueString = "Observation?code=http://snomed.info/sct|195967001"
 * parameter[+].name = "_typeFilter"
 * parameter[=].valueString = "Observation?code=http://snomed.info/sct|249618009&date=ge2018-01-01"
 * parameter[+].name = "_typeFilter"
 * parameter[=].valueString = "QuestionnaireResponse?questionnaire=http://decor.nictiz.nl/fhir/Questionnaire/2.16.840.1.113883.2.4.3.11.60.124.27.62--20250714064425&authored=ge2018-01-01"
+* parameter[+].name = "_typeFilter"
+* parameter[=].valueString = "QuestionnaireResponse"
+* parameter[+].name = "_typeFilter"
+* parameter[=].valueString = "Condition?code=urn:oid:2.16.840.1.113883.2.4.3.27.15.4.322|1201"
 * parameter[+].name = "_elements"
-* parameter[=].valueString = "Procedure.identifier,Procedure.code,Procedure.performed[x],Procedure.subject,Observation.identifier,Observation.code,Observation.value[x],Observation.effective[x],Observation.subject,QuestionnaireResponse.identifier,QuestionnaireResponse.questionnaire,QuestionnaireResponse.authored,QuestionnaireResponse.item,QuestionnaireResponse.subject"
+* parameter[=].valueString = "Procedure.identifier,Procedure.code,Procedure.performed[x],Procedure.subject,Observation.identifier,Observation.method,Observation.code,Observation.value[x],Observation.effective[x],Observation.subject,QuestionnaireResponse.identifier,QuestionnaireResponse.questionnaire,QuestionnaireResponse.authored,QuestionnaireResponse.item,QuestionnaireResponse.subject,Condition.identifier"

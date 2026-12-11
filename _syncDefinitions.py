@@ -19,6 +19,10 @@ Resolution, per canonical (ValueSet, CodeSystem, Questionnaire), in this order:
                 NTS_PASSWORD (.env or environment), never stored in this repository.
   4. fallback   a few code systems the NTS does not serve (FALLBACK below: UCUM on
                 tx.fhir.org)
+  5. ART-DECOR  a CodeSystem that the NTS does not have either, whose canonical is one of
+     project    the code systems of the ART-DECOR project DECOR_PROJECT (san-gen: its
+                canonical URI, else urn:oid:<oid>): downloaded like a definition on
+                ART-DECOR, the lock entry has its OID in decor_id
 Code systems that no FHIR server offers (the NZa dbc-pakket, CIBG Farmatec) are made by
 FENIX (the separate fenix repository) as complete FHIR CodeSystems. A copy of them is
 committed in terminology/fenix/<source>/; `fenix` refreshes that copy from FENIX's latest
@@ -62,6 +66,8 @@ Lock entry (terminology-lock.json, keyed by the canonical without version):
              lookup     a CodeSystem checked per code with CodeSystem/$lookup; the
                         answers are kept in terminology-cache/ as a fragment
   key        file name stem of the copies (derived from the canonical)
+  decor_id   only for a CodeSystem of the ART-DECOR project (5.): its OID, as the
+             canonical is not an ART-DECOR address
 
 FENIX (run in the fenix repository first):
   go run ./cmd/fenix -config config/sim-on-fhir-package.yaml -cmd load nza
@@ -74,10 +80,12 @@ Standard library only.
 """
 
 import argparse
+import datetime
 import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -91,6 +99,9 @@ LOCK_FILE = ROOT / "terminology-lock.json"
 OUT_DIR = ROOT / "input" / "resources"
 DECOR_HOSTS = ("decor.nictiz.nl",)
 DECOR_BASE = "https://decor.nictiz.nl/fhir/4.0/public"  # serves every project's definitions by id, whatever the project
+DECOR_API = "https://decor.nictiz.nl/exist/apps/api"
+DECOR_PROJECT = "san-gen-"  # its CodeSystems are found by their own canonical (resolution step 5)
+DECOR_SKIP = {"cancelled", "deprecated", "rejected"}
 NTS_BASE = "https://terminologieserver.nl/fhir"
 # Code systems the NTS does not serve, with the server that checks them per code ($lookup)
 FALLBACK = {"http://unitsofmeasure.org": "https://tx.fhir.org/r4"}
@@ -108,7 +119,7 @@ def load_dotenv(path=ROOT / ".env"):
     """KEY=value lines from .env (not committed) as environment variables, e.g. NTS_USERNAME and
     NTS_PASSWORD; a variable that is already set wins."""
     try:
-        lines = path.read_text(encoding="utf-8").splitlines()
+        lines = path.read_text(encoding="utf-8-sig").splitlines()  # -sig: a BOM must not stick to the first key
     except OSError:
         return
     for line in lines:
@@ -119,7 +130,8 @@ def load_dotenv(path=ROOT / ".env"):
         v = v.strip()
         if len(v) >= 2 and v[0] == v[-1] and v[0] in "'\"":
             v = v[1:-1]
-        os.environ.setdefault(k.strip(), v)
+        if not os.environ.get(k.strip()):  # an empty variable in the environment does not win
+            os.environ[k.strip()] = v
 
 
 load_dotenv()
@@ -155,7 +167,7 @@ def load_lock():
     return {k: dict(v, key=v.get("key") or key_of(k)) for k, v in data.get("definitions", {}).items()}
 
 
-LOCK_FIELDS = ("type", "source", "base", "canonical", "version", "mode", "key")
+LOCK_FIELDS = ("type", "source", "base", "canonical", "version", "mode", "key", "decor_id")
 
 
 def save_lock(lock):
@@ -171,18 +183,28 @@ def save_lock(lock):
 
 
 _NTS_TOKEN = {}
+NTS_RETRY_AFTER = 60  # seconds before signing in again after a failure that was not the credentials
+
+
+class SignInRefused(SyncError):
+    """The NTS refused the credentials: not tried again in this run, repeated failures can lock the account."""
 
 
 def nts_token():
-    """Bearer token for the Nationale Terminologieserver (OpenID password grant, as HipsETL does)."""
+    """Bearer token for the Nationale Terminologieserver (OpenID password grant, as HipsETL does). A refused
+    sign-in is final for the run; after any other failure (network, server) it is tried again after
+    NTS_RETRY_AFTER seconds, so that a long-running process such as _codeUI.py recovers."""
     if "t" in _NTS_TOKEN:
         return _NTS_TOKEN["t"]
-    if "error" in _NTS_TOKEN:  # sign in once per run: repeated failures can lock the account
-        raise SyncError(_NTS_TOKEN["error"])
+    if "error" in _NTS_TOKEN:
+        msg, final, when = _NTS_TOKEN["error"]
+        if final or time.monotonic() - when < NTS_RETRY_AFTER:
+            raise SyncError(msg)
+        del _NTS_TOKEN["error"]
     try:
         return _nts_sign_in()
     except SyncError as e:
-        _NTS_TOKEN["error"] = str(e)
+        _NTS_TOKEN["error"] = (str(e), isinstance(e, SignInRefused), time.monotonic())
         raise
 
 
@@ -201,7 +223,10 @@ def _nts_sign_in():
             why = json.loads(e.read().decode("utf-8")).get("error_description", "")
         except (ValueError, OSError):
             why = ""
-        raise SyncError(f"NTS sign-in failed (HTTP {e.code}{': ' + why if why else ''})")
+        refused = e.code in (400, 401)  # invalid_grant: wrong user name or password, or the account is locked
+        raise (SignInRefused if refused else SyncError)(
+            f"NTS sign-in failed (HTTP {e.code}{': ' + why if why else ''})"
+            + (". Check NTS_USERNAME / NTS_PASSWORD in .env and restart." if refused else ""))
     except (urllib.error.URLError, TimeoutError, OSError, KeyError, ValueError) as e:
         raise SyncError(f"NTS sign-in failed: {type(e).__name__}")
     return _NTS_TOKEN["t"]
@@ -219,22 +244,78 @@ def bearer(entry):
     return None
 
 
-def get_json(url, entry=None):
-    req = urllib.request.Request(url, headers={"Accept": "application/fhir+json, application/json",
-                                               "User-Agent": "sim-on-fhir-sync/1.0"})
-    token = bearer(entry)
-    if token:
-        req.add_header("Authorization", f"Bearer {token}")
-    for attempt in (1, 2):
+def fetch_json(url, entry=None):
+    """GET url as JSON with the entry's bearer token. The NTS token expires after some minutes: on a 401
+    with a token that was kept, sign in again once. Raises urllib's errors as they come."""
+    for again in (False, True):
+        req = urllib.request.Request(url, headers={"Accept": "application/fhir+json, application/json",
+                                                   "User-Agent": "sim-on-fhir-sync/1.0"})
+        token = bearer(entry)
+        if token:
+            req.add_header("Authorization", f"Bearer {token}")
         try:
             with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
                 return json.loads(r.read().decode("utf-8"))
         except urllib.error.HTTPError as e:
+            if e.code == 401 and not again and entry and entry.get("source") == "nts" and _NTS_TOKEN.get("t") == token:
+                _NTS_TOKEN.pop("t", None)
+                continue
+            raise
+
+
+# ART-DECOR down: after a timeout, a connection error or a 5xx it is not asked again for DECOR_RETRY_AFTER
+# seconds; every call in that window fails at once, so that a page or a generator run does not wait 2 x
+# TIMEOUT per definition.
+DECOR_RETRY_AFTER = 60
+_DECOR_DOWN = {}  # "since": monotonic time of the failure, "why": its message
+
+
+def decor_unreachable():
+    """The reason ART-DECOR counts as unreachable now, or None."""
+    since = _DECOR_DOWN.get("since")
+    if since is not None and time.monotonic() - since < DECOR_RETRY_AFTER:
+        return _DECOR_DOWN["why"]
+    return None
+
+
+def decor_check(url):
+    """Raise SyncError at once when url is on ART-DECOR and ART-DECOR is down."""
+    if urllib.parse.urlparse(url).hostname in DECOR_HOSTS:
+        why = decor_unreachable()
+        if why:
+            left = int(DECOR_RETRY_AFTER - (time.monotonic() - _DECOR_DOWN["since"])) + 1
+            raise SyncError(f"ART-DECOR is not reachable ({why}); asked again in {left} s")
+
+
+def decor_result(url, error=None):
+    """Note the outcome of a call to url: an error (unreachable, 5xx) marks ART-DECOR down, success up."""
+    if urllib.parse.urlparse(url).hostname not in DECOR_HOSTS:
+        return
+    if error:
+        _DECOR_DOWN.update(since=time.monotonic(), why=error)
+    else:
+        _DECOR_DOWN.clear()
+
+
+def get_json(url, entry=None):
+    decor_check(url)
+    attempts = (1,) if urllib.parse.urlparse(url).hostname in DECOR_HOSTS else (1, 2)
+    for attempt in attempts:
+        try:
+            body = fetch_json(url, entry)
+            decor_result(url)
+            return body
+        except urllib.error.HTTPError as e:
+            if e.code >= 500:
+                decor_result(url, f"HTTP {e.code}")
+            else:
+                decor_result(url)
             if e.code in (404, 410):
                 raise NotFound(f"HTTP {e.code} for {url}")
             raise SyncError(f"HTTP {e.code} for {url}")
         except (urllib.error.URLError, TimeoutError, OSError) as e:
-            if attempt == 2:
+            if attempt == attempts[-1]:
+                decor_result(url, type(e).__name__ if isinstance(e, TimeoutError) else str(getattr(e, "reason", e)))
                 raise SyncError(f"cannot reach {url}: {e}")
 
 
@@ -247,6 +328,8 @@ def effective_version(canonical):
 
 
 def resource_version(entry, r):
+    if entry.get("decor_id"):  # a CodeSystem of the project: ART-DECOR writes its effective date as version
+        return r.get("version", "")
     if entry["type"] != "ValueSet" and entry["source"] == "decor":
         return effective_version(r["url"])
     return r.get("version", "")
@@ -257,6 +340,14 @@ def split_decor(canonical):
     last = canonical.rstrip("/").split("/")[-1]
     oid, _, eff = last.partition("--")
     return oid, eff or None
+
+
+def decor_ref(entry):
+    """(oid, effective or None) of a lock entry from ART-DECOR: from its canonical, or for a CodeSystem of
+    the project (whose canonical is its own) from decor_id and the pinned version."""
+    if entry.get("decor_id"):
+        return entry["decor_id"], re.sub(r"\D", "", entry.get("version") or "")[:14] or None
+    return split_decor(entry["canonical"])
 
 
 def unpinned(canonical):
@@ -283,7 +374,7 @@ def latest(entry, full=False):
     """
     t = entry["type"]
     if entry["source"] == "decor":
-        oid, _ = split_decor(entry["canonical"])
+        oid, _ = decor_ref(entry)
         r = get_json(f"{entry['base']}/{t}/{oid}?_format=json", entry)
         return r["url"], resource_version(entry, r), r
     base = unpinned(entry["canonical"])
@@ -300,7 +391,7 @@ def latest(entry, full=False):
 
 def pinned_fetch(entry):
     if entry["source"] == "decor":
-        oid, eff = split_decor(entry["canonical"])
+        oid, eff = decor_ref(entry)
         vid = f"{oid}--{eff}" if eff else oid
         return get_json(f"{entry['base']}/{entry['type']}/{vid}?_format=json", entry)
     q = urllib.parse.urlencode({"url": unpinned(entry["canonical"]), "version": entry["version"]})
@@ -313,7 +404,7 @@ def pinned_fetch(entry):
 def out_file(entry):
     """Where an entry's pinned resource is stored. ART-DECOR: the versioned id, as _fetchValueSets.ps1 names it."""
     if entry["source"] == "decor":
-        oid, eff = split_decor(entry["canonical"])
+        oid, eff = decor_ref(entry)
         name = f"{oid}--{eff}" if eff else oid
     else:
         name = entry["key"]
@@ -356,6 +447,8 @@ def fix_contained_ids(r):
 
 def write_vs(entry, r):
     r = fix_contained_ids(r)
+    if entry.get("decor_id") and r.get("id") != entry["decor_id"]:
+        r = dict(r, id=entry["decor_id"])  # ART-DECOR names several of them 'sct': the OID is unique
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     f = out_file(entry)
     f.write_text(json.dumps(r, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
@@ -389,14 +482,8 @@ def lookup(entry, code):
     if entry.get("version"):
         params["version"] = entry["version"]
     url = f"{entry['base']}/CodeSystem/$lookup?" + urllib.parse.urlencode(params)
-    req = urllib.request.Request(url, headers={"Accept": "application/fhir+json, application/json",
-                                               "User-Agent": "sim-on-fhir-sync/1.0"})
-    token = bearer(entry)
-    if token:
-        req.add_header("Authorization", f"Bearer {token}")
     try:
-        with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
-            body = json.loads(r.read().decode("utf-8"))
+        body = fetch_json(url, entry)
     except urllib.error.HTTPError as e:
         if e.code in (400, 404, 422):  # the server answered: the code is not in the code system
             try:
@@ -437,14 +524,8 @@ def validate_code(entry, system, code):
     if entry.get("version") and entry.get("source") != "decor":
         params["valueSetVersion"] = entry["version"]
     url = f"{entry['base']}/ValueSet/$validate-code?" + urllib.parse.urlencode(params)
-    req = urllib.request.Request(url, headers={"Accept": "application/fhir+json, application/json",
-                                               "User-Agent": "sim-on-fhir-sync/1.0"})
-    token = bearer(entry)
-    if token:
-        req.add_header("Authorization", f"Bearer {token}")
     try:
-        with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
-            body = json.loads(r.read().decode("utf-8"))
+        body = fetch_json(url, entry)
     except urllib.error.HTTPError as e:
         raise SyncError(f"HTTP {e.code} for {url}")
     except (urllib.error.URLError, TimeoutError, OSError, ValueError) as e:
@@ -488,7 +569,68 @@ def resolve(url, rtype):
             return resolve_nts(plain, rtype)
         except NotFound:
             raise NotFound(f"{url} is not on ART-DECOR or the NTS")
-    return resolve_nts(url, rtype)
+    try:
+        return resolve_nts(url, rtype)
+    except NotFound:
+        row = decor_project_codesystems().get(plain) if rtype == "CodeSystem" else None
+        if row is None:
+            raise
+    e = dict(type=rtype, source="decor", base=DECOR_BASE, canonical=plain, version="", decor_id=row["id"], mode="download")
+    r = latest(e)[2]
+    if r.get("resourceType") != "CodeSystem":
+        raise NotFound(f"{plain}: ART-DECOR has no CodeSystem {row['id']}")
+    e["version"] = resource_version(e, r)
+    return e, r
+
+
+DECOR_CS_LIST = CACHE_DIR / f"decor-codesystems-{DECOR_PROJECT.rstrip('-')}.json"
+DECOR_MAX_AGE = datetime.timedelta(days=1)
+
+
+def decor_cached_codesystems():
+    """(rows as decor_project_codesystems gives them, the time of that copy) from terminology-cache/,
+    whatever its age, without asking ART-DECOR; (None, None) when there is no copy."""
+    try:
+        cached = json.loads(DECOR_CS_LIST.read_text(encoding="utf-8"))
+        when = datetime.datetime.fromtimestamp(DECOR_CS_LIST.stat().st_mtime)
+    except (OSError, ValueError):
+        return None, None
+    return {r["url"]: r for r in cached.get("rows", [])}, when
+
+
+def decor_project_codesystems(refresh=False):
+    """{canonical: row} of the CodeSystems of the ART-DECOR project DECOR_PROJECT: its own (not those it
+    refers to), the latest per canonical, without the cancelled, deprecated and rejected ones. The canonical
+    is the code system's canonical URI, else urn:oid:<oid>, as ART-DECOR writes it in FHIR. A row: id (OID),
+    name, status, effective, version, url. Kept for a day in terminology-cache/; when ART-DECOR cannot be
+    reached the older copy is used, else SyncError."""
+    cached = None
+    if DECOR_CS_LIST.exists():
+        cached = json.loads(DECOR_CS_LIST.read_text(encoding="utf-8"))
+        age = datetime.datetime.now() - datetime.datetime.fromtimestamp(DECOR_CS_LIST.stat().st_mtime)
+        if age < DECOR_MAX_AGE and not refresh:
+            return {r["url"]: r for r in cached["rows"]}
+    try:
+        body = get_json(f"{DECOR_API}/codesystem?" + urllib.parse.urlencode({"prefix": DECOR_PROJECT}))
+    except SyncError:
+        if cached:
+            return {r["url"]: r for r in cached["rows"]}
+        raise
+    latest_row = {}
+    for c in body.get("codeSystem", []):
+        oid = c.get("id")
+        if not oid or c.get("ref") or c.get("statusCode") in DECOR_SKIP:
+            continue
+        row = dict(id=oid, name=c.get("displayName") or c.get("name") or oid, status=c.get("statusCode") or "",
+                   effective=c.get("effectiveDate") or "", version=c.get("versionLabel") or "",
+                   url=c.get("canonicalUri") or f"urn:oid:{oid}")
+        if row["url"] not in latest_row or row["effective"] > latest_row[row["url"]]["effective"]:
+            latest_row[row["url"]] = row
+    rows = sorted(latest_row.values(), key=lambda r: r["name"].lower())
+    CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    DECOR_CS_LIST.write_text(json.dumps(dict(project=DECOR_PROJECT, rows=rows), ensure_ascii=False, indent=1),
+                             encoding="utf-8")
+    return {r["url"]: r for r in rows}
 
 
 def resolve_nts(url, rtype):
@@ -799,11 +941,24 @@ def main():
     fx.add_argument("folder", nargs="?", help="a FENIX conformance folder (default: the latest ../fenix/output/<run>/conformance)")
     u = sub.add_parser("update")
     u.add_argument("canonical", nargs="*", help="only these locked definitions (default: all)")
+    dp = sub.add_parser("decor-push", help="keep the CodeSystems and ValueSets of input/fsh/definitions/decor-push.yaml "
+                                           "in the ART-DECOR project (without --apply: only show what would change)")
+    dp.add_argument("--apply", action="store_true", help="write the changes to ART-DECOR (DECOR_USERNAME / DECOR_PASSWORD)")
+    dp.add_argument("--force", action="store_true", help="also when more than half of the codes on ART-DECOR would be deprecated")
+    dp.add_argument("--release", action="store_true", help="the ValueSets as final (a release of the IG; the workflow on a tag)")
     args = ap.parse_args()
     import _log
     _log.install()
+
+    def cmd_decor_push(a):
+        import _decorMirror  # imports the generator, which imports this module (as _syncDefinitions, not __main__)
+        try:
+            return _decorMirror.cmd_push(a)
+        except _decorMirror.S.SyncError as e:  # that module's SyncError is another class than this script's
+            raise SyncError(str(e))
     try:
-        sys.exit({"fetch": cmd_fetch, "show": cmd_show, "check": cmd_check, "update": cmd_update, "fenix": cmd_fenix}[args.cmd](args))
+        sys.exit({"fetch": cmd_fetch, "show": cmd_show, "check": cmd_check, "update": cmd_update, "fenix": cmd_fenix,
+                  "decor-push": cmd_decor_push}[args.cmd](args))
     except SyncError as e:
         sys.exit(f"ERROR: {e}")
 

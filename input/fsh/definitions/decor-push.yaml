@@ -1,0 +1,31 @@
+# What this repository keeps in the ART-DECOR project san-gen.
+#
+#   py -3 _syncDefinitions.py decor-push            shows what would change on ART-DECOR
+#   py -3 _syncDefinitions.py decor-push --apply    changes it (DECOR_USERNAME / DECOR_PASSWORD in .env)
+#
+# The page of _codeUI.py has the same as the button "ART-DECOR". The workflow publish-ig.yml runs it
+# with --apply --release on a release tag (v*), after the IG has been built.
+#
+# One entry per line, under its section:
+#   fsh:*            codesystems: every complete CodeSystem made in FSH (input/fsh)
+#                    valuesets:   every ValueSet made in FSH, except those per dataset (input/fsh/generated/)
+#   <id>             one by its id; a CodeSystem may also come from FENIX (terminology/fenix/<source>/)
+#   <id with *>      several at once, e.g. nza-dbc-diagnose-*
+#
+# CodeSystems first, then ValueSets: a ValueSet on ART-DECOR names its code systems by OID, so a code
+# system that is only here (FSH, FENIX) must be on ART-DECOR before a ValueSet can use it.
+#
+# ART-DECOR finds its copy by the canonical (url = canonicalUri on ART-DECOR); one that is not there yet is
+# created.
+#   CodeSystem  versionLabel = CodeSystem.version (FENIX: the release); another version here becomes a new
+#               version there, in which codes that are no longer here are deprecated.
+#   ValueSet    versionLabel = the IG version (sushi-config.yaml, stamped from the tag on a release);
+#               another IG version becomes a new version there. With --release its status is final, so
+#               nobody changes it on ART-DECOR: changes are made here.
+codesystems:
+  - fsh:*
+  - nza-zorgtype
+  - cibg-addon-indicatie
+
+valuesets:
+  - fsh:*

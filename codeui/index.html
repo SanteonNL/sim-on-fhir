@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data requirement bouwen · SIM-ON-FHIR</title>
+<style>
+:root {
+  --bg:#f4f6f7; --panel:#fff; --border:#dde3e6; --text:#1d2b32; --muted:#65767d;
+  --brand-blue:#009ee2; --brand-blue-dark:#0085bd; --brand-blue-soft:#e6f7fd;
+  --accent:#e40050; --accent-soft:#fde6ee; --warn-bg:#fff6e0; --warn:#8a5a00;
+  --ok:#0b7a4b; --ok-bg:#e5f5ee;
+  --font:"Trenda","Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+}
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font:15px/1.45 var(--font); }
+header { background:var(--panel); border-bottom:3px solid var(--brand-blue); padding:14px 28px;
+  display:flex; align-items:center; gap:18px; position:sticky; top:0; z-index:20; }
+header h1 { font-size:20px; margin:0; font-weight:700; }
+header .sub { color:var(--muted); font-size:13px; }
+header .spacer { flex:1; }
+.layout { display:grid; grid-template-columns:1fr minmax(340px,460px); gap:20px; padding:20px 28px; align-items:start; }
+@media (max-width:1000px) { .layout { grid-template-columns:1fr; } }
+aside { position:sticky; top:84px; max-height:calc(100vh - 104px); overflow:auto; }
+.panel { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:18px 20px; margin-bottom:20px; }
+.panel h2 { font-size:16px; margin:0 0 12px; }
+.panel h3 { font-size:13px; margin:16px 0 6px; color:var(--muted); font-weight:600; text-transform:uppercase; letter-spacing:.04em; }
+label { display:block; font-size:13px; color:var(--muted); margin:10px 0 4px; }
+input, select, textarea { width:100%; font:inherit; color:var(--text); background:#fff; border:1px solid var(--border);
+  border-radius:10px; padding:8px 11px; }
+select { appearance:none; -webkit-appearance:none; padding-right:34px; cursor:pointer;
+  background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2365767d' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center; }
+select:hover, input:hover, textarea:hover { border-color:#c3ccd0; }
+input:focus, select:focus, textarea:focus { outline:2px solid var(--brand-blue-soft); border-color:var(--brand-blue); }
+.row { display:flex; gap:10px; align-items:flex-end; }
+.row > * { flex:1; }
+.row > .fit { flex:0 0 auto; }
+button { font:inherit; font-weight:600; border-radius:999px; padding:8px 18px; cursor:pointer;
+  border:1px solid var(--brand-blue); background:#fff; color:var(--brand-blue-dark); }
+button:hover { background:var(--brand-blue-soft); }
+button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+button.primary:hover { filter:brightness(.92); background:var(--accent); }
+button.small { padding:3px 11px; font-size:13px; }
+button.link { border:0; padding:2px 4px; background:none; font-weight:600; }
+button:disabled { opacity:.5; cursor:default; }
+.muted { color:var(--muted); }
+.mono { font-family:var(--mono); font-size:13px; }
+.small-text { font-size:13px; }
+.badge { display:inline-block; font-size:12px; font-weight:600; border-radius:999px; padding:1px 9px; margin-left:6px;
+  background:var(--brand-blue-soft); color:var(--brand-blue-dark); white-space:nowrap; }
+.badge.warn { background:var(--warn-bg); color:var(--warn); }
+.badge.red { background:var(--accent-soft); color:var(--accent); }
+.badge.ok { background:var(--ok-bg); color:var(--ok); }
+.msg { border-radius:10px; padding:10px 12px; margin-top:12px; font-size:14px; }
+.msg.err { background:var(--accent-soft); color:#8c0031; }
+.msg.ok { background:var(--ok-bg); color:var(--ok); }
+.msg.warn { background:var(--warn-bg); color:var(--warn); }
+.hidden { display:none !important; }
+pre.out { background:#1d2b32; color:#e8eef0; border-radius:12px; padding:14px; max-height:420px; overflow:auto;
+  font:12px/1.45 var(--mono); white-space:pre-wrap; }
+
+/* export or Group */
+.kind { display:inline-flex; border:1px solid var(--border); border-radius:999px; padding:3px; gap:3px; background:var(--bg); }
+.kind button { border:0; background:none; color:var(--muted); padding:6px 16px; }
+.kind button.on { background:#fff; color:var(--brand-blue-dark); box-shadow:0 1px 3px rgba(0,0,0,.12); }
+.modebar { display:flex; gap:12px; align-items:center; justify-content:space-between; }
+.modebar.editing { background:var(--warn-bg); border-radius:12px; padding:10px 14px; margin:-4px -6px 0; }
+.reqrow .edit { padding:2px 10px; font-size:12px; }
+.reqrow .btns { display:flex; gap:6px; }
+button.danger { border-color:var(--accent); color:#8c0031; }
+button.danger:hover { background:var(--accent-soft); }
+.groupnote { background:var(--brand-blue-soft); color:var(--brand-blue-dark); border-radius:10px; padding:8px 12px; font-size:13px; margin-top:12px; }
+
+/* existing requirements */
+.reqlist { border:1px solid var(--border); border-radius:12px; overflow:hidden; }
+.reqrow { display:grid; grid-template-columns:70px 1fr auto auto; gap:10px; align-items:center; padding:7px 12px; cursor:pointer;
+  border-top:1px solid var(--border); font-size:14px; }
+.reqrow:first-child { border-top:0; }
+.reqrow:hover, .reqrow.sel { background:var(--brand-blue-soft); }
+.reqrow .mono { color:var(--muted); font-size:12px; }
+.reqrow .res { color:var(--muted); font-size:12px; text-align:right; }
+.reqdetail { background:#fbfcfc; border-top:1px solid var(--border); padding:12px 14px 14px; }
+.rv-head { display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+.rv-actions { display:flex; gap:6px; }
+.rv-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:10px; }
+.rv-crit { border:1px solid var(--border); border-radius:12px; padding:10px 12px; margin-top:10px; background:#fff; }
+.rv-crit h4 { margin:0 0 6px; font-size:14px; }
+.rv-param { display:grid; grid-template-columns:minmax(90px,140px) 1fr; gap:8px; padding:4px 0; font-size:13px; border-top:1px dashed var(--border); }
+.rv-param:first-of-type { border-top:0; }
+.rv-grid > *, .rv-param > * { min-width:0; }
+.rv-param .name { font-family:var(--mono); font-size:12px; color:var(--muted); }
+
+/* chips */
+.chips { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+.chip { display:inline-flex; align-items:center; gap:4px; border:1px solid var(--border); border-radius:14px;
+  padding:3px 11px; font-size:13px; background:#fff; cursor:pointer; max-width:100%; min-width:0; box-sizing:border-box; }
+.chip .lbl { flex:0 1 auto; min-width:0; overflow-wrap:anywhere; }
+.chip:hover { border-color:var(--brand-blue); }
+.chip .mono { color:var(--muted); font-size:11px; }
+.chip .sys { color:var(--muted); font-size:11px; border-left:1px solid var(--border); padding-left:6px; margin-left:2px; white-space:nowrap; }
+input:disabled, select:disabled { background:var(--bg); color:var(--muted); }
+.chip .x { color:var(--muted); font-weight:700; padding-left:4px; }
+.chip .x:hover { color:var(--accent); }
+.chip.bad { border-color:var(--accent); background:var(--accent-soft); }
+.chip.warn { border-color:#e0b04a; background:var(--warn-bg); }
+.chip.ok { border-color:#9ad3b8; }
+.chip.sel { outline:2px solid var(--brand-blue); }
+.chip.static { cursor:default; }
+.toggle { cursor:pointer; user-select:none; }
+.toggle.on { background:var(--brand-blue-soft); border-color:var(--brand-blue); color:var(--brand-blue-dark); }
+
+/* criteria and filters */
+.crit { border:1px solid var(--border); border-radius:14px; padding:14px 16px; margin-top:14px; }
+.crit-head { display:flex; gap:10px; align-items:center; }
+.crit-head .sel { width:auto; min-width:200px; }
+
+/* every <select> is shown as this dropdown (the native list cannot be styled) */
+select.sel-native { display:none !important; }
+.sel { position:relative; width:100%; }
+.sel-btn { width:100%; display:flex; align-items:center; gap:8px; text-align:left; font:inherit; font-weight:400; color:var(--text);
+  background:#fff; border:1px solid var(--border); border-radius:10px; padding:8px 11px; cursor:pointer; min-height:40px; }
+.sel-btn:hover { background:#fff; border-color:#c3ccd0; }
+.sel-btn:focus { outline:2px solid var(--brand-blue-soft); border-color:var(--brand-blue); }
+.sel-btn:disabled { background:var(--bg); color:var(--muted); cursor:default; }
+.sel-btn .txt { flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.sel-btn .txt.ph { color:var(--muted); }
+.sel-btn .chev { flex:0 0 auto; width:12px; height:8px; transition:transform .15s; }
+.sel.open .sel-btn .chev { transform:rotate(180deg); }
+.sel .drop { min-width:100%; width:max-content; max-width:min(560px, 90vw); }
+.sel .drop .opt { display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.sel .drop .opt.on { font-weight:600; color:var(--brand-blue-dark); }
+.sel .drop .opt.on::after { content:"✓"; float:right; margin-left:12px; }
+.sel .drop .opt.dis { color:var(--muted); cursor:default; }
+.sel .drop .opt.dis:hover { background:none; }
+.sel .drop input.find { margin:2px 0 6px; padding:6px 10px; font-size:14px; }
+.filter { display:grid; grid-template-columns:minmax(150px,210px) 1fr auto; gap:10px; align-items:start;
+  padding:10px 0; border-top:1px dashed var(--border); }
+.filter:first-of-type { border-top:0; }
+.els { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:0 14px; }
+.els label { display:flex; gap:6px; align-items:center; margin:2px 0; color:var(--text); font-size:14px; }
+.els input { width:auto; }
+.els label.possible span { font-style:italic; color:var(--muted); }
+details.maybe { margin-top:6px; }
+details.maybe summary { cursor:pointer; color:var(--muted); font-size:13px; }
+.newod { background:var(--warn-bg); border-radius:10px; padding:8px 12px; margin-top:8px; }
+.newod .row { align-items:flex-end; }
+.newod label { margin-top:4px; }
+
+/* combobox */
+.combo { position:relative; }
+.combo-bar { display:flex; gap:8px; }
+.drop { position:absolute; left:0; right:0; top:calc(100% + 4px); z-index:10; background:#fff; border:1px solid var(--border);
+  border-radius:12px; box-shadow:0 8px 24px rgba(0,0,0,.12); max-height:360px; overflow:auto; padding:6px; }
+.drop .sec { font-size:12px; font-weight:600; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; padding:8px 8px 4px; }
+.drop .opt { padding:5px 8px; border-radius:8px; cursor:pointer; display:grid; grid-template-columns:88px 1fr minmax(90px,170px);
+  gap:10px; align-items:baseline; }
+.drop .opt:hover, .drop .opt.hl { background:var(--brand-blue-soft); }
+.drop .opt .code { font-family:var(--mono); font-size:12px; color:var(--text); overflow:hidden; text-overflow:ellipsis; }
+.drop .opt .sys { font-size:12px; color:var(--muted); text-align:right; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.drop .opt .syn { color:var(--muted); font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.drop .opt > span:nth-child(2) { min-width:0; }
+.drop .bar { display:flex; flex-wrap:wrap; gap:4px; padding:4px 4px 8px; border-bottom:1px solid var(--border); margin-bottom:4px; }
+.drop .pill { font-size:12px; border:1px solid var(--border); border-radius:999px; padding:1px 9px; cursor:pointer; background:#fff; white-space:nowrap; }
+.drop .pill.on { background:var(--brand-blue-soft); border-color:var(--brand-blue); color:var(--brand-blue-dark); }
+.drop .pill.zero { color:var(--muted); opacity:.6; cursor:default; }
+.drop .pill.wait { color:var(--muted); border-style:dashed; }
+.drop .opt.inactive { opacity:.6; }
+.drop .hint { color:var(--muted); font-size:13px; padding:6px 8px; }
+.drop .opt.newcode { border-top:1px solid var(--border); border-radius:0 0 8px 8px; margin-top:4px; color:var(--brand-blue-dark); font-weight:600; }
+
+/* a new code in an ART-DECOR CodeSystem */
+dialog.newcode { border:1px solid var(--border); border-radius:16px; padding:20px 22px; width:min(560px, 94vw); color:var(--text); }
+dialog.newcode::backdrop { background:rgba(29,43,50,.35); }
+dialog.newcode h2 { font-size:17px; margin:0 0 4px; }
+dialog.newcode .series { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+dialog.newcode .actions { display:flex; gap:10px; justify-content:flex-end; margin-top:16px; }
+dialog.newcode ul.last { margin:4px 0 0; padding-left:18px; font-size:13px; color:var(--muted); }
+kbd { font:11px var(--mono); border:1px solid var(--border); border-bottom-width:2px; border-radius:4px; padding:0 4px; background:#fff; }
+
+/* details */
+.checks { list-style:none; margin:0; padding:0; }
+.checks li { display:flex; gap:10px; padding:8px 0; border-top:1px solid var(--border); font-size:14px; }
+.checks li:first-child { border-top:0; }
+.dot { flex:0 0 22px; height:22px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:12px; }
+.dot.yes { background:var(--ok-bg); color:var(--ok); }
+.dot.no { background:var(--accent-soft); color:var(--accent); }
+.dot.unknown, .dot.open { background:var(--warn-bg); color:var(--warn); }
+.dot.none { background:var(--bg); color:var(--muted); }
+.fsh { display:flex; gap:8px; align-items:center; background:var(--bg); border-radius:10px; padding:6px 10px; margin-top:8px; }
+.fsh code { flex:1; font-family:var(--mono); font-size:12px; word-break:break-all; }
+.empty { color:var(--muted); padding:20px 0; text-align:center; font-size:14px; }
+pre.fshview { background:var(--bg); border-radius:10px; padding:10px 12px; margin:6px 0 0; font:12px/1.5 var(--mono);
+  white-space:pre-wrap; word-break:break-word; max-height:none; }
+pre.fshview .cm { color:var(--muted); }
+.problems { margin:8px 0 0; padding-left:18px; color:var(--warn); font-size:13px; }
+.where { font-size:12px; color:var(--muted); margin-top:10px; }
+details.inh summary { cursor:pointer; font-size:13px; margin-top:8px; }
+.postf { display:grid; grid-template-columns:1fr 1fr auto; gap:10px; align-items:start; padding:8px 0; border-top:1px dashed var(--border); }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Data requirement bouwen</h1>
+    <div class="sub">SIM-ON-FHIR · vanuit een dataset, met gecontroleerde codes</div>
+  </div>
+  <div class="spacer"></div>
+  <span id="nts" class="badge"></span>
+  <span id="decorState" class="badge hidden"></span>
+  <button id="decorSync" title="De codesystemen en ValueSets van decor-push.yaml in het ART-DECOR-project san-gen bijwerken">ART-DECOR</button>
+  <button id="gen" title="Draait _generateFromDefinitions.py --no-input">Genereer</button>
+</header>
+
+<div class="layout">
+  <main>
+    <div class="panel">
+      <div class="row" style="align-items:center">
+        <div style="flex:0 0 auto"><h2 style="margin:0">Dataset</h2></div>
+        <div style="max-width:360px"><select id="dsSel"></select></div>
+        <div></div>
+      </div>
+      <label>Requirements van deze dataset <span class="muted">(klik om de criteria te zien)</span></label>
+      <div class="reqlist" id="dsReqs"></div>
+      <div class="row" style="margin-top:10px">
+        <button class="small fit" id="newReq">+ Nieuwe requirement</button>
+        <button class="small fit" id="newGroup">+ Nieuwe Group</button>
+        <div></div>
+      </div>
+      <details class="maybe" id="otherReqsBox"><summary id="otherReqsSum">Andere requirements</summary>
+        <div class="reqlist" id="otherReqs" style="margin-top:6px"></div></details>
+    </div>
+
+    <div class="panel" id="builder">
+      <div class="modebar" id="modeBar">
+        <div><h2 id="modeTitle" style="margin:0"></h2><div class="muted small-text" id="modeSub"></div></div>
+        <button class="small fit hidden" id="editCancel">Stoppen met bewerken</button>
+      </div>
+      <div class="groupnote hidden" id="groupNote">Elk criterium wordt een member-filter van de Group: een patiënt hoort erbij als hij aan alle criteria voldoet (EN). Er wordt niets geëxporteerd, dus ook EpisodeOfCare, Encounter, CarePlan en MedicationRequest kunnen.</div>
+      <div class="row">
+        <div style="flex:0 0 34%"><label for="dsId">Id</label><input id="dsId" class="mono" placeholder="k315-crohn-diagnose"></div>
+        <div><label for="dsTitle">Titel</label><input id="dsTitle" placeholder="K3.1.5 Diagnose Crohn"></div>
+      </div>
+      <label for="dsDesc">Beschrijving</label><textarea id="dsDesc" rows="2" placeholder="Waarvoor de data nodig is"></textarea>
+      <div id="linkBox">
+      <label for="reqSel">Bouwt voort op</label>
+      <div class="row" style="align-items:center">
+        <select id="reqSel"></select>
+      </div>
+      <div class="chips" id="reqChips" style="margin-top:6px"></div>
+      <div class="muted small-text" style="margin-top:4px">De criteria en nafilters van een gekoppelde requirement horen ook bij deze. Voeg hieronder alleen toe wat erbij komt.</div>
+      </div>
+      <div id="crits"></div>
+      <div id="postFilters"></div>
+      <div class="row" style="margin-top:16px">
+        <button id="addCrit" class="fit">+ Criterium</button>
+        <button id="addPost" class="fit" title="Logica die geen FHIR-zoekvraag kan zijn, zoals een datumrelatie tussen twee resources">+ Nafilter</button>
+        <div></div>
+        <button id="save" class="primary fit">Opslaan en genereren</button>
+      </div>
+      <div id="saveMsg"></div>
+    </div>
+
+    <div class="panel hidden" id="genPanel">
+      <h2>Genereren</h2>
+      <div id="genMsg"></div>
+      <pre class="out" id="genOut"></pre>
+      <div id="genExports"></div>
+    </div>
+  </main>
+
+  <aside>
+    <div class="panel" id="overview">
+      <h2>Overzicht</h2>
+      <div id="ovProblems"></div>
+      <div class="where" id="ovFile"></div>
+      <pre class="fshview" id="ovFsh"></pre>
+      <div id="ovOds"></div>
+      <div id="ovInh"></div>
+      <div class="where" id="ovDataset"></div>
+    </div>
+    <div class="panel" id="detail">
+      <div class="empty" id="noDetail">Klik op een code in een filter om de controles te zien.</div>
+      <div id="detailBody" class="hidden">
+        <h2 id="dTitle"></h2>
+        <div class="mono muted" id="dToken"></div>
+        <div class="fsh"><code id="dFsh"></code><button class="small" id="copy">Kopieer</button></div>
+        <h3 id="dFor"></h3>
+        <ul class="checks" id="dChecks"></ul>
+        <div id="dHier" class="hidden">
+          <h3>Hiërarchie (SNOMED CT)</h3>
+          <label>Ouders</label><div class="chips" id="dParents"></div>
+          <label id="dKidsLabel">Kinderen</label><div class="chips" id="dChildren"></div>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+let META = null;
+const RES = {};    // resource type -> /api/resource
+const OPTS = {};   // "Resource?param" -> /api/options
+const BUILD = {kind: "export", edit: null, criteria: [], requires: [], post: []};
+const resourcesFor = () => BUILD.kind === "group" ? META.group_resources : META.resources;
+const SCT = "http://snomed.info/sct";
+const sysName = x => x.slabel || (x.system === SCT ? "SNOMED CT" : (x.system || "").split(/[\/:]/).pop());
+let DETAIL = null; // {c, f, x}: the code shown in the details column
+const DATE_OPS = [["ge", "vanaf"], ["gt", "na"], ["le", "tot en met"], ["lt", "voor"], ["eq", "op"]];
+const COMMON = ["code", "date", "status", "category", "value-concept", "authored", "questionnaire", "reason-code",
+                "recorded-date", "onset-date", "clinical-status"];
+const DATATYPES = ["Quantity", "CodeableConcept", "string", "boolean", "integer", "dateTime"];
+
+function el(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === "class") e.className = v; else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else if (v !== undefined && v !== null && v !== false) e.setAttribute(k, v === true ? "" : v);
+  }
+  for (const k of kids.flat()) if (k !== null && k !== undefined && k !== false && k !== "")
+    e.append(k instanceof Node ? k : document.createTextNode(String(k)));
+  return e;
+}
+function msg(target, kind, text) { $(target).replaceChildren(text ? el("div", {class: "msg " + kind}, text) : ""); }
+async function api(path, body, again) {
+  const opt = body === undefined ? {} : {method: "POST", body: JSON.stringify(body),
+    headers: {"Content-Type": "application/json", "X-Token": META.token}};
+  const r = await fetch(path, opt);
+  if (r.status === 403 && body !== undefined && !again) {  // the server restarted: it has a new token
+    META.token = (await (await fetch("/api/meta")).json()).token;
+    return api(path, body, true);
+  }
+  const j = await r.json().catch(() => ({error: "HTTP " + r.status}));
+  if (!r.ok) throw new Error(j.error || ("HTTP " + r.status));
+  return j;
+}
+function opts(select, items, keep) {
+  const old = select.value;
+  select.replaceChildren(...items.map(([v, t]) => el("option", {value: v}, t)));
+  if (keep && items.some(([v]) => v === old)) select.value = old;
+}
+const enc = encodeURIComponent;
+
+// --- one look for every dropdown ---------------------------------------------
+// Each <select> gets a button and a list in the style of the code search; the <select> stays (hidden) and
+// keeps its value and change events, so the rest of the page keeps using it as a select.
+const NATIVE_VALUE = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value");
+const CHEVRON = '<svg class="chev" viewBox="0 0 12 8"><path d="M1 1l5 5 5-5" fill="none" stroke="#65767d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function fancySelect(sel) {
+  if (sel.dataset.fancy) return;
+  sel.dataset.fancy = "1";
+  const txt = el("span", {class: "txt"});
+  const btn = el("button", {type: "button", class: "sel-btn", title: sel.title || ""}, txt);
+  btn.insertAdjacentHTML("beforeend", CHEVRON);
+  const drop = el("div", {class: "drop hidden"});
+  const box = el("div", {class: "sel"});
+  if (sel.id) btn.id = sel.id + "Btn";
+  sel.replaceWith(box);
+  box.append(btn, drop, sel);
+  sel.classList.add("sel-native");
+  if (sel.style.width === "auto") box.style.width = "auto";
+  let hl = -1, items = [], query = "";
+
+  const label = () => {
+    const o = sel.options[sel.selectedIndex];
+    txt.textContent = o ? o.textContent : "";
+    txt.classList.toggle("ph", !o || o.value === "");
+    btn.disabled = sel.disabled;
+  };
+  Object.defineProperty(sel, "value", {configurable: true, get() { return NATIVE_VALUE.get.call(sel); },
+    set(v) { NATIVE_VALUE.set.call(sel, v); label(); }});
+  new MutationObserver(label).observe(sel, {childList: true, subtree: true, attributes: true, attributeFilter: ["disabled"]});
+
+  function choose(o) {
+    if (o.disabled) return;
+    const changed = sel.value !== o.value;
+    NATIVE_VALUE.set.call(sel, o.value);
+    label();
+    close();
+    btn.focus();
+    if (changed) sel.dispatchEvent(new Event("change", {bubbles: true}));
+  }
+  function draw() {
+    items = [];
+    const parts = [];
+    const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+    const many = sel.options.length > 9;
+    if (many) {
+      const find = el("input", {class: "find", placeholder: "Zoek in de lijst", value: query});
+      find.addEventListener("input", () => { query = find.value; hl = 0; draw(); });
+      find.addEventListener("keydown", keys);
+      parts.push(find);
+      setTimeout(() => { find.focus(); find.setSelectionRange(query.length, query.length); });
+    }
+    const add = o => {
+      if (words.length && !words.every(w => o.textContent.toLowerCase().includes(w))) return;
+      const i = items.length;
+      items.push(o);
+      const d = el("div", {class: "opt" + (o.value === sel.value ? " on" : "") + (i === hl ? " hl" : "") + (o.disabled ? " dis" : ""),
+                           title: o.textContent}, o.textContent);
+      d.addEventListener("mousedown", e => { e.preventDefault(); choose(o); });
+      parts.push(d);
+    };
+    for (const k of sel.children) {
+      if (k.tagName === "OPTGROUP") {
+        const before = parts.length;
+        parts.push(el("div", {class: "sec"}, k.label));
+        [...k.children].forEach(add);
+        if (parts.length === before + 1) parts.pop();  // an empty group
+      } else add(k);
+    }
+    if (!items.length) parts.push(el("div", {class: "hint"}, "Niets gevonden."));
+    drop.replaceChildren(...parts);
+    const h = drop.querySelector(".opt.hl") || drop.querySelector(".opt.on");
+    if (h) h.scrollIntoView({block: "nearest"});
+  }
+  function open() {
+    if (btn.disabled) return;
+    for (const other of document.querySelectorAll(".sel.open")) if (other !== box) other.dispatchEvent(new Event("sel-close"));
+    query = "";
+    box.classList.add("open");
+    drop.classList.remove("hidden");
+    hl = -1;
+    draw();
+    hl = items.findIndex(o => o.value === sel.value);
+    draw();
+  }
+  function close() { box.classList.remove("open"); drop.classList.add("hidden"); }
+  function keys(e) {
+    if (e.key === "ArrowDown") { e.preventDefault(); if (drop.classList.contains("hidden")) return open(); hl = Math.min(hl + 1, items.length - 1); draw(); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); hl = Math.max(hl - 1, 0); draw(); }
+    else if (e.key === "Enter" && !drop.classList.contains("hidden")) { e.preventDefault(); if (items[hl]) choose(items[hl]); }
+    else if (e.key === "Escape") { close(); btn.focus(); }
+  }
+  btn.addEventListener("click", () => drop.classList.contains("hidden") ? open() : close());
+  btn.addEventListener("keydown", keys);
+  box.addEventListener("sel-close", close);
+  label();
+}
+document.addEventListener("mousedown", e => {
+  for (const b of document.querySelectorAll(".sel.open")) if (!b.contains(e.target)) b.dispatchEvent(new Event("sel-close"));
+});
+new MutationObserver(ms => {
+  for (const m of ms) for (const n of m.addedNodes) {
+    if (n.nodeType !== 1) continue;
+    if (n.tagName === "SELECT") fancySelect(n);
+    else for (const sel of n.querySelectorAll("select")) fancySelect(sel);
+  }
+}).observe(document.body, {childList: true, subtree: true});
+for (const sel of document.querySelectorAll("select")) fancySelect(sel);
+const pkey = name => name.split(":").length > 1 && name.split(":")[1].includes(".") ? name : name.split(":")[0];
+const key = (s, c) => `${s}|${c}`;
+
+// --- loading --------------------------------------------------------------
+async function loadMeta() {
+  META = await api("/api/meta");
+  $("nts").textContent = META.nts ? "NTS-inlog aanwezig" : "Geen NTS-inlog (.env)";
+  $("nts").className = "badge" + (META.nts ? "" : " warn");
+  showDecorState(META.decor);
+  opts($("dsSel"), META.datasets.map(d => [d.id, d.title === d.id ? d.id : `${d.title} (${d.id})`]), true);
+  showDatasetReqs();
+}
+function showDatasetReqs() {
+  const d = META.datasets.find(x => x.id === $("dsSel").value);
+  const reqs = d ? d.requirements : [];
+  const groups = new Set(META.datasets.map(x => x.group));
+  const row = id => {
+    const r = META.requirements.find(x => x.id === id);
+    const res = r ? [...new Set(r.criteria.map(c => c.resource))].join(", ") : "";
+    return el("div", {class: "reqrow" + (VIEWING === id ? " sel" : ""), "data-req": id, title: r && r.file ? r.file : "", onclick: () => viewRequirement(id)},
+      el("span", {class: "badge" + (groups.has(id) ? "" : " ok")}, groups.has(id) ? "Group" : "Export"),
+      el("span", {}, r ? r.title : id, " ", el("span", {class: "mono"}, id)),
+      el("span", {class: "res"}, res || (r && r.criteria.length === 0 ? "bouwt voort" : "")),
+      el("span", {class: "btns"},
+        el("button", {class: "edit", title: "Laad in de bouwer", onclick: e => { e.stopPropagation(); editRequirement(id); }}, "Bewerk"),
+        el("button", {class: "edit danger", title: "Verwijder deze requirement uit de FSH", onclick: e => { e.stopPropagation(); deleteRequirement(id); }}, "Verwijder")));
+  };
+  const rows = ids => ids.flatMap(id => VIEWING === id && VIEW ? [row(id), reqDetail(VIEW)] : [row(id)]);
+  $("dsReqs").replaceChildren(...rows([d && d.group, ...reqs].filter(Boolean)));
+  const mine = new Set([...(reqs || []), d && d.group]);
+  const others = META.requirements.filter(r => !mine.has(r.id));
+  $("otherReqsSum").textContent = `Andere requirements (${others.length}): van andere datasets of nergens gebruikt`;
+  $("otherReqs").replaceChildren(...rows(others.map(r => r.id)));
+  renderLinks();
+}
+let VIEWING = null;
+const DATE_VALUE = /^(ge|gt|le|lt|eq)(\d{4}-\d{2}-\d{2})$/;
+async function filterFrom(rt, p) {
+  // one parameter of a stored criterion as a filter of the builder; what the builder cannot show
+  // (a placeholder date, a {vs:...} reference, code:in) stays a plain value
+  const f = await newFilter(rt, p.name);
+  const raw = () => Object.assign(f, {kind: "value", value: p.value || ""});
+  if (p.codes.length && f.kind === "codes")
+    f.codes = p.codes.map(x => ({...x, state: "", note: "Bestaande code", newOd: null}));
+  else if (f.kind === "date") { const m = DATE_VALUE.exec(p.value || ""); m ? Object.assign(f, {op: m[1], value: p.value}) : raw(); }
+  else if (f.kind === "choice") {
+    const o = OPTS[`${rt}?${pkey(p.name)}`], vals = (p.value || "").split(",").filter(Boolean);
+    vals.every(v => o.list.some(r => r.code === v)) ? (f.chosen = new Set(vals)) : raw();
+  } else raw();
+  return f;
+}
+async function editRequirement(id) {
+  const r = await api(`/api/requirement?id=${enc(id)}`);
+  const ds = META.datasets.find(d => d.group === id) || META.datasets.find(d => d.requirements.includes(id));
+  if (ds) { $("dsSel").value = ds.id; showDatasetReqs(); }
+  const group = META.datasets.some(d => d.group === id);
+  await setKind(group ? "group" : "export", true);
+  BUILD.edit = id;
+  BUILD.requires = [...r.requires];
+  BUILD.post = r.post_filters.map(p => ({...p}));
+  BUILD.criteria = [];
+  for (const c of r.criteria) {
+    await resInfo(c.resource);
+    const filters = [];
+    for (const p of c.params) filters.push(await filterFrom(c.resource, p));
+    BUILD.criteria.push({resource: c.resource, filters, elements: new Set(c.elements)});
+  }
+  $("dsId").value = id; $("dsId").disabled = true;
+  $("dsTitle").value = r.title; $("dsDesc").value = r.description;
+  $("dsDesc").rows = Math.min(12, Math.max(2, r.description.split("\n").length + 1));
+  showMode(r.title);
+  $("save").textContent = "Wijzigingen opslaan en genereren";
+  clearDetail();
+  renderLinks(); renderPost(); render();
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+function stopEditing() {
+  BUILD.edit = null; BUILD.criteria = []; BUILD.requires = []; BUILD.post = [];
+  for (const i of ["dsId", "dsTitle", "dsDesc"]) $(i).value = "";
+  $("dsId").disabled = false; $("dsDesc").rows = 2;
+  showMode();
+  const k = BUILD.kind; BUILD.kind = null;
+  renderLinks(); renderPost();
+  return setKind(k);
+}
+async function deleteRequirement(id) {
+  // removes the block from its file and the requirement[+] lines from the datasets; the server refuses a
+  // Group requirement or one another requirement builds on
+  let r;
+  try { r = await api(`/api/requirement?id=${enc(id)}`); } catch (e) { return msg("saveMsg", "err", e.message); }
+  const ds = r.used.filter(u => u.dataset && u.role !== "group").map(u => u.dataset);
+  if (!confirm(`Requirement ${id} (${r.title}) verwijderen uit ${r.file}?` +
+    (ds.length ? `\nHij wordt ook uit ${ds.length === 1 ? "dataset" : "de datasets"} ${ds.join(", ")} gehaald.` : "") +
+    "\nMetingen en ValueSets die ermee zijn aangemaakt blijven staan.")) return;
+  try {
+    const out = await api("/api/delete", {id});
+    msg("saveMsg", "ok", `${id} verwijderd. Aangepast: ${out.files.join(", ")}.`);
+    if (VIEWING === id) { VIEWING = null; VIEW = null; }
+    BUILD.requires = BUILD.requires.filter(x => x !== id);
+    for (const k of Object.keys(OPTS)) delete OPTS[k];
+    if (BUILD.edit === id) await stopEditing();
+    await loadMeta();
+    await generate();
+  } catch (e) { msg("saveMsg", "err", e.message); }
+}
+let VIEW = null;  // the requirement opened in the list: /api/requirement
+async function viewRequirement(id) {
+  if (VIEWING === id) { VIEWING = null; VIEW = null; showDatasetReqs(); return; }  // a second click closes it
+  try {
+    VIEW = await api(`/api/requirement?id=${enc(id)}`);
+    VIEWING = id;
+    showDatasetReqs();
+    const row = document.querySelector(`.reqrow[data-req="${id}"]`);
+    if (row) row.scrollIntoView({block: "nearest", behavior: "smooth"});
+  } catch (e) { msg("saveMsg", "err", e.message); }
+}
+function reqDetail(r) {
+  // a requirement as it stands: its criteria side by side, its post filters, and what to do with it
+  const crit = (c, i) => el("div", {class: "rv-crit"},
+    el("h4", {}, `${i + 1}. ${c.resource}`),
+    ...c.params.map(p => el("div", {class: "rv-param"}, el("span", {class: "name"}, p.name),
+      p.codes.length ? el("div", {class: "chips"}, p.codes.map(x => el("span", {class: "chip static", title: `${x.system}|${x.code}`},
+          el("span", {class: "lbl"}, x.display || x.code), el("span", {class: "mono"}, x.code), el("span", {class: "sys"}, sysName(x)))))
+        : el("span", {class: "mono"}, p.value || ""))),
+    c.params.length ? "" : el("div", {class: "muted small-text"}, "Geen filter."),
+    c.elements.length ? el("div", {class: "small-text", style: "margin-top:6px"}, el("span", {class: "muted"}, "Elementen: "), c.elements.join(", ")) : "");
+  const linked = BUILD.requires.includes(r.id);
+  return el("div", {class: "reqdetail"},
+    el("div", {class: "rv-head"},
+      el("div", {class: "muted small-text"}, r.file || "", " · ", r.used.length ? "gebruikt in " + r.used.map(u => u.dataset ? `${u.dataset}${u.role === "group" ? " (Group)" : ""}` : `requirement ${u.requirement}`).join(", ") : "nergens gebruikt"),
+      el("div", {class: "rv-actions"},
+        el("button", {class: "small primary", onclick: () => editRequirement(r.id)}, "Bewerk"),
+        el("button", {class: "small danger", onclick: () => deleteRequirement(r.id)}, "Verwijder"),
+        META.datasets.some(d => d.group === r.id) ? "" :
+          el("button", {class: "small", disabled: linked || BUILD.kind === "group", onclick: () => {
+            if (!BUILD.requires.includes(r.id)) BUILD.requires.push(r.id);
+            renderLinks(); schedulePreview(); showDatasetReqs();
+          }}, linked ? "Gekoppeld" : "Bouw hierop voort"),
+        el("button", {class: "small", onclick: () => viewRequirement(r.id)}, "Sluiten"))),
+    r.description ? el("details", {class: "inh"}, el("summary", {}, "Beschrijving"), el("div", {class: "small-text", style: "white-space:pre-wrap;margin-top:6px"}, r.description)) : "",
+    r.requires.length ? el("div", {class: "small-text", style: "margin-top:8px"}, el("span", {class: "muted"}, "Bouwt voort op: "),
+      ...r.requires.map(id => el("button", {class: "link", onclick: () => viewRequirement(id)}, id))) : "",
+    el("div", {class: "rv-grid"}, r.criteria.map(crit)),
+    r.post_filters.length ? el("div", {}, el("h3", {}, "Nafilters"), ...r.post_filters.map(p => el("div", {class: "rv-crit small-text"}, p.description,
+      p.expression ? el("div", {class: "mono muted", style: "margin-top:4px"}, p.expression) : ""))) : "",
+    el("details", {class: "inh"}, el("summary", {}, "FSH"), fshView(r.fsh)));
+}
+
+function renderLinks() {
+  const d = META.datasets.find(x => x.id === $("dsSel").value);
+  const own = new Set(d ? d.requirements : []);
+  const free = META.requirements.filter(r => !BUILD.requires.includes(r.id));
+  const opt = r => el("option", {value: r.id}, `${r.title} (${r.id})`);
+  $("reqSel").replaceChildren(el("option", {value: ""}, free.length ? "Kies een requirement om op voort te bouwen ..." : "Geen andere requirements"),
+    el("optgroup", {label: "In deze dataset"}, free.filter(r => own.has(r.id)).map(opt)),
+    el("optgroup", {label: "Overige"}, free.filter(r => !own.has(r.id)).map(opt)));
+  $("reqChips").replaceChildren(...BUILD.requires.map((id, i) => {
+    const r = META.requirements.find(x => x.id === id);
+    return el("span", {class: "chip static"}, r ? r.title : id, el("span", {class: "mono"}, id),
+      el("span", {class: "x", title: "Ontkoppel", onclick: () => { BUILD.requires.splice(i, 1); renderLinks(); schedulePreview(); }}, "×"));
+  }));
+}
+function renderPost() {
+  $("postFilters").replaceChildren(...(BUILD.post.length ? [el("h3", {}, "Nafilters")] : []), ...BUILD.post.map((p, i) => {
+    const d = el("textarea", {rows: 2, placeholder: "Wat er gefilterd wordt, in woorden"});
+    d.value = p.description;
+    d.addEventListener("input", () => { p.description = d.value; });
+    const x = el("textarea", {rows: 2, class: "mono", placeholder: "Optioneel: FHIRPath of pseudocode"});
+    x.value = p.expression;
+    x.addEventListener("input", () => { p.expression = x.value; });
+    return el("div", {class: "postf"}, d, x,
+      el("button", {class: "small", title: "Verwijder nafilter", onclick: () => { BUILD.post.splice(i, 1); renderPost(); schedulePreview(); }}, "×"));
+  }));
+}
+async function resInfo(rt) {
+  if (!RES[rt]) RES[rt] = await api(`/api/resource?rt=${enc(rt)}`);
+  return RES[rt];
+}
+async function filterOpts(rt, name) {
+  const k = `${rt}?${pkey(name)}`;
+  if (!OPTS[k]) OPTS[k] = await api(`/api/options?resource=${enc(rt)}&param=${enc(pkey(name))}`);
+  return OPTS[k];
+}
+
+// --- criteria -------------------------------------------------------------
+async function newFilter(rt, name) {
+  const o = await filterOpts(rt, name);
+  return {name, kind: o.kind, codes: [], value: "", op: "ge", chosen: new Set(),
+          text: "", open: false, found: null, hl: -1};
+}
+async function addCriterion(rt) {
+  rt = rt || (BUILD.kind === "group" ? "EpisodeOfCare" : "Observation");
+  const info = await resInfo(rt);
+  const c = {resource: rt, filters: [], elements: new Set()};
+  if (info.params.some(p => p.name === "code")) c.filters.push(await newFilter(rt, "code"));
+  BUILD.criteria.push(c);
+  render();
+}
+
+function render() {
+  $("crits").replaceChildren(...BUILD.criteria.map((c, ci) => renderCrit(c, ci)));
+  schedulePreview();
+}
+
+function renderCrit(c, ci) {
+  const info = RES[c.resource];
+  const resSel = el("select", {}, resourcesFor().map(r => el("option", {value: r}, r)));
+  resSel.value = c.resource;
+  resSel.addEventListener("change", async () => {
+    const rt = resSel.value, i2 = await resInfo(rt);
+    Object.assign(c, {resource: rt, filters: [], elements: new Set()});
+    if (i2.params.some(p => p.name === "code")) c.filters.push(await newFilter(rt, "code"));
+    render();
+  });
+  const keep = new Set(info.keep);
+  const group = BUILD.kind === "group";
+  if (group) for (const f of c.filters) {  // the element of a filter is checked (a loaded Group, the first code filter)
+    const p = info.params.find(x => x.name === pkey(f.name));
+    if (p && !keep.has(paramTop(p))) c.elements.add(paramTop(p));
+  }
+  const allowed = filterParams(c);
+  const first = allowed.find(p => p.kind === "date") || allowed[0];
+  return el("div", {class: "crit"},
+    el("div", {class: "crit-head"}, el("strong", {}, group ? `Member-filter ${ci + 1}` : `Criterium ${ci + 1}`), resSel, el("div", {style: "flex:1"}),
+      el("button", {class: "small", onclick: () => { BUILD.criteria.splice(ci, 1); render(); }}, "Verwijder criterium")),
+    // first what is exported, then the filters on it
+    el("h3", {}, group ? "1. Elementen om op te filteren" : "1. Te exporteren elementen"), ...elementBoxes(c, info, keep),
+    el("h3", {}, "2. Filters"),
+    el("div", {class: "muted small-text", style: "margin-bottom:4px"}, group ? "Alleen op aangevinkte elementen." : "Alleen op elementen die je exporteert."),
+    ...(c.filters.length ? c.filters.map((f, fi) => renderFilter(c, f, fi))
+                         : [el("div", {class: "muted small-text"}, group ? `Geen filters: elke patiënt met een ${c.resource}.` : `Geen filters: alle ${c.resource}-gegevens van de patiënten in de Group.`)]),
+    el("button", {class: "small", style: "margin-top:6px", disabled: !first,
+      onclick: async () => { c.filters.push(await newFilter(c.resource, first.name)); render(); }}, "+ Filter"));
+}
+// the element a search parameter filters on, at the top level: component.code -> component
+const paramTop = p => (p.element || "").split(/[.(]/)[0];
+function filterParams(c) {
+  // only on the checked elements: those an export exports, those a Group's member filter filters on
+  const info = RES[c.resource];
+  const out = new Set([...info.keep, ...c.elements]);
+  return info.params.filter(p => out.has(paramTop(p)));
+}
+function elementBoxes(c, info, keep) {
+  const modelled = new Set(info.modelled || []);
+  const box = e => {
+    const b = el("input", {type: "checkbox"});
+    b.checked = keep.has(e) || c.elements.has(e);
+    b.disabled = keep.has(e);
+    b.addEventListener("change", () => {
+      if (b.checked) { c.elements.add(e); render(); return; }
+      // an element that is not exported has no filters: they go with it (after a question if they hold a value)
+      const on = f => { const p = info.params.find(x => x.name === pkey(f.name)); return p && paramTop(p) === e; };
+      const gone = c.filters.filter(on);
+      const filled = gone.filter(f => f.codes.length || f.chosen.size || (f.value || "").trim());
+      if (filled.length && !confirm(`${e} uitvinken verwijdert ${filled.length === 1 ? "het filter" : "de filters"} ${filled.map(f => pkey(f.name)).join(", ")}. Doorgaan?`)) {
+        b.checked = true; return;
+      }
+      c.elements.delete(e);
+      c.filters = c.filters.filter(f => !on(f));
+      if (DETAIL && gone.some(f => f.codes.includes(DETAIL.x))) clearDetail();
+      render();
+    });
+    return el("label", {class: modelled.has(e) ? "" : "possible"}, b, el("span", {class: keep.has(e) ? "muted" : ""}, e));
+  };
+  if (BUILD.kind === "group") {  // only modelled elements that a search parameter can filter on
+    const searchable = new Set(info.params.map(paramTop));
+    const els = info.elements.filter(e => (modelled.has(e) || keep.has(e)) && searchable.has(e) || c.elements.has(e));
+    return [el("div", {class: "muted small-text", style: "margin-bottom:4px"},
+              `Gemodelleerd in het SAN-profiel (${c.resource}San) en doorzoekbaar. Grijs staat altijd aan.`),
+            el("div", {class: "els"}, els.map(box))];
+  }
+  const have = info.elements.filter(e => modelled.has(e) || keep.has(e));
+  const maybe = info.elements.filter(e => !modelled.has(e) && !keep.has(e));
+  const chosenMaybe = maybe.filter(e => c.elements.has(e));
+  return [
+    el("div", {class: "muted small-text", style: "margin-bottom:4px"}, `Gemodelleerd in het SAN-profiel (${c.resource}San). Grijs gaat altijd mee.`),
+    el("div", {class: "els"}, have.map(box)),
+    el("details", {class: "maybe", open: chosenMaybe.length ? "" : null},
+      el("summary", {}, `Mogelijk: bestaat in FHIR, nog niet gemodelleerd (${maybe.length})`),
+      el("div", {class: "els"}, maybe.map(box))),
+    chosenMaybe.length ? el("div", {class: "msg warn"},
+      `Nog niet gemodelleerd: ${chosenMaybe.join(", ")}. Het SAN-profiel en de SIM-mapping beschrijven dit element niet; de bron moet het leveren.`) : ""];
+}
+
+function paramSelect(c, f) {
+  const info = RES[c.resource];
+  const label = p => `${p.name}  → ${p.element}`;
+  const ps = filterParams(c);
+  const common = ps.filter(p => COMMON.includes(p.name)), rest = ps.filter(p => !COMMON.includes(p.name));
+  const sel = el("select", {},
+    el("optgroup", {label: "Meest gebruikt"}, common.map(p => el("option", {value: p.name}, label(p)))),
+    el("optgroup", {label: "Overige"}, rest.map(p => el("option", {value: p.name}, label(p)))));
+  if (!ps.some(p => p.name === pkey(f.name))) {  // chained (condition:Condition.code), or on an element not exported
+    const p = info.params.find(x => x.name === pkey(f.name));
+    sel.prepend(el("option", {value: pkey(f.name)}, p ? label(p) : pkey(f.name)));
+  }
+  sel.value = pkey(f.name);
+  sel.addEventListener("change", async () => {
+    const i = c.filters.indexOf(f);
+    c.filters[i] = await newFilter(c.resource, sel.value);
+    render();
+  });
+  return sel;
+}
+
+function renderFilter(c, f, fi) {
+  const o = OPTS[`${c.resource}?${pkey(f.name)}`];
+  let body;
+  if (f.kind === "date") {
+    const op = el("select", {style: "width:auto"}, DATE_OPS.map(([v, t]) => el("option", {value: v}, t)));
+    op.value = f.op;
+    const d = el("input", {type: "date", value: f.value.replace(/^[a-z]{2}/, "")});
+    const sync = () => { f.op = op.value; f.value = d.value ? op.value + d.value : ""; };
+    op.addEventListener("change", sync); d.addEventListener("input", sync);
+    body = el("div", {class: "row"}, el("div", {class: "fit"}, op), d);
+  } else if (f.kind === "choice") {
+    body = el("div", {},
+      el("div", {class: "chips"}, o.list.map(r => {
+        const t = el("span", {class: "chip toggle" + (f.chosen.has(r.code) ? " on" : ""), title: r.display}, r.code);
+        t.addEventListener("click", () => { f.chosen.has(r.code) ? f.chosen.delete(r.code) : f.chosen.add(r.code); t.classList.toggle("on"); schedulePreview(); });
+        return t;
+      })),
+      el("div", {class: "muted small-text", style: "margin-top:4px"}, `Verplichte lijst ${o.listed.title} (${o.listed.where}). Niets gekozen: geen filter op ${f.name}.`));
+  } else if (f.kind === "codes") {
+    body = renderCodes(c, f, o);
+  } else {
+    const v = el("input", {class: "mono", value: f.value, placeholder: "waarde, zoals in een FHIR-zoekvraag"});
+    v.addEventListener("input", () => { f.value = v.value; });
+    body = v;
+  }
+  const p = RES[c.resource].params.find(x => x.name === pkey(f.name));
+  const offList = BUILD.kind !== "group" && p && !filterParams(c).includes(p);
+  return el("div", {class: "filter"}, paramSelect(c, f),
+    el("div", {}, body, offList ? el("div", {class: "msg warn", style: "margin-top:6px"},
+      `${paramTop(p)} wordt niet geëxporteerd. Vink het hierboven aan, of verwijder dit filter.`) : ""),
+    el("button", {class: "small", title: "Verwijder filter", onclick: () => { c.filters.splice(fi, 1); render(); }}, "×"));
+}
+
+// --- a code filter: chosen codes, and a combobox to find more ------------------
+function renderCodes(c, f, o) {
+  const chips = f.codes.map((x, xi) => {
+    const chip = el("span", {class: `chip ${x.state || ""}${DETAIL && DETAIL.x === x ? " sel" : ""}`, title: x.note || key(x.system, x.code)},
+      el("span", {class: "lbl"}, x.display || x.code), el("span", {class: "mono"}, x.code), el("span", {class: "sys"}, sysName(x)),
+      x.newOd ? el("span", {class: "badge warn"}, "nieuwe meting") : "",
+      el("span", {class: "x", title: "Verwijder", onclick: e => { e.stopPropagation(); f.codes.splice(xi, 1); if (DETAIL && DETAIL.x === x) clearDetail(); render(); }}, "×"));
+    chip.addEventListener("click", () => showDetail(c, f, x));
+    return chip;
+  });
+  // :below only where it selects more: a chosen code with codes below it (or a filter that has it already)
+  const parents = f.codes.filter(x => x.check && x.check.below);
+  const isBelow = f.name.endsWith(":below");
+  let below = "";
+  if ((parents.length || isBelow) && !pkey(f.name).includes(".")) {  // a chained parameter has no :below
+    below = el("label", {style: "display:flex;gap:6px;align-items:center;margin:6px 0 0;width:auto"},
+      el("input", {type: "checkbox", style: "width:auto", checked: isBelow}),
+      parents.length ? `ook de onderliggende codes van ${parents.map(x => x.display || x.code).join(", ")} (:below)`
+                     : "ook alle onderliggende codes (:below)");
+    below.firstChild.addEventListener("change", e => { f.name = pkey(f.name).split(":")[0] + (e.target.checked ? ":below" : ""); render(); });
+  }
+
+  const newOds = f.codes.filter(x => x.newOd).map(x => renderNewOd(x));
+  const hint = o.listed ? el("div", {class: "muted small-text", style: "margin-top:4px"},
+    `Lijst: ${o.listed.title} (${o.listed.strength}, ${o.listed.where})` +
+    (o.od ? ". Een code die er niet in staat, krijgt een nieuwe meting." : "")) : "";
+  return el("div", {},
+    combo(c, f, o),
+    chips.length ? el("div", {class: "chips", style: "margin-top:8px"}, ...chips) : "",
+    hint, below, ...newOds);
+}
+
+function combo(c, f, o, own) {
+  // One search field. Typing filters the value set of the filter and searches every local source; Enter
+  // also searches the NTS. A bar on top shows every code system with its number of hits; click one to see
+  // only that one. Each row: code | display | code system.
+  // a source on a server (the NTS, or one marked enter) is only asked on Enter; o.min: characters before searching
+  const onEnter = s => s.where === "NTS" || s.enter, min = o.min || 2;
+  const local = o.sources.filter(s => !onEnter(s)), nts = o.sources.filter(onEnter);
+  const ntsName = [...new Set(nts.map(s => s.where === "NTS" ? "de NTS" : s.where))].join(" en ");
+  const input = el("input", {placeholder: o.placeholder || ((o.list.length ? "Kies uit de lijst of typ om te zoeken" : "Typ om te zoeken") +
+                             (nts.length ? ` · Enter zoekt ook op ${ntsName}` : "")), value: f.text, autocomplete: "off"});
+  const drop = el("div", {class: "drop hidden"});
+  const wrap = el("div", {class: "combo"}, input, drop);
+  let timer = null, items = [];
+  const LIST = "__list";
+  const listName = o.listed && o.listed.title ? o.listed.title : "de value set";
+
+  function draw() {
+    items = [];
+    const q = f.text.trim().toLowerCase(), words = q.split(/\s+/).filter(Boolean);
+    const have = new Set(f.codes.map(x => key(x.system, x.code)));
+    const listed = new Set(o.list.map(r => key(r.system, r.code)));
+    const row = (r, extra) => {
+      const i = items.length;
+      items.push(r);
+      const d = el("div", {class: "opt" + (i === f.hl ? " hl" : "") + (r.inactive ? " inactive" : "")},
+        el("span", {class: "code", title: r.code}, r.code),
+        el("span", {}, r.display || "(geen omschrijving)",
+          r.below ? el("span", {class: "badge"}, "en onderliggend") : "", r.inactive ? el("span", {class: "badge red"}, "vervallen") : "",
+          extra || "", r.synonyms && r.synonyms.length ? el("div", {class: "syn", title: r.synonyms.join(" | ")}, r.synonyms.join(" · ")) : ""),
+        el("span", {class: "sys", title: r.system}, sysName(r)));
+      d.addEventListener("mousedown", e => { e.preventDefault(); pick(r); });
+      return d;
+    };
+    const mark = r => (o.od && !listed.has(key(r.system, r.code))) ? el("span", {class: "badge warn"}, "nieuwe meting") : "";
+    const found = f.found && f.found.q === f.text.trim() ? f.found : null;
+    const inList = o.list.filter(r => !have.has(key(r.system, r.code)) &&
+      words.every(w => `${r.code} ${r.display}`.toLowerCase().includes(w)));
+    const hits = s => {
+      const x = found && found.by[s.id];
+      return x && x.rows ? x.rows.filter(r => !have.has(key(r.system, r.code)) && !listed.has(key(r.system, r.code))) : null;
+    };
+
+    // the bar: every place this filter can find codes, with what it found
+    const pills = [];
+    const pill = (id, text, cls) => {
+      const p = el("span", {class: "pill " + cls + (f.only === id ? " on" : "")}, text);
+      p.addEventListener("mousedown", e => { e.preventDefault(); if (!cls.includes("zero")) { f.only = f.only === id ? null : id; f.hl = -1; draw(); } });
+      return p;
+    };
+    if (o.list.length) pills.push(pill(LIST, `Al in de lijst · ${inList.length}`, inList.length ? "" : "zero"));
+    if (q.length >= min) for (const s of o.sources) {
+      const x = found && found.by[s.id], rs = hits(s);
+      if (!x) pills.push(pill(s.id, onEnter(s) ? `${s.label} · Enter` : `${s.label} · ...`, "wait zero"));
+      else if (x.loading) pills.push(pill(s.id, `${s.label} · zoeken`, "wait zero"));
+      else if (x.error) pills.push(pill(s.id, `${s.label} · fout`, "zero"));
+      else pills.push(pill(s.id, `${s.label} · ${x.total ?? rs.length}`, rs.length ? "" : "zero"));
+    }
+    const parts = pills.length > 1 || (pills.length && q.length >= min) ? [el("div", {class: "bar"}, pills)] : [];
+
+    const show = id => !f.only || f.only === id;
+    if (o.list.length && show(LIST) && (inList.length || !q)) {
+      parts.push(el("div", {class: "sec", title: o.listed ? o.listed.url : ""}, `Al in ${listName}`));
+      parts.push(...inList.slice(0, 60).map(r => row(r)));
+    }
+    if (found) for (const s of o.sources) {
+      const x = found.by[s.id], rs = hits(s);
+      if (!show(s.id) || !x) continue;
+      if (x.error) { parts.push(el("div", {class: "msg err"}, `${s.label}: ${x.error}`)); continue; }
+      if (!rs || !rs.length) continue;
+      const more = x.total && x.total > x.rows.length ? ` · eerste ${x.rows.length} van ${x.total}` : "";
+      parts.push(el("div", {class: "sec"}, `${s.label} (${s.where === "local" ? "lokaal" : s.where})${more}`));
+      parts.push(...rs.map(r => row(r, mark(r))));
+    }
+    if (!items.length && !parts.some(p => p.classList.contains("msg")))
+      parts.push(el("div", {class: "hint"}, q.length < min ? (o.sources.length ? `Typ minstens ${min} tekens om te zoeken.` : "Geen lijst en geen bron voor dit filter.")
+        : nts.length && !(found && nts.every(s => found.by[s.id])) ? ["Niets gevonden. ", el("kbd", {}, "Enter"), ` zoekt ook op ${ntsName}.`] : "Niets gevonden."));
+    // not there: make it in a CodeSystem of the ART-DECOR project
+    const decor = o.sources.filter(s => s.where === "ART-DECOR");
+    if (decor.length && q.length >= min) {
+      const add = el("div", {class: "opt newcode"}, el("span", {class: "code"}, "+ nieuw"),
+        el("span", {}, `Nieuwe code “${f.text.trim()}” in een ART-DECOR-codesysteem`), el("span", {class: "sys"}, "san-gen"));
+      add.addEventListener("mousedown", e => {
+        e.preventDefault();
+        drop.classList.add("hidden");
+        const first = decor.find(s => s.id === f.only) || decor[0];
+        newDecorCode(decor, first.id, f.text.trim(), r => pick(r));
+      });
+      parts.push(add);
+    }
+    drop.replaceChildren(...parts);
+    const hl = drop.querySelector(".opt.hl");
+    if (hl) hl.scrollIntoView({block: "nearest"});
+  }
+  function find(sources) {
+    const q = f.text.trim();
+    if (q.length < min) return;
+    if (!f.found || f.found.q !== q) f.found = {q, by: {}};
+    const found = f.found;
+    for (const s of sources.filter(s => !found.by[s.id] || found.by[s.id].error)) {
+      found.by[s.id] = {loading: true};
+      api(`/api/search?source=${enc(s.id)}&q=${enc(q)}`)
+        .then(r => { found.by[s.id] = {rows: r.rows, total: r.total}; })
+        .catch(e => { found.by[s.id] = {error: e.message}; })
+        .finally(() => { if (f.found === found) draw(); });
+    }
+    f.hl = -1;
+    draw();
+  }
+  async function pick(r) {
+    f.text = ""; input.value = ""; f.found = null; f.only = null; f.hl = -1;
+    drop.classList.add("hidden");
+    await (own ? own.pick(r) : addCode(c, f, o, r));
+    // the next code: keep typing in the same field, with the list closed so the chosen code stays in view
+    const again = document.querySelector(`[data-combo="${wrap.dataset.combo}"] input`);
+    if (again) { again.dataset.quiet = "1"; again.focus(); }
+  }
+  const open = () => { drop.classList.remove("hidden"); draw(); };
+
+  input.addEventListener("focus", () => { if (input.dataset.quiet) delete input.dataset.quiet; else open(); });
+  input.addEventListener("mousedown", () => { if (drop.classList.contains("hidden")) open(); });
+  input.addEventListener("blur", () => setTimeout(() => drop.classList.add("hidden"), 120));
+  input.addEventListener("input", () => {
+    f.text = input.value; f.hl = -1;
+    drop.classList.remove("hidden");
+    draw();
+    clearTimeout(timer);
+    if (local.length && f.text.trim().length >= min) timer = setTimeout(() => find(local), 250);  // local sources: while typing
+  });
+  input.addEventListener("keydown", e => {
+    if (e.key === "ArrowDown") { e.preventDefault(); if (drop.classList.contains("hidden")) return open(); f.hl = Math.min(f.hl + 1, items.length - 1); draw(); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); f.hl = Math.max(f.hl - 1, -1); draw(); }
+    else if (e.key === "Enter") {
+      e.preventDefault();
+      if (f.hl >= 0 && items[f.hl]) pick(items[f.hl]);
+      else { clearTimeout(timer); find(o.sources); }
+    }
+    else if (e.key === "Escape") { drop.classList.add("hidden"); input.blur(); }
+  });
+  wrap.dataset.combo = own ? own.id : `${BUILD.criteria.indexOf(c)}-${c.filters.indexOf(f)}`;
+  return wrap;
+}
+
+// A code that a CodeSystem of the ART-DECOR project does not have yet: added on ART-DECOR, then picked.
+// sources: the ART-DECOR sources of the filter; done(row) picks the new code as if it was found.
+function newDecorCode(sources, sourceId, text, done) {
+  const dlg = el("dialog", {class: "newcode"});
+  const sys = el("select", {}, sources.map(s => el("option", {value: s.id}, s.label)));
+  sys.value = sourceId;
+  const code = el("input", {class: "mono", placeholder: "AC_000123"});
+  const disp = el("input", {value: text, placeholder: "Omschrijving zoals hij in de lijst staat"});
+  const desc = el("textarea", {rows: 2, placeholder: "Optioneel: wat de code betekent"});
+  const info = el("div", {class: "small-text", style: "margin-top:8px"});
+  const series = el("div", {class: "series"});
+  const out = el("div");
+  const ok = el("button", {class: "primary", type: "button"}, "Toevoegen in ART-DECOR");
+  const cancel = el("button", {type: "button"}, "Annuleren");
+  let state = null;
+
+  async function load() {
+    const s = sources.find(x => x.id === sys.value);
+    state = null; ok.disabled = true; series.replaceChildren(); out.replaceChildren();
+    info.replaceChildren(el("span", {class: "muted"}, "Codesysteem laden van ART-DECOR ..."));
+    try {
+      const n = await api(`/api/decor/newcode?system=${enc(s.systems[0])}`);
+      if (sys.value !== s.id) return;  // another one was chosen meanwhile
+      state = n;
+      info.replaceChildren(
+        el("div", {}, el("strong", {}, n.name), el("span", {class: "badge" + (n.editable ? "" : " red")}, n.status),
+          el("span", {class: "muted"}, ` · ${n.count} codes · versie ${n.effective.replace("T", " ")} · `),
+          el("a", {href: n.url, target: "_blank", rel: "noopener"}, "bekijk")),
+        n.last.length ? el("ul", {class: "last"}, n.last.map(x => el("li", {}, el("span", {class: "mono"}, x.code), " ", x.display))) : "");
+      series.replaceChildren(...n.next.slice(0, 8).map(x => {
+        const chip = el("span", {class: "chip toggle", title: `Volgende vrije code in de reeks ${x.prefix || "(zonder voorvoegsel)"}`},
+          el("span", {class: "mono"}, x.code));
+        chip.addEventListener("click", () => { code.value = x.code; mark(); });
+        return chip;
+      }));
+      if (!code.value.trim() || code.value === code.dataset.auto) code.value = code.dataset.auto = n.next.length ? n.next[0].code : "";
+      mark();
+      if (!n.editable) msg2("err", `Status ${n.status}: ART-DECOR wijzigt dit codesysteem niet meer. Maak er op ART-DECOR een nieuwe versie van.`);
+      else if (!n.signed) msg2("err", "Zet DECOR_USERNAME en DECOR_PASSWORD (een ART-DECOR-account met schrijfrechten in san-gen) in .env en start de pagina-server opnieuw.");
+      check();
+    } catch (e) {
+      info.replaceChildren();
+      msg2("err", e.message);
+    }
+  }
+  function mark() { for (const ch of series.children) ch.classList.toggle("on", ch.textContent === code.value.trim()); }
+  function msg2(kind, text) { out.replaceChildren(el("div", {class: "msg " + kind}, text)); }
+  function check() { ok.disabled = !(state && state.editable && state.signed && code.value.trim() && disp.value.trim()); }
+
+  code.addEventListener("input", () => { mark(); check(); });
+  disp.addEventListener("input", check);
+  sys.addEventListener("change", load);
+  cancel.addEventListener("click", () => dlg.close());
+  dlg.addEventListener("close", () => dlg.remove());
+  ok.addEventListener("click", async () => {
+    const s = sources.find(x => x.id === sys.value);
+    ok.disabled = cancel.disabled = true;
+    msg2("warn", "Toevoegen op ART-DECOR ...");
+    try {
+      const r = await api("/api/decor/addcode", {system: s.systems[0], code: code.value.trim(), display: disp.value.trim(),
+                                                 description: desc.value.trim(), language: state.language});
+      dlg.close();
+      done({system: r.system, code: r.code, display: r.display, slabel: s.label});
+    } catch (e) {
+      msg2("err", e.message);
+      cancel.disabled = false;
+      check();
+    }
+  });
+
+  dlg.append(
+    el("h2", {}, "Nieuwe code in ART-DECOR"),
+    el("div", {class: "muted small-text"}, "De code komt in het codesysteem van het project san-gen op ART-DECOR, dus voor iedereen die het gebruikt. Daarna staat hij in dit filter."),
+    el("label", {}, "Codesysteem"), sys, info,
+    el("label", {}, "Code"), code, series,
+    el("label", {}, "Omschrijving (display)"), disp,
+    el("label", {}, "Toelichting"), desc,
+    out,
+    el("div", {class: "actions"}, cancel, ok));
+  document.body.append(dlg);
+  dlg.showModal();
+  load();
+  disp.focus();
+}
+
+async function addCode(c, f, o, r) {
+  if (f.codes.some(y => y.system === r.system && y.code === r.code)) return;
+  const listed = o.list.some(y => y.system === r.system && y.code === r.code);
+  const x = {system: r.system, code: r.code, display: r.display || "", slabel: r.slabel || "", state: "", note: "Controleren ...",
+             newOd: o.od && !listed ? {title: r.display || r.code, datatype: "", unit: "", unit_display: "", decimals: "", category: "",
+               unitSearch: {codes: [], text: "", found: null, hl: -1, only: null, name: "unit"},
+               answers: {mode: "", src: "", vs: "", url: "", ecl: "", codes: [], text: "", found: null, hl: -1, only: null, name: "code"}} : null};
+  f.codes.push(x);
+  if (r.below && !f.name.endsWith(":below")) f.name = f.name.split(":")[0] + ":below";
+  render();
+  showDetail(c, f, x);
+  try {
+    const k = await api(`/api/check?system=${enc(x.system)}&code=${enc(x.code)}&resource=${enc(c.resource)}&param=${enc(pkey(f.name))}`);
+    x.check = k;
+    if (k.exists.display && !x.display) x.display = k.exists.display;
+    if (k.exists.state === "no") Object.assign(x, {state: "bad", note: "Bestaat niet: " + (k.exists.message || "")});
+    else if (k.binding.state === "no" && !x.newOd && !k.binding.editable)
+      Object.assign(x, {state: "bad", note: `Buiten de verplichte binding van ${k.element} (${k.binding.where})`});
+    else if (k.exists.state !== "yes") Object.assign(x, {state: "warn", note: "Niet gecontroleerd: " + (k.exists.message || "")});
+    else if (x.newOd) Object.assign(x, {state: "warn", note: "Nog geen meting met deze code: hij wordt samen met de requirement aangemaakt"});
+    else Object.assign(x, {state: "ok", note: `${k.exists.display || ""} (${k.exists.where})`});
+  } catch (e) {
+    Object.assign(x, {state: "warn", note: e.message});
+  }
+  render();
+  if (DETAIL && DETAIL.x === x) showDetail(c, f, x);
+}
+
+function renderNewOd(x) {
+  // The fields follow the datatype: a Quantity has a unit (UCUM) and decimals, a CodeableConcept its answers,
+  // the others nothing more.
+  const n = x.newOd;
+  const t = el("input", {value: n.title});
+  // a change here changes the preview: the page listens to input and change events
+  t.addEventListener("input", () => { n.title = t.value; });
+  const dt = el("select", {}, [["", "(later invullen)"], ...DATATYPES.map(d => [d, d])].map(([v, s]) => el("option", {value: v}, s)));
+  dt.value = n.datatype;
+  dt.addEventListener("change", () => { n.datatype = dt.value; render(); });
+  const cat = el("select", {}, ["", "vital-signs", "laboratory", "survey", "exam", "procedure", "social-history"].map(v => el("option", {value: v}, v || "(geen)")));
+  cat.value = n.category;
+  cat.addEventListener("change", () => { n.category = cat.value; });
+  const extra = n.datatype === "Quantity" ? renderUnit(x)
+    : n.datatype === "CodeableConcept" ? renderAnswers(x)
+    : n.datatype ? el("div", {class: "muted small-text", style: "margin-top:6px"}, `Een ${n.datatype} heeft geen eenheid en geen antwoordenlijst.` +
+        (n.datatype === "integer" ? " Een score met eenheid {score}: kies Quantity." : ""))
+    : el("div", {class: "muted small-text", style: "margin-top:6px"}, "Kies een datatype: Quantity vraagt een eenheid, CodeableConcept de antwoorden.");
+  return el("div", {class: "newod"},
+    el("div", {class: "small-text"}, el("strong", {}, "Nieuwe meting "), `voor ${x.display || x.code} (${x.code})`),
+    el("div", {class: "row"}, el("div", {}, el("label", {}, "Titel"), t), el("div", {}, el("label", {}, "Datatype"), dt),
+      el("div", {}, el("label", {}, "Categorie"), cat)),
+    extra);
+}
+function renderUnit(x) {
+  // The unit of a Quantity: from the units the measurements use, ucum-common (while typing) or any UCUM
+  // expression (Enter: checked on tx.fhir.org).
+  const n = x.newOd;
+  const dec = el("input", {type: "number", min: "0", max: "10", step: "1", value: n.decimals, placeholder: "bijv. 1", style: "width:110px"});
+  dec.addEventListener("input", () => { n.decimals = dec.value; });
+  const chosen = n.unit ? el("div", {class: "chips", style: "margin-top:6px"},
+    el("span", {class: "chip static", title: `http://unitsofmeasure.org|${n.unit}`}, n.unit_display || n.unit, el("span", {class: "mono"}, n.unit),
+      el("span", {class: "sys"}, "UCUM"),
+      el("span", {class: "x", title: "Verwijder", onclick: () => { n.unit = ""; n.unit_display = ""; render(); schedulePreview(); }}, "×"))) : "";
+  const o = {list: META.units || [], sources: META.ucum_sources || [], od: false, min: 1,
+             listed: {title: "eenheden in gebruik", url: "", strength: "", where: "ObservationDefinitions"},
+             placeholder: n.unit ? "Andere eenheid zoeken" : "Zoek een eenheid (mg/L, gram) · Enter controleert een UCUM-expressie"};
+  const search = combo(null, n.unitSearch, o, {id: `unit-${x.system}|${x.code}`, pick: r => {
+    n.unit = r.code; n.unit_display = r.display && r.display !== r.code ? r.display : "";
+    render(); schedulePreview();
+  }});
+  return el("div", {style: "margin-top:8px"},
+    el("div", {class: "row"}, el("div", {style: "flex:1"}, el("label", {}, "Eenheid (UCUM)"), search),
+      el("div", {class: "fit"}, el("label", {}, "Decimalen"), dec)),
+    chosen,
+    n.unit ? "" : el("div", {class: "muted small-text", style: "margin-top:4px"}, "Nog geen eenheid: de meting krijgt een [INVULLEN]. Zonder eenheid, zoals een score: {score}."));
+}
+// The ValueSets of the ART-DECOR project (san-gen), asked once when a coded measurement needs answers
+let DECOR = null;
+function loadDecor(refresh) {
+  DECOR = {loading: true, rows: DECOR && DECOR.rows || []};
+  api("/api/decor" + (refresh ? "?refresh=1" : ""))
+    .then(d => { DECOR = d; }).catch(e => { DECOR = {rows: [], error: e.message}; }).finally(render);
+}
+// One searchable list for the answers: a ValueSet of the repository or of ART-DECOR, or another way
+const ANSWER_OTHER = [["new", "Nieuwe ValueSet, code voor code"], ["ecl", "SNOMED CT ECL-query"], ["url", "Andere canonical URL (NTS, ART-DECOR)"]];
+function answerValue(a) {
+  if (a.mode === "vs") return a.vs ? "vs:" + a.vs : "";
+  if (a.mode === "url" && a.src === "decor") return "decor:" + a.url;
+  return a.mode;
+}
+function renderAnswers(x) {
+  const a = x.newOd.answers, key0 = `ans-${x.system}|${x.code}`;
+  if (!DECOR) loadDecor();
+  const own = DECOR.rows.filter(r => r.project === DECOR.project), refs = DECOR.rows.filter(r => r.project !== DECOR.project);
+  const decorOpt = r => el("option", {value: "decor:" + r.url},
+    `${r.name}${r.project !== DECOR.project ? " · " + r.project.replace(/-$/, "") : ""}${r.status && r.status !== "final" ? " · " + r.status : ""} (${r.id})`);
+  const dname = (DECOR.project || "san-gen-").replace(/-$/, "");
+  const mode = el("select", {},
+    el("option", {value: ""}, "(later invullen)"),
+    el("optgroup", {label: "In deze repository"}, META.valuesets.map(v => el("option", {value: "vs:" + v.id}, `${v.title} (${v.id})`))),
+    el("optgroup", {label: `ART-DECOR ${dname}`}, own.map(decorOpt)),
+    el("optgroup", {label: `ART-DECOR, via ${dname} (zibs)`}, refs.map(decorOpt)),
+    el("optgroup", {label: "Anders"}, ANSWER_OTHER.map(([v, t]) => el("option", {value: v}, t))));
+  mode.value = answerValue(a);
+  mode.addEventListener("change", () => {
+    const v = mode.value, wasDecor = a.src === "decor";
+    a.src = "";
+    if (v.startsWith("vs:")) Object.assign(a, {mode: "vs", vs: v.slice(3)});
+    else if (v.startsWith("decor:")) Object.assign(a, {mode: "url", url: v.slice(6), src: "decor"});
+    else { a.mode = v; if (v === "url" && wasDecor) a.url = ""; }
+    render();
+    schedulePreview();
+  });
+  const decorState = DECOR.loading ? el("div", {class: "muted small-text", style: "margin-top:4px"}, "ValueSets van ART-DECOR laden ...")
+    : DECOR.error ? el("div", {class: "msg err", style: "margin-top:4px"}, `ART-DECOR: ${DECOR.error} `,
+        el("button", {class: "small fit", onclick: () => loadDecor(true)}, "Opnieuw"))
+    : el("div", {class: "muted small-text", style: "margin-top:4px"},
+        `ART-DECOR ${dname}: ${own.length} eigen en ${refs.length} zib-ValueSets, opgehaald ${(DECOR.fetched || "").replace("T", " ")}${DECOR.stale ? " (oude kopie, ART-DECOR niet bereikbaar)" : ""}. `,
+        el("a", {href: "#", onclick: e => { e.preventDefault(); loadDecor(true); }}, "Ververs"));
+  let body = "";
+  if (a.mode === "url" && a.src === "decor") {
+    const r = DECOR.rows.find(y => y.url === a.url);
+    body = el("div", {class: "small-text"}, el("span", {class: "mono"}, a.url),
+      r ? el("div", {class: "muted"}, `${r.project.replace(/-$/, "")} · ${r.status || "?"} · ${(r.effective || "").slice(0, 10)}${r.version ? " · " + r.version : ""}`) : "",
+      el("div", {class: "muted", style: "margin-top:4px"}, "Zonder versie. De generator legt de versie vast in terminology-lock.json."));
+  } else if (a.mode === "url") {
+    const u = el("input", {class: "mono", value: a.url, placeholder: "http://decor.nictiz.nl/fhir/ValueSet/2.16.840.1...."});
+    u.addEventListener("input", () => { a.url = u.value; });
+    body = el("div", {}, u, el("div", {class: "muted small-text", style: "margin-top:4px"},
+      "Zonder versie. De generator zoekt de ValueSet op ART-DECOR of de NTS en legt de versie vast in terminology-lock.json."));
+  } else if (a.mode === "ecl") {
+    const q = el("input", {class: "mono", value: a.ecl, placeholder: "<< 77176002 OR << 8392000"});
+    const out = el("div", {});
+    q.addEventListener("input", () => { a.ecl = q.value; });
+    const tryIt = el("button", {class: "small fit", onclick: async () => {
+      out.replaceChildren(el("div", {class: "muted small-text"}, "Vragen aan de NTS ..."));
+      try {
+        const r = await api(`/api/ecl?q=${enc(a.ecl)}`);
+        out.replaceChildren(el("div", {class: "small-text", style: "margin-top:6px"}, el("strong", {}, `${r.total ?? r.rows.length} codes`),
+          r.rows.length < (r.total || 0) ? `, de eerste ${r.rows.length}:` : ":"),
+          el("div", {class: "chips", style: "margin-top:4px"}, r.rows.map(c => el("span", {class: "chip static", title: c.code}, c.display, el("span", {class: "mono"}, c.code)))));
+      } catch (e) { out.replaceChildren(el("div", {class: "msg err"}, e.message)); }
+    }}, "Probeer op de NTS");
+    body = el("div", {}, el("div", {class: "row"}, q, tryIt), out);
+  } else if (a.mode === "new") {
+    const o = {list: [], sources: META.sources, od: false, listed: null};
+    const chips = a.codes.map((c, i) => el("span", {class: "chip static"}, c.display || c.code, el("span", {class: "mono"}, c.code),
+      el("span", {class: "sys"}, sysName(c)),
+      el("span", {class: "x", title: "Verwijder", onclick: () => { a.codes.splice(i, 1); render(); }}, "×")));
+    body = el("div", {}, combo(null, a, o, {id: key0, pick: r => {
+        if (!a.codes.some(c => c.system === r.system && c.code === r.code))
+          a.codes.push({system: r.system, code: r.code, display: r.display || "", slabel: r.slabel || ""});
+        render();
+      }}),
+      chips.length ? el("div", {class: "chips", style: "margin-top:6px"}, chips) : "",
+      el("div", {class: "muted small-text", style: "margin-top:4px"}, "De ValueSet komt in de map van de dataset (ValueSets.fsh); de generator controleert elke code."));
+  }
+  return el("div", {style: "margin-top:8px"}, el("label", {}, "Antwoorden (validCodedValueSet)"), mode, decorState,
+    body ? el("div", {style: "margin-top:6px"}, body) : "");
+}
+
+// --- details column -------------------------------------------------------
+const MARK = {yes: "✓", no: "✕", unknown: "?", open: "~", none: "–"};
+function check(state, title, ...body) {
+  return el("li", {}, el("span", {class: "dot " + state}, MARK[state]), el("div", {}, el("strong", {}, title), el("div", {}, ...body)));
+}
+function clearDetail() {
+  DETAIL = null;
+  $("noDetail").classList.remove("hidden");
+  $("detailBody").classList.add("hidden");
+}
+function showDetail(c, f, x) {
+  DETAIL = {c, f, x};
+  for (const ch of document.querySelectorAll(".chip.sel")) ch.classList.remove("sel");
+  $("noDetail").classList.add("hidden");
+  $("detailBody").classList.remove("hidden");
+  $("dTitle").textContent = x.display || x.code;
+  $("dToken").textContent = key(x.system, x.code);
+  $("dFor").textContent = `Voor ${c.resource}?${f.name}`;
+  const k = x.check;
+  $("dFsh").textContent = k ? k.fsh : "";
+  if (!k) { $("dChecks").replaceChildren(el("li", {class: "muted"}, "Controleren ...")); }
+  else {
+    const items = [], e = k.exists, b = k.binding;
+    if (e.state === "yes") items.push(check(e.inactive || e.end ? "unknown" : "yes", "Bestaat in het codestelsel",
+      `${e.display || ""} `, el("span", {class: "muted"}, `(${e.where})`),
+      e.end ? el("span", {class: "badge warn"}, "geldig tot " + e.end) : "", e.inactive ? el("span", {class: "badge red"}, "inactief") : ""));
+    else if (e.state === "no") items.push(check("no", "Bestaat niet", e.message || ""));
+    else items.push(check("unknown", "Niet gecontroleerd", e.message || ""));
+    if (!b || b.state === "none") items.push(check("none", `Binding van ${k.element}`, "Geen binding: elke code mag."));
+    else if (b.state === "open") items.push(check("open", `Binding ${b.strength}`, el("span", {class: "mono"}, b.url), el("span", {class: "muted"}, ` (${b.where})`)));
+    else items.push(check(b.state === "no" && x.newOd ? "open" : b.state,
+      b.state === "yes" ? "Binnen de verplichte binding" : b.state === "no" ? (x.newOd ? "Nieuwe code voor de lijst" : "Buiten de verplichte binding") : "Binding niet te controleren",
+      el("span", {class: "mono"}, b.url), el("span", {class: "muted"}, ` (${b.where})`)));
+    items.push(k.used.length
+      ? check("yes", `Al gebruikt (${k.used.length})`, el("ul", {style: "margin:4px 0 0;padding-left:18px"},
+          k.used.map(u => el("li", {}, `${u.kind} `, el("strong", {}, u.id), u.note ? el("span", {class: "badge"}, u.note) : ""))))
+      : check("none", "Nog niet gebruikt", ""));
+    $("dChecks").replaceChildren(...items);
+  }
+  hierarchy(c, f, x);
+}
+async function hierarchy(c, f, x) {
+  const box = $("dHier");
+  if (x.system !== "http://snomed.info/sct") return box.classList.add("hidden");
+  box.classList.remove("hidden");
+  $("dParents").replaceChildren(el("span", {class: "muted small-text"}, "Laden ..."));
+  $("dChildren").replaceChildren();
+  try {
+    const h = await api(`/api/hierarchy?code=${enc(x.code)}`);
+    if (!DETAIL || DETAIL.x !== x) return;
+    const o = OPTS[`${c.resource}?${pkey(f.name)}`];
+    const chip = r => el("span", {class: "chip", title: "Toevoegen aan dit filter",
+      onclick: () => addCode(c, f, o, {...r, system: r.system || "http://snomed.info/sct"})}, "+ ", r.display, el("span", {class: "mono"}, r.code));
+    $("dParents").replaceChildren(...(h.parents.length ? h.parents.map(chip) : [el("span", {class: "muted small-text"}, "geen")]));
+    $("dKidsLabel").textContent = h.children_total > h.children.length ? `Kinderen (${h.children.length} van ${h.children_total})` : "Kinderen";
+    $("dChildren").replaceChildren(...(h.children.length ? h.children.map(chip) : [el("span", {class: "muted small-text"}, "geen")]));
+  } catch (e) {
+    $("dParents").replaceChildren(el("span", {class: "msg err"}, e.message));
+  }
+}
+
+// --- preview and save ------------------------------------------------------
+function collect() {
+  const crits = BUILD.criteria.map(c => ({resource: c.resource, elements: [...c.elements],
+    filters: c.filters.map(f => f.kind === "codes" ? {name: f.name, codes: f.codes.map(({system, code, display}) => ({system, code, display}))}
+      : f.kind === "choice" ? {name: f.name, value: [...f.chosen].join(",")} : {name: f.name, value: f.value})
+      .filter(f => (f.codes && f.codes.length) || f.value)}));
+  const newOds = BUILD.criteria.flatMap(c => c.filters).flatMap(f => f.codes || []).filter(x => x.newOd)
+    .map(x => {
+      const {answers: a, unitSearch, ...rest} = x.newOd;  // unitSearch: the state of the search field
+      return {system: x.system, code: x.code, display: x.display, ...rest,
+              answers: {mode: a.mode, vs: a.vs, url: a.url, ecl: a.ecl, codes: a.codes.map(({system, code, display}) => ({system, code, display}))}};
+    });
+  return {target: "datasetrequirement", kind: BUILD.kind, edit: BUILD.edit, dataset: $("dsSel").value, id: $("dsId").value.trim(),
+    title: $("dsTitle").value.trim(), description: $("dsDesc").value.trim(), requires: BUILD.kind === "group" ? [] : [...BUILD.requires],
+    criteria: crits, post_filters: BUILD.post.map(p => ({...p})), new_ods: newOds};
+}
+let previewTimer = null, previewSeq = 0;
+function schedulePreview() {
+  clearTimeout(previewTimer);
+  previewTimer = setTimeout(preview, 300);
+}
+function fshView(text) {
+  const pre = el("pre", {class: "fshview"});
+  for (const line of text.split("\n")) pre.append(line.trim().startsWith("//") ? el("span", {class: "cm"}, line) : line, "\n");
+  return pre;
+}
+async function preview() {
+  if (!META) return;
+  const seq = ++previewSeq;
+  try {
+    const r = await api("/api/preview", collect());
+    if (seq !== previewSeq) return;
+    $("ovProblems").replaceChildren(r.problems.length
+      ? el("div", {class: "msg warn"}, el("strong", {}, "Nog nodig voor opslaan"), el("ul", {class: "problems"}, r.problems.map(p => el("li", {}, p))))
+      : el("div", {class: "msg ok"}, "Klaar om op te slaan."),
+      ...(r.warnings || []).map(w => el("div", {class: "msg warn"}, w)));
+    $("ovFile").textContent = r.edit ? `Wordt bijgewerkt in ${r.file}` : `Komt in ${r.file}`;
+    $("ovFsh").replaceWith(Object.assign(fshView(r.fsh), {id: "ovFsh"}));
+    $("ovOds").replaceChildren(...(r.ods.length ? [el("div", {class: "where"}, `Nieuwe meting(en) in ${r.od_file}`), ...r.ods.map(o => fshView(o.fsh))] : []),
+      ...(r.vss.length ? [el("div", {class: "where"}, `Nieuwe ValueSet(s) in ${r.vs_file}`), ...r.vss.map(v => fshView(v.fsh))] : []));
+    $("ovInh").replaceChildren(...(r.inherited.length ? [el("div", {class: "where"}, "Hoort er ook bij, via Bouwt voort op:"),
+      ...r.inherited.map(i => el("details", {class: "inh"}, el("summary", {}, `${i.title} `, el("span", {class: "mono muted"}, i.id)), fshView(i.fsh || "(niet gevonden)")))] : []));
+    $("ovDataset").replaceChildren(...(r.edit ? [`Vervangt het blok van ${r.edit} in dit bestand.`]
+      : [r.dataset_file ? `En in ${r.dataset_file}: ` : "", el("span", {class: "mono"}, r.dataset_line)]));
+  } catch (e) {
+    if (seq === previewSeq) $("ovProblems").replaceChildren(el("div", {class: "msg err"}, e.message));
+  }
+}
+async function save() {
+  const body = collect();
+  const bad = BUILD.criteria.flatMap(c => c.filters).flatMap(f => f.codes || []).filter(x => x.state === "bad");
+  if (bad.length && !confirm(`${bad.length} code(s) zijn rood. De generator geeft daarop een fout. Toch opslaan?`)) return;
+  const d = META.datasets.find(x => x.id === body.dataset);
+  if (BUILD.kind === "group" && !BUILD.edit && d && d.group && !confirm(`Dit wordt de Group van ${d.id} in plaats van ${d.group}. De oude definitie blijft in het bestand staan. Doorgaan?`)) return;
+  $("save").disabled = true;
+  try {
+    const r = await api("/api/add", body);
+    msg("saveMsg", "ok", (r.edited ? `${r.id} bijgewerkt in ${r.file} (vanaf regel ${r.line})` :
+      `Opgeslagen in ${r.file} (regel ${r.line}), opgenomen in ${r.dataset_file}`) +
+      (r.ods && r.ods.length ? `, nieuwe meting(en): ${r.ods.join(", ")}` : "") +
+      (r.vss && r.vss.length ? `, nieuwe ValueSet(s): ${r.vss.join(", ")}` : "") + ".");
+    for (const k of Object.keys(OPTS)) delete OPTS[k];  // the lists changed
+    clearDetail();
+    await loadMeta();
+    await stopEditing();
+    await generate();
+  } catch (e) {
+    msg("saveMsg", "err", e.message);
+  } finally {
+    $("save").disabled = false;
+  }
+}
+async function generate() {
+  $("gen").disabled = true;
+  $("genPanel").classList.remove("hidden");
+  msg("genMsg", "warn", "Bezig met genereren ...");
+  $("genOut").textContent = "";
+  $("genExports").replaceChildren();
+  $("genPanel").scrollIntoView({behavior: "smooth"});
+  try {
+    const r = await api("/api/generate", {});
+    msg("genMsg", r.ok ? "ok" : "err", r.ok ? "Gegenereerd." : "De generator meldt fouten, zie hieronder.");
+    $("genOut").textContent = r.output;
+    $("genOut").scrollTop = $("genOut").scrollHeight;
+    showExports(r.exports || []);
+    await loadMeta();
+  } catch (e) {
+    msg("genMsg", "err", e.message);
+  } finally {
+    $("gen").disabled = false;
+  }
+}
+
+async function loadExports() {
+  // the Group and export query of the last generation, shown when the page opens
+  try {
+    const r = await api("/api/exports");
+    if (!r.exports.length || !$("genPanel").classList.contains("hidden")) return;
+    $("genPanel").classList.remove("hidden");
+    msg("genMsg", "warn", "Van de laatste generatie. Klik Genereer voor de stand van nu.");
+    showExports(r.exports);
+  } catch (e) { /* an older server without /api/exports */ }
+}
+let EXPORTS = [];
+function showExports(list) {
+  // the export of the chosen dataset only, as a .http file to paste (VS Code REST Client, httpyac)
+  if (list) EXPORTS = list;
+  const ds = $("dsSel").value, x = EXPORTS.find(e => e.id === ds);
+  if (!x) {
+    $("genExports").replaceChildren(EXPORTS.length ? el("div", {class: "muted small-text", style: "margin-top:10px"},
+      `Nog geen export van ${ds}. Klik Genereer.`) : "");
+    return;
+  }
+  const text = x.http || x.query;  // an older exports.json has no .http yet
+  $("genExports").replaceChildren(el("div", {},
+    el("div", {class: "row", style: "align-items:center;margin-top:10px"},
+      el("h3", {style: "margin:0;flex:1"}, `Export van ${x.title === x.id ? x.id : `${x.title} (${x.id})`}`,
+        el("span", {class: "muted small-text", style: "font-weight:400"}, x.http ? " · als .http-bestand" : "")),
+      el("button", {class: "small fit", onclick: e => {
+        navigator.clipboard.writeText(text);
+        e.target.textContent = "Gekopieerd";
+        setTimeout(() => { e.target.textContent = "Kopieer"; }, 1500);
+      }}, "Kopieer")),
+    x.http ? el("div", {class: "muted small-text", style: "margin-top:4px"},
+      "Plak in een .http-bestand en pas @base aan. Voer de drie verzoeken op volgorde uit; {{$datetime}} vult de datum van vandaag in.") : "",
+    el("pre", {class: "fshview"}, text)));
+}
+
+// --- wiring ---------------------------------------------------------------
+$("dsSel").addEventListener("change", () => { showDatasetReqs(); showMode(); schedulePreview(); showExports(); });
+$("reqSel").addEventListener("change", e => {
+  if (e.target.value) BUILD.requires.push(e.target.value);
+  renderLinks();
+  schedulePreview();
+});
+$("addCrit").addEventListener("click", () => addCriterion());
+async function setKind(kind, loading) {
+  if (BUILD.kind === kind && !loading) return;
+  BUILD.kind = kind;
+  showMode();
+  $("groupNote").classList.toggle("hidden", kind !== "group");
+  $("linkBox").classList.toggle("hidden", kind === "group");
+  $("dsId").placeholder = kind === "group" ? `${$("dsSel").value}-group` : "k315-crohn-diagnose";
+  $("save").textContent = kind === "group" ? "Opslaan als Group en genereren" : "Opslaan en genereren";
+  if (loading) return;
+  BUILD.criteria = BUILD.criteria.filter(c => resourcesFor().includes(c.resource));
+  if (!BUILD.criteria.length) await addCriterion(); else render();
+}
+function showMode(title) {
+  // the heading of the builder says what it does: a new requirement, a new Group, or changing one
+  const ds = $("dsSel").value, group = BUILD.kind === "group";
+  $("modeTitle").textContent = BUILD.edit ? `Bewerken: ${title || BUILD.edit}` : group ? "Nieuwe Group" : "Nieuwe export-requirement";
+  $("modeSub").textContent = BUILD.edit ? `${BUILD.edit} · opslaan vervangt het blok in het bestand`
+    : group ? `Wie in ${ds} zit. Opslaan maakt dit de Group van ${ds}.` : `Data die ${ds} exporteert. Opslaan neemt hem op in ${ds}.`;
+  $("modeBar").classList.toggle("editing", !!BUILD.edit);
+  $("editCancel").classList.toggle("hidden", !BUILD.edit);
+}
+async function startNew(kind) {
+  if (BUILD.edit || BUILD.kind !== kind) { BUILD.kind = kind; await stopEditing(); }
+  $("builder").scrollIntoView({behavior: "smooth"});
+  $("dsId").focus();
+}
+$("newReq").addEventListener("click", () => startNew("export"));
+$("newGroup").addEventListener("click", () => startNew("group"));
+$("editCancel").addEventListener("click", () => stopEditing());
+$("addPost").addEventListener("click", () => { BUILD.post.push({description: "", expression: ""}); renderPost(); });
+for (const ev of ["input", "change"]) document.querySelector("main").addEventListener(ev, e => {
+  if (!e.target.closest(".combo")) schedulePreview();  // typing in a search field changes nothing yet
+});
+$("save").addEventListener("click", save);
+$("gen").addEventListener("click", generate);
+
+// The list of the ART-DECOR project: shown next to the NTS badge; while it is not current the page asks
+// again every 20 s (the server refreshes it in the background and never waits for ART-DECOR).
+let DECOR_POLL = null;
+function showDecorState(d) {
+  const b = $("decorState");
+  if (!d) return b.classList.add("hidden");
+  const date = d.date ? new Date(d.date).toLocaleString("nl-NL", {day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"}) : "";
+  const text = {ok: "", stale: `ART-DECOR: lijst van ${date}`, loading: d.date ? `ART-DECOR: lijst van ${date} wordt ververst` : "ART-DECOR: lijst laden",
+                unreachable: d.date ? `ART-DECOR niet bereikbaar · lijst van ${date}` : "ART-DECOR niet bereikbaar · geen lijst",
+                none: "ART-DECOR: geen lijst"}[d.state] || "";
+  b.textContent = text;
+  b.title = d.error || "";
+  b.className = "badge" + (d.state === "unreachable" || d.state === "none" ? " red" : " warn") + (text ? "" : " hidden");
+  const busy = d.state !== "ok";
+  if (busy && !DECOR_POLL) DECOR_POLL = setInterval(async () => {
+    try {
+      const s = await api("/api/decor/state");
+      showDecorState(s);
+      if (s.state === "ok") for (const k of Object.keys(OPTS)) delete OPTS[k];  // the sources of a filter may have changed
+    } catch (e) { /* the server itself is gone: try again later */ }
+  }, 20000);
+  if (!busy && DECOR_POLL) { clearInterval(DECOR_POLL); DECOR_POLL = null; }
+}
+$("decorSync").addEventListener("click", decorMirror);
+
+// The CodeSystems and ValueSets of decor-push.yaml in the ART-DECOR project: first what would change, then apply
+const MIRROR_ACTION = {"create": "aanmaken", "new version": "nieuwe versie", "patch": "bijwerken", "update": "bijwerken", "in sync": "gelijk"};
+function decorMirror() {
+  const dlg = el("dialog", {class: "newcode", style: "width:min(760px, 96vw)"});
+  const body = el("div", {}, el("div", {class: "muted small-text"}, "Vergelijken met ART-DECOR ..."));
+  const force = el("input", {type: "checkbox", style: "width:auto"});
+  const forceBox = el("label", {class: "hidden", style: "display:flex;gap:6px;align-items:center;width:auto"}, force,
+    "Toch doorvoeren waar meer dan de helft van de codes op ART-DECOR zou vervallen");
+  const out = el("div");
+  const ok = el("button", {class: "primary", type: "button", disabled: true}, "Doorvoeren in ART-DECOR");
+  const close = el("button", {type: "button"}, "Sluiten");
+  close.addEventListener("click", () => dlg.close());
+  dlg.addEventListener("close", () => dlg.remove());
+
+  function table(steps) {
+    return el("table", {style: "width:100%;border-collapse:collapse;font-size:13px;margin-top:8px"},
+      el("tr", {}, ["", "Bron", "Versie", "Actie", "Wijzigingen"].map(h => el("th", {style: "text-align:left;color:var(--muted);padding:4px"}, h))),
+      steps.map(p => el("tr", {style: "border-top:1px solid var(--border)"},
+        el("td", {style: "padding:4px"}, el("span", {class: "badge", style: "margin:0 6px 0 0"}, p.kind === "ValueSet" ? "ValueSet" : "CodeSystem"), el("strong", {}, p.title), el("div", {class: "mono muted"}, p.url)),
+        el("td", {style: "padding:4px"}, p.origin),
+        el("td", {style: "padding:4px"}, p.version || "–", p.target ? el("div", {class: "muted"}, `ART-DECOR: ${p.target.version || "geen"}`) : ""),
+        el("td", {style: "padding:4px"}, el("span", {class: "badge" + (p.problem || p.error ? " red" : p.action === "in sync" ? " ok" : " warn")}, MIRROR_ACTION[p.action] || p.action)),
+        el("td", {style: "padding:4px"},
+          p.action === "create" ? (p.kind === "ValueSet" ? `${p.add} regels` : `${p.codes} codes`) : p.action === "in sync" ? ""
+            : p.kind === "ValueSet" ? `${p.add} regels erbij, ${p.deprecate} eraf` : `${p.add} nieuw, ${p.change} gewijzigd, ${p.deprecate} vervallen`,
+          p.done ? el("div", {class: "msg ok", style: "margin-top:4px"}, p.done) : "",
+          p.error || p.problem ? el("div", {class: "msg err", style: "margin-top:4px"}, p.error || p.problem) : ""))));
+  }
+  async function load() {
+    ok.disabled = true;
+    out.replaceChildren();
+    try {
+      const r = await api("/api/decor/mirror" + (force.checked ? "?force=1" : ""));
+      const todo = r.steps.filter(p => p.action !== "in sync" && !p.problem);
+      body.replaceChildren(el("div", {class: "muted small-text"}, `Wat er in ART-DECOR (project san-gen) verandert, volgens ${r.config}. Eerst de codesystemen, dan de ValueSets (IG-versie ${r.version}, als draft; final alleen bij een release-tag).`), table(r.steps));
+      forceBox.classList.toggle("hidden", !r.steps.some(p => p.problem && p.deprecate) && !force.checked);
+      if (!r.signed) out.replaceChildren(el("div", {class: "msg err"}, "Zet DECOR_USERNAME en DECOR_PASSWORD in .env en start de pagina-server opnieuw."));
+      else if (!todo.length) out.replaceChildren(el("div", {class: "msg ok"}, "Niets door te voeren."));
+      ok.disabled = !(r.signed && todo.length);
+    } catch (e) {
+      body.replaceChildren(el("div", {class: "msg err"}, e.message));
+    }
+  }
+  force.addEventListener("change", load);
+  ok.addEventListener("click", async () => {
+    ok.disabled = close.disabled = true;
+    out.replaceChildren(el("div", {class: "msg warn"}, "Doorvoeren in ART-DECOR ..."));
+    try {
+      const r = await api("/api/decor/mirror", {force: force.checked});
+      body.replaceChildren(table(r.steps));
+      const failed = r.steps.filter(p => p.error).length;
+      out.replaceChildren(el("div", {class: "msg " + (failed ? "err" : "ok")}, failed ? `${failed} niet gelukt.` : "Klaar."));
+    } catch (e) {
+      out.replaceChildren(el("div", {class: "msg err"}, e.message));
+    }
+    close.disabled = false;
+  });
+
+  dlg.append(el("h2", {}, "Codesystemen en ValueSets naar ART-DECOR"), body, forceBox, out, el("div", {class: "actions"}, close, ok));
+  document.body.append(dlg);
+  dlg.showModal();
+  load();
+}
+$("copy").addEventListener("click", () => navigator.clipboard.writeText($("dFsh").textContent));
+
+loadMeta().then(() => { showMode(); loadExports(); return addCriterion(); }).catch(e => {
+  document.querySelector(".layout").prepend(el("div", {class: "msg err", style: "grid-column:1/-1"}, "Laden mislukt: " + e.message));
+});
+</script>
+</body>
+</html>

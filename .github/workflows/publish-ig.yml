@@ -119,6 +119,21 @@ jobs:
         # dist/: santeon.sim-on-fhir-<version>.tgz, sim-on-fhir_<version>_site.zip, checksums.txt
         run: python3 _release.py dist
 
+      - name: Copy the CodeSystems and ValueSets to ART-DECOR
+        # Only on a release tag, after the IG has been built: the CodeSystems and ValueSets of
+        # input/fsh/definitions/decor-push.yaml into the ART-DECOR project san-gen, the ValueSets as final
+        # with the release version. Needs the repository secrets DECOR_USERNAME and DECOR_PASSWORD.
+        # A failure here (ART-DECOR down, a refused change) does not stop the release; run
+        # 'py -3 _syncDefinitions.py decor-push --apply --release' locally to finish it.
+        if: github.ref_type == 'tag'
+        continue-on-error: true
+        env:
+          DECOR_USERNAME: ${{ secrets.DECOR_USERNAME }}
+          DECOR_PASSWORD: ${{ secrets.DECOR_PASSWORD }}
+          NTS_USERNAME: ${{ secrets.NTS_USERNAME }}
+          NTS_PASSWORD: ${{ secrets.NTS_PASSWORD }}
+        run: python3 _syncDefinitions.py decor-push --apply --release
+
       - name: Upload build log on failure
         if: failure()
         uses: actions/upload-artifact@v4

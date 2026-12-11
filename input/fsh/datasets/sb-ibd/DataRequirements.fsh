@@ -47,7 +47,7 @@ De startdatum 01-01-2018 is bewust niet dynamisch.
 * criteria[=].param[+].name = "status"
 * criteria[=].param[=].value = "active,finished"
 * criteria[=].param[+].name = "date"
-* criteria[=].param[=].value = "ge2018-01-01"
+* criteria[=].param[=].value = "lt2018-01-01"
 // DBC-diagnosecodes (DBC Onderhoud): één codesysteem per specialisme,
 // urn:oid:2.16.840.1.113883.2.4.3.27.15.4.<specialisme zonder voorloopnullen>.
 // 0313 Interne Geneeskunde 922, 923 (internist MDL) en 0318 Maag-Darm-Leverziekten 601, 602.
@@ -58,6 +58,9 @@ De startdatum 01-01-2018 is bewust niet dynamisch.
 * criteria[=].param[=].coding[+] = $DBCDiagnose0313#923 "Colitis ulcerosa"
 * criteria[=].param[=].coding[+] = $DBCDiagnose0318#601 "Morbus Crohn"
 * criteria[=].param[=].coding[+] = $DBCDiagnose0318#602 "Colitis ulcerosa"
+* criteria[+].resource = #CarePlan
+* criteria[=].param[+].name = "category"
+* criteria[=].param[=].coding[+] = https://santeon.nl/sct#IC_000275 "Thuismonitoring IBD ZBJ"
 * postFilter[+].description = "De DOT moet op of na 01-01-2018 geopend zijn. Een FHIR-datumzoekactie op EpisodeOfCare.period (`date=ge2018-01-01`) selecteert elke DOT die 2018 of later overlapt, dus ook een DOT die eerder begon; de begindatum wordt daarom na de query gecontroleerd."
 * postFilter[=].expression = "EpisodeOfCare.period.start >= @2018-01-01"
 
@@ -85,6 +88,10 @@ Description: "Number of adult IBD patients with a scopie since 2018."
 * criteria[=].element[+] = "code"
 * criteria[=].element[+] = "performed[x]"
 * criteria[=].element[+] = "subject"
+* criteria[+].resource = #Observation
+* criteria[=].param[+].name = "code"
+* criteria[=].param[=].coding[+] = $SCT#195967001 "astma"
+* criteria[=].element[+] = "method"
 
 Instance: req-k363-calprotectin-before-scopie
 InstanceOf: DataRequirementDefinition
@@ -127,3 +134,17 @@ Description: "Recorded stool consistency (illustrative example of a local answer
 * criteria[=].element[+] = "value[x]"
 * criteria[=].element[+] = "effective[x]"
 * criteria[=].element[+] = "subject"
+
+Instance: req-k-example
+InstanceOf: DataRequirementDefinition
+Usage: #definition
+Title: "k-example"
+Description: "[INVULLEN]"
+* id = "k-example"
+* version = "0.1.0"
+* title = "k-example"
+* description = "[INVULLEN]"
+* criteria[+].resource = #QuestionnaireResponse
+* criteria[+].resource = #Condition
+* criteria[=].param[+].name = "code"
+* criteria[=].param[=].coding[+] = urn:oid:2.16.840.1.113883.2.4.3.27.15.4.322#1201 "Astma"

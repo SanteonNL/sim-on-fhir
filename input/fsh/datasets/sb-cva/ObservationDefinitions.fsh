@@ -15,3 +15,13 @@ Description: "Total score of the NIH Stroke Scale (0-42), a score without unit."
 * preferredReportName = "NIHSS totaalscore"
 * permittedDataType = #Quantity
 * quantitativeDetails.unit = $UCUM#{score} "{score}"
+
+Instance: od-bevinding-betreffende-eten-voeding-en-of
+InstanceOf: ObservationDefinition
+Usage: #definition
+Title: "bevinding betreffende eten, voeding en/of drinken"
+Description: "[INVULLEN] Added with _codeUI.py."
+* category = $ObsCategory#vital-signs
+* code = $SCT#116336009 "bevinding betreffende eten, voeding en/of drinken"
+* preferredReportName = "bevinding betreffende eten, voeding en/of drinken"
+* permittedDataType = #CodeableConcept

@@ -24,13 +24,8 @@ Description: "Dataset for adult stroke (CVA) patients."
 * version = "0.1.0"
 * title = "sb-cva"
 * description = "Gegevensset voor volwassen patiënten met een herseninfarct of hersenbloeding (CVA): NIHSS, acute verrichtingen en de Luscii PREMs."
-* group = "sb-cva-group"
 
-* include[+].resource = #Patient
-* include[=].param[+].name = "gender"
-* include[=].param[=].value = "male,female"
-* include[=].element[+] = "gender"
-* include[=].element[+] = "birthDate"
+* group = "sb-cva-group"
 
 * requirement[+] = "cva-nihss"
 * requirement[+] = "cva-acute-procedures"

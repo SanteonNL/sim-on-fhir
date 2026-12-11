@@ -4,18 +4,25 @@
 
 Gegevensset voor volwassen patiënten met een herseninfarct of hersenbloeding (CVA): NIHSS, acute verrichtingen en de Luscii PREMs.
 
-Version 0.1.0 · definition [sb-cva](Binary-sb-cva.html) · [Group](Group-sb-cva-group.html) · [Parameters](Parameters-sb-cva-export.html) · profiles [Observation](StructureDefinition-sb-cva-observation.html), [Procedure](StructureDefinition-sb-cva-procedure.html), [QuestionnaireResponse](StructureDefinition-sb-cva-questionnaireresponse.html), [Patient](StructureDefinition-sb-cva-patient.html)
+Version 0.1.0 · definition [sb-cva](Binary-sb-cva.html) · [Group](Group-sb-cva-group.html) · [Parameters](Parameters-sb-cva-export.html) · profiles [Observation](StructureDefinition-sb-cva-observation.html), [Procedure](StructureDefinition-sb-cva-procedure.html), [QuestionnaireResponse](StructureDefinition-sb-cva-questionnaireresponse.html)
 
-### Group
+This page has two parts. **Definitions**: what the dataset is made of, one folded block per definition; open a block for its filters, fields and FSH source. **Result**: the Group and the export query the generator builds from those definitions.
 
-Selected by the data requirement [CVA bij volwassenen (Group sb-cva)](Binary-sb-cva-group.html).
+### Definitions
+
+#### Group requirement
+
+Who is in the Group: each filter becomes a member-filter, and a patient is in the Group when **all** apply.
+
+<details markdown="1">
+<summary><b>CVA bij volwassenen (Group sb-cva)</b> <code>sb-cva-group</code> <span style="color:#666">· Patient, Condition</span></summary>
+
+[CVA bij volwassenen (Group sb-cva)](Binary-sb-cva-group.html) · version 0.1.0 · `input/fsh/datasets/sb-cva/DataRequirements.fsh`
 
 Alle patiënten van 18 jaar of ouder op het moment van aanleveren met een diagnose herseninfarct (ICD-10 I63)
 of hersenbloeding (ICD-10 I61, I62), inclusief subcodes, met een begindatum op of na 01-01-2018.
 In HipsETL komen de patiënten daarnaast ook uit DBC's neurologie/cardiologie en uit de DASA-registratie; dat is
 in dit voorbeeld weggelaten.
-
-A patient is in the Group when **all** filters apply.
 
 | Resource | Field | Parameter | Condition |
 |---|---|---|---|
@@ -23,7 +30,284 @@ A patient is in the Group when **all** filters apply.
 | **Condition** | `code` | `code:below` | ICD-10:<br>I61 Intracerebrale bloeding<br>I62 Overige niet-traumatische intracraniale bloeding<br>I63 Cerebraal infarct (incl. subcodes) |
 |  | `onset[x]` | `onset-date` | ≥ 2018-01-01 |
 
-### Export
+<details markdown="1">
+<summary>FSH</summary>
+
+{% raw %}
+```
+Instance: req-sb-cva-group
+InstanceOf: DataRequirementDefinition
+Usage: #definition
+Title: "CVA bij volwassenen (Group sb-cva)"
+Description: "Patients in the sb-cva Group: adults with a stroke diagnosis since 2018."
+* id = "sb-cva-group"
+* version = "0.1.0"
+* title = "CVA bij volwassenen (Group sb-cva)"
+* description = """
+Alle patiënten van 18 jaar of ouder op het moment van aanleveren met een diagnose herseninfarct (ICD-10 I63)
+of hersenbloeding (ICD-10 I61, I62), inclusief subcodes, met een begindatum op of na 01-01-2018.
+In HipsETL komen de patiënten daarnaast ook uit DBC's neurologie/cardiologie en uit de DASA-registratie; dat is
+in dit voorbeeld weggelaten.
+"""
+* criteria[+].resource = #Patient
+* criteria[=].param[+].name = "birthdate"
+* criteria[=].param[=].value = "le{today-18y}"
+* criteria[+].resource = #Condition
+* criteria[=].param[+].name = "code:below"
+* criteria[=].param[=].coding[+] = $ICD10NL#I61 "Intracerebrale bloeding"
+* criteria[=].param[=].coding[+] = $ICD10NL#I62 "Overige niet-traumatische intracraniale bloeding"
+* criteria[=].param[=].coding[+] = $ICD10NL#I63 "Cerebraal infarct"
+* criteria[=].param[+].name = "onset-date"
+* criteria[=].param[=].value = "ge2018-01-01"
+```
+{% endraw %}
+
+</details>
+
+</details>
+
+#### Data requirements (3)
+
+What is exported for the patients in the Group. A requirement another one builds on is exported as well.
+
+<details markdown="1">
+<summary><b>NIHSS bij CVA</b> <code>cva-nihss</code> <span style="color:#666">· Observation</span></summary>
+
+[NIHSS bij CVA](Binary-cva-nihss.html) · version 0.1.0 · `input/fsh/datasets/sb-cva/DataRequirements.fsh`
+
+NIHSS-totaalscore (ernst van het CVA) vanaf 2018. Bron: HipsETL dataset_sb-cva.yaml, AlgemeneMeting (LOINC 72089-6).
+
+| Resource | Field | Parameter | Condition |
+|---|---|---|---|
+| **Observation** | `code` | `code` | LOINC:<br>72089-6 Total score [NIH Stroke Scale] |
+|  | `value[x]` |  |  |
+|  | `effective[x]` | `date` | ≥ 2018-01-01 |
+|  | `subject` |  |  |
+
+<details markdown="1">
+<summary>FSH</summary>
+
+{% raw %}
+```
+Instance: req-cva-nihss
+InstanceOf: DataRequirementDefinition
+Usage: #definition
+Title: "NIHSS bij CVA"
+Description: "NIH Stroke Scale total score, for the severity of a stroke."
+* id = "cva-nihss"
+* version = "0.1.0"
+* title = "NIHSS bij CVA"
+* description = "NIHSS-totaalscore (ernst van het CVA) vanaf 2018. Bron: HipsETL dataset_sb-cva.yaml, AlgemeneMeting (LOINC 72089-6)."
+* criteria[+].resource = #Observation
+* criteria[=].param[+].name = "code"
+* criteria[=].param[=].coding[+] = $LOINC#72089-6 "Total score [NIH Stroke Scale]"
+* criteria[=].param[+].name = "date"
+* criteria[=].param[=].value = "ge2018-01-01"
+* criteria[=].element[+] = "code"
+* criteria[=].element[+] = "value[x]"
+* criteria[=].element[+] = "effective[x]"
+* criteria[=].element[+] = "subject"
+```
+{% endraw %}
+
+</details>
+
+</details>
+
+<details markdown="1">
+<summary><b>Acute CVA-verrichtingen</b> <code>cva-acute-procedures</code> <span style="color:#666">· Procedure</span></summary>
+
+[Acute CVA-verrichtingen](Binary-cva-acute-procedures.html) · version 0.1.0 · `input/fsh/datasets/sb-cva/DataRequirements.fsh`
+
+Inbrengen blaaskatheter, blaaskatheter, CTA van hoofd, CT perfusie van hersenen, CTA van aorta en carotis, MRA van hoofd, IVT, IAT. Bron: HipsETL dataset_sb-cva.yaml, Verrichting (VerrichtingTypeCodeSnomedCT). De codes staan inline; ze komen in de gegenereerde code value set van sb-cva.
+
+| Resource | Field | Parameter | Condition |
+|---|---|---|---|
+| **Procedure** | `code` | `code` | SNOMED CT:<br>410024004 inbrengen van blaaskatheter<br>582101000119108 CT-angiografie van hoofd<br>433111008 CT-perfusie van hersenen<br>417986000 CT-angiografie van arteria carotis met contrast<br>417936006 MR-angiografie van hoofd<br>77381000146102 intraveneuze trombolyse<br>397046001 arteriële trombectomie<br>43748006 verwijderen van blaaskatheter |
+|  | `performed[x]` | `date` | ≥ 2018-01-01 |
+|  | `subject` |  |  |
+
+<details markdown="1">
+<summary>FSH</summary>
+
+{% raw %}
+```
+Instance: req-cva-acute-procedures
+InstanceOf: DataRequirementDefinition
+Usage: #definition
+Title: "Acute CVA-verrichtingen"
+Description: "Stroke procedures coded in SNOMED CT: imaging, thrombolysis, thrombectomy, bladder catheter."
+* id = "cva-acute-procedures"
+* version = "0.1.0"
+* title = "Acute CVA-verrichtingen"
+* description = "Inbrengen blaaskatheter, blaaskatheter, CTA van hoofd, CT perfusie van hersenen, CTA van aorta en carotis, MRA van hoofd, IVT, IAT. Bron: HipsETL dataset_sb-cva.yaml, Verrichting (VerrichtingTypeCodeSnomedCT). De codes staan inline; ze komen in de gegenereerde code value set van sb-cva."
+* criteria[+].resource = #Procedure
+* criteria[=].param[+].name = "code"
+* criteria[=].param[=].value = "http://snomed.info/sct|410024004,http://snomed.info/sct|582101000119108,http://snomed.info/sct|433111008,http://snomed.info/sct|417986000,http://snomed.info/sct|417936006,http://snomed.info/sct|77381000146102,http://snomed.info/sct|397046001,http://snomed.info/sct|43748006"
+* criteria[=].param[+].name = "date"
+* criteria[=].param[=].value = "ge2018-01-01"
+* criteria[=].element[+] = "code"
+* criteria[=].element[+] = "performed[x]"
+* criteria[=].element[+] = "subject"
+```
+{% endraw %}
+
+</details>
+
+</details>
+
+<details markdown="1">
+<summary><b>Luscii PREMs</b> <code>luscii-prems</code> <span style="color:#666">· QuestionnaireResponse</span></summary>
+
+[Luscii PREMs](Binary-luscii-prems.html) · version 0.1.0 · `input/fsh/definitions/DataRequirements.fsh`
+
+Ingevulde Luscii PREM-vragenlijsten (ervaring met zorg op afstand), vragen IC_000253 t/m IC_000257. De vragenlijst komt uit ART-DECOR; het hele formulier wordt opgevraagd.
+
+| Resource | Field | Parameter | Condition |
+|---|---|---|---|
+| **QuestionnaireResponse** | `questionnaire` | `questionnaire` | [Luscii_PREMs](Questionnaire-2.16.840.1.113883.2.4.3.11.60.124.27.62--20250714064425.html) |
+|  | `authored` | `authored` | ≥ 2018-01-01 |
+|  | `item` |  |  |
+|  | `subject` |  |  |
+
+<details markdown="1">
+<summary>FSH</summary>
+
+{% raw %}
+```
+Instance: req-luscii-prems
+InstanceOf: DataRequirementDefinition
+Usage: #definition
+Title: "Luscii PREMs"
+Description: "Completed Luscii PREM questionnaires (remote care experience)."
+* id = "luscii-prems"
+* version = "0.1.0"
+* title = "Luscii PREMs"
+* description = "Ingevulde Luscii PREM-vragenlijsten (ervaring met zorg op afstand), vragen IC_000253 t/m IC_000257. De vragenlijst komt uit ART-DECOR; het hele formulier wordt opgevraagd."
+* criteria[+].resource = #QuestionnaireResponse
+* criteria[=].param[+].name = "questionnaire"
+* criteria[=].param[=].value = "http://decor.nictiz.nl/fhir/Questionnaire/2.16.840.1.113883.2.4.3.11.60.124.27.62"  // ART-DECOR; the version is pinned in terminology-lock.json
+* criteria[=].param[+].name = "authored"
+* criteria[=].param[=].value = "ge2018-01-01"
+* criteria[=].element[+] = "questionnaire"
+* criteria[=].element[+] = "authored"
+* criteria[=].element[+] = "item"
+* criteria[=].element[+] = "subject"
+```
+{% endraw %}
+
+</details>
+
+</details>
+
+#### Measurements (1)
+
+The ObservationDefinitions the data requirements refer to.
+
+<details markdown="1">
+<summary><b>NIHSS totaalscore</b> <code>od-nihss-total</code> <span style="color:#666">· LOINC 72089-6</span></summary>
+
+[NIHSS totaalscore](ObservationDefinition-od-nihss-total.html) · `input/fsh/datasets/sb-cva/ObservationDefinitions.fsh`
+
+- Code: LOINC `72089-6` Total score [NIH Stroke Scale]
+- Data type: Quantity
+- Unit: `{score}` {score}
+
+<details markdown="1">
+<summary>FSH</summary>
+
+{% raw %}
+```
+Instance: od-nihss-total
+InstanceOf: ObservationDefinition
+Usage: #definition
+Title: "NIHSS totaalscore"
+Description: "Total score of the NIH Stroke Scale (0-42), a score without unit."
+* category = $ObsCategory#survey
+* code = $LOINC#72089-6 "Total score [NIH Stroke Scale]"
+* preferredReportName = "NIHSS totaalscore"
+* permittedDataType = #Quantity
+* quantitativeDetails.unit = $UCUM#{score} "{score}"
+```
+{% endraw %}
+
+</details>
+
+</details>
+
+#### Dataset definition
+
+<details markdown="1">
+<summary><b>sb-cva</b> <code>sb-cva</code> <span style="color:#666">· DatasetDefinition</span></summary>
+
+{% raw %}
+```
+Instance: sb-cva
+InstanceOf: DatasetDefinition
+Usage: #definition
+Title: "sb-cva"
+Description: "Dataset for adult stroke (CVA) patients."
+* id = "sb-cva"
+* version = "0.1.0"
+* title = "sb-cva"
+* description = "Gegevensset voor volwassen patiënten met een herseninfarct of hersenbloeding (CVA): NIHSS, acute verrichtingen en de Luscii PREMs."
+
+* group = "sb-cva-group"
+
+* requirement[+] = "cva-nihss"
+* requirement[+] = "cva-acute-procedures"
+* requirement[+] = "luscii-prems"
+```
+{% endraw %}
+
+</details>
+
+### Result
+
+#### Group
+
+All filters of the Group requirement [CVA bij volwassenen (Group sb-cva)](Binary-sb-cva-group.html) together.
+
+| Resource | Field | Parameter | Condition |
+|---|---|---|---|
+| **Patient** | `birthDate` | `birthdate` | 18 years or older at delivery |
+| **Condition** | `code` | `code:below` | ICD-10:<br>I61 Intracerebrale bloeding<br>I62 Overige niet-traumatische intracraniale bloeding<br>I63 Cerebraal infarct (incl. subcodes) |
+|  | `onset[x]` | `onset-date` | ≥ 2018-01-01 |
+
+<details markdown="1">
+<summary>Group <code>sb-cva-group</code> as FHIR JSON</summary>
+
+{% raw %}
+```json
+{
+  "resourceType": "Group",
+  "id": "sb-cva-group",
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/uv/bulkdata/StructureDefinition/member-filter",
+      "valueExpression": {
+        "language": "application/x-fhir-query",
+        "expression": "Patient?birthdate=le{today-18y}"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/uv/bulkdata/StructureDefinition/member-filter",
+      "valueExpression": {
+        "language": "application/x-fhir-query",
+        "expression": "Condition?code:below=http://hl7.org/fhir/sid/icd-10-nl|I61,http://hl7.org/fhir/sid/icd-10-nl|I62,http://hl7.org/fhir/sid/icd-10-nl|I63&onset-date=ge2018-01-01"
+      }
+    }
+  ],
+  "type": "person",
+  "actual": true,
+  "name": "sb-cva Group"
+}
+```
+{% endraw %}
+
+</details>
+
+#### Export
 
 The fields requested for the patients in the Group; a field with a filter shows its search parameter and condition. Requests that differ only in their codes are merged (**or**). Every record also carries a hashed `identifier`.
 
@@ -40,13 +324,67 @@ The fields requested for the patients in the Group; a field with a filter shows 
 |  | `authored` | `authored` | ≥ 2018-01-01 |  |
 |  | `item` |  |  |  |
 |  | `subject` |  |  |  |
-| **Patient** | `gender` | `gender` | male, female | the dataset itself |
-|  | `birthDate` |  |  |  |
 
-### Query
+#### Export query
 
-Executed in this order; `$export` is asynchronous, so poll each status location until it completes. Date placeholders such as `{today-18y}` are filled in when the request is sent. Every filter and element must be covered by the [de-identification](deidentification.html#core-principles) ruleset. Long values are wrapped for reading: a line starting with `&` continues the filter above it.
+Paste into a `.http` file (VS Code REST Client, httpyac) and replace `[base]` after `@base` with the address of your FHIR server. Run the three requests in order: create the Group, start `$export` (asynchronous), then poll the status until it returns the files. {% raw %}`{{$datetime ...}}`{% endraw %} fills in today's date, so age and date filters stay valid on any day. Every filter and element must be covered by the [de-identification](deidentification.html#core-principles) ruleset.
 
+{% raw %}
+```http
+# sb-cva (sb-cva): Group en export, gegenereerd door _generateFromDefinitions.py
+@base = [base]
+
+### 1. Group sb-cva-group aanmaken of bijwerken
+PUT {{base}}/Group/sb-cva-group
+Content-Type: application/fhir+json
+
+{
+  "resourceType": "Group",
+  "id": "sb-cva-group",
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/uv/bulkdata/StructureDefinition/member-filter",
+      "valueExpression": {
+        "language": "application/x-fhir-query",
+        "expression": "Patient?birthdate=le{{$datetime "YYYY-MM-DD" -18 y}}"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/uv/bulkdata/StructureDefinition/member-filter",
+      "valueExpression": {
+        "language": "application/x-fhir-query",
+        "expression": "Condition?code:below=http://hl7.org/fhir/sid/icd-10-nl|I61,http://hl7.org/fhir/sid/icd-10-nl|I62,http://hl7.org/fhir/sid/icd-10-nl|I63&onset-date=ge2018-01-01"
+      }
+    }
+  ],
+  "type": "person",
+  "actual": true,
+  "name": "sb-cva Group"
+}
+
+### 2. Bulk export starten
+# @name kickoff
+GET {{base}}/Group/sb-cva-group/$export
+    ?_type=Observation,Procedure,QuestionnaireResponse
+    &_typeFilter=Observation?code=http://loinc.org|72089-6%26date=ge2018-01-01
+    &_typeFilter=Procedure?code=http://snomed.info/sct|410024004,http://snomed.info/sct|582101000119108,http://snomed.info/sct|433111008,http://snomed.info/sct|417986000,http://snomed.info/sct|417936006,http://snomed.info/sct|77381000146102,http://snomed.info/sct|397046001,http://snomed.info/sct|43748006%26date=ge2018-01-01
+    &_typeFilter=QuestionnaireResponse?questionnaire=http://decor.nictiz.nl/fhir/Questionnaire/2.16.840.1.113883.2.4.3.11.60.124.27.62--20250714064425%26authored=ge2018-01-01
+    &_elements=Observation.identifier,Observation.code,Observation.value[x],Observation.effective[x],Observation.subject,Procedure.identifier,Procedure.code,Procedure.performed[x],Procedure.subject,QuestionnaireResponse.identifier,QuestionnaireResponse.questionnaire,QuestionnaireResponse.authored,QuestionnaireResponse.item,QuestionnaireResponse.subject
+Accept: application/fhir+json
+Prefer: respond-async
+
+### 3. Status van de export (herhaal tot 200 OK met de bestanden)
+GET {{kickoff.response.headers.Content-Location}}
+Accept: application/json
+```
+{% endraw %}
+
+<details markdown="1">
+<summary>The same request in plain text</summary>
+
+Date placeholders such as `{today-18y}` are filled in when the request is sent. A line starting with `&` continues the filter above it.
+
+{% raw %}
 ```text
 PUT [base]/Group/sb-cva-group
   member-filter (all must match):
@@ -57,7 +395,7 @@ PUT [base]/Group/sb-cva-group
 POST [base]/Group/sb-cva-group/$export
   Prefer: respond-async
 
-  _type       = Observation,Procedure,QuestionnaireResponse,Patient
+  _type       = Observation,Procedure,QuestionnaireResponse
 
   _typeFilter = Observation?code=http://loinc.org|72089-6
                            &date=ge2018-01-01
@@ -65,10 +403,11 @@ POST [base]/Group/sb-cva-group/$export
                          &date=ge2018-01-01
   _typeFilter = QuestionnaireResponse?questionnaire=http://decor.nictiz.nl/fhir/Questionnaire/2.16.840.1.113883.2.4.3.11.60.124.27.62--20250714064425
                                      &authored=ge2018-01-01
-  _typeFilter = Patient?gender=male,female
 
   _elements   = Observation.identifier,Observation.code,Observation.value[x],Observation.effective[x],Observation.subject,
                 Procedure.identifier,Procedure.code,Procedure.performed[x],Procedure.subject,
-                QuestionnaireResponse.identifier,QuestionnaireResponse.questionnaire,QuestionnaireResponse.authored,QuestionnaireResponse.item,QuestionnaireResponse.subject,
-                Patient.identifier,Patient.gender,Patient.birthDate
+                QuestionnaireResponse.identifier,QuestionnaireResponse.questionnaire,QuestionnaireResponse.authored,QuestionnaireResponse.item,QuestionnaireResponse.subject
 ```
+{% endraw %}
+
+</details>
