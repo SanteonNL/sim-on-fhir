@@ -20,6 +20,8 @@ header { background:var(--panel); border-bottom:3px solid var(--brand-blue); pad
 header h1 { font-size:20px; margin:0; font-weight:700; }
 header .sub { color:var(--muted); font-size:13px; }
 header .spacer { flex:1; }
+.layout.closed { grid-template-columns:1fr !important; }
+.layout.closed aside { display:none; }
 .layout { display:grid; grid-template-columns:1fr minmax(340px,460px); gap:20px; padding:20px 28px; align-items:start; }
 @media (max-width:1000px) { .layout { grid-template-columns:1fr; } }
 aside { position:sticky; top:84px; max-height:calc(100vh - 104px); overflow:auto; }
@@ -57,6 +59,7 @@ button:disabled { opacity:.5; cursor:default; }
 .msg.ok { background:var(--ok-bg); color:var(--ok); }
 .msg.warn { background:var(--warn-bg); color:var(--warn); }
 .hidden { display:none !important; }
+pre.out:empty { display:none; }
 pre.out { background:#1d2b32; color:#e8eef0; border-radius:12px; padding:14px; max-height:420px; overflow:auto;
   font:12px/1.45 var(--mono); white-space:pre-wrap; }
 
@@ -212,7 +215,7 @@ details.inh summary { cursor:pointer; font-size:13px; margin-top:8px; }
   <button id="gen" title="Draait _generateFromDefinitions.py --no-input">Genereer</button>
 </header>
 
-<div class="layout">
+<div class="layout closed">
   <main>
     <div class="panel">
       <div class="row" style="align-items:center">
@@ -231,10 +234,10 @@ details.inh summary { cursor:pointer; font-size:13px; margin-top:8px; }
         <div class="reqlist" id="otherReqs" style="margin-top:6px"></div></details>
     </div>
 
-    <div class="panel" id="builder">
+    <div class="panel hidden" id="builder">
       <div class="modebar" id="modeBar">
         <div><h2 id="modeTitle" style="margin:0"></h2><div class="muted small-text" id="modeSub"></div></div>
-        <button class="small fit hidden" id="editCancel">Stoppen met bewerken</button>
+        <button class="small fit" id="editCancel">Sluiten</button>
       </div>
       <div class="groupnote hidden" id="groupNote">Elk criterium wordt een member-filter van de Group: een patiënt hoort erbij als hij aan alle criteria voldoet (EN). Er wordt niets geëxporteerd, dus ook EpisodeOfCare, Encounter, CarePlan en MedicationRequest kunnen.</div>
       <div class="row">
@@ -258,11 +261,11 @@ details.inh summary { cursor:pointer; font-size:13px; margin-top:8px; }
         <div></div>
         <button id="save" class="primary fit">Opslaan en genereren</button>
       </div>
-      <div id="saveMsg"></div>
     </div>
+    <div id="saveMsg"></div>
 
     <div class="panel hidden" id="genPanel">
-      <h2>Genereren</h2>
+      <h2>Exportquery</h2>
       <div id="genMsg"></div>
       <pre class="out" id="genOut"></pre>
       <div id="genExports"></div>
@@ -524,7 +527,16 @@ async function editRequirement(id) {
   $("save").textContent = "Wijzigingen opslaan en genereren";
   clearDetail();
   renderLinks(); renderPost(); render();
-  window.scrollTo({top: 0, behavior: "smooth"});
+  openBuilder();
+  $("builder").scrollIntoView({behavior: "smooth"});
+}
+function openBuilder() {
+  $("builder").classList.remove("hidden");
+  document.querySelector(".layout").classList.remove("closed");
+}
+function closeBuilder() {
+  $("builder").classList.add("hidden");
+  document.querySelector(".layout").classList.add("closed");
 }
 function stopEditing() {
   BUILD.edit = null; BUILD.criteria = []; BUILD.requires = []; BUILD.post = [];
@@ -550,7 +562,7 @@ async function deleteRequirement(id) {
     if (VIEWING === id) { VIEWING = null; VIEW = null; }
     BUILD.requires = BUILD.requires.filter(x => x !== id);
     for (const k of Object.keys(OPTS)) delete OPTS[k];
-    if (BUILD.edit === id) await stopEditing();
+    if (BUILD.edit === id) { await stopEditing(); closeBuilder(); }
     await loadMeta();
     await generate();
   } catch (e) { msg("saveMsg", "err", e.message); }
@@ -1333,6 +1345,7 @@ async function save() {
     clearDetail();
     await loadMeta();
     await stopEditing();
+    closeBuilder();
     await generate();
   } catch (e) {
     msg("saveMsg", "err", e.message);
@@ -1365,8 +1378,12 @@ async function loadExports() {
   // the Group and export query of the last generation, shown when the page opens
   try {
     const r = await api("/api/exports");
-    if (!r.exports.length || !$("genPanel").classList.contains("hidden")) return;
+    if (!$("genPanel").classList.contains("hidden")) return;
     $("genPanel").classList.remove("hidden");
+    if (!r.exports.length) {
+      msg("genMsg", "warn", "Nog geen exportquery: de laatste generatie is mislukt of nog niet gedraaid. Klik Genereer.");
+      return;
+    }
     msg("genMsg", "warn", "Van de laatste generatie. Klik Genereer voor de stand van nu.");
     showExports(r.exports);
   } catch (e) { /* an older server without /api/exports */ }
@@ -1423,16 +1440,17 @@ function showMode(title) {
   $("modeSub").textContent = BUILD.edit ? `${BUILD.edit} · opslaan vervangt het blok in het bestand`
     : group ? `Wie in ${ds} zit. Opslaan maakt dit de Group van ${ds}.` : `Data die ${ds} exporteert. Opslaan neemt hem op in ${ds}.`;
   $("modeBar").classList.toggle("editing", !!BUILD.edit);
-  $("editCancel").classList.toggle("hidden", !BUILD.edit);
+  $("editCancel").textContent = BUILD.edit ? "Stoppen met bewerken" : "Sluiten";
 }
 async function startNew(kind) {
   if (BUILD.edit || BUILD.kind !== kind) { BUILD.kind = kind; await stopEditing(); }
+  openBuilder();
   $("builder").scrollIntoView({behavior: "smooth"});
   $("dsId").focus();
 }
 $("newReq").addEventListener("click", () => startNew("export"));
 $("newGroup").addEventListener("click", () => startNew("group"));
-$("editCancel").addEventListener("click", () => stopEditing());
+$("editCancel").addEventListener("click", async () => { await stopEditing(); closeBuilder(); });
 $("addPost").addEventListener("click", () => { BUILD.post.push({description: "", expression: ""}); renderPost(); });
 for (const ev of ["input", "change"]) document.querySelector("main").addEventListener(ev, e => {
   if (!e.target.closest(".combo")) schedulePreview();  // typing in a search field changes nothing yet

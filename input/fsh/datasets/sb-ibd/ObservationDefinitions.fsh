@@ -28,13 +28,3 @@ Description: "Consistency of the stool; the answer is a code from the local valu
 * permittedDataType = #CodeableConcept
 // A ValueSet of this repository is referenced by its id (not by a canonical URL).
 * validCodedValueSet.reference = "ValueSet/feces-consistentie-san"
-
-Instance: od-astma
-InstanceOf: ObservationDefinition
-Usage: #definition
-Title: "astma"
-Description: "[INVULLEN] Added with _codeUI.py."
-* code = $SCT#195967001 "astma"
-* preferredReportName = "astma"
-* permittedDataType = #CodeableConcept
-* validCodedValueSet.reference = "ValueSet/feces-consistentie-san"

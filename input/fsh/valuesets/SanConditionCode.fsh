@@ -6,7 +6,6 @@ Title: "Condition code (SAN)"
 Description: "Alle Condition.code-codes waarop de definities filteren, over alle datasets heen: data requirements, Group-requirements en includes. De required binding van Condition.code in ConditionSan."
 * ^status = #draft
 * ^experimental = false
-* urn:oid:2.16.840.1.113883.2.4.3.27.15.4.322#1201 "Astma"
 * urn:oid:2.16.840.1.113883.2.4.3.27.15.4.313#922 "Crohn"
 * urn:oid:2.16.840.1.113883.2.4.3.27.15.4.313#923 "Colitis ulcerosa"
 * urn:oid:2.16.840.1.113883.2.4.3.27.15.4.318#601 "Morbus Crohn"

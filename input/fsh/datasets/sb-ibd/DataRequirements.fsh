@@ -88,10 +88,43 @@ Description: "Number of adult IBD patients with a scopie since 2018."
 * criteria[=].element[+] = "code"
 * criteria[=].element[+] = "performed[x]"
 * criteria[=].element[+] = "subject"
+
+// One requirement per kind of data, not per indicator: the calprotectin
+// measurements below serve K3.6.1, K3.6.1.1, K3.6.1.2, K3.6.2 and K3.6.6(.1/.2);
+// the counting (per person-year, >= 1, >= 4) happens downstream
+// (HipsETL indicatoren/zorgtrajecten/30_gold_ibd.r). An indicator that needs
+// this data plus more builds on it with requirement[+].
+Instance: req-ibd-calprotectine
+InstanceOf: DataRequirementDefinition
+Usage: #definition
+Title: "K3.6.6 Calprotectinemetingen"
+Description: "Faecal calprotectin measurements of adult IBD patients since 2018, lab and home tests."
+* id = "ibd-calprotectine"
+* version = "0.1.0"
+* title = "K3.6.6 Calprotectinemetingen"
+* description = """
+Fecaal calprotectinemetingen (LOINC 38445-3) vanaf 2018, uit het lab en thuis. Nodig voor:
+
+- K3.6.6 Percentage patiënten met een calprotectinemeting, met K3.6.6.1 (labmeting) en K3.6.6.2 (thuismeting);
+- K3.6.1 Aantal calprotectinemetingen per persoonsjaar, met K3.6.1.1 (lab) en K3.6.1.2 (thuis);
+- K3.6.2 Percentage patiënten met 4 of meer calprotectinemetingen.
+
+Een thuismeting heeft als meetmethode SNOMED CT 409978001 *zelfonderzoek*; een labmeting heeft geen
+meetmethode. Daarom wordt `method` meegeleverd. Wie geteld wordt (ten minste 1, ten minste 4, per
+persoonsjaar) bepaalt de berekening, niet deze requirement.
+"""
 * criteria[+].resource = #Observation
 * criteria[=].param[+].name = "code"
-* criteria[=].param[=].coding[+] = $SCT#195967001 "astma"
+* criteria[=].param[=].coding[+] = $LOINC#38445-3 "Calprotectin [Mass/mass] in Stool"
+* criteria[=].param[+].name = "date"
+* criteria[=].param[=].value = "ge2018-01-01"
+* criteria[=].element[+] = "code"
+* criteria[=].element[+] = "value[x]"
+* criteria[=].element[+] = "effective[x]"
 * criteria[=].element[+] = "method"
+* criteria[=].element[+] = "subject"
+* postFilter[+].description = "Per patiënt telt één meting per kalenderdag: de laatste van die dag. Meerdere uitslagen op één dag zijn meestal dubbel ingevoerd. Dit gebeurt in de berekening, niet in de export."
+* postFilter[=].expression = "Observation per subject and effective.toDate(): keep the one with the latest effective"
 
 Instance: req-k363-calprotectin-before-scopie
 InstanceOf: DataRequirementDefinition
@@ -101,18 +134,10 @@ Description: "Share of scopies preceded by a faecal calprotectin measurement."
 * id = "k363-calprotectin-before-scopie"
 * version = "0.1.0"
 * title = "K3.6.3 Calprotectine voor scopie"
-* description = "Percentage scopieën waarbij in de 90 dagen voorafgaand aan de scopie ten minste één fecaal calprotectinemeting is uitgevoerd. De scopieën komen uit K3.1.2; deze requirement voegt alleen de calprotectinemetingen toe."
-// The scopies: everything K3.1.2 asks for is part of this requirement.
+* description = "Percentage scopieën waarbij in de 90 dagen voorafgaand aan de scopie ten minste één fecaal calprotectinemeting is uitgevoerd. De scopieën komen uit K3.1.2 en de metingen uit K3.6.6; deze requirement voegt alleen de datumrelatie toe."
+// The scopies and the calprotectin measurements: everything both ask for is part of this requirement.
 * requirement[+] = "k312-scopie"
-* criteria[+].resource = #Observation
-* criteria[=].param[+].name = "code"
-* criteria[=].param[=].coding[+] = $LOINC#38445-3 "Calprotectin [Mass/mass] in Stool"
-* criteria[=].param[+].name = "date"
-* criteria[=].param[=].value = "ge2018-01-01"
-* criteria[=].element[+] = "code"
-* criteria[=].element[+] = "value[x]"
-* criteria[=].element[+] = "effective[x]"
-* criteria[=].element[+] = "subject"
+* requirement[+] = "ibd-calprotectine"
 * postFilter[+].description = "A calprotectin measurement counts only when it falls within the 90 days up to and including the start of a scopie of the same patient. A date relation between two resources cannot be expressed in a FHIR search."
 * postFilter[=].expression = "Observation.effective >= Procedure.performed.start - 90 days and Observation.effective <= Procedure.performed.start and Observation.subject = Procedure.subject"
 
@@ -134,17 +159,3 @@ Description: "Recorded stool consistency (illustrative example of a local answer
 * criteria[=].element[+] = "value[x]"
 * criteria[=].element[+] = "effective[x]"
 * criteria[=].element[+] = "subject"
-
-Instance: req-k-example
-InstanceOf: DataRequirementDefinition
-Usage: #definition
-Title: "k-example"
-Description: "[INVULLEN]"
-* id = "k-example"
-* version = "0.1.0"
-* title = "k-example"
-* description = "[INVULLEN]"
-* criteria[+].resource = #QuestionnaireResponse
-* criteria[+].resource = #Condition
-* criteria[=].param[+].name = "code"
-* criteria[=].param[=].coding[+] = urn:oid:2.16.840.1.113883.2.4.3.27.15.4.322#1201 "Astma"

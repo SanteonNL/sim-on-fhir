@@ -4,7 +4,7 @@
 
 Gegevensset voor volwassen patiënten met inflammatoire darmziekten (IBD): verrichtingen (waaronder scopieën), calprotectinemetingen en de Luscii PREMs.
 
-Version 0.1.0 · definition [sb-ibd](Binary-sb-ibd.html) · [Group](Group-sb-ibd-group.html) · [Parameters](Parameters-sb-ibd-export.html) · profiles [Procedure](StructureDefinition-sb-ibd-procedure.html), [Observation](StructureDefinition-sb-ibd-observation.html), [QuestionnaireResponse](StructureDefinition-sb-ibd-questionnaireresponse.html), [Condition](StructureDefinition-sb-ibd-condition.html)
+Version 0.1.0 · definition [sb-ibd](Binary-sb-ibd.html) · [Group](Group-sb-ibd-group.html) · [Parameters](Parameters-sb-ibd-export.html) · profiles [Procedure](StructureDefinition-sb-ibd-procedure.html), [Observation](StructureDefinition-sb-ibd-observation.html), [QuestionnaireResponse](StructureDefinition-sb-ibd-questionnaireresponse.html)
 
 This page has two parts. **Definitions**: what the dataset is made of, one folded block per definition; open a block for its filters, fields and FSH source. **Result**: the Group and the export query the generator builds from those definitions.
 
@@ -109,12 +109,12 @@ De startdatum 01-01-2018 is bewust niet dynamisch.
 
 </details>
 
-#### Data requirements (4)
+#### Data requirements (5)
 
 What is exported for the patients in the Group. A requirement another one builds on is exported as well.
 
 <details markdown="1">
-<summary><b>K3.1.2 Scopie</b> <code>k312-scopie</code> <span style="color:#666">· Procedure, Observation</span></summary>
+<summary><b>K3.1.2 Scopie</b> <code>k312-scopie</code> <span style="color:#666">· Procedure</span></summary>
 
 [K3.1.2 Scopie](Binary-k312-scopie.html) · version 0.1.0 · `input/fsh/datasets/sb-ibd/DataRequirements.fsh`
 
@@ -125,8 +125,6 @@ Aantal volwassen IBD-patiënten met een scopie-verrichting vanaf 2018. Alleen de
 | **Procedure** | `code` | `code` | NZa zorgactiviteit:<br>034620 Diagnostische endoscopie van oesofagus, maag en/of duodenum met behulp van flexibele endoscoop, eventueel inclusief biopten of antroduodenale manometrie.<br>034686 Diagnostische endoscopie van het colon met behulp van flexibele endoscoop, eventueel inclusief biopten, poliepectomie of colonmanometrie.<br>034690 Diagnostische endoscopie alleen van het sigmoïd met behulp van een flexibele endoscoop, inclusief eventuele biopten en poliepectomie.<br>035582 Diagnostische laparoscopie, inclusief eventuele proefexcisie(s) (excl. bij vruchtbaarheidsproblematiek, zie 035583). |
 |  | `performed[x]` | `date` | ≥ 2018-01-01 |
 |  | `subject` |  |  |
-| **Observation** | `method` |  |  |
-|  | `code` | `code` | SNOMED CT:<br>195967001 astma |
 
 <details markdown="1">
 <summary>FSH</summary>
@@ -153,10 +151,113 @@ Description: "Number of adult IBD patients with a scopie since 2018."
 * criteria[=].element[+] = "code"
 * criteria[=].element[+] = "performed[x]"
 * criteria[=].element[+] = "subject"
+```
+{% endraw %}
+
+</details>
+
+</details>
+
+<details markdown="1">
+<summary><b>K3.6.6 Calprotectinemetingen</b> <code>ibd-calprotectine</code> <span style="color:#666">· Observation</span></summary>
+
+[K3.6.6 Calprotectinemetingen](Binary-ibd-calprotectine.html) · version 0.1.0 · `input/fsh/datasets/sb-ibd/DataRequirements.fsh`
+
+Fecaal calprotectinemetingen (LOINC 38445-3) vanaf 2018, uit het lab en thuis. Nodig voor:
+
+- K3.6.6 Percentage patiënten met een calprotectinemeting, met K3.6.6.1 (labmeting) en K3.6.6.2 (thuismeting);
+- K3.6.1 Aantal calprotectinemetingen per persoonsjaar, met K3.6.1.1 (lab) en K3.6.1.2 (thuis);
+- K3.6.2 Percentage patiënten met 4 of meer calprotectinemetingen.
+
+Een thuismeting heeft als meetmethode SNOMED CT 409978001 *zelfonderzoek*; een labmeting heeft geen
+meetmethode. Daarom wordt `method` meegeleverd. Wie geteld wordt (ten minste 1, ten minste 4, per
+persoonsjaar) bepaalt de berekening, niet deze requirement.
+
+| Resource | Field | Parameter | Condition |
+|---|---|---|---|
+| **Observation** | `code` | `code` | LOINC:<br>38445-3 Calprotectin [Mass/mass] in Stool |
+|  | `value[x]` |  |  |
+|  | `effective[x]` | `date` | ≥ 2018-01-01 |
+|  | `method` |  |  |
+|  | `subject` |  |  |
+
+- After the query: Per patiënt telt één meting per kalenderdag: de laatste van die dag. Meerdere uitslagen op één dag zijn meestal dubbel ingevoerd. Dit gebeurt in de berekening, niet in de export. `Observation per subject and effective.toDate(): keep the one with the latest effective`
+
+<details markdown="1">
+<summary>FSH</summary>
+
+{% raw %}
+```
+Instance: req-ibd-calprotectine
+InstanceOf: DataRequirementDefinition
+Usage: #definition
+Title: "K3.6.6 Calprotectinemetingen"
+Description: "Faecal calprotectin measurements of adult IBD patients since 2018, lab and home tests."
+* id = "ibd-calprotectine"
+* version = "0.1.0"
+* title = "K3.6.6 Calprotectinemetingen"
+* description = """
+Fecaal calprotectinemetingen (LOINC 38445-3) vanaf 2018, uit het lab en thuis. Nodig voor:
+
+- K3.6.6 Percentage patiënten met een calprotectinemeting, met K3.6.6.1 (labmeting) en K3.6.6.2 (thuismeting);
+- K3.6.1 Aantal calprotectinemetingen per persoonsjaar, met K3.6.1.1 (lab) en K3.6.1.2 (thuis);
+- K3.6.2 Percentage patiënten met 4 of meer calprotectinemetingen.
+
+Een thuismeting heeft als meetmethode SNOMED CT 409978001 *zelfonderzoek*; een labmeting heeft geen
+meetmethode. Daarom wordt `method` meegeleverd. Wie geteld wordt (ten minste 1, ten minste 4, per
+persoonsjaar) bepaalt de berekening, niet deze requirement.
+"""
 * criteria[+].resource = #Observation
 * criteria[=].param[+].name = "code"
-* criteria[=].param[=].coding[+] = $SCT#195967001 "astma"
+* criteria[=].param[=].coding[+] = $LOINC#38445-3 "Calprotectin [Mass/mass] in Stool"
+* criteria[=].param[+].name = "date"
+* criteria[=].param[=].value = "ge2018-01-01"
+* criteria[=].element[+] = "code"
+* criteria[=].element[+] = "value[x]"
+* criteria[=].element[+] = "effective[x]"
 * criteria[=].element[+] = "method"
+* criteria[=].element[+] = "subject"
+* postFilter[+].description = "Per patiënt telt één meting per kalenderdag: de laatste van die dag. Meerdere uitslagen op één dag zijn meestal dubbel ingevoerd. Dit gebeurt in de berekening, niet in de export."
+* postFilter[=].expression = "Observation per subject and effective.toDate(): keep the one with the latest effective"
+```
+{% endraw %}
+
+</details>
+
+</details>
+
+<details markdown="1">
+<summary><b>K3.6.3 Calprotectine voor scopie</b> <code>k363-calprotectin-before-scopie</code></summary>
+
+[K3.6.3 Calprotectine voor scopie](Binary-k363-calprotectin-before-scopie.html) · version 0.1.0 · `input/fsh/datasets/sb-ibd/DataRequirements.fsh`
+
+Builds on: [K3.1.2 Scopie](Binary-k312-scopie.html), [K3.6.6 Calprotectinemetingen](Binary-ibd-calprotectine.html).
+
+Percentage scopieën waarbij in de 90 dagen voorafgaand aan de scopie ten minste één fecaal calprotectinemeting is uitgevoerd. De scopieën komen uit K3.1.2 en de metingen uit K3.6.6; deze requirement voegt alleen de datumrelatie toe.
+
+_No filters of its own; it releases the data of the requirements it builds on._
+
+- After the query: A calprotectin measurement counts only when it falls within the 90 days up to and including the start of a scopie of the same patient. A date relation between two resources cannot be expressed in a FHIR search. `Observation.effective >= Procedure.performed.start - 90 days and Observation.effective <= Procedure.performed.start and Observation.subject = Procedure.subject`
+
+<details markdown="1">
+<summary>FSH</summary>
+
+{% raw %}
+```
+Instance: req-k363-calprotectin-before-scopie
+InstanceOf: DataRequirementDefinition
+Usage: #definition
+Title: "K3.6.3 Calprotectine voor scopie"
+Description: "Share of scopies preceded by a faecal calprotectin measurement."
+* id = "k363-calprotectin-before-scopie"
+* version = "0.1.0"
+* title = "K3.6.3 Calprotectine voor scopie"
+* description = "Percentage scopieën waarbij in de 90 dagen voorafgaand aan de scopie ten minste één fecaal calprotectinemeting is uitgevoerd. De scopieën komen uit K3.1.2 en de metingen uit K3.6.6; deze requirement voegt alleen de datumrelatie toe."
+// The scopies and the calprotectin measurements: everything both ask for is part of this requirement.
+* requirement[+] = "k312-scopie"
+* requirement[+] = "ibd-calprotectine"
+* postFilter[+].description = "A calprotectin measurement counts only when it falls within the 90 days up to and including the start of a scopie of the same patient. A date relation between two resources cannot be expressed in a FHIR search."
+* postFilter[=].expression = "Observation.effective >= Procedure.performed.start - 90 days and Observation.effective <= Procedure.performed.start and Observation.subject = Procedure.subject"
 ```
 {% endraw %}
 
@@ -252,70 +353,34 @@ Description: "Completed Luscii PREM questionnaires (remote care experience)."
 
 </details>
 
-<details markdown="1">
-<summary><b>k-example</b> <code>k-example</code> <span style="color:#666">· QuestionnaireResponse, Condition</span></summary>
-
-[k-example](Binary-k-example.html) · version 0.1.0 · `input/fsh/datasets/sb-ibd/DataRequirements.fsh`
-
-[INVULLEN]
-
-| Resource | Field | Parameter | Condition |
-|---|---|---|---|
-| **QuestionnaireResponse** | – |  |  |
-| **Condition** | `code` | `code` | urn:oid:2.16.840.1.113883.2.4.3.27.15.4.322:<br>1201 Astma |
-
-<details markdown="1">
-<summary>FSH</summary>
-
-{% raw %}
-```
-Instance: req-k-example
-InstanceOf: DataRequirementDefinition
-Usage: #definition
-Title: "k-example"
-Description: "[INVULLEN]"
-* id = "k-example"
-* version = "0.1.0"
-* title = "k-example"
-* description = "[INVULLEN]"
-* criteria[+].resource = #QuestionnaireResponse
-* criteria[+].resource = #Condition
-* criteria[=].param[+].name = "code"
-* criteria[=].param[=].coding[+] = urn:oid:2.16.840.1.113883.2.4.3.27.15.4.322#1201 "Astma"
-```
-{% endraw %}
-
-</details>
-
-</details>
-
 #### Measurements (2)
 
 The ObservationDefinitions the data requirements refer to.
 
 <details markdown="1">
-<summary><b>astma</b> <code>od-astma</code> <span style="color:#666">· SNOMED CT 195967001</span></summary>
+<summary><b>Calprotectine (feces)</b> <code>od-calprotectin</code> <span style="color:#666">· LOINC 38445-3</span></summary>
 
-[astma](ObservationDefinition-od-astma.html) · `input/fsh/datasets/sb-ibd/ObservationDefinitions.fsh`
+[Calprotectine (feces)](ObservationDefinition-od-calprotectin.html) · `input/fsh/datasets/sb-ibd/ObservationDefinitions.fsh`
 
-- Code: SNOMED CT `195967001` astma
-- Data type: CodeableConcept
-- Answers: [feces-consistentie-san](ValueSet-feces-consistentie-san.html)
+- Code: LOINC `38445-3` Calprotectin [Mass/mass] in Stool
+- Data type: Quantity
+- Unit: `ug/g` microgram per gram
 
 <details markdown="1">
 <summary>FSH</summary>
 
 {% raw %}
 ```
-Instance: od-astma
+Instance: od-calprotectin
 InstanceOf: ObservationDefinition
 Usage: #definition
-Title: "astma"
-Description: "[INVULLEN] Added with _codeUI.py."
-* code = $SCT#195967001 "astma"
-* preferredReportName = "astma"
-* permittedDataType = #CodeableConcept
-* validCodedValueSet.reference = "ValueSet/feces-consistentie-san"
+Title: "Calprotectine (feces)"
+Description: "Faecal calprotectin, numeric result in microgram per gram."
+* category = $ObsCategory#laboratory
+* code = $LOINC#38445-3 "Calprotectin [Mass/mass] in Stool"
+* preferredReportName = "Calprotectine (feces)"
+* permittedDataType = #Quantity
+* quantitativeDetails.unit = $UCUM#ug/g "microgram per gram"
 ```
 {% endraw %}
 
@@ -375,10 +440,10 @@ Description: "Dataset for adult IBD patients."
 * group = "sb-ibd-group"
 
 * requirement[+] = "k312-scopie"
-// * requirement[+] = "k363-calprotectin-before-scopie"
+* requirement[+] = "ibd-calprotectine"
+* requirement[+] = "k363-calprotectin-before-scopie"
 * requirement[+] = "ibd-feces-consistency"
 * requirement[+] = "luscii-prems"
-* requirement[+] = "k-example"
 ```
 {% endraw %}
 
@@ -449,21 +514,23 @@ The fields requested for the patients in the Group; a field with a filter shows 
 
 | Resource | Field | Parameter | Condition | Needed for |
 |---|---|---|---|---|
-| **Procedure** | `code` | `code` | NZa zorgactiviteit:<br>034620 Diagnostische endoscopie van oesofagus, maag en/of duodenum met behulp van flexibele endoscoop, eventueel inclusief biopten of antroduodenale manometrie.<br>034686 Diagnostische endoscopie van het colon met behulp van flexibele endoscoop, eventueel inclusief biopten, poliepectomie of colonmanometrie.<br>034690 Diagnostische endoscopie alleen van het sigmoïd met behulp van een flexibele endoscoop, inclusief eventuele biopten en poliepectomie.<br>035582 Diagnostische laparoscopie, inclusief eventuele proefexcisie(s) (excl. bij vruchtbaarheidsproblematiek, zie 035583). | [K3.1.2 Scopie](Binary-k312-scopie.html) |
+| **Procedure** | `code` | `code` | NZa zorgactiviteit:<br>034620 Diagnostische endoscopie van oesofagus, maag en/of duodenum met behulp van flexibele endoscoop, eventueel inclusief biopten of antroduodenale manometrie.<br>034686 Diagnostische endoscopie van het colon met behulp van flexibele endoscoop, eventueel inclusief biopten, poliepectomie of colonmanometrie.<br>034690 Diagnostische endoscopie alleen van het sigmoïd met behulp van een flexibele endoscoop, inclusief eventuele biopten en poliepectomie.<br>035582 Diagnostische laparoscopie, inclusief eventuele proefexcisie(s) (excl. bij vruchtbaarheidsproblematiek, zie 035583). | [K3.1.2 Scopie](Binary-k312-scopie.html), [K3.6.3 Calprotectine voor scopie](Binary-k363-calprotectin-before-scopie.html) |
 |  | `performed[x]` | `date` | ≥ 2018-01-01 |  |
 |  | `subject` |  |  |  |
-| **Observation** | `method` |  |  | [K3.1.2 Scopie](Binary-k312-scopie.html) |
-|  | `code` | `code` | SNOMED CT:<br>195967001 astma |  |
-| **Observation** | `code` | `code` | SNOMED CT:<br>249618009 consistentie van feces | [Consistentie van feces bij IBD](Binary-ibd-feces-consistency.html) |
+| **Observation** | `code` | `code` | LOINC:<br>38445-3 Calprotectin [Mass/mass] in Stool **or** SNOMED CT:<br>249618009 consistentie van feces | [K3.6.6 Calprotectinemetingen](Binary-ibd-calprotectine.html), [K3.6.3 Calprotectine voor scopie](Binary-k363-calprotectin-before-scopie.html), [Consistentie van feces bij IBD](Binary-ibd-feces-consistency.html) |
 |  | `value[x]` |  |  |  |
 |  | `effective[x]` | `date` | ≥ 2018-01-01 |  |
+|  | `method` |  |  |  |
 |  | `subject` |  |  |  |
 | **QuestionnaireResponse** | `questionnaire` | `questionnaire` | [Luscii_PREMs](Questionnaire-2.16.840.1.113883.2.4.3.11.60.124.27.62--20250714064425.html) | [Luscii PREMs](Binary-luscii-prems.html) |
 |  | `authored` | `authored` | ≥ 2018-01-01 |  |
 |  | `item` |  |  |  |
 |  | `subject` |  |  |  |
-| **QuestionnaireResponse** | – |  |  | [k-example](Binary-k-example.html) |
-| **Condition** | `code` | `code` | urn:oid:2.16.840.1.113883.2.4.3.27.15.4.322:<br>1201 Astma | [k-example](Binary-k-example.html) |
+
+Calculated after delivery:
+
+- **[K3.6.6 Calprotectinemetingen](Binary-ibd-calprotectine.html)**: Per patiënt telt één meting per kalenderdag: de laatste van die dag. Meerdere uitslagen op één dag zijn meestal dubbel ingevoerd. Dit gebeurt in de berekening, niet in de export.
+- **[K3.6.3 Calprotectine voor scopie](Binary-k363-calprotectin-before-scopie.html)**: A calprotectin measurement counts only when it falls within the 90 days up to and including the start of a scopie of the same patient. A date relation between two resources cannot be expressed in a FHIR search.
 
 #### Export query
 
@@ -512,12 +579,11 @@ Content-Type: application/fhir+json
 ### 2. Bulk export starten
 # @name kickoff
 GET {{base}}/Group/sb-ibd-group/$export
-    ?_type=Procedure,Observation,QuestionnaireResponse,Condition
+    ?_type=Procedure,Observation,QuestionnaireResponse
     &_typeFilter=Procedure?code=urn:oid:2.16.840.1.113883.2.4.3.27.15.5|034620,urn:oid:2.16.840.1.113883.2.4.3.27.15.5|034686,urn:oid:2.16.840.1.113883.2.4.3.27.15.5|034690,urn:oid:2.16.840.1.113883.2.4.3.27.15.5|035582%26date=ge2018-01-01
-    &_typeFilter=Observation?code=http://snomed.info/sct|195967001
-    &_typeFilter=Observation?code=http://snomed.info/sct|249618009%26date=ge2018-01-01
-    &_typeFilter=Condition?code=urn:oid:2.16.840.1.113883.2.4.3.27.15.4.322|1201
-    &_elements=Procedure.identifier,Procedure.code,Procedure.performed[x],Procedure.subject,Observation.identifier,Observation.method,Observation.code,Observation.value[x],Observation.effective[x],Observation.subject,QuestionnaireResponse.identifier,QuestionnaireResponse.questionnaire,QuestionnaireResponse.authored,QuestionnaireResponse.item,QuestionnaireResponse.subject,Condition.identifier
+    &_typeFilter=Observation?code=http://loinc.org|38445-3,http://snomed.info/sct|249618009%26date=ge2018-01-01
+    &_typeFilter=QuestionnaireResponse?questionnaire=http://decor.nictiz.nl/fhir/Questionnaire/2.16.840.1.113883.2.4.3.11.60.124.27.62--20250714064425%26authored=ge2018-01-01
+    &_elements=Procedure.identifier,Procedure.code,Procedure.performed[x],Procedure.subject,Observation.identifier,Observation.code,Observation.value[x],Observation.effective[x],Observation.method,Observation.subject,QuestionnaireResponse.identifier,QuestionnaireResponse.questionnaire,QuestionnaireResponse.authored,QuestionnaireResponse.item,QuestionnaireResponse.subject
 Accept: application/fhir+json
 Prefer: respond-async
 
@@ -546,22 +612,18 @@ PUT [base]/Group/sb-ibd-group
 POST [base]/Group/sb-ibd-group/$export
   Prefer: respond-async
 
-  _type       = Procedure,Observation,QuestionnaireResponse,Condition
+  _type       = Procedure,Observation,QuestionnaireResponse
 
   _typeFilter = Procedure?code=urn:oid:2.16.840.1.113883.2.4.3.27.15.5|034620,urn:oid:2.16.840.1.113883.2.4.3.27.15.5|034686,urn:oid:2.16.840.1.113883.2.4.3.27.15.5|034690,urn:oid:2.16.840.1.113883.2.4.3.27.15.5|035582
                          &date=ge2018-01-01
-  _typeFilter = Observation?code=http://snomed.info/sct|195967001
-  _typeFilter = Observation?code=http://snomed.info/sct|249618009
+  _typeFilter = Observation?code=http://loinc.org|38445-3,http://snomed.info/sct|249618009
                            &date=ge2018-01-01
   _typeFilter = QuestionnaireResponse?questionnaire=http://decor.nictiz.nl/fhir/Questionnaire/2.16.840.1.113883.2.4.3.11.60.124.27.62--20250714064425
                                      &authored=ge2018-01-01
-  _typeFilter = QuestionnaireResponse
-  _typeFilter = Condition?code=urn:oid:2.16.840.1.113883.2.4.3.27.15.4.322|1201
 
   _elements   = Procedure.identifier,Procedure.code,Procedure.performed[x],Procedure.subject,
-                Observation.identifier,Observation.method,Observation.code,Observation.value[x],Observation.effective[x],Observation.subject,
-                QuestionnaireResponse.identifier,QuestionnaireResponse.questionnaire,QuestionnaireResponse.authored,QuestionnaireResponse.item,QuestionnaireResponse.subject,
-                Condition.identifier
+                Observation.identifier,Observation.code,Observation.value[x],Observation.effective[x],Observation.method,Observation.subject,
+                QuestionnaireResponse.identifier,QuestionnaireResponse.questionnaire,QuestionnaireResponse.authored,QuestionnaireResponse.item,QuestionnaireResponse.subject
 ```
 {% endraw %}
 

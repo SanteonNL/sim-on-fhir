@@ -7,7 +7,6 @@ Description: "Alle codes van de ObservationDefinitions (input/fsh/definitions/ e
 * ^status = #draft
 * ^experimental = false
 * http://snomed.info/sct#228273003 "Finding relating to alcohol drinking behavior (finding)"
-* http://snomed.info/sct#195967001 "astma"
 * http://snomed.info/sct#116336009 "bevinding betreffende eten, voeding en/of drinken"
 * http://loinc.org#38445-3 "Calprotectin [Mass/mass] in Stool"
 * http://snomed.info/sct#249618009 "consistentie van feces"

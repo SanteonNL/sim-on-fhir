@@ -23,8 +23,8 @@ Description: "Dataset for adult IBD patients."
 * group = "sb-ibd-group"
 
 * requirement[+] = "k312-scopie"
-// * requirement[+] = "k363-calprotectin-before-scopie"
+* requirement[+] = "ibd-calprotectine"
+* requirement[+] = "k363-calprotectin-before-scopie"
 * requirement[+] = "ibd-feces-consistency"
 * requirement[+] = "luscii-prems"
-* requirement[+] = "k-example"
 

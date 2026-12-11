@@ -61,13 +61,13 @@ Title: "Observation code (sb-ibd)"
 Description: "Every code the data requirements of dataset sb-ibd ask for on Observation: the ObservationDefinition codes and the value sets referenced by its Observation criteria."
 * ^status = #draft
 * ^experimental = false
-* http://snomed.info/sct#195967001 "astma"
+* http://loinc.org#38445-3 "Calprotectin [Mass/mass] in Stool"
 * http://snomed.info/sct#249618009 "consistentie van feces"
 
-Invariant: sb-ibd-observation-od-astma
-Description: "astma: value[x] is a CodeableConcept from feces-consistentie-san"
+Invariant: sb-ibd-observation-od-calprotectin
+Description: "Calprotectine (feces): value[x] is a Quantity in ug/g"
 Severity: #error
-Expression: "code.coding.where(system='http://snomed.info/sct' and code='195967001').exists() implies (value.ofType(CodeableConcept).exists() and value.ofType(CodeableConcept).memberOf('https://ig.santeon.nl/sim-on-fhir/ValueSet/feces-consistentie-san'))"
+Expression: "code.coding.where(system='http://loinc.org' and code='38445-3').exists() implies (value.ofType(Quantity).exists() and value.ofType(Quantity).system='http://unitsofmeasure.org' and value.ofType(Quantity).code='ug/g')"
 
 Invariant: sb-ibd-observation-od-feces-consistency
 Description: "Consistentie van feces: value[x] is a CodeableConcept from feces-consistentie-san"
@@ -99,8 +99,8 @@ Description: "Observation as exported in dataset sb-ibd: derived from Observatio
 * hasMember 0..0
 * derivedFrom 0..0
 * component 0..0
-* value[x] only CodeableConcept
-* obeys sb-ibd-observation-od-astma
+* value[x] only Quantity or CodeableConcept
+* obeys sb-ibd-observation-od-calprotectin
 * obeys sb-ibd-observation-od-feces-consistency
 
 // ---------------------------------------------------------------------
@@ -131,42 +131,3 @@ Description: "QuestionnaireResponse as exported in dataset sb-ibd: derived from 
 * questionnaire 1..1
 * obeys sb-ibd-questionnaireresponse-questionnaire
 * obeys sb-ibd-questionnaireresponse-luscii-prems
-
-// ---------------------------------------------------------------------
-// Condition (sb-ibd)
-// ---------------------------------------------------------------------
-
-ValueSet: SbIbdConditionCode
-Id: sb-ibd-condition-code
-Title: "Condition code (sb-ibd)"
-Description: "Every code the data requirements of dataset sb-ibd ask for on Condition: the ObservationDefinition codes and the value sets referenced by its Condition criteria."
-* ^status = #draft
-* ^experimental = false
-* urn:oid:2.16.840.1.113883.2.4.3.27.15.4.322#1201 "Astma"
-* urn:oid:2.16.840.1.113883.2.4.3.27.15.4.313#922 "Crohn"
-* urn:oid:2.16.840.1.113883.2.4.3.27.15.4.313#923 "Colitis ulcerosa"
-* urn:oid:2.16.840.1.113883.2.4.3.27.15.4.318#601 "Morbus Crohn"
-* urn:oid:2.16.840.1.113883.2.4.3.27.15.4.318#602 "Colitis ulcerosa"
-
-Profile: SbIbdCondition
-Parent: ConditionSan
-Id: sb-ibd-condition
-Title: "Condition (sb-ibd)"
-Description: "Condition as exported in dataset sb-ibd: derived from ConditionSan, generated from the data requirements of the dataset. Allowed codes: SbIbdConditionCode. Elements the dataset does not ask for are closed."
-* ^status = #draft
-* code 1..1
-* code from SbIbdConditionCode (required)
-* clinicalStatus 0..0
-* verificationStatus 0..0
-* category 0..0
-* severity 0..0
-* bodySite 0..0
-* encounter 0..0
-* onset[x] 0..0
-* abatement[x] 0..0
-* recordedDate 0..0
-* recorder 0..0
-* asserter 0..0
-* stage 0..0
-* evidence 0..0
-* note 0..0
