@@ -11,7 +11,7 @@ and then waits for a Jekyll process that failed on the missing file. The build s
 to hang for an hour. This script reads the publisher log as it is written and
 
   * stops at the first "Exception generating resource" and prints it;
-  * stops when the Jekyll step shows no progress (default 4 minutes), runs Jekyll
+  * stops when the Jekyll step shows no progress (default 15 minutes), runs Jekyll
     itself on the generated pages and prints the real error;
   * removes stale temp/ and output/ first, so pages of an earlier or aborted build
     cannot break this one;
@@ -76,14 +76,14 @@ def diagnose_jekyll():
     out = Path(tempfile.mkdtemp(prefix="jk-"))
     try:
         r = subprocess.run([jekyll, "build", "-s", str(pages), "-d", str(out), "--trace"],
-                           capture_output=True, text=True, timeout=240)
+                           capture_output=True, text=True, timeout=900)
         text = ANSI.sub("", r.stdout + r.stderr)
         hits = [l.strip() for l in text.splitlines() if "Liquid Exception" in l or "Error:" in l]
         print("  Jekyll says:")
         for l in (hits[:3] or ["(no error found; Jekyll exit code %d)" % r.returncode]):
             print("   ", l[:400])
     except subprocess.TimeoutExpired:
-        print("  Jekyll itself did not finish within 4 minutes.")
+        print("  Jekyll itself did not finish within 15 minutes.")
     finally:
         shutil.rmtree(out, ignore_errors=True)
 
@@ -93,7 +93,8 @@ def main():
     ap.add_argument("--no-tx", action="store_true", help="build without a terminology server")
     ap.add_argument("--no-sushi", action="store_true", help="skip SUSHI")
     ap.add_argument("--keep", action="store_true", help="do not remove temp/ and output/ first")
-    ap.add_argument("--stall", type=int, default=240, help="seconds without progress in the Jekyll step before giving up")
+    # the Jekyll step logs nothing while it renders; with the .ai.html pages of fhir2.base.template it takes ~6 minutes
+    ap.add_argument("--stall", type=int, default=900, help="seconds without progress in the Jekyll step before giving up")
     ap.add_argument("--timeout", type=int, default=1800, help="overall limit in seconds")
     ap.add_argument("--no-dist", action="store_true", help="do not write the versioned release files to dist/")
     args = ap.parse_args()
